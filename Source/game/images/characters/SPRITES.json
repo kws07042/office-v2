@@ -561,109 +561,100 @@
       "source_sha256": "6f77050476dcb926221e3655d4419601db0854efd3f3de538a3197b9e4d8a7a1"
     },
     "images/characters/seoyun/seoyun_office_pose01_blush.png": {
-      "from": "seoyun_office_pose01_blush_v001.png",
-      "sha256": "1a3b890889f8f4003d2ac09f56555a8529482ed9e5deb645944a756e62cfcb22",
-      "source_sha256": "07c9430bbd379fe0abdbbb0a3a3a2fc8aba89e647ae6b528e9cf8e63d319e7c1"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose01_blush.png",
+      "sha256": "ed322ad51add99b7feec49a0e48925687d830539bb0ca88d35a1429c209ee0ef",
+      "source_sha256": "1e0c62c66e1c0635422bec41b56d331c3c123235687b9694f8de3a5df86c8ece",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose01_laugh.png": {
-      "from": "seoyun_office_pose01_laugh_v001.png",
-      "sha256": "ce046ddc91d17d7c67213ed3bb6c466affb5776ee05616cac91d15c981268368",
-      "source_sha256": "78457b228c7b1996c038d6d15f358fd4bb6b20ba74cc70003230f178657bc642"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose01_laugh.png",
+      "sha256": "cd11abda238ab4d2d9aaebef47724dbfd55b179e2f4d6e9e0ccd68f9aea118ac",
+      "source_sha256": "9dc4ce76590b4e47d5fb762eee3ebf5b646fda50d2ba89d9e5db84c12f759058",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose01_neutral.png": {
-      "from": "seoyun_office_pose01_neutral_v001.png",
-      "sha256": "d2815b5e30b321b164665f6194cdce95a76a89c1d84de992c684df3f09bc9a41",
-      "source_sha256": "40a3a6d40fecc9dc432274e0061842f14ff5bbf520c5e20bd49393fc125dc8b4"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose01_neutral.png",
+      "sha256": "4d1616b474ac544cf78dcb8ffe8f92e92cfe2318c11d6e443bb49a3a99c57f33",
+      "source_sha256": "66249161304cb0a265b08fabd8c4d8cd0706174673ed504f4ca25c0d1b4769d1",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose01_pout.png": {
-      "from": "seoyun_office_pose01_pout_v002.png",
-      "sha256": "05aa0ebb9571e2219287ab6a1ea4294b279cafbb2e78fb1013ff7c326876bb57",
-      "source_sha256": "25d791fa09957433931ef2580059d4491ef92eed4f9fdc443c55488fda29e465"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose01_pout.png",
+      "sha256": "3be442e2733f7e7e3ccb4f98ab1ccb9b3bc583265d6d6c013eae3fc22fd878ca",
+      "source_sha256": "aab0c44c7d46d805bf35ea2d9f6f9c6bc7ee92652f6ff600401aabc2d45be9cb",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose01_sad.png": {
-      "from": "seoyun_office_pose01_sad_v001.png",
-      "sha256": "3bd32a69fce7ab7a0a0a306ccd067cfecac59919c5bd8948c02cfb87c121b2a2",
-      "source_sha256": "e05973551141e3fa6a5211078dee71dee3a1e4f7f984d50ee415e963d830068a"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose01_sad.png",
+      "sha256": "3ddca15a9edc76b717ef1ce7cd273400e326864cf50c79bd642347d75b1e3b8f",
+      "source_sha256": "5a8bad70fb65d92e1104ee2f0acf958fa2822d564557a0944c335e66af093fa7",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose01_serious.png": {
-      "from": "seoyun_office_pose01_serious_v001.png",
-      "sha256": "a6b5116300ebe5742116b3b1b27705060d987521fab9138eca0d8649ea6cd918",
-      "source_sha256": "60691e83782721f5ce3c14e8b7eb129036eb68067475f173545af94ae7c44788"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose01_serious.png",
+      "sha256": "fc94118d4810629f9f318c70486c80d2535f65ade644b4698c9b85012c550eab",
+      "source_sha256": "481a4851cc58ffaafd3a0b2655a59351d7e2febb37022eac4eef1fa5a7c0968a",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose01_smile.png": {
-      "from": "seoyun_office_pose01_smile_v001.png",
-      "sha256": "32daf01b016a4b8c2c58f3b6389b6897f6937a75dbd6af655b281b77ffeb21fb",
-      "source_sha256": "9febc371f78304f078603c847dc59951bf5b9e5afc40937d8b412df7f8ec481e"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose01_smile.png",
+      "sha256": "a86773e511b3379cf25a40c8751a80f35c6ccc9ead6f37f70c3725d8d7472a4e",
+      "source_sha256": "055e9ae9fcf77ac2227fa70ba2bcab78b0d2f3ac910453f87316ec1784a3a4ac",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose01_surprise.png": {
-      "from": "seoyun_office_pose01_surprise_v002.png",
-      "sha256": "d5734280fccb62d46443964b15730bf096d4a4b1c1864d7e522bbdc1b69d59ac",
-      "source_sha256": "3d576243617b0f18d2a628ccf68623dc45f7ec4003d2e255f6a47e90bdde717c"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose01_surprise.png",
+      "sha256": "a35819595815c643c8b7d0ef98c34e1b1c1b1a2d2d4eac5e01bc9146df222964",
+      "source_sha256": "72335d38052239b22dbd2d532ffee9a5d506d34855b86e0de5d93785ae1b7ff7",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose02_blush.png": {
-      "from": "seoyun_office_pose02_blush_v001.png",
-      "sha256": "67b00d8f0bf9b9a08bec468f43694d30577fff61ec7f69222a1e334c0fed885b",
-      "source_sha256": "b5c7a0f4104aa9e0e70795fd8987abe99890a6fc22cfa34d8709a2829ebb0b8f"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose02_blush.png",
+      "sha256": "1bf6f8a90aea3b44179142fe748a3f2a7c3aba467dfcb7f3719dccfde62775c2",
+      "source_sha256": "5dfa9c6eebe903424c0c775482d5aeaced12220e0185ed908426be112696982c",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose02_neutral.png": {
-      "from": "seoyun_office_pose02_neutral_v001.png",
-      "sha256": "49b20184c878e5e91a69f6ebc436a8070d6d8423c270e48a16a85e1a88875128",
-      "source_sha256": "64bd10fd0f57e657d06b33e55a1c5dcb6cc7a5036edea420ca8b5c17f4e572a7"
-    },
-    "images/characters/seoyun/seoyun_office_pose02_sad.png": {
-      "from": "chatgpt-v001/seoyun_office_pose02_sad_v001.png",
-      "sha256": "d99d7cc255b7311a6f47e967821894b466e8e8c77f1d9ec16bb7d742e7c09714",
-      "source_sha256": "a6d44c3474cd6a1035f4a6eef2916a37735d3d8c0b939f5789174b965bef9eaf"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose02_neutral.png",
+      "sha256": "1dafde57304a4b2a3d115e0c8a9bf1718ae5bc5a940eb1a45c3a7b4a2f7c0629",
+      "source_sha256": "aaac0e3fca0dc3d85e934d3a4d5aa815252ce74fd53ce9604fba1a783df9d5a6",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose02_serious.png": {
-      "from": "seoyun_office_pose02_serious_v001.png",
-      "sha256": "8cd69c1c370b74ccbc7230b3d184edf9fcd3b7fe35a78f2826348dff72bba94a",
-      "source_sha256": "cc10b6d7cac7bea1931007a9bdfcee53f40eebe0b664d17e0381714fc68e7a3d"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose02_serious.png",
+      "sha256": "e4cff6c44b4fa9c0c07a30b91acb05271a7053e13b4c149b8073cf7c164bebed",
+      "source_sha256": "cfc0929f38be10e7989ce10306ae245975cd07b919c77da9cb529b67e2777ccc",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose02_smile.png": {
-      "from": "seoyun_office_pose02_smile_v001.png",
-      "sha256": "c867d1e75d7315f7ca0d0d395c603fc8fe97d56864b033ce13d9a3b56e9b2e5d",
-      "source_sha256": "158d10dcdc2c10ee0d620608e8e215554ef82c104226d6a47b1ec950f2738787"
-    },
-    "images/characters/seoyun/seoyun_office_pose02_surprise.png": {
-      "from": "chatgpt-v001/seoyun_office_pose02_surprise_v001.png",
-      "sha256": "7013ec1014ff453c1cc3280f6c21dba6fee0394ebdb67442c75e042cf47e65e1",
-      "source_sha256": "f0f43bcd0817276ece3939d3b34307b5fb6c652f63fb8f5ff7c517215d12d84a"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose02_smile.png",
+      "sha256": "1320d77997b0386454a01d552d9a4f048c4a5ae7dcfdaf43b09a2ac7511d4109",
+      "source_sha256": "4452f702e078f9cfc600fa14dc615d7ee1cecb47c9a6fb5a3e05a66bfab4a454",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose03_blush.png": {
-      "from": "seoyun_office_pose03_blush_v001.png",
-      "sha256": "566cdd9d41e1532b4971d0947c40a48e6e75db7b57234972b24fd108e534afb4",
-      "source_sha256": "0eea62550fce33225bd2b9f62f7473305b1b2115d67fa0f0374d133f56ea5730"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose03_blush.png",
+      "sha256": "d7cb2937d28d3a5fdcf41ac1be96164a0de8da07d7cf85f76515950247c91291",
+      "source_sha256": "9ecafb25548429d0cb535d5b7b22028b329c6260f7d90bc5c427e195f2339719",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose03_neutral.png": {
-      "from": "seoyun_office_pose03_neutral_v001.png",
-      "sha256": "841a77205f466631fb4fc120b7d8dbfba60143a348fa2d4a6f1c5c672be65151",
-      "source_sha256": "725109f3960f981b801e3ec91b1fbc505614b9cb5f5cb7635f9c1d625ad5f5a2"
-    },
-    "images/characters/seoyun/seoyun_office_pose03_sad.png": {
-      "from": "chatgpt-v001/seoyun_office_pose03_sad_v001.png",
-      "sha256": "ae1bc937473aa6ae84bc54ebdb6a05e9b19e91f8212dee475348644e6e652818",
-      "source_sha256": "954f6b8a36e7da3aa0c06a9bf33f4c61f31e1cb1b7b1ebf7ea17c8a0e00fb457"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose03_neutral.png",
+      "sha256": "6537fa2daf70467809844eb64e95e6c4e4130d4fd7750aad4fd5e5c62bf91cbd",
+      "source_sha256": "ee32867bd029a2fa0b46294b2f531a03a23f405fb3e8d28fd161edd4b9d89b46",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose03_serious.png": {
-      "from": "seoyun_office_pose03_serious_v001.png",
-      "sha256": "98d218cce9cf52c8c945f83a4603c0c945606cd4b7a9b942495d67b83b7471b6",
-      "source_sha256": "ce1206a48a3bca54749d52b5129f339aaaab0e2b375ad0c070ad2e142de27902"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose03_serious.png",
+      "sha256": "736ddc8adff2dd89014683111807b0a3227fb4715c5958278bb7b12c356f09c3",
+      "source_sha256": "00d35b41de523f842207bcfdb2cb9947febc8e1becb5835bf810a3f9df8c5156",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_office_pose03_smile.png": {
-      "from": "seoyun_office_pose03_smile_v001.png",
-      "sha256": "d963c01e28a798611f9b3fde41c5196dfb36bed44947dd042a968cbb8f712fb6",
-      "source_sha256": "88ff5af55534e0f8d022a2f112373896085182bdf494825ba4258dafb9b08d8f"
-    },
-    "images/characters/seoyun/seoyun_office_pose03_surprise.png": {
-      "from": "chatgpt-v001/seoyun_office_pose03_surprise_v001.png",
-      "sha256": "84b2c015107e21b435fa0c907cb43dc34b776827f9c06c91c9fc8076db3915e2",
-      "source_sha256": "1eee8400b8cbbb3a284697a9d9bc06fde97ea14b728b784a10f3bdfe41505e69"
-    },
-    "images/characters/seoyun/seoyun_office_pose03_teary.png": {
-      "from": "chatgpt-v002/seoyun_office_pose03_teary_v001.png",
-      "sha256": "e74163ab7d3667ad7c90519836c183976ff11a719d0dad43528642e63a14d140",
-      "source_sha256": "f175b3fd42e01c5f7cc623cbc947973adb5445b0ec6e1c649d4f170cd05f0fe3"
+      "from": "gemini-office-2k-v001/seoyun/seoyun_office_pose03_smile.png",
+      "sha256": "2775e0b520b07ec510ea66ce1f118261cdb70b98e2b15e42855463fc81361b7a",
+      "source_sha256": "f6dadeb1b2dec3dd0e55664f54e49280888c7939e04ac01fa33cbde1ca0b7675",
+      "note": "Gemini 3 Pro Image 2K, chroma key, 1024x1536"
     },
     "images/characters/seoyun/seoyun_winter_pose01_blush.png": {
       "from": "seoyun_winter_pose01_blush_v001.png",
