@@ -44,6 +44,7 @@ testsuite sprite_hd_checks:
         advance until eval hd_step == 4 and renpy.get_screen("say") timeout 10.0
         pause 1.5
         screenshot "hd-4-seoyun.png"
+        $ renpy.set_physical_size((1280, 720))
 
     teardown:
         exit
