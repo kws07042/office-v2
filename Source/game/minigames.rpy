@@ -262,7 +262,9 @@ init -2 python:
         return "images/characters/%s/%s_office_pose01_%s.png" % (who, who, face)
 
     def mg_face_thumb(who):
-        return Transform(Crop((218, 0, 240, 240), mg_portrait(who, "smile")), xysize=(96, 96))
+        path = mg_portrait(who, "smile")
+        k = sprite_scale(path)
+        return Transform(Crop(tuple(int(round(v * k)) for v in (218, 0, 240, 240)), path), xysize=(96, 96))
 
     def mg_stars(score, top):
         if not top:

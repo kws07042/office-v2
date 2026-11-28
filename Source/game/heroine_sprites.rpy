@@ -223,6 +223,13 @@ init -4 python:
     # 184장 중 손이 가장 낮은 그림(리아 생활복 pose02)의 손끝이 569px이라, 92%로 줄이고 ypos 2에 두면
     # 모든 히로인의 손이 대화창 윗선(536) 위에 보인다. 게임용 사본은 676×1014.
     SPRITE_SIZE = (676, 1014)
+
+    # 고해상도 입상(예: 1024×1536)은 같은 배치를 그대로 키운 그림이다. 픽셀 좌표로 자르는 곳은 이 배율을 곱한다.
+    def sprite_scale(path):
+        try:
+            return renpy.image_size(path)[0] / float(SPRITE_SIZE[0])
+        except Exception:
+            return 1.0
     SPRITE_ZOOM = 0.92
     SPRITE_YPOS = 2
 

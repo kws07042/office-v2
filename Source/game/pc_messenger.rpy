@@ -23,7 +23,8 @@ init -1 python:
         path = "images/characters/%s/%s_office_pose01_smile.png" % (who, who)
         if not renpy.loadable(path):
             return Solid("#D9D4DC", xysize=(size, size))
-        return Transform(path, crop=PC_AVATAR_CROP, xysize=(size, size))
+        k = sprite_scale(path)
+        return Transform(path, crop=tuple(int(round(v * k)) for v in PC_AVATAR_CROP), xysize=(size, size))
 
     def pc_c08_thread(who):
         """C08 퇴근 십 분 전, 그날 업무 대화. (보낸 사람, 글, 시각)"""
