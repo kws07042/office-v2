@@ -1,0 +1,98 @@
+{
+ "seoyun_office_pose01_neutral.png": {
+  "body": "CharacterArt/candidates/heroine-masters-v001/final_2048x3072/seoyun_office_pose01_neutral_v001.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose02_neutral_d0.40_s11.png"
+ },
+ "seoyun_office_pose01_smile.png": {
+  "body": "CharacterArt/candidates/heroine-masters-v001/final_2048x3072/seoyun_office_pose01_neutral_v001.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_smile_s404.png"
+ },
+ "seoyun_office_pose01_laugh.png": {
+  "body": "CharacterArt/candidates/heroine-masters-v001/final_2048x3072/seoyun_office_pose01_neutral_v001.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_laugh_s404.png"
+ },
+ "seoyun_office_pose01_surprise.png": {
+  "body": "CharacterArt/candidates/heroine-masters-v001/final_2048x3072/seoyun_office_pose01_neutral_v001.png",
+  "face_from": "CharacterArt/candidates/seoyun-office-master-v002/surprise_alt/seoyun_office_pose02_surprise_A_mild_s404.png"
+ },
+ "seoyun_office_pose01_serious.png": {
+  "body": "CharacterArt/candidates/heroine-masters-v001/final_2048x3072/seoyun_office_pose01_neutral_v001.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_serious_s404.png"
+ },
+ "seoyun_office_pose01_blush.png": {
+  "body": "CharacterArt/candidates/heroine-masters-v001/final_2048x3072/seoyun_office_pose01_neutral_v001.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_blush_s404.png"
+ },
+ "seoyun_office_pose01_pout.png": {
+  "body": "CharacterArt/candidates/heroine-masters-v001/final_2048x3072/seoyun_office_pose01_neutral_v001.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_pout_s505.png"
+ },
+ "seoyun_office_pose01_sad.png": {
+  "body": "CharacterArt/candidates/heroine-masters-v001/final_2048x3072/seoyun_office_pose01_neutral_v001.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_sad_s505.png"
+ },
+ "seoyun_office_pose03_neutral.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose03_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose02_neutral_d0.40_s11.png"
+ },
+ "seoyun_office_pose03_smile.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose03_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_smile_s404.png"
+ },
+ "seoyun_office_pose03_laugh.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose03_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_laugh_s404.png"
+ },
+ "seoyun_office_pose03_surprise.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose03_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-office-master-v002/surprise_alt/seoyun_office_pose02_surprise_A_mild_s404.png"
+ },
+ "seoyun_office_pose03_serious.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose03_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_serious_s404.png"
+ },
+ "seoyun_office_pose03_blush.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose03_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_blush_s404.png"
+ },
+ "seoyun_office_pose03_pout.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose03_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_pout_s505.png"
+ },
+ "seoyun_office_pose03_sad.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose03_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_sad_s505.png"
+ },
+ "seoyun_office_pose02_neutral.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose02_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose02_neutral_d0.40_s11.png"
+ },
+ "seoyun_office_pose02_smile.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose02_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_smile_s404.png"
+ },
+ "seoyun_office_pose02_laugh.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose02_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_laugh_s404.png"
+ },
+ "seoyun_office_pose02_surprise.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose02_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-office-master-v002/surprise_alt/seoyun_office_pose02_surprise_A_mild_s404.png"
+ },
+ "seoyun_office_pose02_serious.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose02_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_serious_s404.png"
+ },
+ "seoyun_office_pose02_blush.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose02_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_blush_s404.png"
+ },
+ "seoyun_office_pose02_pout.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose02_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_pout_s505.png"
+ },
+ "seoyun_office_pose02_sad.png": {
+  "body": "CharacterArt/candidates/seoyun-master-pose-v001/seoyun_office_pose02_neutral_d0.40_s11.png",
+  "face_from": "CharacterArt/candidates/seoyun-master-pose-v001/pose02_expr/seoyun_office_pose02_sad_s505.png"
+ }
+}

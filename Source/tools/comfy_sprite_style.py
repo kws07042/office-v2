@@ -17,6 +17,9 @@ ComfyUI는 투명 배경을 그대로 다루지 못하므로:
       --folder CharacterArt/candidates/chatgpt-v001
 
   --only-neutral 을 붙이면 각 포즈 neutral만 돌린다(값을 정할 때).
+  --out-folder 로 결과 폴더를 따로 정할 수 있다. --prompt-prefix 는 모델 품질 태그 등을 앞에 붙인다.
+  입력은 16의 배수가 되도록 회색 여백을 붙여 보내고, 결과는 원래 크기로 잘라 픽셀 위치를 유지한다.
+  Anima 터보용 예: Source/tools/comfyui/sprite_style_anima_api.json (얼굴 1024 크롭 재묘사 단계 포함)
 표준 라이브러리 + Pillow만 쓰고, 로컬 ComfyUI(127.0.0.1:8188)에만 접속한다. 기존 파일은 덮어쓰지 않는다.
 """
 import argparse
@@ -33,7 +36,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageFilter
 
 PROMPT = {
-    "seoyun": "1girl, solo, adult woman, long wavy dark plum hair, pink inner hair, half-lidded blue eyes, mole under left eye",
+    "seoyun": "1girl, solo, adult woman, long wavy dark plum hair, pink inner hair, half-lidded blue eyes",
     "ria": "1girl, solo, adult woman, very long wavy blonde high ponytail, blue scrunchie, straight bangs, blue eyes",
     "jihyun": "1girl, solo, adult woman, very long crimson hair, side-swept bangs, red-brown eyes",
     "yujin": "1girl, solo, adult woman, silver-white bob hair, gold hairpin, thin round metal glasses, amber eyes",
@@ -63,7 +66,9 @@ def upload(server, name, png_bytes):
 
 
 def run(server, template, sprite, prompt, seed):
-    flat = Image.new("RGBA", sprite.size, GRAY)
+    # 가로·세로를 16의 배수로 맞춘다(오른쪽·아래에 회색 여백). 결과는 원래 크기로 잘라 낸다.
+    padded = (-(-sprite.width // 16) * 16, -(-sprite.height // 16) * 16)
+    flat = Image.new("RGBA", padded, GRAY)
     flat.alpha_composite(sprite)
     buf = io.BytesIO()
     flat.convert("RGB").save(buf, "PNG")
@@ -82,6 +87,8 @@ def run(server, template, sprite, prompt, seed):
         for img in out.get("images", []):
             q = urllib.parse.urlencode({"filename": img["filename"], "subfolder": img.get("subfolder", ""), "type": img["type"]})
             result = Image.open(io.BytesIO(http(server, "/view?" + q))).convert("RGB")
+            if result.size == padded:
+                result = result.crop((0, 0) + sprite.size)
             if result.size != sprite.size:
                 result = result.resize(sprite.size, Image.LANCZOS)
             result = result.convert("RGBA")
@@ -113,9 +120,13 @@ def main():
     ap.add_argument("--folder", required=True, type=Path)
     ap.add_argument("--server", default="127.0.0.1:8188")
     ap.add_argument("--only-neutral", action="store_true")
+    ap.add_argument("--out-folder", type=Path, help="결과를 저장할 폴더(기본: --folder). 없으면 만든다.")
+    ap.add_argument("--prompt-prefix", default="", help="프롬프트 앞에 붙일 문구(예: 모델 품질 태그)")
     args = ap.parse_args()
     template = json.loads(args.workflow.read_text(encoding="utf-8"))
-    prompt = PROMPT[args.who] + COMMON
+    prompt = args.prompt_prefix + PROMPT[args.who] + COMMON
+    out_folder = args.out_folder or args.folder
+    out_folder.mkdir(parents=True, exist_ok=True)
     for pose in args.poses:
         stem = "%s_%s_%s" % (args.who, args.outfit, pose)
         files = sorted(args.folder.glob("%s_*_%s.png" % (stem, args.src_version)))
@@ -129,7 +140,7 @@ def main():
         neutral_out = run(args.server, template, neutral_src, prompt, seed)
         targets = [neutral_path] if args.only_neutral else files
         for path in targets:
-            out_path = args.folder / path.name.replace("_" + args.src_version, "_" + args.out_version)
+            out_path = out_folder / path.name.replace("_" + args.src_version, "_" + args.out_version)
             if out_path.exists():
                 print("건너뜀(이미 있음):", out_path.name)
                 continue

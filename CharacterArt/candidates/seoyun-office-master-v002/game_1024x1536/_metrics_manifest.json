@@ -1,0 +1,314 @@
+{
+ "images/characters/seoyun/seoyun_office_pose01_neutral.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "87482c4193039a45f0de616e05257d45b303a6f6cd059335f65d0864cfcc7114",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose01_neutral.png",
+  "source_sha256": "8dc2a18b31c454483c00fad6dcafc41b3c3095e0579db21da1640bd60e9fa76e"
+ },
+ "images/characters/seoyun/seoyun_office_pose01_smile.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "9da9d1c630022688a1657c5c6f792510557ad2970b60c7ca804f61a30ba491fb",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose01_smile.png",
+  "source_sha256": "e27dcfa09d4ed8ce0d16de8c72ce676cb0c25668b3a7b9bf8b578cb4e745975e"
+ },
+ "images/characters/seoyun/seoyun_office_pose01_laugh.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "3e0df47692b94f2953a466156bc3b4a1a76495f5397570bb958cffb0e2ad44ee",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose01_laugh.png",
+  "source_sha256": "f92f06418d4291875d8c368434c306a49a5e521f0a36a5019666a9c1995ffb2a"
+ },
+ "images/characters/seoyun/seoyun_office_pose01_surprise.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "b1081a5388684e9d92c9aa6495a34fbd39e052976e2a229ad525e4bcbb74d967",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose01_surprise.png",
+  "source_sha256": "1b876292ad545f2ee023965632e8678be71a2ca3f26517d910928b81af287345"
+ },
+ "images/characters/seoyun/seoyun_office_pose01_serious.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "cbeecb57b2e7278b2f328b47e0c06f806f316645b48566a212b47f9dff548f3d",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose01_serious.png",
+  "source_sha256": "825b0656d70f06e264f6679ca5f9291f5d0a442af3d9f6733f3df0b54ec40d78"
+ },
+ "images/characters/seoyun/seoyun_office_pose01_blush.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "bce113954abc0aef26847f91f8100bc69cc1ebe71bce9d625e6f83d96a677409",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose01_blush.png",
+  "source_sha256": "5abc1218361718bad9e82913793871b0dfac1a747a01996fcbb096c24f7b0503"
+ },
+ "images/characters/seoyun/seoyun_office_pose01_pout.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "d879eff49024e02e443995173f9b31c25754c14254ac06424dff3b7469c4626f",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose01_pout.png",
+  "source_sha256": "99ac906717c36ab422351e740ebfeec7263347a7e86692ba5c4b47800650c08a"
+ },
+ "images/characters/seoyun/seoyun_office_pose01_sad.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "6a5721f39fd8a2053a70d568ac6c3b044df00d9a4f5fb094beb53145a9134814",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose01_sad.png",
+  "source_sha256": "4b067b5fc46c2cecaca197fe5f56ce982c7383b129eee7a8cffbdba0906e4e4b"
+ },
+ "images/characters/seoyun/seoyun_office_pose02_neutral.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "2cac2a23470f49890d9e3cb3c2bfec950eb5a4ba78cf11683e50255cfd732c59",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose02_neutral.png",
+  "source_sha256": "7b320bcaa590847f9da7a2603a55a1a986eac46348c4e697002443ece7240013"
+ },
+ "images/characters/seoyun/seoyun_office_pose02_smile.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "9445330cc111ca19b75092a169b3af873e92139460c1b6fdc1a7557d2f453454",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose02_smile.png",
+  "source_sha256": "58f25092d5e20f51b2a7e037ea8187fe7b2bd347ac01d0b61898db70e607d9db"
+ },
+ "images/characters/seoyun/seoyun_office_pose02_laugh.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "d37a69c22d96ef86858f3d8748d5e306e40bdfc8c84562c06aae2059586d85aa",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose02_laugh.png",
+  "source_sha256": "cc4221aa19ac87cd139f07ac84d64896990a52e1b423479f65e45d4c601be5a3"
+ },
+ "images/characters/seoyun/seoyun_office_pose02_surprise.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "26b1c511b1bbbe94fa6edd760ea40db05bf68268a5de9fe8e6bb69eefaa084d1",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose02_surprise.png",
+  "source_sha256": "d5b0aee1eeefe5df005ec2a8c33c4781c7d72ebb4c2d8926ce1b2bad9cad5118"
+ },
+ "images/characters/seoyun/seoyun_office_pose02_serious.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "573469ffdc806e63c51d2b673fb268d0bc4753edb5751c643d3950f465454320",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose02_serious.png",
+  "source_sha256": "3a95cf3d7c574b931a9422846f5fb0b420a620bc1bf73e065322ea224549814f"
+ },
+ "images/characters/seoyun/seoyun_office_pose02_blush.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "6c2b00758f16c15002f2f38337deb5660ebe7e3530d5a602fa33a1e90b634042",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose02_blush.png",
+  "source_sha256": "a01e6006ae96c9f373ff3e133411c4af36e3df9017caabcc8eda6cfbfa4d376c"
+ },
+ "images/characters/seoyun/seoyun_office_pose02_pout.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "517a37926a5c055cb7307a7a21cfff50ab463692f3e757b0c1afac328ed8b03b",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose02_pout.png",
+  "source_sha256": "eb604893cb646b9c11b48e61211160820c4b8053ca28339417fb2f9302c83437"
+ },
+ "images/characters/seoyun/seoyun_office_pose02_sad.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   767
+  ],
+  "sha256": "ec239e3eed383fc6878a34c71e1790d5a6fe84bf6f5b7def3f3fd5df2ec1b90e",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose02_sad.png",
+  "source_sha256": "54b336e43510814a0cfe04c5078ad722b549d5f1e82191ad8691092b5d1746c9"
+ },
+ "images/characters/seoyun/seoyun_office_pose03_neutral.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   769
+  ],
+  "sha256": "99d164590e24b78399f49ff34f5f58f88acb8eb8604a3d608081df7266b933ce",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose03_neutral.png",
+  "source_sha256": "f7964130e87084c77d900cad98a115380c9423a8ba0567341f8e2574e1c7dbc3"
+ },
+ "images/characters/seoyun/seoyun_office_pose03_smile.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   769
+  ],
+  "sha256": "e074825a7c1ace376b8e72d7d56278e16900ad2e128ef139bc33a6f0ef932236",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose03_smile.png",
+  "source_sha256": "71f5fe626d44dd67c6e50f7c9be93392e1942af196ad358fcea9a6abac70a54c"
+ },
+ "images/characters/seoyun/seoyun_office_pose03_laugh.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   769
+  ],
+  "sha256": "7724913e5321b80fd762470ca5f9699fabfaaa235aca9d592afed93a7712fa4a",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose03_laugh.png",
+  "source_sha256": "cb26a3dfce851c3a2617c7fddd3dfd5e2fed88a36ce82e44716849211b8c8e0f"
+ },
+ "images/characters/seoyun/seoyun_office_pose03_surprise.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   769
+  ],
+  "sha256": "26fe7705ac720e46cfd099b38ba098eb80214bc813c4e57d8f5ea4087fb9bcf8",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose03_surprise.png",
+  "source_sha256": "caa4fb6d73530402d890c14226c4ad30c33d4fb6c7050a4272092db9d48ad10c"
+ },
+ "images/characters/seoyun/seoyun_office_pose03_serious.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   769
+  ],
+  "sha256": "d0dda32785deab849ff29faf3a661654f1a0c75733130d867db0f31e817e0ab0",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose03_serious.png",
+  "source_sha256": "88200888542af048505902ae83bac86c89c9396c1c2ca264778fa44f5df4ec26"
+ },
+ "images/characters/seoyun/seoyun_office_pose03_blush.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   769
+  ],
+  "sha256": "5179a110bd76280eb6551ace5a0b71f8e8954f20b17bc30fff7055af0de06c56",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose03_blush.png",
+  "source_sha256": "c1eef31afd81f23d29b065c3f089b9def32df76c0f9a843875470b88c5db9b6b"
+ },
+ "images/characters/seoyun/seoyun_office_pose03_pout.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   769
+  ],
+  "sha256": "915d2435ffad1fe561b1c6d781b50d9b0e7297fca3faf66d222c153d049bad7b",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose03_pout.png",
+  "source_sha256": "eddab9035a4f21aaf4711314538d5036984cdd9cec8bba1161ed39eaefcbb9e7"
+ },
+ "images/characters/seoyun/seoyun_office_pose03_sad.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   257,
+   769
+  ],
+  "sha256": "08ccca84c99485e64cf139bc45c7ea161edae2b2bdff07640ae6d4e1b056401c",
+  "source": "CharacterArt/candidates/seoyun-office-master-v002/unified_2048/seoyun_office_pose03_sad.png",
+  "source_sha256": "0635dbdec1aea152b9293dfca69e9ba964b4f2440e0493749076b5b06629c77e"
+ }
+}

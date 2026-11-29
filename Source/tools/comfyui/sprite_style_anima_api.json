@@ -1,0 +1,36 @@
+{
+ "1": {"class_type": "UNETLoader", "inputs": {"unet_name": "anima-turbo-v1.1.safetensors", "weight_dtype": "default"}, "_meta": {"title": "Anima Turbo 1.1"}},
+ "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": "qwen_3_06b_base.safetensors", "type": "stable_diffusion", "device": "default"}, "_meta": {"title": "Anima text encoder"}},
+ "3": {"class_type": "VAELoader", "inputs": {"vae_name": "qwen_image_vae.safetensors"}, "_meta": {"title": "Anima VAE"}},
+
+ "4": {"class_type": "AnimaIPAdapterLoader", "inputs": {"ip_adapter_name": "anima-ria-ip-adapter.safetensors", "auto_download": false}, "_meta": {"title": "IPA_LOADER"}},
+ "5": {"class_type": "LoadImage", "inputs": {"image": "seoyun_master_ref_gray.png"}, "_meta": {"title": "REF_MASTER (seoyun master on #808080)"}},
+ "6": {"class_type": "AnimaIPAdapterApply", "inputs": {"model": ["1", 0], "ip_adapter": ["4", 0], "ref_image": ["5", 0], "strength": 0.25, "ref_image_size": 512, "siglip_layer": -1, "ip_cfg_scale": 4.0, "ip_cfg_separate": false, "gray_null": false, "use_lora": true}, "_meta": {"title": "STYLE_IPA 0.25"}},
+
+ "10": {"class_type": "LoadImage", "inputs": {"image": "sprite_in.png"}, "_meta": {"title": "SP_INPUT"}},
+ "11": {"class_type": "AIO_Preprocessor", "inputs": {"image": ["10", 0], "preprocessor": "AnimeLineArtPreprocessor", "resolution": 1280}, "_meta": {"title": "PRE_LINEART (anime)"}},
+ "12": {"class_type": "ModelPatchLoader", "inputs": {"name": "anima-lllite-lineart-1.safetensors"}, "_meta": {"title": "CN_LINEART (Anima LLLite)"}},
+ "13": {"class_type": "AnimaLLLiteApply", "inputs": {"model": ["6", 0], "model_patch": ["12", 0], "image": ["11", 0], "strength": 0.85, "start_percent": 0.0, "end_percent": 1.0}, "_meta": {"title": "APPLY_LINEART 0.85"}},
+ "14": {"class_type": "LoadDA3Model", "inputs": {"model_name": "depth_anything_3_mono_large.safetensors", "weight_dtype": "default"}, "_meta": {"title": "DA3 model"}},
+ "15": {"class_type": "DA3Inference", "inputs": {"da3_model": ["14", 0], "image": ["10", 0], "resolution": 1008, "resize_method": "upper_bound_resize", "mode": "mono"}, "_meta": {"title": "PRE_DEPTH"}},
+ "16": {"class_type": "DA3Render", "inputs": {"da3_geometry": ["15", 0], "output": "depth", "output.normalization": "v2_style", "output.apply_sky_clip": false}, "_meta": {"title": "PRE_DEPTH render"}},
+ "17": {"class_type": "ModelPatchLoader", "inputs": {"name": "anima-lllite-depth-1.safetensors"}, "_meta": {"title": "CN_DEPTH (Anima LLLite)"}},
+ "18": {"class_type": "AnimaLLLiteApply", "inputs": {"model": ["13", 0], "model_patch": ["17", 0], "image": ["16", 0], "strength": 0.5, "start_percent": 0.0, "end_percent": 1.0}, "_meta": {"title": "APPLY_DEPTH 0.5"}},
+
+ "20": {"class_type": "CLIPTextEncode", "inputs": {"text": "set by comfy_sprite_style.py", "clip": ["2", 0]}, "_meta": {"title": "SP_POSITIVE"}},
+ "21": {"class_type": "CLIPTextEncode", "inputs": {"text": "", "clip": ["2", 0]}, "_meta": {"title": "NEGATIVE (turbo cfg 1)"}},
+ "22": {"class_type": "VAEEncode", "inputs": {"pixels": ["10", 0], "vae": ["3", 0]}, "_meta": {"title": "ENCODE"}},
+ "23": {"class_type": "KSampler", "inputs": {"seed": 1, "steps": 10, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 0.28, "model": ["18", 0], "positive": ["20", 0], "negative": ["21", 0], "latent_image": ["22", 0]}, "_meta": {"title": "SP_SAMPLER"}},
+ "24": {"class_type": "VAEDecodeTiled", "inputs": {"samples": ["23", 0], "vae": ["3", 0], "tile_size": 512, "overlap": 64, "temporal_size": 64, "temporal_overlap": 8}, "_meta": {"title": "DECODE"}},
+
+ "30": {"class_type": "HeroineFaceCrop", "inputs": {"image": ["24", 0], "crop_size": 1024, "zoom": 1.9}, "_meta": {"title": "FACE_CROP 1024"}},
+ "31": {"class_type": "AIO_Preprocessor", "inputs": {"image": ["30", 0], "preprocessor": "AnimeLineArtPreprocessor", "resolution": 1024}, "_meta": {"title": "FACE lineart"}},
+ "32": {"class_type": "AnimaLLLiteApply", "inputs": {"model": ["6", 0], "model_patch": ["12", 0], "image": ["31", 0], "strength": 1.0, "start_percent": 0.0, "end_percent": 1.0}, "_meta": {"title": "FACE lineart 1.0 (same model + IPA)"}},
+ "33": {"class_type": "CLIPTextEncode", "inputs": {"text": "masterpiece, best quality, score_7, safe, 1girl, solo, adult woman, close-up face portrait, beautiful detailed face, highly detailed eyes, detailed irises with layered colors and bright catchlights, long detailed eyelashes, defined double eyelids, glossy lips, fine hair strands, clean sharp lineart, long wavy dark plum hair, pink inner hair, half-lidded blue eyes, plain flat grey background", "clip": ["2", 0]}, "_meta": {"title": "FACE_POSITIVE"}},
+ "34": {"class_type": "VAEEncode", "inputs": {"pixels": ["30", 0], "vae": ["3", 0]}, "_meta": {"title": "FACE encode"}},
+ "35": {"class_type": "KSampler", "inputs": {"seed": 11, "steps": 10, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple", "denoise": 0.2, "model": ["32", 0], "positive": ["33", 0], "negative": ["21", 0], "latent_image": ["34", 0]}, "_meta": {"title": "FACE_SAMPLER 0.2"}},
+ "36": {"class_type": "VAEDecode", "inputs": {"samples": ["35", 0], "vae": ["3", 0]}, "_meta": {"title": "FACE decode"}},
+ "37": {"class_type": "HeroineFacePaste", "inputs": {"image": ["24", 0], "face": ["36", 0], "face_info": ["30", 1], "feather": 0.12}, "_meta": {"title": "FACE_PASTE"}},
+
+ "40": {"class_type": "SaveImage", "inputs": {"filename_prefix": "sprite_style/seoyun_office", "images": ["37", 0]}, "_meta": {"title": "SAVE"}}
+}
