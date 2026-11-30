@@ -94,5 +94,17 @@
  "jihyun_office_pose03_sad.png": {
   "body": "CharacterArt/candidates/heroine-office-master-v001/work/jihyun/jihyun_office_pose03_neutral_d0.40_s121_legs.png",
   "face_from": "CharacterArt/candidates/heroine-office-master-v001/work/jihyun/expr_alt/jihyun_office_pose01_sad_SB_s404.png"
+ },
+ "jihyun_office_pose01_teary.png": {
+  "body": "CharacterArt/candidates/heroine-office-master-v001/work/jihyun/pose01_new/jihyun_office_p01think2_neutral_s55.png",
+  "face_from": "CharacterArt/candidates/heroine-office-master-v001/work/jihyun/expr_alt/jihyun_office_pose01_teary_TB_s505.png"
+ },
+ "jihyun_office_pose02_teary.png": {
+  "body": "CharacterArt/candidates/heroine-office-master-v001/work/jihyun/jihyun_office_pose02_neutral_d0.40_s121_legs.png",
+  "face_from": "CharacterArt/candidates/heroine-office-master-v001/work/jihyun/expr_alt/jihyun_office_pose01_teary_TB_s505.png"
+ },
+ "jihyun_office_pose03_teary.png": {
+  "body": "CharacterArt/candidates/heroine-office-master-v001/work/jihyun/jihyun_office_pose03_neutral_d0.40_s121_legs.png",
+  "face_from": "CharacterArt/candidates/heroine-office-master-v001/work/jihyun/expr_alt/jihyun_office_pose01_teary_TB_s505.png"
  }
 }

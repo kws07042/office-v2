@@ -310,5 +310,44 @@
   "sha256": "d875a27a96bc3fff1cd3de254dd42f70ae9283f62f9f0a6f184220c1e45954fa",
   "source": "CharacterArt/candidates/heroine-office-master-v001/ria/unified_2048/ria_office_pose03_sad.png",
   "source_sha256": "3744c48e1b3410e170f0533b5660076677813b898cc4f636b14bf15f1e74e41f"
+ },
+ "images/characters/ria/ria_office_pose01_teary.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   216,
+   806
+  ],
+  "sha256": "ea1558744480daa8caa40451d3c916e1233af2f0c50ac64def2917775c03cf92",
+  "source": "C:/Users/rhgks/Documents/Codex/office-v2/CharacterArt/candidates/heroine-office-master-v001/ria/unified_2048/ria_office_pose01_teary.png",
+  "source_sha256": "16d4c142a3b4c294ef1dc704c46332ba7f6eca63683abe15bb42fcdef05b9711"
+ },
+ "images/characters/ria/ria_office_pose02_teary.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   255,
+   772
+  ],
+  "sha256": "fd9f37a765664efbb05c691d06ae487335c4d5529f7ab8fc98762019db79d581",
+  "source": "C:/Users/rhgks/Documents/Codex/office-v2/CharacterArt/candidates/heroine-office-master-v001/ria/unified_2048/ria_office_pose02_teary.png",
+  "source_sha256": "39caf6684a2bae09f59f262c6d28a4e8a468ef302cea78362011b95940fd43cd"
+ },
+ "images/characters/ria/ria_office_pose03_teary.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   363,
+   754
+  ],
+  "sha256": "6d8453c5530a550caedc749a86550fe61aba59ebd392eeda7aed2ed968c0166d",
+  "source": "C:/Users/rhgks/Documents/Codex/office-v2/CharacterArt/candidates/heroine-office-master-v001/ria/unified_2048/ria_office_pose03_teary.png",
+  "source_sha256": "7de56e0f56807045b685bf5e73deb6bf8dd1079eac0a283250899fa2bd586c87"
  }
 }

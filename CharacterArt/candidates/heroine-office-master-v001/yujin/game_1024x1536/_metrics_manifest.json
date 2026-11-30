@@ -310,5 +310,44 @@
   "sha256": "55124add77497ba29e0de5b5e62a3f26407a625d8b476e701e92133dac01ee96",
   "source": "CharacterArt/candidates/heroine-office-master-v001/yujin/unified_2048/yujin_office_pose03_sad.png",
   "source_sha256": "ae22c176f5f03d582846fc1c847efb6beaaf347183c784721784146232350306"
+ },
+ "images/characters/yujin/yujin_office_pose01_teary.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   300,
+   752
+  ],
+  "sha256": "72bc271e510ae0f11bf89a827fea302457eb5575af3426e009873da14c697858",
+  "source": "C:/Users/rhgks/Documents/Codex/office-v2/CharacterArt/candidates/heroine-office-master-v001/yujin/unified_2048/yujin_office_pose01_teary.png",
+  "source_sha256": "c8aab34487a54568b99d74efa12fcf69ab13977748e45e0bdaf6e8daf44b43f5"
+ },
+ "images/characters/yujin/yujin_office_pose02_teary.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   278,
+   734
+  ],
+  "sha256": "a13c11d149f72c556625136824b3c65cfef29052fe28020613a99cb2c37eb42a",
+  "source": "C:/Users/rhgks/Documents/Codex/office-v2/CharacterArt/candidates/heroine-office-master-v001/yujin/unified_2048/yujin_office_pose02_teary.png",
+  "source_sha256": "3653d64b1a1c4f6ede1d6ad37aee458c222f55f690f70e71c2aa1f058aeacb25"
+ },
+ "images/characters/yujin/yujin_office_pose03_teary.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   367,
+   665
+  ],
+  "sha256": "5c7a4c3b2c3ee5b4703c61b429196a095f0f6d878037c7c73ea126acc29f0ce0",
+  "source": "C:/Users/rhgks/Documents/Codex/office-v2/CharacterArt/candidates/heroine-office-master-v001/yujin/unified_2048/yujin_office_pose03_teary.png",
+  "source_sha256": "94668dcd4639c405a72ef934193f01088a67cb3aff7f22bbd6e4acb47c6dbe85"
  }
 }

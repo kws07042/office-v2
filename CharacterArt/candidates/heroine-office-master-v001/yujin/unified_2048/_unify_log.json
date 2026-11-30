@@ -94,5 +94,17 @@
  "yujin_office_pose03_sad.png": {
   "body": "CharacterArt/candidates/heroine-office-master-v001/work/yujin/yujin_office_pose03_neutral_d0.40_s33.png",
   "face_from": "CharacterArt/candidates/heroine-office-master-v001/work/yujin/expr_alt/yujin_office_pose01_sad_SB_s404.png"
+ },
+ "yujin_office_pose01_teary.png": {
+  "body": "CharacterArt/candidates/heroine-office-master-v001/work/yujin/pose01_new/yujin_office_p01mug_neutral_s33.png",
+  "face_from": "CharacterArt/candidates/heroine-office-master-v001/work/yujin/expr_alt/yujin_office_pose01_teary_TB_s505.png"
+ },
+ "yujin_office_pose02_teary.png": {
+  "body": "CharacterArt/candidates/heroine-office-master-v001/work/yujin/yujin_office_pose02_neutral_d0.40_s33.png",
+  "face_from": "CharacterArt/candidates/heroine-office-master-v001/work/yujin/expr_alt/yujin_office_pose01_teary_TB_s505.png"
+ },
+ "yujin_office_pose03_teary.png": {
+  "body": "CharacterArt/candidates/heroine-office-master-v001/work/yujin/yujin_office_pose03_neutral_d0.40_s33.png",
+  "face_from": "CharacterArt/candidates/heroine-office-master-v001/work/yujin/expr_alt/yujin_office_pose01_teary_TB_s505.png"
  }
 }

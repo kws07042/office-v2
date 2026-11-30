@@ -94,5 +94,17 @@
  "ria_office_pose03_sad.png": {
   "body": "CharacterArt/candidates/heroine-office-master-v001/work/ria/ria_office_pose03_neutral_d0.40_s99.png",
   "face_from": "CharacterArt/candidates/heroine-office-master-v001/work/ria/expr_alt/ria_office_pose01_sad_SB_s505.png"
+ },
+ "ria_office_pose01_teary.png": {
+  "body": "SOURCE",
+  "face_from": "CharacterArt/candidates/heroine-office-master-v001/work/ria/expr_alt/ria_office_pose01_teary_TB_s505.png"
+ },
+ "ria_office_pose02_teary.png": {
+  "body": "CharacterArt/candidates/heroine-office-master-v001/work/ria/ria_office_pose02_neutral_d0.40_s99.png",
+  "face_from": "CharacterArt/candidates/heroine-office-master-v001/work/ria/expr_alt/ria_office_pose01_teary_TB_s505.png"
+ },
+ "ria_office_pose03_teary.png": {
+  "body": "CharacterArt/candidates/heroine-office-master-v001/work/ria/ria_office_pose03_neutral_d0.40_s99.png",
+  "face_from": "CharacterArt/candidates/heroine-office-master-v001/work/ria/expr_alt/ria_office_pose01_teary_TB_s505.png"
  }
 }

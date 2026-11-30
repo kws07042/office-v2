@@ -310,5 +310,44 @@
   "sha256": "9ab0f3a94a0db6aeb78818dc76835adf820dc862dc1d94ab071e3269804efbad",
   "source": "CharacterArt/candidates/heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose03_sad.png",
   "source_sha256": "cab333e49b080562d6c0301a27f12579a069014ae2dead16152a868ac983164c"
+ },
+ "images/characters/jihyun/jihyun_office_pose01_teary.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   292,
+   756
+  ],
+  "sha256": "91895d5429e2647cce20741cdb89100fd7e3cef08f595be844de3ffdd0aaad8f",
+  "source": "C:/Users/rhgks/Documents/Codex/office-v2/CharacterArt/candidates/heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose01_teary.png",
+  "source_sha256": "75c5652ef95562ec65aa60ab0ba93bf5bd95427ff17c585296c7c9d2544c8534"
+ },
+ "images/characters/jihyun/jihyun_office_pose02_teary.png": {
+  "metric": [
+   44,
+   1511
+  ],
+  "x": [
+   326,
+   755
+  ],
+  "sha256": "8bf78d6fb9617bb0d3d3b95e867a3ad54d86c15e50890e3151f0008e06457500",
+  "source": "C:/Users/rhgks/Documents/Codex/office-v2/CharacterArt/candidates/heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose02_teary.png",
+  "source_sha256": "446d6bb63dd5e7ab2d3c5f4c330752fdbaf9963d31d1f7c5f0a6c1f7cecab3ff"
+ },
+ "images/characters/jihyun/jihyun_office_pose03_teary.png": {
+  "metric": [
+   44,
+   1511
+  ],
+  "x": [
+   317,
+   758
+  ],
+  "sha256": "98b59ba987ba9cdee0bc5a0c41aa9280ac7dac1b9c98800285d6b28c35462de8",
+  "source": "C:/Users/rhgks/Documents/Codex/office-v2/CharacterArt/candidates/heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose03_teary.png",
+  "source_sha256": "3a9771a66988c669fca21a0e47d5e1c98890a337cd61bd92f825f3440fd36ad8"
  }
 }

@@ -1,6 +1,6 @@
 {
   "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v001 (지현·리아·유진 업무복 3포즈×8표정, 마스터 그림체)",
-  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시)",
+  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시)",
   "files": {
     "images/characters/jihyun/jihyun_casual_pose01_blush.png": {
       "from": "jihyun_casual_pose01_blush_v004.png",
@@ -251,9 +251,10 @@
       "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose03_teary.png": {
-      "from": "chatgpt-v002/jihyun_office_pose03_teary_v001.png",
-      "sha256": "d287f45c55364e0499c740b233e5505cb120e540d093496e9bccc73fd4210e61",
-      "source_sha256": "07827ad6673c62d106401f91b327f410e253c22677e43d45e7f5ec5ed7c8805a"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose03_teary.png",
+      "sha256": "98b59ba987ba9cdee0bc5a0c41aa9280ac7dac1b9c98800285d6b28c35462de8",
+      "source_sha256": "3a9771a66988c669fca21a0e47d5e1c98890a337cd61bd92f825f3440fd36ad8",
+      "note": "Anima Turbo 1.1 local ComfyUI: teary face inpainted on the master head, unified across poses, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose02_laugh.png": {
       "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose02_laugh.png",
@@ -278,6 +279,18 @@
       "sha256": "4a1f7bf4f2a404582f246e48d88c23cd4d7d5170601f0642d1887ac2c418bce4",
       "source_sha256": "14fcfdda9782e86112b1df51965b57e575e769fcac94bbd972c18880959dcc38",
       "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
+    },
+    "images/characters/jihyun/jihyun_office_pose01_teary.png": {
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose01_teary.png",
+      "sha256": "91895d5429e2647cce20741cdb89100fd7e3cef08f595be844de3ffdd0aaad8f",
+      "source_sha256": "75c5652ef95562ec65aa60ab0ba93bf5bd95427ff17c585296c7c9d2544c8534",
+      "note": "Anima Turbo 1.1 local ComfyUI: teary face inpainted on the master head, unified across poses, 1024x1536"
+    },
+    "images/characters/jihyun/jihyun_office_pose02_teary.png": {
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose02_teary.png",
+      "sha256": "8bf78d6fb9617bb0d3d3b95e867a3ad54d86c15e50890e3151f0008e06457500",
+      "source_sha256": "446d6bb63dd5e7ab2d3c5f4c330752fdbaf9963d31d1f7c5f0a6c1f7cecab3ff",
+      "note": "Anima Turbo 1.1 local ComfyUI: teary face inpainted on the master head, unified across poses, 1024x1536"
     },
     "images/characters/jihyun/jihyun_winter_pose01_blush.png": {
       "from": "jihyun_winter_pose01_blush_v003.png",
@@ -510,9 +523,10 @@
       "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose03_teary.png": {
-      "from": "chatgpt-v002/ria_office_pose03_teary_v001.png",
-      "sha256": "aa936bdb7341030e99b6b4812f38ea5b395657fc3c756f0704c480733d618d1e",
-      "source_sha256": "3dcd5981b37435d6c6f8807d095d8d874c19ba5716df4a462bef4c17c2cda2f1"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose03_teary.png",
+      "sha256": "6d8453c5530a550caedc749a86550fe61aba59ebd392eeda7aed2ed968c0166d",
+      "source_sha256": "7de56e0f56807045b685bf5e73deb6bf8dd1079eac0a283250899fa2bd586c87",
+      "note": "Anima Turbo 1.1 local ComfyUI: teary face inpainted on the master head, unified across poses, 1024x1536"
     },
     "images/characters/ria/ria_office_pose02_laugh.png": {
       "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose02_laugh.png",
@@ -537,6 +551,18 @@
       "sha256": "29384cf36029908f9ceff8eaa10b53eb9998dd9e8b0f9db57681cd686b6c97ca",
       "source_sha256": "d99a9aa9fa840298d26fb2b29d841aa391eeb11d4bfce8313ea032de28c7c83e",
       "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
+    },
+    "images/characters/ria/ria_office_pose01_teary.png": {
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose01_teary.png",
+      "sha256": "ea1558744480daa8caa40451d3c916e1233af2f0c50ac64def2917775c03cf92",
+      "source_sha256": "16d4c142a3b4c294ef1dc704c46332ba7f6eca63683abe15bb42fcdef05b9711",
+      "note": "Anima Turbo 1.1 local ComfyUI: teary face inpainted on the master head, unified across poses, 1024x1536"
+    },
+    "images/characters/ria/ria_office_pose02_teary.png": {
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose02_teary.png",
+      "sha256": "fd9f37a765664efbb05c691d06ae487335c4d5529f7ab8fc98762019db79d581",
+      "source_sha256": "39caf6684a2bae09f59f262c6d28a4e8a468ef302cea78362011b95940fd43cd",
+      "note": "Anima Turbo 1.1 local ComfyUI: teary face inpainted on the master head, unified across poses, 1024x1536"
     },
     "images/characters/ria/ria_winter_pose01_blush.png": {
       "from": "ria_winter_pose01_blush_v003.png",
@@ -981,9 +1007,10 @@
       "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose01_teary.png": {
-      "from": "chatgpt-v002/yujin_office_pose01_teary_v001.png",
-      "sha256": "5b4e15537907b137fa66db20929ba68fe24722b8e23eea0667a1a4b67e41e8fa",
-      "source_sha256": "34312e11dab0b554c2546bfd0a8dce4cd02a656dc66355279d2d1ab982d597e2"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose01_teary.png",
+      "sha256": "72bc271e510ae0f11bf89a827fea302457eb5575af3426e009873da14c697858",
+      "source_sha256": "c8aab34487a54568b99d74efa12fcf69ab13977748e45e0bdaf6e8daf44b43f5",
+      "note": "Anima Turbo 1.1 local ComfyUI: teary face inpainted on the master head, unified across poses, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose02_blush.png": {
       "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose02_blush.png",
@@ -1080,6 +1107,18 @@
       "sha256": "2f88337787d959e5a3de7c6ab96369907a9ceafbb9a4a6e34a334258a8aaf8e4",
       "source_sha256": "a0ee4a76ecddbba6f007a069fdfb3c95adcbfeefe1eaf3a528e93d9af2a049e2",
       "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
+    },
+    "images/characters/yujin/yujin_office_pose02_teary.png": {
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose02_teary.png",
+      "sha256": "a13c11d149f72c556625136824b3c65cfef29052fe28020613a99cb2c37eb42a",
+      "source_sha256": "3653d64b1a1c4f6ede1d6ad37aee458c222f55f690f70e71c2aa1f058aeacb25",
+      "note": "Anima Turbo 1.1 local ComfyUI: teary face inpainted on the master head, unified across poses, 1024x1536"
+    },
+    "images/characters/yujin/yujin_office_pose03_teary.png": {
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose03_teary.png",
+      "sha256": "5c7a4c3b2c3ee5b4703c61b429196a095f0f6d878037c7c73ea126acc29f0ce0",
+      "source_sha256": "94668dcd4639c405a72ef934193f01088a67cb3aff7f22bbd6e4acb47c6dbe85",
+      "note": "Anima Turbo 1.1 local ComfyUI: teary face inpainted on the master head, unified across poses, 1024x1536"
     },
     "images/characters/yujin/yujin_winter_pose01_blush.png": {
       "from": "yujin_winter_pose01_blush_v001.png",
