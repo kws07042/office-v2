@@ -14,7 +14,8 @@ from protect_face_lib import keypoints  # DWPose (로컬 onnx)
 
 SERVER = "127.0.0.1:8188"
 GRAY = (128, 128, 128, 255)
-SEOYUN = "Han Seoyun, adult woman, long wavy dark plum hair with pink inner hair, half-lidded gentle blue eyes, mature calm face"
+from heroine_cfg import CFG
+SEOYUN = CFG["char"]  # 이름은 예전 호환용. 히로인 외형 문구
 BASE = "masterpiece, best quality, score_7, safe, 1girl, solo, close-up face portrait, beautiful detailed face, detailed eyes, clean sharp lineart, soft cel shading, plain grey background, "
 EXPR = {
     "smile": "gentle warm smile, closed mouth smile, soft happy eyes",
@@ -44,7 +45,7 @@ def workflow(crop_name, mask_name, prompt, seed, denoise):
         "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": "qwen_3_06b_base.safetensors", "type": "stable_diffusion", "device": "default"}},
         "3": {"class_type": "VAELoader", "inputs": {"vae_name": "qwen_image_vae.safetensors"}},
         "4": {"class_type": "AnimaIPAdapterLoader", "inputs": {"ip_adapter_name": "anima-ria-ip-adapter.safetensors", "auto_download": False}},
-        "5": {"class_type": "LoadImage", "inputs": {"image": "seoyun_master_ref_gray.png"}},
+        "5": {"class_type": "LoadImage", "inputs": {"image": CFG["ref"]}},
         "6": {"class_type": "AnimaIPAdapterApply", "inputs": {"model": ["1", 0], "ip_adapter": ["4", 0], "ref_image": ["5", 0], "strength": 0.4,
               "ref_image_size": 512, "siglip_layer": -1, "ip_cfg_scale": 4.0, "ip_cfg_separate": False, "gray_null": False, "use_lora": True}},
         "10": {"class_type": "LoadImage", "inputs": {"image": crop_name}},

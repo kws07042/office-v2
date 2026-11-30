@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, str(Path(__file__).parent))
 import anima_face_inpaint as E
+from heroine_cfg import CFG, WHO, EYES, MOUTH, CHEEKS, MOLE, FACE_BOX
 
 master_p, gem_p, out, tag, den, rects = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), sys.argv[4], float(sys.argv[5]), sys.argv[6]
 protect = [tuple(int(v) for v in a[10:].split(",")) for a in sys.argv[7:] if a.startswith("--protect=")]
@@ -37,10 +38,19 @@ def unpremul(a):
 
 w = (np.asarray(soft).astype(np.float32) / 255)[..., None]
 comp = unpremul(premul(G) * w + premul(M) * (1 - w))           # 1) 붙인 그림
+# 윤곽(알파)은 섞지 않는다: 두 윤곽이 다르면 경계에 반투명 잔상이 생긴다. 마스크 안은 붙인 그림, 밖은 마스터 윤곽.
+hard = np.asarray(mask.filter(ImageFilter.MaxFilter(9))) > 127
+comp.putalpha(Image.fromarray(np.where(hard, np.asarray(G.getchannel("A")), np.asarray(M.getchannel("A"))).astype(np.uint8)))
 comp.save(out / f"_{tag}_composite.png")
 flat = Image.new("RGBA", M.size, E.GRAY); flat.alpha_composite(comp); flat = flat.convert("RGB")
 # 2) 다시 그릴 영역 자르기(16 배수)
-bx = mask.getbbox(); pad = int(48 * k)
+rd = mask
+if "--redraw" in sys.argv:  # 다시 그릴 영역을 붙일 영역보다 좁게(예: 치마 아랫단은 붙인 픽셀 그대로)
+    rd = Image.new("L", M.size, 0); dr = ImageDraw.Draw(rd)
+    for r in sys.argv[sys.argv.index("--redraw") + 1].split(";"):
+        a0, b0, a1, b1, kd = r.split(",")
+        (dr.rectangle if kd == "r" else dr.ellipse)([float(a0) * k, float(b0) * k, float(a1) * k, float(b1) * k], fill=255)
+bx = rd.getbbox(); pad = int(48 * k)  # 자르기는 다시 그릴 영역 기준
 x0, y0 = max(0, bx[0] - pad), max(0, bx[1] - pad)
 x1, y1 = min(M.width, bx[2] + pad), min(M.height, bx[3] + pad)
 x1 = x0 + (x1 - x0) // 16 * 16; y1 = y0 + (y1 - y0) // 16 * 16
@@ -48,10 +58,10 @@ crop = flat.crop((x0, y0, x1, y1))
 cw, ch = crop.size; sc = min(1.0, (1.3e6 / (cw * ch)) ** 0.5)            # 약 1.3MP 이내로
 tw, th = int(cw * sc) // 16 * 16, int(ch * sc) // 16 * 16
 cn = E.upload("swap_crop.png", crop.resize((tw, th), Image.LANCZOS))
-nm = mask.filter(ImageFilter.MaxFilter(9)).crop((x0, y0, x1, y1)).resize((tw, th), Image.LANCZOS).point(lambda v: 255 if v > 64 else 0)
+nm = rd.filter(ImageFilter.MaxFilter(9)).crop((x0, y0, x1, y1)).resize((tw, th), Image.LANCZOS).point(lambda v: 255 if v > 64 else 0)
 mn = E.upload("swap_mask.png", nm.convert("RGB"))
-PROMPT = (E.BASE.replace("close-up face portrait, beautiful detailed face, detailed eyes, ", "upper body, ") + E.SEOYUN +
-          ", lavender office blouse with rolled-up sleeves, teal lanyard with blank white ID card, black belt, navy pencil skirt, " + (sys.argv[sys.argv.index("--pose-text") + 1] if "--pose-text" in sys.argv else "arms crossed under chest") + ", detailed hands with five fingers")
+PROMPT = (E.BASE.replace("close-up face portrait, beautiful detailed face, detailed eyes, ", "upper body, ") + E.SEOYUN + ", " + CFG["outfit"] +
+          ", " + (sys.argv[sys.argv.index("--pose-text") + 1] if "--pose-text" in sys.argv else "arms crossed under chest") + ", detailed hands with five fingers")
 
 
 def wf(seed):
@@ -60,7 +70,7 @@ def wf(seed):
         "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": "qwen_3_06b_base.safetensors", "type": "stable_diffusion", "device": "default"}},
         "3": {"class_type": "VAELoader", "inputs": {"vae_name": "qwen_image_vae.safetensors"}},
         "4": {"class_type": "AnimaIPAdapterLoader", "inputs": {"ip_adapter_name": "anima-ria-ip-adapter.safetensors", "auto_download": False}},
-        "5": {"class_type": "LoadImage", "inputs": {"image": "seoyun_master_ref_gray.png"}},
+        "5": {"class_type": "LoadImage", "inputs": {"image": CFG["ref"]}},
         "6": {"class_type": "AnimaIPAdapterApply", "inputs": {"model": ["1", 0], "ip_adapter": ["4", 0], "ref_image": ["5", 0], "strength": 0.5,
               "ref_image_size": 512, "siglip_layer": -1, "ip_cfg_scale": 4.0, "ip_cfg_separate": False, "gray_null": False, "use_lora": True}},
         "10": {"class_type": "LoadImage", "inputs": {"image": cn}},
@@ -80,12 +90,12 @@ def wf(seed):
 
 
 for seed in seeds:
-    op = out / f"seoyun_office_{tag}_neutral_d{den:.2f}_s{seed}.png"
+    op = out / f"{WHO}_office_{tag}_neutral_d{den:.2f}_s{seed}.png"
     if op.exists():
         print("건너뜀:", op.name); continue
     gen = E.run(wf(seed)).resize((x1 - x0, y1 - y0), Image.LANCZOS)
     canvas = flat.copy(); canvas.paste(gen, (x0, y0))
-    res = Image.composite(canvas, flat, soft)
+    res = Image.composite(canvas, flat, soft if rd is mask else rd.filter(ImageFilter.GaussianBlur(10 * k)))
     for pb in protect:  # 사원증 등: 붙인 그림 픽셀 그대로
         pm = Image.new("L", res.size, 0); ImageDraw.Draw(pm).rectangle(pb, fill=255)
         res = Image.composite(flat, res, pm.filter(ImageFilter.GaussianBlur(2)))

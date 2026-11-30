@@ -6,6 +6,8 @@ import hashlib, json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
+sys.path.insert(0, str(Path(__file__).parent))
+from heroine_cfg import WHO
 
 D, MASTER, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
 POSE = sys.argv[4]
@@ -28,7 +30,7 @@ s = (FEET - TOP) / float(y1 - y0)                     # 위·아래 끝 행 사�
 OUT.mkdir(parents=True, exist_ok=True)
 rec = {}
 for name, src in PICKS.items():
-    op = OUT / f"seoyun_office_{POSE}_{name}.png"
+    op = OUT / f"{WHO}_office_{POSE}_{name}.png"
     if op.exists():
         print("건너뜀:", op.name); continue
     im = Image.open(src).convert("RGBA")
@@ -49,7 +51,7 @@ for name, src in PICKS.items():
     out[oy:oy + nh, ox:ox + nw, 3] = al[..., 0]
     Image.fromarray((out * 255 + 0.5).astype(np.uint8), "RGBA").save(op, optimize=True)
     m = bbox(np.asarray(Image.open(op).getchannel("A")))
-    rec[f"images/characters/seoyun/{op.name}"] = {"metric": [int(m[1]), int(m[3])], "x": [int(m[0]), int(m[2])],
+    rec[f"images/characters/{WHO}/{op.name}"] = {"metric": [int(m[1]), int(m[3])], "x": [int(m[0]), int(m[2])],
         "sha256": sha(op), "source": str(src).replace("\\", "/"), "source_sha256": sha(src)}
     print(name, "top/bottom", m[1], m[3], "x", m[0], m[2])
 json.dump(rec, open(OUT / "_metrics_manifest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -1,6 +1,6 @@
 {
-  "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체)",
-  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시)",
+  "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v001 (지현·리아·유진 업무복 3포즈×8표정, 마스터 그림체)",
+  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시)",
   "files": {
     "images/characters/jihyun/jihyun_casual_pose01_blush.png": {
       "from": "jihyun_casual_pose01_blush_v004.png",
@@ -131,109 +131,153 @@
       "source_sha256": "9312da86451bfc195ed342ff0cee666777fc554da6ec948e95cef5137977405a"
     },
     "images/characters/jihyun/jihyun_office_pose01_blush.png": {
-      "from": "jihyun_office_pose01_blush_v003.png",
-      "sha256": "e088259e19603c8e8920afe519be35031c05d33729121abebe2c8df2dddea76e",
-      "source_sha256": "99ca3638c59bc9b2a1c22a7752fa3707095eb4cac7ea487e0b9f96ab08b11cc0"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose01_blush.png",
+      "sha256": "edfd751038f4720eb40771615ce93b30fbcf96bc61e4747cb798d4fec0b5b103",
+      "source_sha256": "77d17469ae8ff92e0c1de32b126a981634297c5907dcc712c0ef35e904ff30b2",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose01_laugh.png": {
-      "from": "jihyun_office_pose01_laugh_v003.png",
-      "sha256": "000fbdc87fb490dd98f71d129247242a4edf4316477995440c6d8ee0eb73be97",
-      "source_sha256": "5716cc28bb4c991cbdfb6b0e10bc039660b8def5c28421082168fddf89fd795f"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose01_laugh.png",
+      "sha256": "bc3bf5ff3d29baf254d33be218592cd670c1f00a18abb54704ad726f9e72ca68",
+      "source_sha256": "929b850131da5ded605ab9283f5c9fd47ced52ca66b621158cda2bfddeb60c8f",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose01_neutral.png": {
-      "from": "jihyun_office_pose01_neutral_v003.png",
-      "sha256": "028ce26a70d3c423e6410dd5dc96e1459eb05c82ac320a03d20f655afadd7c22",
-      "source_sha256": "b8a40a29e807efe9de522144cdf50cc8e4d5fe9daa85aa5402018b7a456d3347"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose01_neutral.png",
+      "sha256": "adb5cab183adbf7e9ea8c2e2c739d976e19f6e5e07c9ddc5a6a01d25f138df60",
+      "source_sha256": "952bc09570c22cceb44c0f270d158c8090f3e68615ecf8fb7d89634bb37d57a3",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose01_pout.png": {
-      "from": "jihyun_office_pose01_pout_v003.png",
-      "sha256": "47f49ecef3e2d823e303ab619e85c6a615951b73c444a75f2a6bcc7fad028e29",
-      "source_sha256": "523bac45744e5230743e4dd12efe2ef1766767d6b9c58845937ff0e5227f59dc"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose01_pout.png",
+      "sha256": "93aed581da03c789addf2ead7e9482dcd8ae462d3917ef1dcce68d6fdc4dd20f",
+      "source_sha256": "da8ea811971644a9e83016d3a2410e2a5c18331a75154f0bd2b41fd9b989bd6a",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose01_sad.png": {
-      "from": "jihyun_office_pose01_sad_v003.png",
-      "sha256": "d131a6482a2e20af356bf6c589c8f6a029065b50db3993c774e215d31ccd4c99",
-      "source_sha256": "8abecfb606c5a8b91ddfba6ba3186afa300a0b6aed118ff5410b6a3d27248dc3"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose01_sad.png",
+      "sha256": "c934c563393f936b9d3e994d54a2730ce372c02e0c93238536eedae14e597d52",
+      "source_sha256": "7263f937b3951278b5aa1e20c698c26d6bc9bfd90798734687c0ba24476839b3",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose01_serious.png": {
-      "from": "jihyun_office_pose01_serious_v003.png",
-      "sha256": "e593cfc979086df0bc876d95ed47776ffd3b8e35f3e7eb64d432016ff2afb749",
-      "source_sha256": "84abee481c07f9256ffaf0a64ba0f709a24beaf0a7f6d5353fdf40cb64a02d14"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose01_serious.png",
+      "sha256": "895f99ade8485a3d01babf2ce3bd36bc725224bcbef47d004606ee06f1fc6a0d",
+      "source_sha256": "f68df8337e90aaeb39789a2ca5fd5ca3ca81cd449d43b42d4a37aff72be2d0f9",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose01_smile.png": {
-      "from": "jihyun_office_pose01_smile_v003.png",
-      "sha256": "fe0c353d062955c47c22f6f59040caf6a586be08afabbc2abc602279fd16651b",
-      "source_sha256": "311b12b8c4fc48692c0f08f3d57dd62a746f2284eec7be04ca4b7ab621e6134b"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose01_smile.png",
+      "sha256": "3bb55bb81c46fcdc020514547ae5422a3cd80b527a7fea738d09d144be312f9f",
+      "source_sha256": "f707c58545d92a8e397e90741a0a4972fb70bfb8bac05c6f76f4a441185123a3",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose01_surprise.png": {
-      "from": "jihyun_office_pose01_surprise_v003.png",
-      "sha256": "1a48e86340f0a82fe06a3473ad38aa495589ee3f37e50f39e7cb569e0031bd7d",
-      "source_sha256": "2ec7f2e97f5c2d82476bfe52e1aa2f93e037a2463c8bdf05577747db5eed96d0"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose01_surprise.png",
+      "sha256": "67f234c9944293d60b5f59d473ba88a34b7c9cafc584c5cc7de1217b207445ca",
+      "source_sha256": "19a88f5d4d592d3bfe9b0d1c0e7424e13951e6f07d524c358fabd143f20304bc",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose02_blush.png": {
-      "from": "jihyun_office_pose02_blush_v001.png",
-      "sha256": "ed76166534b399566f15ae207755604803c40bdec43cd52f503078ddb405eeff",
-      "source_sha256": "95272a1f21a80ea081bcf89f39d1970e0d93ca5bfbce6bb2d1e66251a2f9adac"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose02_blush.png",
+      "sha256": "f8c60a2e3675aafc22ee94bf1ef5f24874e4181b1366145b0bbfc8a853468c44",
+      "source_sha256": "faeb4896f0a351aaa6edfdac8f7a7568677b238cee9c43826cb56be3b8bdb2c4",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose02_neutral.png": {
-      "from": "jihyun_office_pose02_neutral_v001.png",
-      "sha256": "74fd7157245feffd16a9802589ddd45eece25224efb63b50bcb867c12ede88bd",
-      "source_sha256": "ea26918385ff6accc4997d810b58187b48de122b4a64db5cdf2ce717b0e0d204"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose02_neutral.png",
+      "sha256": "4c98c4da3cebf587212c177d3cc6b3b487c8d10e88bb9678fc210739e4975487",
+      "source_sha256": "73616ac07aff663abd8d43e76e88f080e26bdcc5b9136dc6158c0ed77f25ceb4",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose02_sad.png": {
-      "from": "chatgpt-v001/jihyun_office_pose02_sad_v001.png",
-      "sha256": "0e92d0c8517b6dbe34ecf0e4c00363b450009a8e8b6ceebbf98e441ccf4e58cf",
-      "source_sha256": "1217efef3b7f1da4b7eaf8fbc4cb713189286f7eae69f485a0cfbbb6bc5e73c1"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose02_sad.png",
+      "sha256": "88190c33e83ef8458331948ea1d60ffec29684132b7b235999ffe319e655ed64",
+      "source_sha256": "588263d6afc4e01c40e15f4a03aa8ae97be387084bdbf4ec27e08efccb5cc15f",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose02_serious.png": {
-      "from": "jihyun_office_pose02_serious_v001.png",
-      "sha256": "da3bc75e1417b2dcd0de176326811dfd0dceba592d9a5c934c23bfc2d3ff9655",
-      "source_sha256": "c3c0fa2adf40665f7d3499427ab288ff5d4dba127232fce4ca4a573676e44322"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose02_serious.png",
+      "sha256": "693c66f86a97a298043d84e63d286811e4427de4018187a5a06977db36f178a7",
+      "source_sha256": "9adb6a540bc10300a1e68b3a169b41934e4aa15ffcc9a4e756460e2c8e7f13ef",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose02_smile.png": {
-      "from": "jihyun_office_pose02_smile_v001.png",
-      "sha256": "a3075733a7c816a2542005d37f8961f7af1149e5115c903d40d19a9d79fb15c8",
-      "source_sha256": "b351683fe7e0a1c1c1c1e18eb64ef2d6bed19dd089d392f44853e0291e3eb54f"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose02_smile.png",
+      "sha256": "8edf20fa40b3106ba704c6e0ea1faf26cd1eb687292964a7c26b5a01eb1137fe",
+      "source_sha256": "431e7f030176d9863262997a861b0a207e4b97dcc7b5219258dbb40841c9edf3",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose02_surprise.png": {
-      "from": "chatgpt-v001/jihyun_office_pose02_surprise_v001.png",
-      "sha256": "002992eb7d1a7c71d9df27e2261519627c8139fec4e8a835b64816e015620a22",
-      "source_sha256": "746faa03e77113ad314470d567c3ddba648c290e716e33370ffa7b7e548a6b86"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose02_surprise.png",
+      "sha256": "9090c21f011d078daf029441323f13f83c8499f11bc68ddae983da8891a5bffc",
+      "source_sha256": "968c5c4604d6035f2750debea729e00754f2ea90ef9e9e25d33c833e7c65b41e",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose03_blush.png": {
-      "from": "jihyun_office_pose03_blush_v001.png",
-      "sha256": "393032bcafec10399d3321693597198839e52c1decb52cf7b5031c1e52294fc2",
-      "source_sha256": "1e563f66c283bd9ed05bcba909a3899dced469e3b42ca148cfa984c2ab4af2c3"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose03_blush.png",
+      "sha256": "934ec0c9b7d01d093f7bf09ccdbaabb9c62c7650c5ac13025d8e02ddb2da156f",
+      "source_sha256": "baebf065aafd6276d676f2ebb93bb6a9a3448b027ca72466ae9d16ff322a0973",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose03_neutral.png": {
-      "from": "jihyun_office_pose03_neutral_v001.png",
-      "sha256": "cce915dc56797a1df74864f42d7ed6ee958272d67653d373475154204303b2a6",
-      "source_sha256": "fd5eaaa58476e2dce7bbd80efbdbb68030aa8abdc7a0ad347d04e0f2c62ce463"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose03_neutral.png",
+      "sha256": "7cad08fba54c1a00970cff996f908ca1adcd528203fe57923c18eebce91eee66",
+      "source_sha256": "1ea05006f4a4f6fd80ab34d302d84e2b11e23bd9c526af22375e8a28cc964aab",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose03_sad.png": {
-      "from": "chatgpt-v001/jihyun_office_pose03_sad_v001.png",
-      "sha256": "725f12951a5f3946aca88212734e296ac0be35a0802075d1816a2d2f6d481574",
-      "source_sha256": "a92cc52fcdcd8ec5fa1f819312b222f3983506d968c94b47579b2dcb3eb67d90"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose03_sad.png",
+      "sha256": "9ab0f3a94a0db6aeb78818dc76835adf820dc862dc1d94ab071e3269804efbad",
+      "source_sha256": "cab333e49b080562d6c0301a27f12579a069014ae2dead16152a868ac983164c",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose03_serious.png": {
-      "from": "jihyun_office_pose03_serious_v001.png",
-      "sha256": "40b98de59520c63e2137a889c2c3499be7efe77eebe8d96a403ee9a84b69f7fd",
-      "source_sha256": "384f91e26ddbc4e645bf850b61d76029268d532de6e23d78911cf109bbad308b"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose03_serious.png",
+      "sha256": "c1aa18a98184b851c24ac9c9b1e32fc740d9c581a6115eda2eda1206f0ff00f8",
+      "source_sha256": "55df56ebece9deda600360e38929e402180798f52a3e079f0f11ce4cdb9851f2",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose03_smile.png": {
-      "from": "jihyun_office_pose03_smile_v001.png",
-      "sha256": "ed5391543726a6f46a077b65a4794212085b4d5162b33f06c7b9fd9beec690de",
-      "source_sha256": "17f363a5fdb2b912c10a5278f19a6fae1e591ea96a76477ea862757581efae0d"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose03_smile.png",
+      "sha256": "461a499a90590ec3d0605c7d2a349eb19bea42d86a68fe470db065c65e0f7f42",
+      "source_sha256": "b934fc8c2e435254b9670aabb53dcb45ec93d68047535da39d3993a693b3a384",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose03_surprise.png": {
-      "from": "chatgpt-v001/jihyun_office_pose03_surprise_v001.png",
-      "sha256": "5835c1db894d134c6d695f5c91c5cce4e70a0b3e48901dfc7712ec176bf194bd",
-      "source_sha256": "2ceea69e8dcfc1dfabd4eb77b5f45c9e654ea0ed5a5bdd9aa5e9dfe7f2101602"
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose03_surprise.png",
+      "sha256": "77d9e2da26b1a46a59a5c54a60d6baba13488fe8e7a61ffcf314da139dac958d",
+      "source_sha256": "15a0474d137f8c34fa61a1747b93e01a532f007ddef0ab9d0a673773775a463e",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_office_pose03_teary.png": {
       "from": "chatgpt-v002/jihyun_office_pose03_teary_v001.png",
       "sha256": "d287f45c55364e0499c740b233e5505cb120e540d093496e9bccc73fd4210e61",
       "source_sha256": "07827ad6673c62d106401f91b327f410e253c22677e43d45e7f5ec5ed7c8805a"
+    },
+    "images/characters/jihyun/jihyun_office_pose02_laugh.png": {
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose02_laugh.png",
+      "sha256": "8480a1fb9215dfa120ec8414dfd73e00c4d4494d72c627fd61454e29d0566fe9",
+      "source_sha256": "6f773fb90928b8c54e0aff00d67f3b583e9c57127fdac769d206030aa58b2891",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
+    },
+    "images/characters/jihyun/jihyun_office_pose02_pout.png": {
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose02_pout.png",
+      "sha256": "8ac96221aec8da5d0c9ded2c579e967b6727ec00d0419ec9a22b5de2416e1db5",
+      "source_sha256": "983c44c3dc167e4f5708a45160780cbb45f0f80b715a01e9a5b6cce0a4c03563",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
+    },
+    "images/characters/jihyun/jihyun_office_pose03_laugh.png": {
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose03_laugh.png",
+      "sha256": "0a86cb069e4ceca57cecd17ec2fc64e2fb6473c19f70c06eb11a770e7135b27a",
+      "source_sha256": "4d0c6c5dbed9495257a20d62c58ac857adf7edcd872a89e9311443b024a573db",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
+    },
+    "images/characters/jihyun/jihyun_office_pose03_pout.png": {
+      "from": "heroine-office-master-v001/jihyun/unified_2048/jihyun_office_pose03_pout.png",
+      "sha256": "4a1f7bf4f2a404582f246e48d88c23cd4d7d5170601f0642d1887ac2c418bce4",
+      "source_sha256": "14fcfdda9782e86112b1df51965b57e575e769fcac94bbd972c18880959dcc38",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new thinking pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/jihyun/jihyun_winter_pose01_blush.png": {
       "from": "jihyun_winter_pose01_blush_v003.png",
@@ -346,109 +390,153 @@
       "source_sha256": "307166695d0d2ad054a1229c57397b8c41dadaed2d43d8c3991b908116f8122e"
     },
     "images/characters/ria/ria_office_pose01_blush.png": {
-      "from": "ria_office_pose01_blush_v002.png",
-      "sha256": "6f6168b553ee6eb049f1d47fc4eb58f3dab4ae53c6a92bb6a0bd483c2ae2af3e",
-      "source_sha256": "92169263e1c86034d94e88b4abe0277705da0dd12099dd8e652c18b7bb1c1576"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose01_blush.png",
+      "sha256": "637e62e5f14e03e9d1cb0579a05593d4146dde8baa57e61fb79a3c67117be957",
+      "source_sha256": "5bd3c6abe9b5728783b2ca919edf0553d665ac84a697a85a6743a7f1e8fe98ef",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose01_laugh.png": {
-      "from": "ria_office_pose01_laugh_v002.png",
-      "sha256": "fba857c328a5cbcc271f098e00dd92fc177868008686e6e448dd134734370d04",
-      "source_sha256": "2f81958a8ffbe1cb324b2fe7c38c494843effcd38210823a6aea89ec60c6a320"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose01_laugh.png",
+      "sha256": "9d0ae786a09a62c0039bc7414d1438a5e652f3b30296be00577d400cf94d43ed",
+      "source_sha256": "57c9e6c507d604291f24f5657df6467844ecd8ddc57e66a6f4e9a591d4778c3e",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose01_neutral.png": {
-      "from": "ria_office_pose01_neutral_v002.png",
-      "sha256": "f9b201e0fbd1a5807208ac6f3e25debb7b22af869a67a6a952204d215d261d7e",
-      "source_sha256": "5c22843452f67577130c76e770d68939d877b20e39ca4d677dc0b593759b7717"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose01_neutral.png",
+      "sha256": "e675ebf52388fae1a6bab747e1d829d5e74f04e12bae9b54b10ace3765c472d8",
+      "source_sha256": "2bd179f4392f89d14b4b3823a8fa0cfe8eb2e5ab1844cfee0f75923eaedf7124",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose01_pout.png": {
-      "from": "ria_office_pose01_pout_v002.png",
-      "sha256": "fb29493d0db61836a0412c7ede3aadc32cc75e8d53c52a415bee25814f23e8bb",
-      "source_sha256": "5981e7bf89a922ac9d24f0009b739e64e1d03880c9e1cafa4d9a90dfaa6199de"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose01_pout.png",
+      "sha256": "d3777d1c8cbd044f069d1119918ee10afd1689d8ba7599b44f34741c5525f9da",
+      "source_sha256": "b97206baf5545d5dbf8b16d8e6895bb9d73cdc5b3d1ca8c4bc6bd86a9cd2868b",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose01_sad.png": {
-      "from": "ria_office_pose01_sad_v002.png",
-      "sha256": "01bc32353198e31ba0b7e4ebcf4a1fd02203865ba65ea476406678258bfa1862",
-      "source_sha256": "520a1a98a44f9d073cacf9e62ef8fb55a94a357fc4524fc8a827611d8e98f5e0"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose01_sad.png",
+      "sha256": "73660ff1a0db5a43ebaa9fd557421974f4da94b134535f1d5aaf73d68b92eb71",
+      "source_sha256": "77ba859e6394a1b057cbe60596eae1b26836e7fd3487b8da682031bd2eea0f71",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose01_serious.png": {
-      "from": "ria_office_pose01_serious_v002.png",
-      "sha256": "ba2db39e9c09e98aab96cacf76177aa6f5dc3be68d4ca3586939214d7fbec0dc",
-      "source_sha256": "d9ce650d1bf2623ceefe0712b3ceca66b1ce8c97eb5b27105116bfbb6f0f0f0b"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose01_serious.png",
+      "sha256": "be69ee207264885730d55fe6912647ab016ace194f292340e95ea2dddda58ed0",
+      "source_sha256": "96c33029a3975ed2a1e867f2173ce606b637f4c3eb9be75ced72ebd5ba96de18",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose01_smile.png": {
-      "from": "ria_office_pose01_smile_v002.png",
-      "sha256": "82b37e1dd9e829241a6a1ac19716c64f9e18fbb546af98502b09bdb8b1ab886b",
-      "source_sha256": "7b69c15a433da1bf7f08415ff7645178151fbd2c67a1d98e41f7a23f36f6410c"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose01_smile.png",
+      "sha256": "5e0118e4377842d81675d3c261e69997681daf8a2bfc439f19921a15bfc61ab8",
+      "source_sha256": "17d24987aad8c4bffa55b33a9dda924443146b577620849b848b2d5e7988fd61",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose01_surprise.png": {
-      "from": "ria_office_pose01_surprise_v002.png",
-      "sha256": "8ab3bb758f79a06251c8668b598492246ee5de673c314b9d3e09c564f4a5b075",
-      "source_sha256": "64147cf162446bb5352c8851a64a86441ab2a4a1438e2b2deca667b941b3ce47"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose01_surprise.png",
+      "sha256": "b68135bb17c523afaa57589ef42e3aa5a7c8a873614e5f8559aef3ad3e8b63ca",
+      "source_sha256": "916ebcb32f1bab45b4e7422702bd79bf21582338d6e0816b50992198efc9288f",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose02_blush.png": {
-      "from": "ria_office_pose02_blush_v003.png",
-      "sha256": "8d08a9fa06be754dffcee946fd2fbc8a620fed2501dc50bb4d3d8afd0fbc1109",
-      "source_sha256": "ce3fb49d2018c1c486614a5837d9025aeb304e2fea8f861e0fbba0cb4d1bb877"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose02_blush.png",
+      "sha256": "8bad937de97f75f2881826c816e9503be0a7b2801b98eb1981553dfbd5900173",
+      "source_sha256": "c91f7d37beb36bf4cf553cccd7c247ad47cd70f80cfc571a8d0c6e091f06b47c",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose02_neutral.png": {
-      "from": "ria_office_pose02_neutral_v002.png",
-      "sha256": "34827f0133e15bb19327536e39e7cf03642b4f075d44a58392b5e7ffc6703048",
-      "source_sha256": "33f3adc02e60fffa9b3a9bb4f87a0126ff1fd4b00ce9cfc790a64cbf0b4de5ec"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose02_neutral.png",
+      "sha256": "013c7bbf8e3cb25cf994ca116451f44755335ee368fb7d937d91e6378c5aa635",
+      "source_sha256": "bf8a2d5a4e41a8b5df8d04161d736273c92964c457b1de73fa070bd97b66e4a3",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose02_sad.png": {
-      "from": "chatgpt-v001/ria_office_pose02_sad_v001.png",
-      "sha256": "f93d0526243a8eb8a9b37d81efda57a2f13981d4b43299995d9c0cf29f887cc7",
-      "source_sha256": "d684a4fec533e3b789f8ba6699e46ce8cc3abf6dbd7464f537ebe513a9067ba1"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose02_sad.png",
+      "sha256": "cea2ecf8b74b7b17b61b39699298d090206b8a25e223396c1569cd36913e72ee",
+      "source_sha256": "31a1e59b4e8b586d712462f5bc420dd3326f57f9892740fce3e71eb35ac49457",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose02_serious.png": {
-      "from": "ria_office_pose02_serious_v002.png",
-      "sha256": "5748ab35541f60f0b4f731b21b9c5026e0fe3494a7fd04f5adcb6b425c5dbafd",
-      "source_sha256": "9727501ed29f5a32145adfd4999ab346c4b9bd4d35b296fffa11bec951262971"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose02_serious.png",
+      "sha256": "74d8bae825130cfda33394f4152a89c691e0c42dbb79a82324d31cd904893646",
+      "source_sha256": "c89675c2c03655aa87d8f98d863217fd421794517786cb0bbf6fd78d04fb8827",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose02_smile.png": {
-      "from": "ria_office_pose02_smile_v002.png",
-      "sha256": "ed91b4f6cda686c3e71757eaec5048389ea4930ba45195f94906978ff98b4400",
-      "source_sha256": "b5bbfad9b86f3109284a10fc3ec46fc9d7385948ab7ed289a47c036aad45fab2"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose02_smile.png",
+      "sha256": "c7b6e789fae0754b928606f08a1a696db079e31eea3ffba5177443533f0ad64f",
+      "source_sha256": "72b36699592f3f9b67b0210bfc1039db1454719b3b39d7208af0c6e05f7743f4",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose02_surprise.png": {
-      "from": "chatgpt-v001/ria_office_pose02_surprise_v001.png",
-      "sha256": "9e99a7a82959b6e2117e83e70c31b83aeb60621f6e9211e896820e42e528b81d",
-      "source_sha256": "5f374d4d96c5467774177d603c943ecfa83787e188cdb02e442bbf272732da51"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose02_surprise.png",
+      "sha256": "7259f7db460bab2301ae8f8a2bcac7db71aa93f36261a5f3d912280cdce254a4",
+      "source_sha256": "bffac48e7cc0f4b6fff85039b7c9a734c501b252ff783d5acd2afea24e2e0944",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose03_blush.png": {
-      "from": "ria_office_pose03_blush_v003.png",
-      "sha256": "02cfdf366c662271fa8a2fb83d13631c3e24d9c680fe1da254ba38daf2b9e96a",
-      "source_sha256": "245d92a07329621c74690cfb9814d4e6149c516167d4184b983ce6d1f7741d9f"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose03_blush.png",
+      "sha256": "0cea043e43c62d4694cb33a69c0c9d86fa68836b574619dc31cc221403db0644",
+      "source_sha256": "95e03d5692d4b353fa84c74ac0433a0f2020f8839286adaec26d0f3bfe5c82bf",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose03_neutral.png": {
-      "from": "ria_office_pose03_neutral_v003.png",
-      "sha256": "c22c02192f857aa15df04788ef2f0d73d1eaf4ae7d919c0baddf89d5535b7806",
-      "source_sha256": "fb6e0b357c4ebfa2549030fc551161d9dabc54b8c38d7cce6f801893b8c2ebb6"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose03_neutral.png",
+      "sha256": "b50a8f5082fd23777b487ca01feb3b894f1fbb8d3e52b23bf31ffcffcac6a0ba",
+      "source_sha256": "cbc42060ea68e4f16bf4c44fcd2346b0358ebf1dd32d9cb98f0f1f4fc7d02d9d",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose03_sad.png": {
-      "from": "chatgpt-v001/ria_office_pose03_sad_v001.png",
-      "sha256": "cbc06f02c41c18e4ec79b1ce30613b07348e79d78c72362e09dc4b3b1bfd5241",
-      "source_sha256": "af02507ee5e20c4eaaf89f4daa0422b805ed70d3de863942fb2b2ec3ee54ffeb"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose03_sad.png",
+      "sha256": "d875a27a96bc3fff1cd3de254dd42f70ae9283f62f9f0a6f184220c1e45954fa",
+      "source_sha256": "3744c48e1b3410e170f0533b5660076677813b898cc4f636b14bf15f1e74e41f",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose03_serious.png": {
-      "from": "ria_office_pose03_serious_v003.png",
-      "sha256": "0b70c6756e52793dfb6729ee7d9537ceeda1d866de0f69015a3e70478b45ab1a",
-      "source_sha256": "5c73a1527d2038e3a717415e974aec5331ca9839553d7275bf5faba668896e51"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose03_serious.png",
+      "sha256": "43686f163810d3002ec0f6c995b8412ec94447c288ad4debd15f2a92bbb7be7e",
+      "source_sha256": "97454abcb29ddbfd8d247b8492a66b3ab2ca9b5739f93af0d98af89b7dccb0fa",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose03_smile.png": {
-      "from": "ria_office_pose03_smile_v003.png",
-      "sha256": "ccdf991d2e78587b6e1604e1ca76b3729b0f5ea2c0e32acd37bcc8c11f1c61f4",
-      "source_sha256": "10012f3a6500f1e3e42770cdc252e66d260fd85731c6a663651083907c0b21af"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose03_smile.png",
+      "sha256": "45c9c71ae4eb17e7ef79080f6a499805a15be6639431fc3b6f14b2327de1672a",
+      "source_sha256": "8feb242fb7d121beb12d0e68d0817d8991baac4578a3bf64f7183ef857c03655",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose03_surprise.png": {
-      "from": "chatgpt-v001/ria_office_pose03_surprise_v001.png",
-      "sha256": "bbb33c22a76938c6d3bdc49484160d0b76b5b3fd699c26e2a674a17ead1e0c2b",
-      "source_sha256": "8ca3126c955398465af8caff8db5c6b0dbd09cd2bc140b9a42bdbfde06abc2c8"
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose03_surprise.png",
+      "sha256": "a390483629b37c4792661919c58b21d6795c53d1a1a92b487efcd95975ed0912",
+      "source_sha256": "b925fbb89a1e464648dad3e18f9151d2a566ff3a739965ea628cc8e903a479b1",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_office_pose03_teary.png": {
       "from": "chatgpt-v002/ria_office_pose03_teary_v001.png",
       "sha256": "aa936bdb7341030e99b6b4812f38ea5b395657fc3c756f0704c480733d618d1e",
       "source_sha256": "3dcd5981b37435d6c6f8807d095d8d874c19ba5716df4a462bef4c17c2cda2f1"
+    },
+    "images/characters/ria/ria_office_pose02_laugh.png": {
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose02_laugh.png",
+      "sha256": "7a6b52e6ca95b32c733dcc5caa72a9944fe742ad95ff7be67ca0a2198d771959",
+      "source_sha256": "9736822cb72aaf01e7f8fdef3c26c693ed79b4842e8a203ab0ea401ac9a13014",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
+    },
+    "images/characters/ria/ria_office_pose02_pout.png": {
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose02_pout.png",
+      "sha256": "8b5ec52baafd51ae3bd712590ec44eefa602972e42c3d1e6e42ba387e49192e1",
+      "source_sha256": "4bbc76f265432febe6d9c995428ba9a1e7cfe527f8b4f0d43101595ee2c321be",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
+    },
+    "images/characters/ria/ria_office_pose03_laugh.png": {
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose03_laugh.png",
+      "sha256": "b812c73af43b3cd32df78262c8bd11ccf2e125ce09662e084c484062f0772e37",
+      "source_sha256": "138343c2ec83b9e9a77f1646dd7796bdf4f6392fcd21d85a6b74d4fa7593b1f4",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
+    },
+    "images/characters/ria/ria_office_pose03_pout.png": {
+      "from": "heroine-office-master-v001/ria/unified_2048/ria_office_pose03_pout.png",
+      "sha256": "29384cf36029908f9ceff8eaa10b53eb9998dd9e8b0f9db57681cd686b6c97ca",
+      "source_sha256": "d99a9aa9fa840298d26fb2b29d841aa391eeb11d4bfce8313ea032de28c7c83e",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 master, faces unified from pose01, 1024x1536"
     },
     "images/characters/ria/ria_winter_pose01_blush.png": {
       "from": "ria_winter_pose01_blush_v003.png",
@@ -845,44 +933,52 @@
       "source_sha256": "69f8ffd6ebacdb9ae26ae0acc0e9f5db5df56cb8a7464f07c6dd0ac9a7f83a92"
     },
     "images/characters/yujin/yujin_office_pose01_blush.png": {
-      "from": "yujin_office_pose01_blush_v001.png",
-      "sha256": "48d9acafa30d6e14b400f54cb5aad2f279b8e5d7ccb9ca4c7f49d7212934a972",
-      "source_sha256": "a05118f644004c5673e8b4b16c60a48631cbad1b6809d7439c2648821b3f2f0c"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose01_blush.png",
+      "sha256": "9726a1f94e226a487b83beaa1ef750b4d0c9d7a93292a1ea368d442026cc1d7b",
+      "source_sha256": "bb9407069e2063255cdaa9cfe8456670119c958b0038f1bffd1f50f52f2f28fc",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose01_laugh.png": {
-      "from": "yujin_office_pose01_laugh_v001.png",
-      "sha256": "fe85c1ceb74f4c94a1678f673e55c28703cd3936982a668b47eb60ab1bb0727d",
-      "source_sha256": "1067936513d2c6ae5cbeface44a17918b610eb6d4b9fddcb6a798e8f56c16110"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose01_laugh.png",
+      "sha256": "53d64675dc9c90c0593ee019c17b887938f0715eab8ef0d753be6464ac656a87",
+      "source_sha256": "d44a69dd86c58dfa4871c525e405cd6c5c6bb7e86198af971d0bdea1d5991e20",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose01_neutral.png": {
-      "from": "yujin_office_pose01_neutral_v001.png",
-      "sha256": "e17de11f475ca7a07e4162f55507a9e03937a63e43f6423dd24bbd79f78dcde5",
-      "source_sha256": "fa3e0b866e4ef85a9fdcf054108d92ba10bf68e6716a31a5b05db6287d652b6b"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose01_neutral.png",
+      "sha256": "e07387d0d0d1167528d958cac838971b4d82bc54fd646312c8ede4339435f23f",
+      "source_sha256": "5cb5d3126d652edf0f44b6c8a5301964103114b78081e8266c8ffd3eca3b7adb",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose01_pout.png": {
-      "from": "yujin_office_pose01_pout_v001.png",
-      "sha256": "d966939598692e2c549effc0c55cf82505a4305c5d61fdb979cbe1f882749f85",
-      "source_sha256": "daee4a47f9174c1f623da399633ebbde8ab8a80f1a2dc8fdf689e351d901d2ca"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose01_pout.png",
+      "sha256": "ab04d40b004fb16753a4ba35538957d1a43fd84de35cf82ec3c50bb5b5050f5b",
+      "source_sha256": "7e3dd4aee71b2327bd3007d700c7eadfbecea13141ab6dfcd54b7c1edd78c20b",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose01_sad.png": {
-      "from": "yujin_office_pose01_sad_v001.png",
-      "sha256": "14849dcff1450067e19af6dba0a6af2bddfda35506befda3e6af279395eb04a2",
-      "source_sha256": "4cd21f5af6924faefbec7e4f035e646c3880cb04f235b2d69b362bcfc006116c"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose01_sad.png",
+      "sha256": "178fb9b0ec1ea9c23bc6c66048cc3997be8993cb77cca691111598dbdb89cbd1",
+      "source_sha256": "f9023afab6ec19b1c08279d2b4d036fdf7d369a42e2827a28a28973eed9272b6",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose01_serious.png": {
-      "from": "yujin_office_pose01_serious_v002.png",
-      "sha256": "61e29e0c1e56646800e8d8d768a1111c30f20fd03d145ce51fe1b66ae15bf494",
-      "source_sha256": "e52f9cc4a1e37960a81340860f8d77abc66c1634541a14f25735a6c6f4cd536b"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose01_serious.png",
+      "sha256": "6ce6e3872d19da5ca29b8ffc209ad1817abe3245a8d3cc4d6fca18fd256f377f",
+      "source_sha256": "644bc7b8adeb2581b9634e3a8c511602b88d1eb5f547a8e28bb41f0bd3721811",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose01_smile.png": {
-      "from": "yujin_office_pose01_smile_v001.png",
-      "sha256": "ad4349d4de3fe109180ad5698dc240a2d9281d83df747b7b3bd51bc1c1028e46",
-      "source_sha256": "3b2fa95ae3d61deb8f59460ae483b8a717cb6d16729b11f487e2a98720f98f6e"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose01_smile.png",
+      "sha256": "d585426e31454a1efca8284d2df8d9e3f8a9542c6f4f39cc3414fe4e022fd3e5",
+      "source_sha256": "b569865ef5c147f5f16a321511eca14b1904f6f1bcd2703b6c620d9c83cf57c5",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose01_surprise.png": {
-      "from": "yujin_office_pose01_surprise_v001.png",
-      "sha256": "d1f31719892f7ee820424a95fe2beccf5fef0004547d40a5d904c2891ad5dbda",
-      "source_sha256": "872fab41dab33a54d9720c253deb62c74999452cf9ef5285903eeadc7d2db510"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose01_surprise.png",
+      "sha256": "ef5ea7d4f4ef118b15da77fb5316dc157ba0028e9300bed5a4c4783a889e6c71",
+      "source_sha256": "c44a8102329adbb27f0120f1cf9238d44ba5df305cd2643e861754b3b0a996ea",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose01_teary.png": {
       "from": "chatgpt-v002/yujin_office_pose01_teary_v001.png",
@@ -890,64 +986,100 @@
       "source_sha256": "34312e11dab0b554c2546bfd0a8dce4cd02a656dc66355279d2d1ab982d597e2"
     },
     "images/characters/yujin/yujin_office_pose02_blush.png": {
-      "from": "yujin_office_pose02_blush_v001.png",
-      "sha256": "490ce367bb113940117d7c9dcc488b70bef6178b78694a31b8f47c78395c4a1a",
-      "source_sha256": "4d842fc3245f16deed8066e1f3ec201ec4913ee9396ad7e1399000afdb833079"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose02_blush.png",
+      "sha256": "7015a0d2a83f4af37da853a6c38420e45dd9b78799fab481e84366ebacf6b42c",
+      "source_sha256": "6120d4e51068f85d155dfad736ff6801333bc9783e224721eb966bcceca69055",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose02_neutral.png": {
-      "from": "yujin_office_pose02_neutral_v001.png",
-      "sha256": "d8ed4b1c18c891050672f6cd5b7bd1a51655dff464630273ab8b6b75e2267b98",
-      "source_sha256": "7c6a9b307d1085e83ad4834dcea9f77ec4f7273102ebc745e5cf04fa000bd33a"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose02_neutral.png",
+      "sha256": "65ea791ffdfd061d9038c61d96ff87e17c77116872b5842fbb0f4789675f0d7f",
+      "source_sha256": "ecc4e71c5cf1989fb721449ba328f4c0da7f9cfb51273a7d5ac1243a6bfee92c",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose02_sad.png": {
-      "from": "chatgpt-v001/yujin_office_pose02_sad_v001.png",
-      "sha256": "a6539733fd552869dcb4d49dfcddc2d4d1a3f4da8b4ca85ab0b055838037fec0",
-      "source_sha256": "a3ce78640bb3428466278e3023a6da227c8294b58af43d443a72cb23f359fa9e"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose02_sad.png",
+      "sha256": "562eb4fcacb913699b8aa08b299ef010a8097abf14e0ce50ed1bce980677dd44",
+      "source_sha256": "42af5ad5654703a52481fe6bd0a3eef876fa6131cc7aee543f657148c4e3ce64",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose02_serious.png": {
-      "from": "yujin_office_pose02_serious_v002.png",
-      "sha256": "7c410891995eb8b74a53c630555b7357690a6d26882503ef3f66e5ab5c7f6787",
-      "source_sha256": "472da640616c481305a9ac1a33dd9dfb0bc7b4f6b256e4c2fa9ebc145947429d"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose02_serious.png",
+      "sha256": "9b31d11834ccfe20eb3f91338091f0906ccdde058fa6eb22e5ee8017657387ed",
+      "source_sha256": "fd7cfbff6bd62a1c5437c33ed057935a92161a926324e3caa3b58eba54e75da2",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose02_smile.png": {
-      "from": "yujin_office_pose02_smile_v001.png",
-      "sha256": "d0184311986b4d73865b6755fdd8be6f952741c22b7b3c0ced50fbd0a7fcf12d",
-      "source_sha256": "67d7a02df7dc062c87f4ce8a366e877bf4b970a14ac096cf10e2ee4a5e1e69f2"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose02_smile.png",
+      "sha256": "8b9e2fdc187e04aad95f39edb0ba8c9484271c06da5aa234869b0ed7e434802e",
+      "source_sha256": "0360a540842e4794e8f7d1faa9e8237d1e5330ebe2e1f78e4c09240278171d34",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose02_surprise.png": {
-      "from": "chatgpt-v001/yujin_office_pose02_surprise_v001.png",
-      "sha256": "6718e1e2332ae2227506ec6a5cc538eb7a3daae735942de9060701620127c98e",
-      "source_sha256": "367e4e4248ca71d4c31731a231b8bc53d01266ef2fddd0a6dff266584ac49ae5"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose02_surprise.png",
+      "sha256": "b2c5c131f068cdcfd3ed3a1c272e3a9e6e12d575562b67109a6b2c14791b6f95",
+      "source_sha256": "98db12821ea7a4b8fd690af0b24326622921b146ad3afacb61526b82e19a82ed",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose03_blush.png": {
-      "from": "yujin_office_pose03_blush_v001.png",
-      "sha256": "8826a4c482e9f55d7d8cf4ac5258199f76037c8123d2a4b14ea8beb2d335d8b7",
-      "source_sha256": "fdd8374fb45562d0b55445ae0b8ecd11b1a1bbc2eb7ea435396d356aba492d4f"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose03_blush.png",
+      "sha256": "3fd77f1b4e7f14f68e48b4171d3e32896a9eff76fec02007a2f5542bb8257d24",
+      "source_sha256": "1dc0e98693351a284d09793788430fc5226486fc392afb16d8ff9942e4a5d85e",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose03_neutral.png": {
-      "from": "yujin_office_pose03_neutral_v001.png",
-      "sha256": "0ac981abd29513414e3af34680e0e5039fe9e1eab46336e0f26d431610036e48",
-      "source_sha256": "2a15b8b0be61ec0883e34848c1e3cf64322c0b008d99e1ea2af75f2608a738f3"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose03_neutral.png",
+      "sha256": "0f7ce75da52a33370b53ceebe4860c0e501dd1b3e117fc248762c66ba1da926b",
+      "source_sha256": "e1e36e2d27de500fdb2a7652e5941a317e8f9b31995ff7985b1b832d6cdda217",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose03_sad.png": {
-      "from": "chatgpt-v001/yujin_office_pose03_sad_v001.png",
-      "sha256": "abed0504bb6157a9e6bee2b3d515f5f03770f36e93c22f3c642debefe133589a",
-      "source_sha256": "81221174e4588db19f5a290aca1d5f08e385d82ab2c9998ae4e29505b1236259"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose03_sad.png",
+      "sha256": "55124add77497ba29e0de5b5e62a3f26407a625d8b476e701e92133dac01ee96",
+      "source_sha256": "ae22c176f5f03d582846fc1c847efb6beaaf347183c784721784146232350306",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose03_serious.png": {
-      "from": "yujin_office_pose03_serious_v002.png",
-      "sha256": "b2bde2d304ef5728b060aebe76ebb668f5504d9ea540d21e74b130eec5cc8ff5",
-      "source_sha256": "ac5126362467f5db1c7407c8078c4d01081d0505bdffbb4524e9d6933c546ab3"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose03_serious.png",
+      "sha256": "51dfd934a9f7ad02be28dca528abd330f212fbeb0750f51d1b8fee24fab4aa49",
+      "source_sha256": "399681e3152cc3de58417e3402cccf7cf1a32e6adcd2085cdecc6157c9d2aaa2",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose03_smile.png": {
-      "from": "yujin_office_pose03_smile_v001.png",
-      "sha256": "5a0fe63cb85db4147c09900dcae3bb95d4749bc71e7b5cc72ff9c3e15daafa5d",
-      "source_sha256": "00fa779ddf20c3a70de450616b49f0496bcd3149c889a6b79b4f9ee8f0b416a5"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose03_smile.png",
+      "sha256": "8db9aaf9a19ec7370bca08c985528755a9130c8ce95dd12fb98b9f611db93dba",
+      "source_sha256": "af3fdcc4c993959244aa50f8a03d51d9e34e09c3951695336e6e7ec910b5560c",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose03_surprise.png": {
-      "from": "chatgpt-v001/yujin_office_pose03_surprise_v001.png",
-      "sha256": "99e4caa9f76396b2c6dba8a33dc6e15c13ece0ca97f29cf8aa9f626ab32ddab3",
-      "source_sha256": "f7074bc83cc0c989f676b427838be322750c898e446b621cc95d7d4e48976bbb"
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose03_surprise.png",
+      "sha256": "38cb576c458f0e7bbc6d7c56fb49245bc688d36b39ae0f5090fcfaa8cc63dc0f",
+      "source_sha256": "12498f2ebab6ca2b38cce4b5ed97aeef949ad4e80357503fd99a46883d969bd9",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
+    },
+    "images/characters/yujin/yujin_office_pose02_laugh.png": {
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose02_laugh.png",
+      "sha256": "0b9c09b6eec5b7bd0f3531f697bfef8ba12ac7a5f0deef535617aa43f4870e99",
+      "source_sha256": "a9f950dec96f6369554e43d1e2a1f50693359f765bf37f4afd5a92152ae603ef",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
+    },
+    "images/characters/yujin/yujin_office_pose02_pout.png": {
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose02_pout.png",
+      "sha256": "bbe6459d41b9648231a75f5cfdb1fcb919b2ca657afa1292814094732f913aa0",
+      "source_sha256": "fcc4c73e269d443dd3d3b05e653a4cafdb0fb7c29ad04e985f876e500deff87c",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
+    },
+    "images/characters/yujin/yujin_office_pose03_laugh.png": {
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose03_laugh.png",
+      "sha256": "a127483310b165cc27eaf57297fcdd47f08b6936b7e089cd3ecdbec9829615be",
+      "source_sha256": "59bc115a32a5b9fc081b402a8fcb32647dea9a54e8ea4c5c9c043e88d995a064",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
+    },
+    "images/characters/yujin/yujin_office_pose03_pout.png": {
+      "from": "heroine-office-master-v001/yujin/unified_2048/yujin_office_pose03_pout.png",
+      "sha256": "2f88337787d959e5a3de7c6ab96369907a9ceafbb9a4a6e34a334258a8aaf8e4",
+      "source_sha256": "a0ee4a76ecddbba6f007a069fdfb3c95adcbfeefe1eaf3a528e93d9af2a049e2",
+      "note": "Anima Turbo 1.1 local ComfyUI: heroine master head, pose02/03 arms from chatgpt-v001 restyled, pose01 new mug pose (inpaint), faces unified from pose01, 1024x1536"
     },
     "images/characters/yujin/yujin_winter_pose01_blush.png": {
       "from": "yujin_winter_pose01_blush_v001.png",

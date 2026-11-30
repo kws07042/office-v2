@@ -7,14 +7,11 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, str(Path(__file__).parent))
 import anima_face_inpaint as E
+from heroine_cfg import CFG, WHO, EYES, MOUTH, CHEEKS, MOLE, FACE_BOX, keep_mask
 
 base_p, D, POSE = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
 SEEDS = [int(x) for x in sys.argv[4:]] or [303, 404, 505]
 DEN = 0.85
-EYES = [(916, 288, 1032, 392), (1048, 290, 1162, 392)]
-MOUTH = [(990, 421, 1088, 486)]
-CHEEKS = [(922, 388, 1012, 446), (1078, 388, 1162, 446)]
-MOLE = (1130, 399)
 EXPR = {
     "smile": ("gentle warm closed-mouth smile, soft smiling eyes narrowed into gentle crescents, relaxed eyebrows", EYES + MOUTH),
     "laugh": ("laughing happily, open mouth smile showing teeth slightly, both eyes closed in happy upward arcs, symmetrical closed eyes, raised cheeks", EYES + MOUTH),
@@ -27,7 +24,9 @@ EXPR = {
 only = [a[7:] for a in sys.argv if a.startswith("--only=")]
 base = Image.open(base_p).convert("RGBA")
 flat = Image.new("RGBA", base.size, E.GRAY); flat.alpha_composite(base); flat = flat.convert("RGB")
-moleM = Image.new("L", base.size, 0); ImageDraw.Draw(moleM).ellipse((MOLE[0] - 7, MOLE[1] - 7, MOLE[0] + 7, MOLE[1] + 7), fill=255)
+moleM = Image.new("L", base.size, 0)
+if MOLE:  # 매력점(있는 히로인만) 원본 복원
+    ImageDraw.Draw(moleM).ellipse((MOLE[0] - 7, MOLE[1] - 7, MOLE[0] + 7, MOLE[1] + 7), fill=255)
 moleM = moleM.filter(ImageFilter.GaussianBlur(2))
 D.mkdir(parents=True, exist_ok=True)
 for name, (text, boxes) in EXPR.items():
@@ -43,11 +42,14 @@ for name, (text, boxes) in EXPR.items():
     mn = E.upload("set_mask.png", full.crop(box).resize((1024, 1024), Image.LANCZOS).point(lambda v: 255 if v > 127 else 0).convert("RGB"))
     feather = full.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(side / 1024 * 5))
     for seed in SEEDS:
-        op = D / f"seoyun_office_{POSE}_{name}_s{seed}.png"
+        op = D / f"{WHO}_office_{POSE}_{name}_s{seed}.png"
         if op.exists():
             print("건너뜀:", op.name); continue
         gen = E.run(E.workflow(cn, mn, E.BASE + E.SEOYUN + ", " + text, seed, DEN)).resize((side, side), Image.LANCZOS)
         canvas = flat.copy(); canvas.paste(gen, (x0, y0))
         res = Image.composite(canvas, flat, feather)
+        km = keep_mask(flat)
+        if km is not None:
+            res = Image.composite(flat, res, km)
         res = Image.composite(flat, res, moleM).convert("RGBA"); res.putalpha(base.getchannel("A"))
         res.save(op); print("저장:", op.name)

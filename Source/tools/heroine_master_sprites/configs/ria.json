@@ -1,0 +1,10 @@
+{"who": "ria",
+ "char": "Kang Ria, adult woman, very long wavy light blonde hair in a high ponytail with a blue scrunchie, blunt bangs, gentle blue eyes, bright cheerful face",
+ "outfit": "opaque thick white cotton collared blouse, solid non-see-through matte fabric, rolled-up sleeves, navy lanyard with white ID card, black pencil skirt",
+ "ref": "ria_master_ref_gray.png",
+ "master": "CharacterArt/candidates/heroine-masters-v001/final_2048x3072/ria_office_pose01_neutral_v001.png",
+ "eyes": [[934, 408, 1042, 502], [1074, 383, 1176, 466]],
+ "mouth": [[1014, 503, 1112, 578]],
+ "cheeks": [[928, 480, 1020, 532], [1108, 450, 1182, 506]],
+ "mole": null,
+ "face_box": [928, 383, 1182, 578]}
