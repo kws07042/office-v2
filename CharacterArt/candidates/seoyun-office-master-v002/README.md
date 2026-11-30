@@ -28,7 +28,7 @@
 
 ## 남은 점
 
-- pose01 사원증에 마스터의 `HAN SEOYUN` 글자가 있다(pose02·03은 빈 카드). 빈 카드로 맞추려면 별도 수정.
+- 사원증: 2026-11-30 사용자 지시로 pose02·03 빈 카드 위에 pose01 마스터의 `HAN SEOYUN` 카드를 그대로 붙여 세 포즈를 맞췄다(다른 히로인처럼 이름 표기). 빈 카드 버전은 `_superseded/badge_blank/`.
 - pose01 neutral의 입은 마스터 원본이 아니라 pose02 neutral 입(통일 때문). 마스터보다 입선이 약간 옅다.
 - 실제 Ren'Py 실행 화면 확인은 하지 않았다.
 - 탐색용 중간 결과(`seoyun-master-expr-v001/`, `seoyun-master-pose-v001/`, `gemini-office-1k-v001/seoyun/comfy_v002/`, 약 210MB)는 커밋하지 않고 로컬에만 둔다.
