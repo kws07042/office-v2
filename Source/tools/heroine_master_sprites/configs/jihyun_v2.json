@@ -1,0 +1,50 @@
+{
+ "who": "jihyun",
+ "char": "Baek Jihyun, adult woman, very long crimson red hair, side-swept bangs, red-brown eyes, confident composed mature face",
+ "outfit": "black tailored blazer over a dark wine-red blouse unbuttoned at the top showing a glimpse of black lace bra, lanyard with white name card, brown belt, black pencil skirt",
+ "ref": "jihyun_master_v2_ref_gray.png",
+ "master": "CharacterArt/candidates/heroine-masters-v002/final_2048x3072/jihyun_office_pose01_neutral_v002.png",
+ "eyes": [
+  [
+   960,
+   345,
+   1080,
+   410
+  ],
+  [
+   1100,
+   300,
+   1200,
+   370
+  ]
+ ],
+ "mouth": [
+  [
+   1070,
+   418,
+   1150,
+   470
+  ]
+ ],
+ "cheeks": [
+  [
+   970,
+   395,
+   1050,
+   445
+  ],
+  [
+   1110,
+   380,
+   1180,
+   430
+  ]
+ ],
+ "mole": null,
+ "face_box": [
+  960,
+  300,
+  1200,
+  470
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "who": "seoyun",
+ "char": "Han Seoyun, adult woman, long wavy dark plum hair with pink inner hair, half-lidded gentle blue eyes, mature calm face",
+ "outfit": "lavender collared office blouse unbuttoned at the top showing a glimpse of black lace bra, teal lanyard with white name card, black belt, navy pencil skirt, garter stockings",
+ "ref": "seoyun_master_v2_ref_gray.png",
+ "master": "CharacterArt/candidates/heroine-masters-v002/final_2048x3072/seoyun_office_pose01_neutral_v002.png",
+ "eyes": [
+  [
+   922,
+   326,
+   1032,
+   384
+  ],
+  [
+   1070,
+   322,
+   1172,
+   386
+  ]
+ ],
+ "mouth": [
+  [
+   1000,
+   430,
+   1080,
+   468
+  ]
+ ],
+ "cheeks": [
+  [
+   930,
+   380,
+   1010,
+   430
+  ],
+  [
+   1080,
+   380,
+   1160,
+   430
+  ]
+ ],
+ "mole": [
+  1128,
+  393
+ ],
+ "face_box": [
+  922,
+  300,
+  1172,
+  470
+ ]
+}

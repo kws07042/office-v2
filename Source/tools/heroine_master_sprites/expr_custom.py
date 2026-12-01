@@ -1,6 +1,6 @@
 """표정 하나를 프롬프트·denoise·마스크 범위를 바꿔 여러 안으로 만든다(서윤 마스터 머리 기준).
 사용: python expr_custom.py <base.png> <out_dir> <tag> <denoise> <mask: em|m> "<prompt>" seeds...
-  em = 눈+입, m = 입만(눈은 원래 그대로)
+  em = 눈+입, m = 입만, e = 눈만, emc = 눈+입+뺨
 """
 import sys
 from pathlib import Path
@@ -11,7 +11,7 @@ from heroine_cfg import CFG, WHO, EYES, MOUTH, CHEEKS, MOLE, FACE_BOX, keep_mask
 
 base_p, D, TAG, DEN, MK, TEXT = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], float(sys.argv[4]), sys.argv[5], sys.argv[6]
 SEEDS = [int(x) for x in sys.argv[7:] if x.isdigit()]
-boxes = (EYES if "e" in MK else []) + MOUTH
+boxes = (EYES if "e" in MK else []) + (MOUTH if "m" in MK else []) + (CHEEKS if "c" in MK else [])
 base = Image.open(base_p).convert("RGBA")
 flat = Image.new("RGBA", base.size, E.GRAY); flat.alpha_composite(base); flat = flat.convert("RGB")
 full = Image.new("L", base.size, 0); dd = ImageDraw.Draw(full)

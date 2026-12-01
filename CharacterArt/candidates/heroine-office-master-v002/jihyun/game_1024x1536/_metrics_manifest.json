@@ -1,0 +1,314 @@
+{
+ "images/characters/jihyun/jihyun_office_pose01_neutral.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   292,
+   756
+  ],
+  "sha256": "7ecb6affb122ff899f8fa40dfc2d8809f7232cf18e8e2b1cce7aa8508fa6acd9",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_neutral.png",
+  "source_sha256": "05921d4687959b5beb4bcc1933f6165091add5d8dd1c54e613d60be593d6ad9e"
+ },
+ "images/characters/jihyun/jihyun_office_pose01_smile.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   292,
+   756
+  ],
+  "sha256": "e0e118000f685ba21a5c375646bf3e5a54b129e3fbf1216016c1c62895f565da",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_smile.png",
+  "source_sha256": "9679f5f9c3bf0a56e0abd709c189d50c067799eb439fbf59f0f2ff88c8f56e5e"
+ },
+ "images/characters/jihyun/jihyun_office_pose01_laugh.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   292,
+   756
+  ],
+  "sha256": "b5022b960fab9f9756375326a3298cc1278de909823e99be3e2de001149432e5",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_laugh.png",
+  "source_sha256": "5715b5f122be436c0f775d8ec873c2ee7d39bded2296b883377f3c800feaa7c5"
+ },
+ "images/characters/jihyun/jihyun_office_pose01_surprise.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   292,
+   756
+  ],
+  "sha256": "d31893a5fbfeb3e941923907cbacaec7756dcf7570f246214ae67648b684092a",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_surprise.png",
+  "source_sha256": "cbfbdb7c9d3adfcfa76b2e83c95e28c21569b26cfd1cf3dc58a23057981d594c"
+ },
+ "images/characters/jihyun/jihyun_office_pose01_serious.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   292,
+   756
+  ],
+  "sha256": "68260def6f1fb2db493660349d2882a7d5d278fbc3b9296dc3e5b37ac942f05b",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_serious.png",
+  "source_sha256": "657bf4df08fec6917bfc741ba2fe8ae3afe0a5c13539a5f6a09cd594b38e652a"
+ },
+ "images/characters/jihyun/jihyun_office_pose01_blush.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   292,
+   756
+  ],
+  "sha256": "de2f8aa9184f8708f7e27f4d318c2e11f7cf03aab4412db0100a3446a4d22829",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_blush.png",
+  "source_sha256": "7953f0668344f509446acafec4c24decb3618ca55c055d67b2ccb78b8e91eb03"
+ },
+ "images/characters/jihyun/jihyun_office_pose01_pout.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   292,
+   756
+  ],
+  "sha256": "0333314bf51c37a365efd41796c2977a422bb338b35deed29dde528886014b6b",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_pout.png",
+  "source_sha256": "029266d884853a73e0e0e05ee8be4beada207b34d87768a2944db176b4d2bd67"
+ },
+ "images/characters/jihyun/jihyun_office_pose01_sad.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   292,
+   756
+  ],
+  "sha256": "3c37e833e7e07882901ea3a4ca98f573b3697cd66f27b3148b9804a596010e90",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_sad.png",
+  "source_sha256": "bb8ac69646089d3a3f615e2dabc18caac1cfe7c5a7cf472c8c3f2d9b75324f95"
+ },
+ "images/characters/jihyun/jihyun_office_pose02_neutral.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   327,
+   754
+  ],
+  "sha256": "2d25aa60d6be06fe8520b177c640ec6a2753dd2e1e813000e09a6b3969ea7322",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_neutral.png",
+  "source_sha256": "3713e2829f6a3082211af48f7e2c8b2ad32abef729746f3114b6b7649690906c"
+ },
+ "images/characters/jihyun/jihyun_office_pose02_smile.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   327,
+   754
+  ],
+  "sha256": "73feb6a315c32c2c9faabb829be4acab65632f02e5c159970f0622e4e867c9a1",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_smile.png",
+  "source_sha256": "3792f94e6b2aa7c3e5432851b4ab7ca4a88427038a152f113d5139738a6899b9"
+ },
+ "images/characters/jihyun/jihyun_office_pose02_laugh.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   327,
+   754
+  ],
+  "sha256": "9310a35ce5041d8b95a6eb49ae0e26f318e23668e9b1c96ceb94f51d1a4cc02a",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_laugh.png",
+  "source_sha256": "4ea9bfe5dd8e359505ac7197059ecda75c1dd9ab0864d851773a6bd7b4b5865f"
+ },
+ "images/characters/jihyun/jihyun_office_pose02_surprise.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   327,
+   754
+  ],
+  "sha256": "80d9aff57de77f60fbd6adda1077cf00a4c2bc2bc6e28d8d162728cb69e18da3",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_surprise.png",
+  "source_sha256": "6df4c50508f6e244a12ca2f97e6deee14cb7542f1edaf02a4aab1149747799b8"
+ },
+ "images/characters/jihyun/jihyun_office_pose02_serious.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   327,
+   754
+  ],
+  "sha256": "557f7594218c9d4124627d776a93d5c9e5e91d6afc3c76a5a0239f007bb96f3f",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_serious.png",
+  "source_sha256": "1026735d7097696aa4f5be30d931465001b027bda939e692c0435d8d38522c5b"
+ },
+ "images/characters/jihyun/jihyun_office_pose02_blush.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   327,
+   754
+  ],
+  "sha256": "8e7072b46162c7199c97552c30ca167ac14bb950292fd6c95424762de26f0f99",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_blush.png",
+  "source_sha256": "38de06c6c6792298121cdf38cf746752f6b75311d3d391f7d542948b72552088"
+ },
+ "images/characters/jihyun/jihyun_office_pose02_pout.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   327,
+   754
+  ],
+  "sha256": "86b3f1476feae485c803570ba5be2d868a3b66f8070ca2d385c04c454b7ffbc3",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_pout.png",
+  "source_sha256": "dbf908abe26cc32f0190a7090bc1ee224593b65767ff684e47f323eab74415ad"
+ },
+ "images/characters/jihyun/jihyun_office_pose02_sad.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   327,
+   754
+  ],
+  "sha256": "4f6d3c2b61aba1bca82e5523529922dae709222322225be12f68ffeef0cc1955",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_sad.png",
+  "source_sha256": "30b44de611093118bf8079e12844e6643283ce7dd273a22338b945b62fe94971"
+ },
+ "images/characters/jihyun/jihyun_office_pose03_neutral.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   318,
+   757
+  ],
+  "sha256": "1610aefd23200b929018bc94a2b4b0c088e629e4af26d15bdd8548db3f7bb062",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_neutral.png",
+  "source_sha256": "d172dc0ff9edc323365c886f16fd36349c4f7d9ba1599e09ec44d8bf9272ca57"
+ },
+ "images/characters/jihyun/jihyun_office_pose03_smile.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   318,
+   757
+  ],
+  "sha256": "7b3c6e3be9b691ccb09b81c319efbd553a87f8a307da4c477cc4ee3350172a6a",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_smile.png",
+  "source_sha256": "d03abf9c4bca2a2aa1b2ce9e3f99004901d404d87a980a29723ae34fbf417a27"
+ },
+ "images/characters/jihyun/jihyun_office_pose03_laugh.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   318,
+   757
+  ],
+  "sha256": "008d6b48734ee074a3874fadb8306ca5e2c1dab9d75e530b89b7c51f01ba460e",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_laugh.png",
+  "source_sha256": "ecab547fd79522a9124a88b7a9a3be619e164d7fc0845bbb4937ece850fc8cc3"
+ },
+ "images/characters/jihyun/jihyun_office_pose03_surprise.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   318,
+   757
+  ],
+  "sha256": "034d07b81e1f52fd4501e2475cef84218c58d7c88d2e68c5ef08bbeccdbc3d3b",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_surprise.png",
+  "source_sha256": "c5632c9cc8098ce935add5551401195bc38cfbc3dec814714a04bb13c0ff915e"
+ },
+ "images/characters/jihyun/jihyun_office_pose03_serious.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   318,
+   757
+  ],
+  "sha256": "d30b7ae85f4e541a022683d5bf24782be607b8d8e0d303cb2f6d6da1f0a0d6db",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_serious.png",
+  "source_sha256": "93bf63deac220d2c58f35a7d30fb0ba50a7f9bdbe8e41a6898fa261eda3fd0ce"
+ },
+ "images/characters/jihyun/jihyun_office_pose03_blush.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   318,
+   757
+  ],
+  "sha256": "5e6b4b5911bd3cc36e6697e6abfe8219c7a6845ddd2af7d0d35a8cc50f7daf87",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_blush.png",
+  "source_sha256": "51d3cfac0ebd2ee6d5893124c63a8cd563aadf07e6014944eb92c04373379300"
+ },
+ "images/characters/jihyun/jihyun_office_pose03_pout.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   318,
+   757
+  ],
+  "sha256": "3a5a425cf51fce7a0796d6978064961f79d07dc5a3cc57f76ee35c1962aa0095",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_pout.png",
+  "source_sha256": "c8fe3b57ed3b5fec13f1356cc3ee66658a5f568031e23268842e5a89d6d96adb"
+ },
+ "images/characters/jihyun/jihyun_office_pose03_sad.png": {
+  "metric": [
+   44,
+   1509
+  ],
+  "x": [
+   318,
+   757
+  ],
+  "sha256": "d5a01b2aaca954042a0eb4654c7ca6904fa5ce765ae2df331e53b3e7975972c9",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_sad.png",
+  "source_sha256": "f39c1c44c2f822d7415b2920001b538754548d5b1cf9f9737fa5a5efef3fdb46"
+ }
+}

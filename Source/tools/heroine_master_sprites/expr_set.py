@@ -10,7 +10,7 @@ import anima_face_inpaint as E
 from heroine_cfg import CFG, WHO, EYES, MOUTH, CHEEKS, MOLE, FACE_BOX, keep_mask
 
 base_p, D, POSE = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
-SEEDS = [int(x) for x in sys.argv[4:]] or [303, 404, 505]
+SEEDS = [int(x) for x in sys.argv[4:] if x.isdigit()] or [303, 404, 505]
 DEN = 0.85
 EXPR = {
     "smile": ("gentle warm closed-mouth smile, soft smiling eyes narrowed into gentle crescents, relaxed eyebrows", EYES + MOUTH),
@@ -18,8 +18,8 @@ EXPR = {
     "surprise": ("surprised expression, wide open round eyes, eyebrows raised, small open round mouth", EYES + MOUTH),
     "serious": ("serious focused expression, sharp narrowed eyes, eyebrows furrowed and angled down, mouth closed in a straight line", EYES + MOUTH),
     "blush": ("embarrassed shy expression, deep red blush across both cheeks, bashful small closed-mouth smile, eyes glancing slightly away, eyebrows slightly raised", EYES + MOUTH + CHEEKS),
-    "pout": ("pouting, lips pushed out in a small sulky pout, slightly annoyed half-closed eyes, eyebrows slightly furrowed", EYES + MOUTH),
-    "sad": ("sad expression, inner ends of eyebrows raised, downcast sad eyes looking down, small frown, mouth corners turned down", EYES + MOUTH),
+    "pout": ("pouting with puffed out cheeks, small wavy frowning mouth, annoyed sulky expression, eyebrows angled down, glaring slightly to the side", EYES + MOUTH),
+    "sad": ("hurt sad expression on the verge of tears, glossy moist eyes, eyebrows raised at the inner ends, small trembling frown, looking slightly down", EYES + MOUTH),
 }
 only = [a[7:] for a in sys.argv if a.startswith("--only=")]
 base = Image.open(base_p).convert("RGBA")

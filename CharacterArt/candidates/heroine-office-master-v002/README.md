@@ -1,0 +1,33 @@
+# 네 히로인 업무복 v2 — 무광 그림체(Anima s7) · 3포즈 × 8표정 (2026-12-01)
+
+2026-12-01 사용자 지시로 게임에 연결했다(96장). 이전 v1(마스터 그림체, 광택 있음)은 `heroine-office-master-v001/`, `seoyun-office-master-v002/`와 Git 이력에 남아 있다.
+
+- 마스터: [`../heroine-masters-v002/final_2048x3072/`](../heroine-masters-v002/final_2048x3072/) (2048×3072 투명, 머리끝 96·발끝 2975)
+- `{h}/unified_2048/`: 2048 원본 24장씩, `{h}/game_1024x1536/`: 게임 규격 24장씩(`_metrics_manifest.json`)
+- 설정: `Source/tools/heroine_master_sprites/configs/{h}_v2.json`
+- `work/`: 정렬 재료·몸·목선·표정 시안(로컬, 커밋 안 함)
+
+## 만든 방법 (로컬 ComfyUI만, 외부 이미지 API 없음)
+
+1. **무광 마스터**: v1 마스터를 Anima + lineart 0.65, denoise 0.72, "무광·2단계 셀 음영" 문구로 다시 그림(seed 7, `matte_masters_sample.py`).
+   - 셔츠: 목선만 인페인트해 단추를 풀고 검은 레이스 속옷이 살짝 보이게(B안).
+   - 서윤·지현 눈: 원래 마스터를 IP-Adapter 기준으로 눈만 다시 그림(s303).
+   - 유진: 안경테를 얇은 회색 금속테로, 머리핀 하나로(두 번째 핀은 지우고 머리카락으로 덮음).
+   - 사원증: 원래 마스터 양식의 이름 카드를 새로 그려 넣음(`name_cards` 방식).
+   - `prep_master.py`: RealESRGAN anime x4 → 2048 → ToonOut 누끼 → 가장 큰 덩어리만(반짝이·바닥 그림자 제거) → 규격.
+2. **포즈 몸**: v1의 포즈 몸(pose02·03, 지현 pose01 생각하는 자세, 유진 pose01 한 손 머그컵)을 새 마스터에 맞춰 팔·몸통을 붙이고 그 부분만 새 그림체로 다시 그림(lineart 0.85, 새 마스터 IP-Adapter 0.5, denoise 0.40, seed 11). 사원증은 붙인 이름 카드 유지.
+3. **목선**: 붙인 몸은 셔츠가 잠겨 있어 목선만 다시 풀어 B안에 맞춤(사원증 문구를 빼야 가슴에 가짜 카드가 안 생김).
+4. **표정**: 새 마스터에서 눈·입(blush는 뺨) 인페인트, 시드 3개 중 선택. surprise는 "살짝 놀람"(denoise 0.70), sad는 "울기 직전", pout는 "볼 부풀림".
+   - 서윤 smile 303, laugh 404, surprise 303, serious 303, blush 404, pout 303, sad 303
+   - 지현 smile 303, laugh 404, surprise 303, serious 303, blush 404, pout 303, sad 303
+   - 리아 smile 303, laugh 404, surprise 303, serious 404, blush 303, pout 303, sad 404
+   - 유진 smile 303, laugh 404, surprise 303, serious 404, blush 303, pout 303, sad 404
+5. **얼굴 통일**: 마스터 표정 얼굴을 세 포즈에 복사. 서윤 pose03 펜 끝·지현 pose01 손가락 끝은 몸 원본 유지, 유진 안경테 선 보존.
+6. **게임 규격**: 마스터 상자 기준 같은 변환, 96장 모두 머리끝 44·발끝 1509.
+
+## 확인한 것 / 못 한 것
+
+- 96장 1024×1536 RGBA, `check_image_assets.inspect` 모두 PASS_TECHNICAL, sha256·측정값이 SPRITES/SPRITE_METRICS와 일치.
+- 육안: 얼굴표·전신 비교 그림으로 확인(바탕화면 `1234/v2_final/`).
+- 실제 Ren'Py 화면 확인은 하지 않았다(공식 SDK 8.5.3 없음).
+- 셔츠를 푼 업무복이 회사 장면 전체에 쓰인다. 장면 분위기와 맞는지는 대본과 함께 확인 필요.

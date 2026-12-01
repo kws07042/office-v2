@@ -31,7 +31,7 @@ x0, y0 = max(0, bx[0] - pad), max(0, bx[1] - pad)
 x1, y1 = min(B.width, bx[2] + pad), min(B.height, bx[3] + pad)
 x1 = x0 + (x1 - x0) // 16 * 16; y1 = y0 + (y1 - y0) // 16 * 16
 crop = flat.crop((x0, y0, x1, y1)); cw, ch = crop.size
-sc = min(1.0, (1.3e6 / (cw * ch)) ** 0.5); tw, th = int(cw * sc) // 16 * 16, int(ch * sc) // 16 * 16
+sc = min(4.0, (1.0e6 / (cw * ch)) ** 0.5); tw, th = int(cw * sc) // 16 * 16, int(ch * sc) // 16 * 16  # 작은 영역은 키워서 그린다
 cn = E.upload("pin_crop.png", crop.resize((tw, th), Image.LANCZOS))
 mn = E.upload("pin_mask.png", mask.filter(ImageFilter.MaxFilter(9)).crop((x0, y0, x1, y1)).resize((tw, th), Image.LANCZOS).point(lambda v: 255 if v > 64 else 0).convert("RGB"))
 PROMPT = (E.BASE.replace("close-up face portrait, beautiful detailed face, detailed eyes, ", "upper body, ") + E.SEOYUN + ", " + CFG["outfit"] +
