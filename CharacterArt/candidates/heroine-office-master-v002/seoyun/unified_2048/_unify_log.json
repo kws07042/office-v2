@@ -9,7 +9,7 @@
  },
  "seoyun_office_pose01_laugh.png": {
   "body": "SOURCE",
-  "face_from": "CharacterArt/candidates/heroine-office-master-v002/work/seoyun/expr/seoyun_office_pose01_laugh_s404.png"
+  "face_from": "CharacterArt/candidates/heroine-office-master-v002/work/seoyun/expr/seoyun_office_pose01_laugh_L_open_s404.png"
  },
  "seoyun_office_pose01_surprise.png": {
   "body": "SOURCE",
@@ -41,7 +41,7 @@
  },
  "seoyun_office_pose02_laugh.png": {
   "body": "CharacterArt/candidates/heroine-office-master-v002/work/seoyun/neck/seoyun_office_pose02C_neutral_s7_jaw.png",
-  "face_from": "CharacterArt/candidates/heroine-office-master-v002/work/seoyun/expr/seoyun_office_pose01_laugh_s404.png"
+  "face_from": "CharacterArt/candidates/heroine-office-master-v002/work/seoyun/expr/seoyun_office_pose01_laugh_L_open_s404.png"
  },
  "seoyun_office_pose02_surprise.png": {
   "body": "CharacterArt/candidates/heroine-office-master-v002/work/seoyun/neck/seoyun_office_pose02C_neutral_s7_jaw.png",
@@ -73,7 +73,7 @@
  },
  "seoyun_office_pose03_laugh.png": {
   "body": "CharacterArt/candidates/heroine-office-master-v002/work/seoyun/neck/seoyun_office_pose03C_neutral_s7_jaw.png",
-  "face_from": "CharacterArt/candidates/heroine-office-master-v002/work/seoyun/expr/seoyun_office_pose01_laugh_s404.png"
+  "face_from": "CharacterArt/candidates/heroine-office-master-v002/work/seoyun/expr/seoyun_office_pose01_laugh_L_open_s404.png"
  },
  "seoyun_office_pose03_surprise.png": {
   "body": "CharacterArt/candidates/heroine-office-master-v002/work/seoyun/neck/seoyun_office_pose03C_neutral_s7_jaw.png",
