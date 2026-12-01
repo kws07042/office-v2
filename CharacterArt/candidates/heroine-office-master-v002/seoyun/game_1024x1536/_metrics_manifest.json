@@ -216,9 +216,9 @@
    255,
    771
   ],
-  "sha256": "116f479f47b2c3a4403772a0cf1be658e1cb1b49a8c8efacf4dbce5766b1c328",
+  "sha256": "3b71df010a17ac0fe4c88620a0696fd4d1179bd903314a81e743c95384e6004e",
   "source": "CharacterArt/candidates/heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_neutral.png",
-  "source_sha256": "66b5a0122440eccb650e0c51b173893d878b6a32561ce5e23f7b7b30322ad4ec"
+  "source_sha256": "d5023155f44111ca12cac19aa3a5c80b9a27426ce62a23a1ea34234c4a0e73ba"
  },
  "images/characters/seoyun/seoyun_office_pose03_smile.png": {
   "metric": [
@@ -229,9 +229,9 @@
    255,
    771
   ],
-  "sha256": "dadba7883c0e2b16b8f3f0c6480373bd6c17514c6aa6b3b4cb98977d12feabce",
+  "sha256": "0990fa145dfc6479f124aa65c46a1f3aafaeafb879647b4f485ab1e398c4e74e",
   "source": "CharacterArt/candidates/heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_smile.png",
-  "source_sha256": "df118a8c838128a1abcd992fd0149b90f57dedb65e123282435270e911fa156c"
+  "source_sha256": "bc225d238bb2f388b69e376e4369c04370013b827bff79be96eec077e9c65f49"
  },
  "images/characters/seoyun/seoyun_office_pose03_laugh.png": {
   "metric": [
@@ -242,9 +242,9 @@
    255,
    771
   ],
-  "sha256": "a3662a85f1fadf830009d9b642d6724b12c62f0356fb7bdb7d12c010e68175ce",
+  "sha256": "24b78816e8c182d839b756b4d5e5da1d5a464916dc797dcf7a485e1faf815242",
   "source": "CharacterArt/candidates/heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_laugh.png",
-  "source_sha256": "81eb23c1ecfb045bd337e45d1514da2e20dc80a32b33e06cc30f4b741349a7ae"
+  "source_sha256": "381c7bbcb86bb6117695b613a14713ee3f0b80b08da7f305287abfa4ab008979"
  },
  "images/characters/seoyun/seoyun_office_pose03_surprise.png": {
   "metric": [
@@ -255,9 +255,9 @@
    255,
    771
   ],
-  "sha256": "e36a1d1ca1973f12fe1059397ad1fe794245e9a14e585983a5a3838e0c69d371",
+  "sha256": "0a9c812e2445a0e9164a9ddb7e329c596edab9d3e7d5ba9dddf1924a94790574",
   "source": "CharacterArt/candidates/heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_surprise.png",
-  "source_sha256": "438f49f909811a2fafdad45a774a5cdf3248943c3994105e0fa0efc8ea184731"
+  "source_sha256": "2fc5fd785c5bb2e29d63528607069b9604187c2107dee315162e28ab1570ee65"
  },
  "images/characters/seoyun/seoyun_office_pose03_serious.png": {
   "metric": [
@@ -268,9 +268,9 @@
    255,
    771
   ],
-  "sha256": "e8826c9beaccbfe535aad3f9f39ac9f47586e958d7fd6e5a7fb87a348b14c900",
+  "sha256": "eb39e641a860a0b5507ad29794f29e3f9c5cc1bc6a113d941f0a33ac8d29d675",
   "source": "CharacterArt/candidates/heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_serious.png",
-  "source_sha256": "9c6cea2b8b81357a0cc549170df3822645756956a00b165befb2c84294be1cf2"
+  "source_sha256": "707da7184f14f2507cbe37b84dae49b8de46ab548db13e20209f84a06a94c1ba"
  },
  "images/characters/seoyun/seoyun_office_pose03_blush.png": {
   "metric": [
@@ -281,9 +281,9 @@
    255,
    771
   ],
-  "sha256": "913e12729e1fc5c4ec1f72f2f69bddb5c0e66f86b2421e3d07d89a779a195c99",
+  "sha256": "bcea839cf6ee62e71c83ea612beb10374be21fd5e81e8ad26b896d057ac8882f",
   "source": "CharacterArt/candidates/heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_blush.png",
-  "source_sha256": "3dcc506bd83084f0172ae1330fe3be7aa0202c5c4d7a759b1f6d863fb58cfc09"
+  "source_sha256": "ec0938fe539c27ddaa2e202f70dbf62f3633852561ea4d09f0f3e678b90edb74"
  },
  "images/characters/seoyun/seoyun_office_pose03_pout.png": {
   "metric": [
@@ -294,9 +294,9 @@
    255,
    771
   ],
-  "sha256": "fbf1995680030093773ff7cabacf054db2b727dd8a429b4dd2016d0dad37591b",
+  "sha256": "9c4b9abc48663d74a366eb89f3413baee7b97413a414b9c75dd4377ee9d8009a",
   "source": "CharacterArt/candidates/heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_pout.png",
-  "source_sha256": "6d72857e43ab8ba345a2c0f6b0e9808f674b2242a1132ab29fde597d45ea57f7"
+  "source_sha256": "b868b64cff349c471828714ab47bf8833d311ab3b98d98b084b83da3f566f50f"
  },
  "images/characters/seoyun/seoyun_office_pose03_sad.png": {
   "metric": [
@@ -307,8 +307,8 @@
    255,
    771
   ],
-  "sha256": "20bc8f48fb22ff527af6b4d729412cc04c6f5176f32b75db74e54abec082a354",
+  "sha256": "f39453e35cec31883e0c56d2ad758a3d6f8db6699bdd72fa78afc214a5a298cb",
   "source": "CharacterArt/candidates/heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_sad.png",
-  "source_sha256": "6f07eae788e2fea9d226c8d21d723792922f3d13f99a068dfa34ced4f94dbb36"
+  "source_sha256": "315eb70a793e04010473467be966b8cad0b549c25456aab069a63f17a03b15e6"
  }
 }
