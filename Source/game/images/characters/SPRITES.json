@@ -1,6 +1,6 @@
 {
   "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v001 (지현·리아·유진 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v002 (네 히로인 업무복 무광 그림체 v2)",
-  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시)",
+  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시), 2026-12-01 (서윤 pose02·03 턱 길이 수정 지시)",
   "files": {
     "images/characters/jihyun/jihyun_casual_pose01_blush.png": {
       "from": "jihyun_casual_pose01_blush_v004.png",
@@ -688,99 +688,99 @@
     },
     "images/characters/seoyun/seoyun_office_pose02_blush.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_blush.png",
-      "sha256": "2665ad26d0e57125d64a3d496879ca657baaf2678e13bf3ff47867fd656ced5a",
-      "source_sha256": "e4d538d3857924c0f83b4945599c0f5b9e921b47c1cac4118597a103b8de2d50",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "6c18927c5a8b02e8bef0d89f769be52b05f488aa33897356de2df4c715a26a3c",
+      "source_sha256": "a878a6eaf8c9b30e7609acbba1044548419451de9fd64e6df8259d00ff570a68",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose02_neutral.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_neutral.png",
-      "sha256": "52aeceae6b9ebf88f5cbe992234f40e87da749ba5bcbd4e901982d40bc84bce5",
-      "source_sha256": "ecde737f8ba4e72f18f16ba5dabddbe09846b808735e4d0a6f5c8ec4c2a84051",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "320529325a2596f5c124d9e16e445f5dfe082e6e0be225ddb370fb1ecf20aaf7",
+      "source_sha256": "5140b18b009e9e9c1adcdd46ad07265555f56cea52e28d34da43d4d2eece0fc9",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose02_serious.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_serious.png",
-      "sha256": "8983e11984a35a5200ac03bae41f546799d8f42abc1118cc115e03f55defae49",
-      "source_sha256": "836e4d32ef74fd137924dfbd236929571577b59578b6eabc08767d30e10b8587",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "e19feba5d35b5d0d823c65ac03339220cbf399cf06b0eac0e913d0f9d719a7fa",
+      "source_sha256": "220b49d3884909a7752f6b39b38f8e08ec08bb069191dc0516cc432f60a08195",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose02_smile.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_smile.png",
-      "sha256": "154cbe45bb1494e2e72955e40057b99cb797bf93642ee562d516d45613994fea",
-      "source_sha256": "f70729c016973185d753ddbcc6d2e370f214c7b617db0a76fa2f30181b5a8559",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "b767be7ff1c7e0c9e6b5eca005f310b1651c58f7aefc2c7ce4959737bc717ba1",
+      "source_sha256": "9a201020203772eb586274786fe5353ef9f74db757fd36740f3c02dab3c4cd44",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose03_blush.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_blush.png",
-      "sha256": "3758452f3b45b6dc3e4bace1bb95df0fc5806409d78e9c88c755c2374babff74",
-      "source_sha256": "b2f51a4cad4730c373bcac1598ca188b413fdf0e0f5f157376fc16905d10aa83",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "913e12729e1fc5c4ec1f72f2f69bddb5c0e66f86b2421e3d07d89a779a195c99",
+      "source_sha256": "3dcc506bd83084f0172ae1330fe3be7aa0202c5c4d7a759b1f6d863fb58cfc09",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose03_neutral.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_neutral.png",
-      "sha256": "a3bad2bb7a6ac75584cf28480f18a169c865cfec4c467d8537be824dbd8b1bad",
-      "source_sha256": "a0d634d81223cdc7935fd90d4775c8f919f7f77269e2e1e4192a4b9a491c1eaf",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "116f479f47b2c3a4403772a0cf1be658e1cb1b49a8c8efacf4dbce5766b1c328",
+      "source_sha256": "66b5a0122440eccb650e0c51b173893d878b6a32561ce5e23f7b7b30322ad4ec",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose03_serious.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_serious.png",
-      "sha256": "cd5b943b2fab74351315b3cafeb0d23957f435aece88657c4aa3d35d20e38cc0",
-      "source_sha256": "cfae061950c0b1117feb38958b7adf2fc179a6921639966ca1cf7ee3bcdebfb2",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "e8826c9beaccbfe535aad3f9f39ac9f47586e958d7fd6e5a7fb87a348b14c900",
+      "source_sha256": "9c6cea2b8b81357a0cc549170df3822645756956a00b165befb2c84294be1cf2",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose03_smile.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_smile.png",
-      "sha256": "f8e373c054e60c050ae7366555facd269b29e43ddb8d67646050b5bef81be11e",
-      "source_sha256": "bc3a4924c3e7640f0eb9d5deaa16f9d8487bba9bb5e280c409ad55b6aac60896",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "dadba7883c0e2b16b8f3f0c6480373bd6c17514c6aa6b3b4cb98977d12feabce",
+      "source_sha256": "df118a8c838128a1abcd992fd0149b90f57dedb65e123282435270e911fa156c",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose02_laugh.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_laugh.png",
-      "sha256": "65e5773b9047247d97ee7747800af1ec2f6a49dc801d973ad562f998a7ab625f",
-      "source_sha256": "3c3596207966a7226f3cec4531bffed025786b6531463d08d756b12ef9f1ddd2",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "93ba8744bfed9b715159e8d2a0bd7da58c3c0d72f293f29ac050eb934eab86b6",
+      "source_sha256": "188c0ef2cec44e3af5e5ce55838106bd48405d3283e1119a2a27cad676e1438c",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose02_pout.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_pout.png",
-      "sha256": "ceb8aa7247ef85f0e3d8af5c6739f230b18ddfa48717f8e43fefa3e5e50d816e",
-      "source_sha256": "e1e92ec09f8b91ffd459115012ded542910d335f342a919478bf5fa18e40323d",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "8eebb00fc2010ffbd368d70908961056fe3c074119ce84a8b5de96299b55f2ba",
+      "source_sha256": "9189df0eb27aa3c750a34ef33164a27e8c43e72d56018cb0420425b05d2f2df0",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose02_sad.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_sad.png",
-      "sha256": "33eefa4a51b55b5b1c16741b256b9a4077dccf533704ef9c0813da2aabd0ce25",
-      "source_sha256": "2bf7bfe4906a15c0b51d98e32922adaac3e883c165cd2f98ecc1fca3842dfb71",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "0df3d58535f7b8029da28c3215772187d9e5a8b7245ba8a5f8b8eeda492110fe",
+      "source_sha256": "a7dba95fdb68d7b0c1ddf07dcabb491e2ec584de8410628872945338f68421b6",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose02_surprise.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_surprise.png",
-      "sha256": "6829227dadb604bdb315721ff06de4e2f41465229ffc5230419ed7ba47e34c9e",
-      "source_sha256": "558fd332a1616f401933911ab82fba119b0c47d793a2a80d5d168b36e0729877",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "b963c70bf4593cea6b6be6eb85b0d98be3a7a9543755e76f7f1c0c723f265c15",
+      "source_sha256": "0e8afb859958612ef35d918f99ccdb35163e56737b1e401f019698c97b124ff1",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose03_laugh.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_laugh.png",
-      "sha256": "04668727041a900303d2c72d45ef6fe292bb9cc9587672219066ba89cc024cc2",
-      "source_sha256": "dade5b5249d077695ac625b3d14c85664218da682b9d8263637a4b28ecbd1d43",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "a3662a85f1fadf830009d9b642d6724b12c62f0356fb7bdb7d12c010e68175ce",
+      "source_sha256": "81eb23c1ecfb045bd337e45d1514da2e20dc80a32b33e06cc30f4b741349a7ae",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose03_pout.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_pout.png",
-      "sha256": "c5a4822db972c60cc3e2efd66815963b070cae3f638a0eebf7e250dd230e9cae",
-      "source_sha256": "0b80517fd238a67fda82c92a4fa230173efe54cee30bbaac80fd61de51d1a09c",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "fbf1995680030093773ff7cabacf054db2b727dd8a429b4dd2016d0dad37591b",
+      "source_sha256": "6d72857e43ab8ba345a2c0f6b0e9808f674b2242a1132ab29fde597d45ea57f7",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose03_sad.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_sad.png",
-      "sha256": "2ddff6779854e9a0e19c40f205c66fd9067554c2d0d2462ec7b455b7adf2bfd8",
-      "source_sha256": "03eabda03892d43e507fb91a19ad0895738a965e7a90b7054bb2f0dae3ea6241",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "20bc8f48fb22ff527af6b4d729412cc04c6f5176f32b75db74e54abec082a354",
+      "source_sha256": "6f07eae788e2fea9d226c8d21d723792922f3d13f99a068dfa34ced4f94dbb36",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose03_surprise.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_surprise.png",
-      "sha256": "3680651bcd9770ee409e623f1c89a152a4c763e63ea2a05f824103605ab82005",
-      "source_sha256": "b87d969f543634b26f5a9783d5704e8408f14e1d2b0839ac4dbcccc1165b1a78",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "sha256": "e36a1d1ca1973f12fe1059397ad1fe794245e9a14e585983a5a3838e0c69d371",
+      "source_sha256": "438f49f909811a2fafdad45a774a5cdf3248943c3994105e0fa0efc8ea184731",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_winter_pose01_blush.png": {
       "from": "seoyun_winter_pose01_blush_v001.png",
