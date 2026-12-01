@@ -36,3 +36,4 @@
 - 2026-12-01 재수정: pose03은 펜 보호 영역이 넓어 펜 주변에 흰 테두리와 옛 턱선 조각이 남았다. 펜 모양 그대로의 다각형만 보호하고 8장을 다시 만들었다. 이전 것은 `_superseded/seoyun_pose03_pen_halo/`.
 - 2026-12-01: 서윤 laugh를 눈 감은 웃음에서 눈 뜨고 입 벌린 밝은 웃음(L_open s404)으로 교체, 세 포즈 3장. 이전 것은 `_superseded/seoyun_laugh_closed/`.
 - 2026-12-01: 지현 얼굴을 순하게(F1 s404) 바꿔 마스터·24장 재제작. 이전 것은 `_superseded/jihyun_sharp/`, 마스터는 `heroine-masters-v002/_superseded/`.
+- 2026-12-01: 지현 표정 시드를 모두 303으로 통일(laugh·pout·sad 교체).
