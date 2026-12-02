@@ -1,0 +1,314 @@
+{
+ "images/characters/yujin/yujin_office_pose01_neutral.png": {
+  "metric": [
+   48,
+   1507
+  ],
+  "x": [
+   302,
+   812
+  ],
+  "sha256": "6092a8d70e29a5e90bfa38ae0d69ee52f4a8219683d9290d1219248eb11598fb",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose01_neutral.png",
+  "source_sha256": "bca50540d4e960ae221ed93120175aba44206928e3a90e0874feaa3b3bd43e46"
+ },
+ "images/characters/yujin/yujin_office_pose01_smile.png": {
+  "metric": [
+   48,
+   1507
+  ],
+  "x": [
+   302,
+   812
+  ],
+  "sha256": "9bae91993abf4a840f2fd7055c54d12aa77490f8f852ec10be7a49c283574f3f",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose01_smile.png",
+  "source_sha256": "1b7ddfca281f721b2aaa08c3866e1553e8210c9df2fbfa8889b1198efc8bee08"
+ },
+ "images/characters/yujin/yujin_office_pose01_laugh.png": {
+  "metric": [
+   48,
+   1507
+  ],
+  "x": [
+   302,
+   812
+  ],
+  "sha256": "afc5a17820392543c4a89ccd82e82ab6569d4d1fc88a042fdefba25cebb30140",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose01_laugh.png",
+  "source_sha256": "9a2332fc68de35ab9c567331901d2b8525030d0fea3cb6fc45688d77ea353c11"
+ },
+ "images/characters/yujin/yujin_office_pose01_surprise.png": {
+  "metric": [
+   48,
+   1507
+  ],
+  "x": [
+   302,
+   812
+  ],
+  "sha256": "81b4cfb59feed1c615dc115e7903d590f967ad761f2c951b28381026238ad2c1",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose01_surprise.png",
+  "source_sha256": "e62486ac7b59f2b7aaa7ef5325df67222c32448571de67b29f9bb42854348e7e"
+ },
+ "images/characters/yujin/yujin_office_pose01_serious.png": {
+  "metric": [
+   48,
+   1507
+  ],
+  "x": [
+   302,
+   812
+  ],
+  "sha256": "fb6a2da4fc554b5c7b16e9ae2c5f45c42fe3347b1637704a7bf079ea3c92b502",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose01_serious.png",
+  "source_sha256": "ef0de23d0217d23891441b0fcae5b87cbcd6ae94042c2f80b10f954495ebe314"
+ },
+ "images/characters/yujin/yujin_office_pose01_blush.png": {
+  "metric": [
+   48,
+   1507
+  ],
+  "x": [
+   302,
+   812
+  ],
+  "sha256": "4387039b2789e4d797f557eb6423ed1e5a2251b75b26017a187d78b004e5bde2",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose01_blush.png",
+  "source_sha256": "30b15d522181c9f18ded76b8ea9a0600062d78898d6283b8866dd974841e9c4d"
+ },
+ "images/characters/yujin/yujin_office_pose01_pout.png": {
+  "metric": [
+   48,
+   1507
+  ],
+  "x": [
+   302,
+   812
+  ],
+  "sha256": "739705f027a03f2d5030b59340fd0cf498b420f666cf8a6e791e5a13142be310",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose01_pout.png",
+  "source_sha256": "e82c619fe8bb917f27f7a2e90c772f08bfe6cf49c2b1f35825085100978f659f"
+ },
+ "images/characters/yujin/yujin_office_pose01_sad.png": {
+  "metric": [
+   48,
+   1507
+  ],
+  "x": [
+   302,
+   812
+  ],
+  "sha256": "1212f8086674962024a9371125ebcaceea4bf9427ad702c6d76bc9235cbc0831",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose01_sad.png",
+  "source_sha256": "7eb86495d8132933935b38d6a4ce8f396111f0ac32dc64aea1437a78fb1534f7"
+ },
+ "images/characters/yujin/yujin_office_pose02_neutral.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   271,
+   732
+  ],
+  "sha256": "9448869f8998657509412c1bbbaced855ac10cad45c27e8ea74ed8d60e93f099",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose02_neutral.png",
+  "source_sha256": "51df46bc61e1b48f6c1358048e79e3fe089a272621637c5172f90406e10da852"
+ },
+ "images/characters/yujin/yujin_office_pose02_smile.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   271,
+   732
+  ],
+  "sha256": "d60f28d31e49e7a06c1f726cefa25cb7e223de7dde956d2c3484b2f9f580ea0d",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose02_smile.png",
+  "source_sha256": "181f7814b4fea5bc27e62136efb17bb4b1d90da0d3d7f8126686844603d8b4d6"
+ },
+ "images/characters/yujin/yujin_office_pose02_laugh.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   271,
+   732
+  ],
+  "sha256": "4b6b2bc91f1a471728e057fba09b6dbcc1ad741319e676721dc1173b6a0d7c01",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose02_laugh.png",
+  "source_sha256": "61e89d60df21d3b3435fd75cd0a72f85c47ea3496f21fbe0f8161e2053c288d6"
+ },
+ "images/characters/yujin/yujin_office_pose02_surprise.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   271,
+   732
+  ],
+  "sha256": "eecf4ed7470cb7048430d38764caab7b193e60dc3e8a3e21bfda7969051d3971",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose02_surprise.png",
+  "source_sha256": "c5d7c89379561c1e227978bf44116d3529d4db6440bcf57ea6247c3008dcef9c"
+ },
+ "images/characters/yujin/yujin_office_pose02_serious.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   271,
+   732
+  ],
+  "sha256": "416601575a1387565cb7f6cfd64a8ec3ab7833eeb672c3e55d5f6242b9ba9f18",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose02_serious.png",
+  "source_sha256": "d3d218c72ae5dbe2b6806b0f8cf099db4c74b61f0c799763fa132af9559c9d02"
+ },
+ "images/characters/yujin/yujin_office_pose02_blush.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   271,
+   732
+  ],
+  "sha256": "c8363e659b36daf1d584b958cd2b43e31cc0f1a955a5f947cb23119613a18574",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose02_blush.png",
+  "source_sha256": "22e59199307ec51a511ff1ff2fa81dfa63902e0c599f6d5795cda2f2801fda1a"
+ },
+ "images/characters/yujin/yujin_office_pose02_pout.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   271,
+   732
+  ],
+  "sha256": "752c5a3b35fb97dae696e3292b016ce3d518f0d1ccc21c10dd6aa564c49eb929",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose02_pout.png",
+  "source_sha256": "5182f62eb8d80a9c645844342acfba70bb93f0b0b3ef065e5ea178123bd9284c"
+ },
+ "images/characters/yujin/yujin_office_pose02_sad.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   271,
+   732
+  ],
+  "sha256": "308f4a504fe0b491561b56b33f99932ecee87a60399b6431c4ade8328a212372",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose02_sad.png",
+  "source_sha256": "10f408138c5cf90ee74f1f2e3d36b7f71f7da6951ea646aed57fdd9ba1de0e29"
+ },
+ "images/characters/yujin/yujin_office_pose03_neutral.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   363,
+   662
+  ],
+  "sha256": "0c629d98af75b952f04bc33ba67e04f805a13ee30e02115cc1e024611150f102",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose03_neutral.png",
+  "source_sha256": "20be4cea3121908d7745b439e1afdfd1c6cb19120dad49fea9221bf5d4349a24"
+ },
+ "images/characters/yujin/yujin_office_pose03_smile.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   363,
+   662
+  ],
+  "sha256": "81efb9c09b7467356140cd3d3d854fd1b29fb1a38a0f246c8a5cf69de7e40f0e",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose03_smile.png",
+  "source_sha256": "bad1acd256abbdc2f221ea3619646f984f1d9149024645fc4e323f7ca45d40bb"
+ },
+ "images/characters/yujin/yujin_office_pose03_laugh.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   363,
+   662
+  ],
+  "sha256": "962803dfbfe2111bc22df1826f69995fb00d83b619cb782046f70147d7d49409",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose03_laugh.png",
+  "source_sha256": "856636ff4082be9f2f5d2ec687f2628dea1b501518999d2bee470e12cc1b65ae"
+ },
+ "images/characters/yujin/yujin_office_pose03_surprise.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   363,
+   662
+  ],
+  "sha256": "5189cc6649812be433912caa42a7c9da31b83299e78d083f19dffdbc4496444c",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose03_surprise.png",
+  "source_sha256": "b5bbcd9541de201a98c6b7e01a52d6fe324fca9a3d588c1f35292e3d76023cad"
+ },
+ "images/characters/yujin/yujin_office_pose03_serious.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   363,
+   662
+  ],
+  "sha256": "56bdce40f1e9fca1edb4f1bb4cb175942a40b2df1c11573e131af8e5922c710a",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose03_serious.png",
+  "source_sha256": "95e96333ec6cb3829d0bef642195e713276e1d26dd984450b830e1b671af6241"
+ },
+ "images/characters/yujin/yujin_office_pose03_blush.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   363,
+   662
+  ],
+  "sha256": "cb053545d4ef6e87cef4e827d5fd79486b0d2002a5ebc5c1c29c76b9d4a15aa7",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose03_blush.png",
+  "source_sha256": "ade588da58589e825610c5cd0588cb94eed02f6efa43d11e254917cae4ec13d3"
+ },
+ "images/characters/yujin/yujin_office_pose03_pout.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   363,
+   662
+  ],
+  "sha256": "09fe72d4225403e9cec17d6696caece53ab2fbb38c575207ef1039dc4f6b28e6",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose03_pout.png",
+  "source_sha256": "0a4db92baf76211cdbcb7ee5d980dac92854f5dd58367db629954ff255597cc4"
+ },
+ "images/characters/yujin/yujin_office_pose03_sad.png": {
+  "metric": [
+   47,
+   1509
+  ],
+  "x": [
+   363,
+   662
+  ],
+  "sha256": "f54390add90d50b30784536f637bd5b57d639a5e575b5a07def387bdc1d51fca",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/yujin/unified_2048_v4/yujin_office_pose03_sad.png",
+  "source_sha256": "f3481a198235478bfca5644d7c99778fa0dfafc59e3a0c9890adc6bce768e6d9"
+ }
+}
