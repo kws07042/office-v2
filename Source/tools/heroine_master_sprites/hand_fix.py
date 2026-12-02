@@ -1,6 +1,6 @@
 """손만 다시 그린다(손가락 모양 고치기). 손 주변을 잘라 키운 뒤 lineart + 노이즈 마스크(타원)로 Anima 인페인트.
 마스크 밖은 원본 픽셀·윤곽 그대로, 마스크 안 윤곽은 원본 알파 유지(손 위치가 바뀌지 않게). 로컬 ComfyUI만 사용.
-사용: python hand_fix.py <in.png> <out.png> <x0,y0,x1,y1 손 타원(2048)> "<손 묘사>" [denoise=0.55] [seed=5]
+사용: python hand_fix.py <in.png> <out.png> <x0,y0,x1,y1 손 타원(2048)> "<손 묘사>" [denoise=0.55] [seed=5] [--line=0.55]
 """
 import sys
 from pathlib import Path
@@ -13,7 +13,8 @@ src, out = Path(sys.argv[1]), Path(sys.argv[2])
 ell = [int(v) for v in sys.argv[3].split(",")]
 desc = sys.argv[4]
 den = float(sys.argv[5]) if len(sys.argv) > 5 else 0.55
-seed = int(sys.argv[6]) if len(sys.argv) > 6 else 5
+seed = int(sys.argv[6]) if len(sys.argv) > 6 and not sys.argv[6].startswith("--") else 5
+line = float(next((a[7:] for a in sys.argv if a.startswith("--line=")), 0.55))  # 낮추면 손 모양을 더 새로 그림
 if out.exists():
     sys.exit("이미 있음: %s" % out)
 im = Image.open(src).convert("RGBA")
@@ -34,7 +35,7 @@ wf = {
     "11": {"class_type": "LoadImageMask", "inputs": {"image": mn, "channel": "red"}},
     "12": {"class_type": "AIO_Preprocessor", "inputs": {"image": ["10", 0], "preprocessor": "AnimeLineArtPreprocessor", "resolution": 1024}},
     "13": {"class_type": "ModelPatchLoader", "inputs": {"name": "anima-lllite-lineart-1.safetensors"}},
-    "14": {"class_type": "AnimaLLLiteApply", "inputs": {"model": ["1", 0], "model_patch": ["13", 0], "image": ["12", 0], "strength": 0.55, "start_percent": 0.0, "end_percent": 0.7}},
+    "14": {"class_type": "AnimaLLLiteApply", "inputs": {"model": ["1", 0], "model_patch": ["13", 0], "image": ["12", 0], "strength": line, "start_percent": 0.0, "end_percent": 0.7}},
     "20": {"class_type": "CLIPTextEncode", "inputs": {"text": prompt, "clip": ["2", 0]}},
     "21": {"class_type": "CLIPTextEncode", "inputs": {"text": "", "clip": ["2", 0]}},
     "22": {"class_type": "VAEEncode", "inputs": {"pixels": ["10", 0], "vae": ["3", 0]}},
