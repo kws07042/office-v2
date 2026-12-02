@@ -428,7 +428,7 @@ label seoyun_e01:
     menu:
         "팀에 알리자고 한다.":
             d "저는 알리고 싶어요. 회식 때 [memory.get('seoyun_private_name', '서윤 씨')] 옆자리에 눈치 안 보고 앉고 싶어서요."
-            s "응. 다음 주 회의 끝나고 같이 말하자. 팀장님 표정 볼만하겠다~"
+            s "응. 언제 말할지는 좀 보자. 팀장님 표정은 볼만하겠다~"
             $ remember("seoyun_epilogue_choice", "consider_introduction")
             $ remember("seoyun_publicity_status", "서로 의향만 확인, 팀에 알릴 구체적 일정은 확인 전")
         "조금 더 비밀로 하자고 한다.":
