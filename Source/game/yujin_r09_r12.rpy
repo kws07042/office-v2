@@ -281,8 +281,8 @@ label yujin_r11:
         "어제 정한 대로, 지현에게 같이 메시지를 보냈다."
         $ location = "같은 일요일 저녁 · 지현에게 함께 보낸 개인 메시지"
         call phone_deliver("yujin_disclosure_1", "dohyun", "팀장님, 저희 둘이 사귀게 됐어요. 유진 씨랑 같이 보내는 거예요. 다른 분들께는 아직 말하지 말아 주세요.", contact="jihyun")
-        call phone_deliver("yujin_disclosure_2", "jihyun", "두 사람 축하해요.\n직접 얘기할 때까지 나도 말 안 할게요", contact="jihyun", important=True)
-        call phone_deliver("yujin_disclosure_3", "jihyun", "유진 씨가 정한 문장이죠? 오늘은 수정 의견 안 달게요. 좋은 저녁 보내요 :)", contact="jihyun")
+        call phone_deliver("yujin_disclosure_2", "jihyun", "두 사람 축하해.\n직접 얘기할 때까지 나도 말 안 할게", contact="jihyun", important=True)
+        call phone_deliver("yujin_disclosure_3", "jihyun", "유진 씨가 정한 문장이지? 오늘은 수정 의견 안 달게. 좋은 저녁 보내 :)", contact="jihyun")
         $ remember("yujin_disclosed_to", "jihyun")
         $ phone_active_contact = "yujin"
         $ location = "같은 일요일 저녁 · 유진의 집"

@@ -545,7 +545,7 @@ label seoyun_r10_after:
     sn "뒤에 농담 안 붙였는데도 기다려 주네. 보고 싶었다고 할걸."
     "휴대폰에 적던 ‘심심하면’을 지우고 메시지를 보냈다."
     call phone_deliver("seoyun_r10_after", "seoyun", "내일도 보고 싶어\n저녁 먹고 같이 걸을래? 여섯 시 반, 서점 앞", contact="seoyun", important=True)
-    call phone_deliver("seoyun_r10_accept", "dohyun", "좋아요. 여섯 시 반 서점 앞에서 봬요\n걸을 길은 그때 같이 정해요", contact="seoyun")
+    call phone_deliver("seoyun_r10_accept", "dohyun", "좋아요. 여섯 시 반 서점 앞에서 봬요\n걸을 길은 서윤 씨가 골라 주세요. 전 따라갈게요", contact="seoyun")
     $ progression_note_ending()
     return
 
@@ -567,7 +567,7 @@ label seoyun_r11:
     if memory.get("seoyun_publicity") == "agreed_yujin":
         d "어제 정한 메시지, 같이 보낼까요?"
         s "응. 나도 지금 옆에 있다고 써 줘."
-        call phone_deliver("seoyun_r11_disclose", "dohyun", "서윤 씨와 연인으로 만나고 있어요. 지금 둘이 함께 말씀드려요. 다른 분들께는 저희가 따로 얘기할게요.", contact="yujin")
+        call phone_deliver("seoyun_r11_disclose", "dohyun", "유진 씨, 저 서윤 씨랑 사귀어요. 지금 둘이 같이 보내는 거예요. 다른 분들께는 저희가 직접 말할게요.", contact="yujin")
         call phone_deliver("seoyun_r11_congrats", "yujin", "축하해요!! 두 분이 같이 말씀해 주셔서 더 반가워요\n다른 분들께 먼저 전하지 않을게요. 다음에 얼굴 보고도 축하할래요 :)", contact="yujin")
         $ remember("seoyun_publicity", "told_yujin")
         $ remember("seoyun_disclosure_delivered")
