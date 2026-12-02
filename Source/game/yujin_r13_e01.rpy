@@ -34,7 +34,7 @@ label yujin_r13:
         if memory.get("yujin_support_repair_action_verified"):
             y "전에 정한 신호 좋았어요. 근데 오늘은 시간이 반이라... 솔직히 좀 무서워요."
         else:
-            y "미리 물어보기로 하셨잖아요. 그 말, 기억해 줘서 고마워요. 오늘은 제가 먼저 말할게요."
+            y "기다려 주기로 하셨잖아요. 그 말, 기억해 줘서 고마워요. 오늘은 제가 먼저 말할게요."
         d "네. 오늘 두 장 중 어느 쪽부터예요?"
         $ remember("yujin_r13_path", "check_agreement")
     elif memory.get("yujin_support_action") in ("materials", "agreed_summary"):
@@ -95,8 +95,8 @@ label yujin_r14:
         "정한 대로 준비하고 기다린다.":
             $ remember("yujin_r14_readiness", "ready")
         "신호를 한 번 더 맞춰 본다.":
-            d "아까 정한 신호 그대로죠? 제가 먼저 끼어들지 않겠습니다."
-            y "네. 지금은 그대로예요. 같이 확인하니까 좀 덜 급해지네요."
+            d "신호는 손으로 페이지 짚기. 맞죠? 전 그때까지 입 꾹 다물고 있을게요."
+            y "네. ...꾹 다문 얼굴 보니까 좀 웃겨서 덜 떨리네요."
             $ remember("yujin_r14_readiness", "rechecked")
         "끝나고 우리 얘기를 하자고 한다.":
             d "퇴근하고 잠깐 얘기할 수 있을까요? 오늘은 회사 얘기 말고, 저희 얘기요."
