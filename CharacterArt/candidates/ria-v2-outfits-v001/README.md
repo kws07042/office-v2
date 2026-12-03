@@ -1,7 +1,7 @@
 # 리아 생활복·집·특별·겨울복 v2 그림체 통일 후보 (2026-12-03)
 
 사용자 지시: "나머지 옷 v2로 통일". 업무복만 v2 무광 그림체였고 나머지 30장은 예전 챗지피티 그림체(주황빛 머리·광택·다른 눈)였다.
-**게임에는 아직 넣지 않았다**(승인 후 연결). 결과: `final_1024/` 30장, 1024×1536 RGBA, 파일명은 게임 파일과 같다.
+**2026-12-03 사용자 지시로 게임에 연결했다**(`Source/game/images/characters/ria/`, SPRITES.json `locked`, 측정값은 `final_1024/_manifest.json`). 실제 Ren'Py 화면은 아직 확인하지 않았다. 결과: `final_1024/` 30장, 1024×1536 RGBA, 파일명은 게임 파일과 같다.
 
 - `preview_sheet.png`: 30장 전신, `preview_faces.png`: 30장 얼굴.
 - `final_1024/_manifest.json`: 파일별 머리끝·발끝(alpha>16, 업무복과 같은 측정법)과 sha256. 게임 연결 때 SPRITE_METRICS·SPRITES.json에 넣는다.
