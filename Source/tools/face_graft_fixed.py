@@ -60,6 +60,9 @@ if "--shape" in sys.argv:
     sk[cut_y + 8:] = 0
     F = Image.fromarray(np.maximum(np.asarray(F), sk * 255).astype(np.uint8)); d = ImageDraw.Draw(F)
     print("shape mask px", int(sk.sum()), "cut_y", cut_y)
+for a_ in sys.argv:  # --add=x0,y0,x1,y1: 이 타원 영역도 마스터 픽셀로(예: 유진 머리핀 하나를 마스터 것으로)
+    if a_.startswith("--add="):
+        d.ellipse(tuple(int(v) for v in a_[6:].split(",")), fill=255)
 for c in cuts:
     d.rectangle(c, fill=0)
 Fs = F.filter(ImageFilter.GaussianBlur(3))
