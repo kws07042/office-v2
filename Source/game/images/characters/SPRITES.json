@@ -1,6 +1,6 @@
 {
-  "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v001 (지현·리아·유진 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v002 (네 히로인 업무복 무광 그림체 v2) + ria-v2-outfits-v001 (리아 사복·집·특별·겨울 v2 그림체 통일)",
-  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시), 2026-12-01 (서윤 pose02·03 턱 길이 수정 지시), 2026-12-01 (지현 얼굴형 순하게 F1 s404), 2026-12-03 (리아 사복·집·특별·겨울 30장 v2 그림체 통일·연결 지시)",
+  "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v001 (지현·리아·유진 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v002 (네 히로인 업무복 무광 그림체 v2) + ria-v2-outfits-v001 (리아 사복·집·특별·겨울 v2 그림체 통일) + seoyun-v2-outfits-v001 (서윤 사복·집·특별·겨울 v2 그림체 통일, 분홍 안쪽 머리 없음)",
+  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시), 2026-12-01 (서윤 pose02·03 턱 길이 수정 지시), 2026-12-01 (지현 얼굴형 순하게 F1 s404), 2026-12-03 (리아 사복·집·특별·겨울 30장 v2 그림체 통일·연결 지시), 2026-12-03 (서윤 사복·집·특별·겨울 30장 v2 통일·연결 지시, 업무복은 그대로)",
   "files": {
     "images/characters/jihyun/jihyun_casual_pose01_blush.png": {
       "from": "chatgpt-v001/jihyun_casual_pose01_blush_v004.png",
@@ -692,99 +692,137 @@
       "locked": true
     },
     "images/characters/seoyun/seoyun_casual_pose01_blush.png": {
-      "from": "chatgpt-v001/seoyun_casual_pose01_blush_v003.png",
-      "sha256": "18f82581f41f7ce13bcaf3f6c8325a06eb210fcb573a683cec65095abf592b94",
-      "source_sha256": "76ca8580d8601e7abf79f25838e93f7f1ced0588e6e6f9f5366d6cbaf5dc820e"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_casual_pose01_blush.png",
+      "sha256": "711d79ed0fa5ecf0a6387147bed1416f055024eb872ba546d1053a18d0aa5fd6",
+      "source_sha256": "711d79ed0fa5ecf0a6387147bed1416f055024eb872ba546d1053a18d0aa5fd6",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_casual_pose01_neutral.png": {
-      "from": "chatgpt-v001/seoyun_casual_pose01_neutral_v003.png",
-      "sha256": "d205b4932c8e60bce9c7b0c4940a8d6bb1005f26877241ac46b6a64f4255b7d7",
-      "source_sha256": "995924d9727bb09e00857daa41ecd8d80db35e6c1c404ac54c32688b0e1e4ce2"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_casual_pose01_neutral.png",
+      "sha256": "85cc0f39371fcb159d8c06bf327e2335ae618c4cec4944d69fb9e22e643a735f",
+      "source_sha256": "85cc0f39371fcb159d8c06bf327e2335ae618c4cec4944d69fb9e22e643a735f",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_casual_pose01_smile.png": {
-      "from": "chatgpt-v001/seoyun_casual_pose01_smile_v003.png",
-      "sha256": "aa40d01ca0a592cc66c5f848d19b8c13c0937f2b9177432e87012e6195f5730b",
-      "source_sha256": "ce6ce238683c9f627e6b8dc85bbb35602ad95b42fda537d3ac233743921d3b2d"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_casual_pose01_smile.png",
+      "sha256": "67f7d2458af3e36fd3c4e94dd77c543099ca894ae8d003f93f652598f4173900",
+      "source_sha256": "67f7d2458af3e36fd3c4e94dd77c543099ca894ae8d003f93f652598f4173900",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_casual_pose02_blush.png": {
-      "from": "chatgpt-v001/seoyun_casual_pose02_blush_v003.png",
-      "sha256": "500a5420323626745787644e82bbfca87bb1c87b397afa481b9b202194e5af03",
-      "source_sha256": "45835a723ab4f0a097e5a730461c928647298ce02d98cb79a4c6f061119ccf77"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_casual_pose02_blush.png",
+      "sha256": "01a989c7686c2b087f85a8c45c5059cd991ec173f8d78e95f36584ff51db6821",
+      "source_sha256": "01a989c7686c2b087f85a8c45c5059cd991ec173f8d78e95f36584ff51db6821",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_casual_pose02_neutral.png": {
-      "from": "chatgpt-v001/seoyun_casual_pose02_neutral_v003.png",
-      "sha256": "a6b578266f206805304d5329e337e7744267e5e2bca6573332560888cb5fa094",
-      "source_sha256": "dec7b48e882b14c13a39a3a473c5167d488dec0aad1b7e1805d46ea82b820f6f"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_casual_pose02_neutral.png",
+      "sha256": "1483af2a3907f4e0fa8d891062313902414b1ba3815b73c227b90be51699b87a",
+      "source_sha256": "1483af2a3907f4e0fa8d891062313902414b1ba3815b73c227b90be51699b87a",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_casual_pose02_sad.png": {
-      "from": "chatgpt-v001/seoyun_casual_pose02_sad_v003.png",
-      "sha256": "e4b4305750bb4fd43faa16b33d951beace21e0091b6da7bdfde1cf047524e540",
-      "source_sha256": "2cb9e2187a66da157b10668d041ba9e9858611966bbd8410640d74db27312605"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_casual_pose02_sad.png",
+      "sha256": "1586a4d89282545ac304a344dc0a583d72291464ebb04e65ce7ecd6997c9b0ab",
+      "source_sha256": "1586a4d89282545ac304a344dc0a583d72291464ebb04e65ce7ecd6997c9b0ab",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_casual_pose02_serious.png": {
-      "from": "chatgpt-v001/seoyun_casual_pose02_serious_v003.png",
-      "sha256": "892222caeca437d563fc83079afdfae6da9a3e63fa496c41d7426731fb9b7631",
-      "source_sha256": "5c16ddfe0b54e6ee7ad767b7c4b9393ba92c2a2c330e43864c65f694ef3c37b8"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_casual_pose02_serious.png",
+      "sha256": "d131c32e280870e88e7f79b9371a470a91dd3d8a50627d5b993729713ef50515",
+      "source_sha256": "d131c32e280870e88e7f79b9371a470a91dd3d8a50627d5b993729713ef50515",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_casual_pose02_smile.png": {
-      "from": "chatgpt-v001/seoyun_casual_pose02_smile_v003.png",
-      "sha256": "ff40e36fcb461a328b914b9cfb3835e7546c53e503860ddb9bc6842853288498",
-      "source_sha256": "59efc87ac6afff62fe3e7d6132a994c424e9182960011eb4163605277fc57cd7"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_casual_pose02_smile.png",
+      "sha256": "cccbbedc3e8fc13d1a5936f772908da0f162e77607090a59f15b157accf5c751",
+      "source_sha256": "cccbbedc3e8fc13d1a5936f772908da0f162e77607090a59f15b157accf5c751",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_casual_pose02_surprise.png": {
-      "from": "chatgpt-v001/seoyun_casual_pose02_surprise_v003.png",
-      "sha256": "97190a2629236e0c8a0a6c4720acb4da1a8cd8addecd7e797b68683ad0823d8f",
-      "source_sha256": "0c17df2af8a376b1d5d544e3482072b4ad005cd1a26894d61ebc529eeac8b3e1"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_casual_pose02_surprise.png",
+      "sha256": "a8a6d2e251871faad00788562f2512ae53e5f360b58756c9fd586fa57f3a3975",
+      "source_sha256": "a8a6d2e251871faad00788562f2512ae53e5f360b58756c9fd586fa57f3a3975",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_casual_pose02_teary.png": {
-      "from": "chatgpt-v002/seoyun_casual_pose02_teary_v003.png",
-      "sha256": "9b659e234853a4ebacad20313760b6c26c75962582ea96fc677a73b97f6f48cb",
-      "source_sha256": "1e89e7d6d8baf5d70fc47ee5f7654692d060f4ccb5d9c7847c235b7cd1d8e62b"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_casual_pose02_teary.png",
+      "sha256": "749b6b33e33775a42ec21fb8b411f976e6a671c6615716a62b23a9cc4e864ede",
+      "source_sha256": "749b6b33e33775a42ec21fb8b411f976e6a671c6615716a62b23a9cc4e864ede",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_home_pose01_blush.png": {
-      "from": "chatgpt-v001/seoyun_home_pose01_blush_v001.png",
-      "sha256": "919e15c31a77c28daa4c408a7b2713101378c7f64a7137ef141145a1a4b4aa0e",
-      "source_sha256": "49684686b1fb59aea7d187245b1064eb50c7f36980333c44f67fd8f13545b83e"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_home_pose01_blush.png",
+      "sha256": "3dad650850283ebb24b5c081277759e976a74faea0f18a393477b2ab2222dba6",
+      "source_sha256": "3dad650850283ebb24b5c081277759e976a74faea0f18a393477b2ab2222dba6",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_home_pose01_neutral.png": {
-      "from": "chatgpt-v001/seoyun_home_pose01_neutral_v001.png",
-      "sha256": "a06c591ef4ae48ba463a1eed0dbedd704e57f4192c66a04f90ef068dfcb46ba2",
-      "source_sha256": "94c512c31de71b4b07ec957933e8897c5c430960cda77f6fbcc246ea2dfe4dee"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_home_pose01_neutral.png",
+      "sha256": "f6863bb34128fde47150d0f3d14b6968491277fc415318fc5296f81bd1c212a0",
+      "source_sha256": "f6863bb34128fde47150d0f3d14b6968491277fc415318fc5296f81bd1c212a0",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_home_pose01_smile.png": {
-      "from": "chatgpt-v001/seoyun_home_pose01_smile_v001.png",
-      "sha256": "aea816ff18a23e59d5e2dd5e27dee6d34eb41c0b5955afe69886fb9397d8bff1",
-      "source_sha256": "6231c1c8b67ca14b2109b947f02676c1710fe12fd685cf2469451dbf226bf8a6"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_home_pose01_smile.png",
+      "sha256": "6d08e251263b87b5ea4ecc757e6c4c7a4fd42b67aef4862bccf81e605d9c9f8c",
+      "source_sha256": "6d08e251263b87b5ea4ecc757e6c4c7a4fd42b67aef4862bccf81e605d9c9f8c",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_home_pose02_blush.png": {
-      "from": "chatgpt-v001/seoyun_home_pose02_blush_v001.png",
-      "sha256": "18fc57c19538bce4937188a2e1e3bf85d8458d94b9c540fadb72ac1dd6177b22",
-      "source_sha256": "b48391066376da450f5489ec85d4dc770b421b7352758c975c8f9078603d2a3a"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_home_pose02_blush.png",
+      "sha256": "60ec29559f9a7948cee5cd96bc1a8f8ac44c1ff1731891bf3a17ccbd5f558576",
+      "source_sha256": "60ec29559f9a7948cee5cd96bc1a8f8ac44c1ff1731891bf3a17ccbd5f558576",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_home_pose02_neutral.png": {
-      "from": "chatgpt-v001/seoyun_home_pose02_neutral_v001.png",
-      "sha256": "d29ead35521684d451f08bc1a6b4f9f5d660266c6ef7ecbcd4585a8651f6ad76",
-      "source_sha256": "a6f0bda8cbf3906ef628910bcfcad0bb2065358eb083b0aa60037daa8f766eeb"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_home_pose02_neutral.png",
+      "sha256": "454d23526c6686788b644ec6032d745165711b6ea04537877499f808d5c54753",
+      "source_sha256": "454d23526c6686788b644ec6032d745165711b6ea04537877499f808d5c54753",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_home_pose02_sad.png": {
-      "from": "chatgpt-v001/seoyun_home_pose02_sad_v001.png",
-      "sha256": "62d3b065a4d232c40d963699d19d9aadaa542ed8b08fdcf8ae1451b6b953970e",
-      "source_sha256": "7b911e2dd58cbf55b0dd38e2cc25c0cadba922d0dd35a1458d5706c9349da989"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_home_pose02_sad.png",
+      "sha256": "dc0bb2fe531d1ee886e972c25d9b06b64ea2e44d537cdec9fd232eb19d21bc67",
+      "source_sha256": "dc0bb2fe531d1ee886e972c25d9b06b64ea2e44d537cdec9fd232eb19d21bc67",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_home_pose02_serious.png": {
-      "from": "chatgpt-v001/seoyun_home_pose02_serious_v001.png",
-      "sha256": "a653a3300b39b04333eeebf0c00a6075d319c7dc43756738c8ca4485d5df2d80",
-      "source_sha256": "158e0cf3606402d96ff0267c666598716f6981ca4783acb83aff149607bd35e2"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_home_pose02_serious.png",
+      "sha256": "fb66fafbc83a161d9730ce73aec9f1afd8a6feffc30c95f1bddec9bd74d102a3",
+      "source_sha256": "fb66fafbc83a161d9730ce73aec9f1afd8a6feffc30c95f1bddec9bd74d102a3",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_home_pose02_smile.png": {
-      "from": "chatgpt-v001/seoyun_home_pose02_smile_v001.png",
-      "sha256": "404c6013dd8fad5f1e148bc22e0065ef2a45f043995b68d2e0f89389e27f97ce",
-      "source_sha256": "8c3f103bd8552bfa625984b30fbab62acd51d4338bc05bb5cadff76a3bea6f1b"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_home_pose02_smile.png",
+      "sha256": "e191cae142f9361137f8afd068ffe7f3e860226fb27f8c0af5431088b536fcdf",
+      "source_sha256": "e191cae142f9361137f8afd068ffe7f3e860226fb27f8c0af5431088b536fcdf",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_home_pose02_surprise.png": {
-      "from": "chatgpt-v001/seoyun_home_pose02_surprise_v001.png",
-      "sha256": "83737a48f8a6f40ece7d6f9706081e8d7fb248d0a245ac5f8a6e2d3acfaa8f9f",
-      "source_sha256": "6f77050476dcb926221e3655d4419601db0854efd3f3de538a3197b9e4d8a7a1"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_home_pose02_surprise.png",
+      "sha256": "35b0fdd7d6743009dd5d53bfc901b07aa9b8e7cd144cbb99a5639fd70bce5672",
+      "source_sha256": "35b0fdd7d6743009dd5d53bfc901b07aa9b8e7cd144cbb99a5639fd70bce5672",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose01_blush.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose01_blush.png",
@@ -931,67 +969,81 @@
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_special_pose01_blush.png": {
-      "from": "special-outfit-v001/seoyun_special_pose01_blush.png",
-      "sha256": "3f2d93517a8dd44f2901f1f80a78542a24b0e321b9da544a5582856b8d3103f1",
-      "source_sha256": "fad20f21244ac2dd990dfc09bc411eca92192b25ca483071c69d4475eb76692c",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_special_pose01_blush.png",
+      "sha256": "3f7287058c4bbbcfd38fe0e300778f64a3278797e5a66215e559954b027d0a8e",
+      "source_sha256": "3f7287058c4bbbcfd38fe0e300778f64a3278797e5a66215e559954b027d0a8e",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_special_pose01_laugh.png": {
-      "from": "special-outfit-v001/seoyun_special_pose01_laugh.png",
-      "sha256": "589dad5cc2897ee985590026a61f6bd15ceaea3b190db677f1e9f99a42262d09",
-      "source_sha256": "c0c819ca4ea767ce6ffb339f53cea258768aac10a92ec5054570cdd1be74a3a7",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_special_pose01_laugh.png",
+      "sha256": "99af4981d334ee87f482ba1c939d185c52ccfdd551fbdee1b438adbb42fcf1d5",
+      "source_sha256": "99af4981d334ee87f482ba1c939d185c52ccfdd551fbdee1b438adbb42fcf1d5",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_special_pose01_neutral.png": {
-      "from": "special-outfit-v001/seoyun_special_pose01_neutral.png",
-      "sha256": "d2aa2d341e1ede6eec74b37bff49ea379e57ee806bd17e837018c4c81ce004c5",
-      "source_sha256": "47cb5ac03262559cd1d84e3177fca4eeef07ab4ca0d84ce494ef2cb902639207",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_special_pose01_neutral.png",
+      "sha256": "2df8c0a77f48b37b788464004d3116de093afa75495d63fb8637812f8c22007d",
+      "source_sha256": "2df8c0a77f48b37b788464004d3116de093afa75495d63fb8637812f8c22007d",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_special_pose01_pout.png": {
-      "from": "special-outfit-v001/seoyun_special_pose01_pout.png",
-      "sha256": "246b9c08bdd5ff90a6721746b9a5ab6f678347b2c48d38232c4268a99e6eea6c",
-      "source_sha256": "49a75bd9744672e214c8a244d4d278b7b46b27020fb268c996ab2d92ee07aa62",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_special_pose01_pout.png",
+      "sha256": "530dee7ccc2ad43b36df72aa12af4f8f38780af5d350d1ef15bf1d0ca2b44ac0",
+      "source_sha256": "530dee7ccc2ad43b36df72aa12af4f8f38780af5d350d1ef15bf1d0ca2b44ac0",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_special_pose01_sad.png": {
-      "from": "special-outfit-v001/seoyun_special_pose01_sad.png",
-      "sha256": "c44d107482153efb209601b9722fe22a508c8cfebba9294fcb9cd777504443f0",
-      "source_sha256": "50377279fab63c53291c18a80822efc1f74c337c7addcc911e030e60c5655051",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_special_pose01_sad.png",
+      "sha256": "34dde5c3d0455173af16e20d277c69d5cfa3f182851460190cc6ec321599da31",
+      "source_sha256": "34dde5c3d0455173af16e20d277c69d5cfa3f182851460190cc6ec321599da31",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_special_pose01_serious.png": {
-      "from": "special-outfit-v001/seoyun_special_pose01_serious.png",
-      "sha256": "b0d4bf9a6ac93ee98e195d0ab00084013870b467a36703dad2b6b2b8f42ca0ea",
-      "source_sha256": "e5ac67181eea286f94d153cf3ba0d52c408634bed8b58cd3fa6fcc3c686a8fa2",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_special_pose01_serious.png",
+      "sha256": "2d3fd21674e7a42e9e8f68db2ed17c19b760654a08a68b3e35556b6056128ec8",
+      "source_sha256": "2d3fd21674e7a42e9e8f68db2ed17c19b760654a08a68b3e35556b6056128ec8",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_special_pose01_smile.png": {
-      "from": "special-outfit-v001/seoyun_special_pose01_smile.png",
-      "sha256": "0ea52813fea7cd8d29f58494a646db760fffb1f0ed20ecad43e6ba4aa321f874",
-      "source_sha256": "09a0d01064c8682ffcc5f64bb2cf6d05955a03c0fc074b6faea856678d890e93",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_special_pose01_smile.png",
+      "sha256": "d4ad97b144e92757c3b87c2f1f5837afd92a721a9cdf7295b677c964009060c5",
+      "source_sha256": "d4ad97b144e92757c3b87c2f1f5837afd92a721a9cdf7295b677c964009060c5",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_special_pose01_surprise.png": {
-      "from": "special-outfit-v001/seoyun_special_pose01_surprise.png",
-      "sha256": "c9a5fb4cfd216be75d445240c379e0f23a0c6d803e6b70c70e62a9be08769757",
-      "source_sha256": "2c590023577c8ee2f00c7dbb302a6594a1ff7c477a97d0394a03d7bed36d8e43",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_special_pose01_surprise.png",
+      "sha256": "dbbc57f00326f9bd111019c9f7216e6a2f54c946e47e01d2374dc322ae612cee",
+      "source_sha256": "dbbc57f00326f9bd111019c9f7216e6a2f54c946e47e01d2374dc322ae612cee",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_winter_pose01_blush.png": {
-      "from": "chatgpt-v001/seoyun_winter_pose01_blush_v001.png",
-      "sha256": "2a208d765171ed59030f3b6df1f7f0365c013d9ca645f6a66f0ea97fb4d859ef",
-      "source_sha256": "81c2c3164c90bca44050ce44afd5e2c8b5d0178d2ffbc84e90f7c7b08979f8ff"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_winter_pose01_blush.png",
+      "sha256": "133e2b30b31c08024bfbfe6d73fa7ea407af0c4f46622f9ca772732c32783e19",
+      "source_sha256": "133e2b30b31c08024bfbfe6d73fa7ea407af0c4f46622f9ca772732c32783e19",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_winter_pose01_neutral.png": {
-      "from": "chatgpt-v001/seoyun_winter_pose01_neutral_v001.png",
-      "sha256": "0f720ebf01d9cc1ff3150331a8ab9e05dd5e0b87a11529a947ac8b94f2cd83f7",
-      "source_sha256": "a5752c69984bfe3d485e8c8435c4acec1784de7fc4f2b7f5e484771ef9e822cc"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_winter_pose01_neutral.png",
+      "sha256": "0f092d9d5eafab6f5e9e7395ed5ab66dc85fa7a05ed18e56be61f87a0c94820e",
+      "source_sha256": "0f092d9d5eafab6f5e9e7395ed5ab66dc85fa7a05ed18e56be61f87a0c94820e",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_winter_pose01_smile.png": {
-      "from": "chatgpt-v001/seoyun_winter_pose01_smile_v001.png",
-      "sha256": "0f0017d579fd9a6668ae6e3c842cd871f325479e4e12a50bb35b3f5949fb42a1",
-      "source_sha256": "43828e812fef8d3f7688979e572553ae8d1c4cf6732474ecd9999cdef9f8dfdd"
+      "from": "seoyun-v2-outfits-v001/final_1024/seoyun_winter_pose01_smile.png",
+      "sha256": "3274add904ce7789536d926f64dce6137ca354d0af1945474e0b95d926db4e65",
+      "source_sha256": "3274add904ce7789536d926f64dce6137ca354d0af1945474e0b95d926db4e65",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴), 2026-12-03",
+      "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_blush.png": {
       "from": "chatgpt-v001/yujin_casual_pose01_blush_v001.png",
