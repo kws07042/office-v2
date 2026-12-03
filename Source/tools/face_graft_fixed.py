@@ -37,6 +37,28 @@ print("shift", dx, dy, "match", round(score, 3))
 F = Image.new("L", body.size, 0); d = ImageDraw.Draw(F)
 w, h = x1 - x0, y1 - y0
 d.ellipse((x0 - w * 0.14, y0 - h * 0.06, x1 + w * 0.14, y1 + h * 0.18), fill=255)  # 위쪽은 앞머리에 걸리지 않게
+if "--shape" in sys.argv:
+    # 얼굴형까지 같게: 마스터와 몸 양쪽의 얼굴 피부(턱선·볼 윤곽 포함)를 합친 영역을 마스터 픽셀로.
+    # 몸 얼굴이 더 넓어도 몸의 턱선이 남지 않게 합집합을 쓴다. 목은 턱 아래 cut 줄에서 자른다.
+    cut_y = int(y1 + h * float(next((a[8:] for a in sys.argv if a.startswith("--chin=")), 0.38)))
+    def skin(im):
+        a = np.asarray(Image.alpha_composite(Image.new("RGBA", im.size, E.GRAY), im).convert("RGB")).astype(int)
+        r, gg, b = a[..., 0], a[..., 1], a[..., 2]
+        s = ((r > 185) & (gg > 135) & (b > 115) & (r - b > 12) & (r - b < 95) & (r >= gg)).astype(np.uint8)
+        s[cut_y:] = 0
+        s = cv2.morphologyEx(s, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
+        n_, lab_ = cv2.connectedComponents(s)
+        c_ = lab_[(y0 + y1) // 2, (x0 + x1) // 2]
+        if c_ == 0:
+            return np.zeros_like(s)
+        comp_ = (lab_ == c_).astype(np.uint8)
+        cnts, _ = cv2.findContours(comp_, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+        filled = np.zeros_like(comp_); cv2.drawContours(filled, cnts, -1, 1, -1)  # 눈·입 구멍 메움
+        return filled
+    sk = cv2.dilate(skin(master) | skin(body), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19)))
+    sk[cut_y + 8:] = 0
+    F = Image.fromarray(np.maximum(np.asarray(F), sk * 255).astype(np.uint8)); d = ImageDraw.Draw(F)
+    print("shape mask px", int(sk.sum()), "cut_y", cut_y)
 for c in cuts:
     d.rectangle(c, fill=0)
 Fs = F.filter(ImageFilter.GaussianBlur(3))
