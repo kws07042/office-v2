@@ -3,131 +3,131 @@
   "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시), 2026-12-01 (서윤 pose02·03 턱 길이 수정 지시), 2026-12-01 (지현 얼굴형 순하게 F1 s404)",
   "files": {
     "images/characters/jihyun/jihyun_casual_pose01_blush.png": {
-      "from": "jihyun_casual_pose01_blush_v004.png",
-      "sha256": "c86f34ace643e751ab4b5cffb15b493561d832d4b22c5e1852e9e4a573bb618a",
+      "from": "chatgpt-v001/jihyun_casual_pose01_blush_v004.png",
+      "sha256": "6f273131f3451201c17a7e1442671aa8cdb69caab154fe6ab0cfa4c57fc409f6",
       "source_sha256": "7d712fac92ec8580ca78735075f128578602d4a5a0fc5dd94c6711cb265b070a",
       "note": "coat belt removed (PR #29)"
     },
     "images/characters/jihyun/jihyun_casual_pose01_neutral.png": {
-      "from": "jihyun_casual_pose01_neutral_v004.png",
-      "sha256": "da16c57c30f4e35f66ca1193a6dd91b42920069db68ace045601a24d17236578",
+      "from": "chatgpt-v001/jihyun_casual_pose01_neutral_v004.png",
+      "sha256": "0af120c923458e5cab242926da8496a3b6c81671f89bf9ad871d6c821a0e5981",
       "source_sha256": "695d9022423a90fbf87ca3877c143fe18e802d1635341c591d2cf55cec367e7b",
       "note": "coat belt removed (PR #29)"
     },
     "images/characters/jihyun/jihyun_casual_pose01_sad.png": {
       "from": "chatgpt-v001/jihyun_casual_pose01_sad_v004.png",
-      "sha256": "04c36d8db606086cf48d3df6fe597ddc4e995cf3785158c6cb1c40f2b99d4b73",
+      "sha256": "7bef15aa4623171bcad9a450299345de6c3eb5e68aa93cfa393a6d87783a62af",
       "source_sha256": "b38eb31e025e2e39a71be4ad7c6c8d33c86fc1fcd9681f871eb7980687809869"
     },
     "images/characters/jihyun/jihyun_casual_pose01_serious.png": {
       "from": "chatgpt-v001/jihyun_casual_pose01_serious_v004.png",
-      "sha256": "d3aa11deb4ceb2573a27b05258421aea7c81a4ce0c41f19d0ab05d9ea1c5da64",
+      "sha256": "6d4b2f3dd2e3227c015b696a98edeb402a37f5aa3cb1e4023f03335195b6524c",
       "source_sha256": "32b59e03cccf0559998673e3ffe886d34d316218a610f5b4868b941cb284a2cc"
     },
     "images/characters/jihyun/jihyun_casual_pose01_smile.png": {
-      "from": "jihyun_casual_pose01_smile_v004.png",
-      "sha256": "c67ec4336d84f1154f744998610751b66c5a31545a0209c07045fc0df424dfef",
+      "from": "chatgpt-v001/jihyun_casual_pose01_smile_v004.png",
+      "sha256": "4aa3b55ec30380283e2ad2322aaf726b1f23261732bcdaafa57f06e0ca46e7f6",
       "source_sha256": "c6814ef12d82e23f65e8e3c1e29fb16a5615231f56d3b04a1525986049b8cc99",
       "note": "coat belt removed (PR #29)"
     },
     "images/characters/jihyun/jihyun_casual_pose01_surprise.png": {
       "from": "chatgpt-v001/jihyun_casual_pose01_surprise_v004.png",
-      "sha256": "9d31b3da3305b2b4e6e5fdb2e917fcd1b023df0187a04454471e14e66eb27bc2",
+      "sha256": "e33d97a6056bbdd18c74309c2a34d7be53c70b5243d7947b316ad6dcd08bfc88",
       "source_sha256": "a829dc3c1a21487f0a6e67e747ec9c01dfdb98a567f890ae4fbc05287bf23357"
     },
     "images/characters/jihyun/jihyun_casual_pose02_blush.png": {
       "from": "chatgpt-v002/jihyun_casual_pose02_blush_v004.png",
-      "sha256": "b48eff698130a6c2bdfd80bcd4e1e411370bc15bb0bbb2b9c9cb8150f46cb8d7",
+      "sha256": "ab280c2a0e7eeca944f5a48a85e1b380085b010a8bccaba62c7066b6b59f1252",
       "source_sha256": "626d0009ccbba9c15baec862914d6de8cc4a2523ac0f945e23a9c88be8ad8d7d"
     },
     "images/characters/jihyun/jihyun_casual_pose02_neutral.png": {
       "from": "chatgpt-v002/jihyun_casual_pose02_neutral_v004.png",
-      "sha256": "b6c7f45aac6f35a2524df24a6b0b53706c9752c0499c9eafc12b7448ed527aa3",
+      "sha256": "7c195c00868b7e964118563589dd26044af7241962889bc74ad61d4a6f7fc95a",
       "source_sha256": "5476dc9dbfb94fb368d0a718f916d87bd21e16de0551ddb8c068cb0d7c9e57df"
     },
     "images/characters/jihyun/jihyun_casual_pose02_sad.png": {
       "from": "chatgpt-v002/jihyun_casual_pose02_sad_v004.png",
-      "sha256": "7ebe43a40a9ff19991e025cc257be1a2cdb2e2766057880849cf11c3b899a1ed",
+      "sha256": "a6d43ee8c35ff06501ffdb4fd5b18eb29032f60b99e68a5653265218d101ea38",
       "source_sha256": "afa3ba83f90456a94642c298007717751c0efa8b25f4d3ce0fb284d669d372ff"
     },
     "images/characters/jihyun/jihyun_casual_pose02_serious.png": {
       "from": "chatgpt-v002/jihyun_casual_pose02_serious_v004.png",
-      "sha256": "22daee07f5fb5e6208c7ab90da35cb86055f2884ceb900ce818cedc896c5b8b1",
+      "sha256": "bd5f3654e913d123d1c14bf932062d099cca9aa3ba9fb0aae11eb6fcba64ae87",
       "source_sha256": "cfda4048dec92e61c93dd6dba5d03605707a74b9adbae9a97f870210f58b883b"
     },
     "images/characters/jihyun/jihyun_casual_pose02_smile.png": {
       "from": "chatgpt-v002/jihyun_casual_pose02_smile_v004.png",
-      "sha256": "02176d5f60dbaa5e659ec356c00f9013f3a3171e29caf1f3bd8451383880720e",
+      "sha256": "9569ba5f9add5bcbb2c1f652e018433b9b73cf4e4e378dad79df4c17bb827506",
       "source_sha256": "a6c5d0bd859380db28d5f54e2ad130a9c8ce8c4bf2a961e0f921d17dd1865dc5"
     },
     "images/characters/jihyun/jihyun_casual_pose02_surprise.png": {
       "from": "chatgpt-v002/jihyun_casual_pose02_surprise_v004.png",
-      "sha256": "ce4fa6e5f00fab5621a62ae5fa88eda6203e351c12fc5145f3114446cef6e57a",
+      "sha256": "fbd1a47ddf16a221bcb0f84df9023cad45475b96a75933dfbd91d9eb51f3b708",
       "source_sha256": "23c43a5463e7519d6b0b5293638ab23a5ab4de9dbcd777716721c3a0cff525fd"
     },
     "images/characters/jihyun/jihyun_casual_pose02_teary.png": {
       "from": "chatgpt-v002/jihyun_casual_pose02_teary_v004.png",
-      "sha256": "beb6cdf68044eab8592ce409256aec8e2ae4e9b9324f2b8d7a646dc097de77d8",
+      "sha256": "700f5e70cdbcd0d9ca4df26c4d156b66c98b8704659a4bbb4ca58fb5ba36c294",
       "source_sha256": "0406c3a610cd41395abc322a627f95f155dbaf0934f4fa06be9554d930f97907"
     },
     "images/characters/jihyun/jihyun_home_pose01_blush.png": {
-      "from": "jihyun_home_pose01_blush_v003.png",
-      "sha256": "cb324d61255ad5f86f847713b88de614dfe43feebcb355509e106eb2efc94ba7",
+      "from": "chatgpt-v001/jihyun_home_pose01_blush_v003.png",
+      "sha256": "c3f9171d71567ad70819712de74050c217719248ff01511c25c451b2498e444e",
       "source_sha256": "54129d874dfa87022052dc0cf3db18e51dce100a7ae5b371c0680a83b67070ca"
     },
     "images/characters/jihyun/jihyun_home_pose01_neutral.png": {
-      "from": "jihyun_home_pose01_neutral_v003.png",
-      "sha256": "1ebd70e08943d9ea063f083348deadfba83056df8cbc4af882f40e42973a3c67",
+      "from": "chatgpt-v001/jihyun_home_pose01_neutral_v003.png",
+      "sha256": "e6dedc6f7a0c1d16cab73fcd9c7c2bb6b12e9e6047d0664d33c5c7b6839779ec",
       "source_sha256": "0d7f9f54f88068b8f5debe1789d097a2f7de75030559dc9966b2bc962bc17ad3"
     },
     "images/characters/jihyun/jihyun_home_pose01_sad.png": {
       "from": "chatgpt-v001/jihyun_home_pose01_sad_v001.png",
-      "sha256": "9f4e7900ee415ba243b01799bbd71b729b90bdbc2f8abf9d345d747376a7bfcc",
+      "sha256": "c9cf73d029734aa52878205c9181e1d883671ea37cecc779af1be6ba83e18076",
       "source_sha256": "1a9e063ffd36f17bc2717f8c8886ebb893e0d81a01ef60890be72a9c84f9e346"
     },
     "images/characters/jihyun/jihyun_home_pose01_serious.png": {
       "from": "chatgpt-v001/jihyun_home_pose01_serious_v001.png",
-      "sha256": "f90628a47d7913827261d70caa2bb6d1bd28655af3186e3c54c3bda5b3966d10",
+      "sha256": "e2c626ce854b6c76c240ced9bb75bd67a1b0bbac91f3eb03665b2ee0114d3cbe",
       "source_sha256": "6338784e09da077452f7799d67d4e12e27216e2c9f0c9c077d31992f18e97a86"
     },
     "images/characters/jihyun/jihyun_home_pose01_smile.png": {
-      "from": "jihyun_home_pose01_smile_v003.png",
-      "sha256": "049d566ed52749b57c4c8941c9fbd27223fcfd0fcf6266bbb1308bf5a158a907",
+      "from": "chatgpt-v001/jihyun_home_pose01_smile_v003.png",
+      "sha256": "ea09c504815357a5aa755ba701389f1d3077cd97952d340403119487c907d440",
       "source_sha256": "c9bca204cdfdb27e05d73dc31adb98d3aca260628820e955892b227a120db380"
     },
     "images/characters/jihyun/jihyun_home_pose01_surprise.png": {
       "from": "chatgpt-v001/jihyun_home_pose01_surprise_v001.png",
-      "sha256": "be096dbf08eb64ca46ee27ed94bd22d5dba3cd49b7b703322ac4eaf0e470fde3",
+      "sha256": "bb1c3fca67896b014745d6c463854ecd7cc3f19fcc293d587014ebb9a9daf17a",
       "source_sha256": "8e9398e277c633236ec355ef4332dc3b215d826c1e7bc0814191c0c5e4e44591"
     },
     "images/characters/jihyun/jihyun_home_pose02_blush.png": {
       "from": "chatgpt-v002/jihyun_home_pose02_blush_v001.png",
-      "sha256": "e57ee15dc74cdd72209a560df1576cc11f9fa4543ce1afd6fdb81f8f25462628",
+      "sha256": "5cdefa6a4c1c8e21217a2244fd6ca94ff3e6018ddfd176215833a14c8d705391",
       "source_sha256": "a02f5328a2436b76df691dd047ba6acd1a91691ae9ea77fd56e50973affdf4d4"
     },
     "images/characters/jihyun/jihyun_home_pose02_neutral.png": {
       "from": "chatgpt-v002/jihyun_home_pose02_neutral_v001.png",
-      "sha256": "33753eece00976615f3258212f9858b09b84696b3e29222d1150e17e6ef7694d",
+      "sha256": "26190f40aec99e41a7d084b06243bea262d88fcdf8e7dd86c3590dc9440486b2",
       "source_sha256": "1fe76765fb6293626248ae80677327f1209c8bf5c2ff7857cc649cd4396b0bb9"
     },
     "images/characters/jihyun/jihyun_home_pose02_sad.png": {
       "from": "chatgpt-v002/jihyun_home_pose02_sad_v001.png",
-      "sha256": "39fe0ecbc231cd77f40c792477d2436eb1417a8134385ff41198b889e2c89f00",
+      "sha256": "7bec56aa50d23fa364cca5c8a74e2f5190f4222232e3cb4905f136a21a02ec36",
       "source_sha256": "26812c5d3c107cff060b55bd15dc44b27367bbae91d66efb069e5b8f20858cab"
     },
     "images/characters/jihyun/jihyun_home_pose02_serious.png": {
       "from": "chatgpt-v002/jihyun_home_pose02_serious_v001.png",
-      "sha256": "7a72b59f2f339f4af3c70fa93d322405c1692b0dcc993b474de8b61c430577b3",
+      "sha256": "9f833596eb8e89e14a0ce2abd6c071043c75891a53d33ec10d49e918135d41f8",
       "source_sha256": "d56c15e48f909a9757032ebab19c1195bf559de383569e94b55a0da1955176fc"
     },
     "images/characters/jihyun/jihyun_home_pose02_smile.png": {
       "from": "chatgpt-v002/jihyun_home_pose02_smile_v001.png",
-      "sha256": "c43b482a15c75f926959a771801338fa5cb2f6068e5c16581be552f2ca007b9e",
+      "sha256": "185cc242711bb16c23afe5504a9645e5921cf36b60588a47be32b22620d7576d",
       "source_sha256": "18a3325c83e65d08c8906fe7e6fe4aa49a4f5deb80b07d5749d39ac1db360f2a"
     },
     "images/characters/jihyun/jihyun_home_pose02_surprise.png": {
       "from": "chatgpt-v002/jihyun_home_pose02_surprise_v001.png",
-      "sha256": "7d501842512d5d97d17dc911a40f91b7ec9dac65a245a1fd0444aa9abb0d4f8d",
+      "sha256": "b71fa48244c852d222e65db80c0a0d86d8020f740df37a54ec782381765f786d",
       "source_sha256": "9312da86451bfc195ed342ff0cee666777fc554da6ec948e95cef5137977405a"
     },
     "images/characters/jihyun/jihyun_office_pose01_blush.png": {
@@ -184,10 +184,22 @@
       "source_sha256": "a4af5f622736e527d1bbb88da157d6ddc2706984a671e6c7159731e029415a9b",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
     },
+    "images/characters/jihyun/jihyun_office_pose02_laugh.png": {
+      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_laugh.png",
+      "sha256": "f1afac24ff3b6b966686d3d0b7ae1d8308fd0cf1fcc39b8650ac2bb0722a89c8",
+      "source_sha256": "daf28592456a9250367c99ab06a37f5e783a50b73cd437e7d50fd9c29604f97d",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+    },
     "images/characters/jihyun/jihyun_office_pose02_neutral.png": {
       "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_neutral.png",
       "sha256": "a2c1fd2924e931d5a4eec2902ac7245781674fc515880b5f60d7802e2b78d04b",
       "source_sha256": "dcf78ccbf5809c840e86e88d06da2614382a1c168142622ed625702bf62097b6",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+    },
+    "images/characters/jihyun/jihyun_office_pose02_pout.png": {
+      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_pout.png",
+      "sha256": "5f09e432284c93dccf11a4416e7b95d320e7e94a3271c6bab80d4d31aa6a780c",
+      "source_sha256": "7f072e46c897dfdf3335cc13a2628487a9b7560018b023861d4c5ba18a856751",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
     },
     "images/characters/jihyun/jihyun_office_pose02_sad.png": {
@@ -220,10 +232,22 @@
       "source_sha256": "78e30fc0d20854d450647c35adc9e6a6387e3f37010f36cb0c88c76c5ca65519",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
     },
+    "images/characters/jihyun/jihyun_office_pose03_laugh.png": {
+      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_laugh.png",
+      "sha256": "10cf6b94c4afb7682a74318b982c66fae566a0467c87180066938eafe08992ef",
+      "source_sha256": "4a8521b78f530778175da2555da55bf183762857b669191b15ef7df605aeda4d",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+    },
     "images/characters/jihyun/jihyun_office_pose03_neutral.png": {
       "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_neutral.png",
       "sha256": "32c02b67cc5fbc80d458dfe5285125fa7fa556e0d46a91864684a9b71cf33f63",
       "source_sha256": "5ac08b666bcdcfe51682e85fa3bd9e7370b394e30857d1588d5b67ab87e7ce35",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+    },
+    "images/characters/jihyun/jihyun_office_pose03_pout.png": {
+      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_pout.png",
+      "sha256": "e1a07aa94592e82516bb1be9cc792cad05bf496d570389ab9e217855dcf79aa2",
+      "source_sha256": "df15f9aa82304fd7f40ef0c62837837141fcba50ee34f33bc960bdd0aa65521c",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
     },
     "images/characters/jihyun/jihyun_office_pose03_sad.png": {
@@ -250,138 +274,162 @@
       "source_sha256": "591ce2d92c471381f339a54317734d57950bd24ceba2e6ea5ac5397f9d0a9d29",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
     },
-    "images/characters/jihyun/jihyun_office_pose02_laugh.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_laugh.png",
-      "sha256": "f1afac24ff3b6b966686d3d0b7ae1d8308fd0cf1fcc39b8650ac2bb0722a89c8",
-      "source_sha256": "daf28592456a9250367c99ab06a37f5e783a50b73cd437e7d50fd9c29604f97d",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+    "images/characters/jihyun/jihyun_special_pose01_blush.png": {
+      "from": "special-outfit-v001/jihyun_special_pose01_blush.png",
+      "sha256": "519404d0ae5e9a2010f59348fb5547da179d8d3bd6fbe3d5c01e77b6d320d806",
+      "source_sha256": "5283d4da8b231b984df121f00da7568ecf1752e44fbca0d92f3a23070238f9e7",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
     },
-    "images/characters/jihyun/jihyun_office_pose02_pout.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_pout.png",
-      "sha256": "5f09e432284c93dccf11a4416e7b95d320e7e94a3271c6bab80d4d31aa6a780c",
-      "source_sha256": "7f072e46c897dfdf3335cc13a2628487a9b7560018b023861d4c5ba18a856751",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+    "images/characters/jihyun/jihyun_special_pose01_laugh.png": {
+      "from": "special-outfit-v001/jihyun_special_pose01_laugh.png",
+      "sha256": "5dfd5d0e27ce85948935909eca2e97e45fd2147a8514bccdcfba5d948d834d54",
+      "source_sha256": "48bd15ce205bdc32fd7ac6c11293089c66a2296fbc29e16a7f57a91d79b43f02",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
     },
-    "images/characters/jihyun/jihyun_office_pose03_laugh.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_laugh.png",
-      "sha256": "10cf6b94c4afb7682a74318b982c66fae566a0467c87180066938eafe08992ef",
-      "source_sha256": "4a8521b78f530778175da2555da55bf183762857b669191b15ef7df605aeda4d",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+    "images/characters/jihyun/jihyun_special_pose01_neutral.png": {
+      "from": "special-outfit-v001/jihyun_special_pose01_neutral.png",
+      "sha256": "eaeeb4c8322902ff16646e83d86a9932df3dda10476dd4d19e8b607c223a52f7",
+      "source_sha256": "a6b9edd6056bad9712a6bffa7154764ee19a9827d9639ca0040a375243175a78",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
     },
-    "images/characters/jihyun/jihyun_office_pose03_pout.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_pout.png",
-      "sha256": "e1a07aa94592e82516bb1be9cc792cad05bf496d570389ab9e217855dcf79aa2",
-      "source_sha256": "df15f9aa82304fd7f40ef0c62837837141fcba50ee34f33bc960bdd0aa65521c",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+    "images/characters/jihyun/jihyun_special_pose01_pout.png": {
+      "from": "special-outfit-v001/jihyun_special_pose01_pout.png",
+      "sha256": "4023409d8f0fd0ae63ea3b51b87df3163a4e5a19db0f00ccf52b9baaefa8b1b9",
+      "source_sha256": "0bd8dae584c76efed597bb1a026d8605c1718007710ac9de264620ae52af9715",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/jihyun/jihyun_special_pose01_sad.png": {
+      "from": "special-outfit-v001/jihyun_special_pose01_sad.png",
+      "sha256": "c44cc77775587e498b2feda9a07a4da9e3862eabf762f31495843f9248c8699b",
+      "source_sha256": "647611b7939b4cf7679a4a5d7e307ac92b2f57011a064b0d8d614f1b96959a85",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/jihyun/jihyun_special_pose01_serious.png": {
+      "from": "special-outfit-v001/jihyun_special_pose01_serious.png",
+      "sha256": "f9c35f1af43371f5a155799e38600b024488fde08a457293e79ff2558efaf584",
+      "source_sha256": "af9f97a9a19b9255eb6db1cffb8bad1e459ef04688234b9148706603df5edf68",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/jihyun/jihyun_special_pose01_smile.png": {
+      "from": "special-outfit-v001/jihyun_special_pose01_smile.png",
+      "sha256": "495dc4cb946a0de9bc1979a65eea7a50c8674dcc30ca28a2155a3661409094ad",
+      "source_sha256": "e1519bbed1289aa8616adc75fd9996ef8d3499176e84aeba468250b1a3dfabd2",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/jihyun/jihyun_special_pose01_surprise.png": {
+      "from": "special-outfit-v001/jihyun_special_pose01_surprise.png",
+      "sha256": "6baada07b0388fb8b4045f7893a6007e8e6f45d2f192efc49745bf00b46375f9",
+      "source_sha256": "907cd55e87b1d43bd9adad236d37f7667b2e9be8fc34373ee067ee3f29dcf6a0",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
     },
     "images/characters/jihyun/jihyun_winter_pose01_blush.png": {
-      "from": "jihyun_winter_pose01_blush_v003.png",
-      "sha256": "5dc040ea18d1d96a8087d98d725a24003718378020211ddc6416a99abe0a836a",
+      "from": "chatgpt-v001/jihyun_winter_pose01_blush_v003.png",
+      "sha256": "9ec16a00f19edc75e337dc8711b662811b0a10b87698d8ecfb2bd1a20d537942",
       "source_sha256": "8f4f6fcea3de9c742d134a151e0f36b7bf2dc038e0ad0c46236bf3535f13a0a5"
     },
     "images/characters/jihyun/jihyun_winter_pose01_neutral.png": {
-      "from": "jihyun_winter_pose01_neutral_v003.png",
-      "sha256": "95f544434ca363db4910b0625519e26ab5a6acd3af11600c84070b371c48178c",
+      "from": "chatgpt-v001/jihyun_winter_pose01_neutral_v003.png",
+      "sha256": "91626216422e03c4e5c4029a0c8b5475e81276900c4242e1cb9134666f9ead23",
       "source_sha256": "d95187ba5e756fa205bb0137cb12d634961dfd26bacc63c8944c3518273dbf5e"
     },
     "images/characters/jihyun/jihyun_winter_pose01_smile.png": {
-      "from": "jihyun_winter_pose01_smile_v003.png",
-      "sha256": "ef9b9bd074da4853fd65da353ca3489a0b741578a8ab7925e066577c09e74ad2",
+      "from": "chatgpt-v001/jihyun_winter_pose01_smile_v003.png",
+      "sha256": "2b865d1f816774863f3d331629ce06de18a7a27d94f4501c57ade9ea34d5f993",
       "source_sha256": "2bb63f7ac280b343fdd2f55c252547c15480a4b76e3e052761032056cdb1c598"
     },
     "images/characters/ria/ria_casual_pose01_blush.png": {
-      "from": "ria_casual_pose01_blush_v003.png",
-      "sha256": "b9a88d0d7dd4f00b644a70ffd3549bd492153801462262f2f16a28277ba02b6c",
+      "from": "chatgpt-v001/ria_casual_pose01_blush_v003.png",
+      "sha256": "1cc970ad3dbb602d69a4c7b4ff805fea7da9200756c235b84ded3d7f9eb2d5e8",
       "source_sha256": "98c8c33770c9015c2ad167e8194e3c7418ecb2f3ade2376c44d4758d815d8c18"
     },
     "images/characters/ria/ria_casual_pose01_neutral.png": {
-      "from": "ria_casual_pose01_neutral_v002.png",
-      "sha256": "ec01b720594c956dae4cb1427cbba37af2685a6ce95312f5bf17695b503ffccc",
+      "from": "chatgpt-v001/ria_casual_pose01_neutral_v002.png",
+      "sha256": "f4fb96108062694b6bb3502c21a9d86eb089962d8664603e865b9acdc5a2c70d",
       "source_sha256": "bde5e5ede72b669f8a5909b0fa7edacd2856a17896933f97abf8acb79bb2bb3e"
     },
     "images/characters/ria/ria_casual_pose01_smile.png": {
-      "from": "ria_casual_pose01_smile_v002.png",
-      "sha256": "f0888bf66ef43a2db285961ce1e6fc33da8f2d787889833c0e0144631885bc59",
+      "from": "chatgpt-v001/ria_casual_pose01_smile_v002.png",
+      "sha256": "023d7bc796b0d3d85748d0e9617a2177a95f6649249fc05c73264a6161f1faaf",
       "source_sha256": "72fdb6aa21e157bd6c43bde68beaf20b203dc4fc54dc8d110cc5716f9adc2c25"
     },
     "images/characters/ria/ria_casual_pose02_blush.png": {
       "from": "chatgpt-v001/ria_casual_pose02_blush_v001.png",
-      "sha256": "0c59e53fffc2d4acead0aa2aa00456bdc9fb374c478221fe38c29c219bacf4a5",
+      "sha256": "e7be9bb9f34206a4a7d6c974b8272ae447735517b04f402ea88516afbc322617",
       "source_sha256": "a91b015ed914a4bb8173fac38c1b7f164a5b4500a348ca6fc28a88e82d5d75bf"
     },
     "images/characters/ria/ria_casual_pose02_neutral.png": {
       "from": "chatgpt-v001/ria_casual_pose02_neutral_v001.png",
-      "sha256": "95abd8b37cbaffe307ecbad12ca8a1a0f921aa793b1ee9a15ad227a0bc50a1b0",
+      "sha256": "04ea043a9b3195cf1a1b85638283be560b2c64b66d92d9b1ede7ad4a7fb40a04",
       "source_sha256": "1c74c68255cb94ed452a845cbc15983413c2206570f367e12e03e8f2af16f5c2"
     },
     "images/characters/ria/ria_casual_pose02_sad.png": {
       "from": "chatgpt-v001/ria_casual_pose02_sad_v001.png",
-      "sha256": "208014ca75e790bbfda3de7b7ae26dfc599f5cc14041f34b8ca87a31101aa83b",
+      "sha256": "e087fd9b56c75beed4682503573ffd996a1495acaa3f10282fdb328cdfdd277d",
       "source_sha256": "2915198a2a61c9a6c6154aabd5160365e727e83d15a4b9c2671a0715234e2626"
     },
     "images/characters/ria/ria_casual_pose02_serious.png": {
       "from": "chatgpt-v001/ria_casual_pose02_serious_v001.png",
-      "sha256": "c6ab78f7be27b0102a243335f7ea49ebac3e1494e5d5f070fd12217370447e8c",
+      "sha256": "fd5c3a169d58986423d35749026bb66fd1811990c4aa19d1ee0dbce9b8409cc6",
       "source_sha256": "753ebe751344156b1ab2ea799198cd15b8c73b47fa778e8b343e88a0639213a1"
     },
     "images/characters/ria/ria_casual_pose02_smile.png": {
       "from": "chatgpt-v001/ria_casual_pose02_smile_v001.png",
-      "sha256": "31faedccd284a00e7ad7497efb9139ce8307fb3affff53c0bdb919463078f7ab",
+      "sha256": "16f46f0dffb86dd5983c6dab2c8af02b190dbae32d5de3fe110cea0730a2c9f6",
       "source_sha256": "ec530eba22ddc1f90b66ec5f43d31ddc60cdd040d904c5264f10d9cade2edfb9"
     },
     "images/characters/ria/ria_casual_pose02_surprise.png": {
       "from": "chatgpt-v001/ria_casual_pose02_surprise_v001.png",
-      "sha256": "b780b72b69b580aab7c0da986191577e369b18f075b3616bf103a7eb4d802f05",
+      "sha256": "2f1592e2012bc7da736c705658f82293ae568dbd2b6607ad86adf07e02e2c0e6",
       "source_sha256": "6b09c157c61b01fa48a138d12c7f5cbc650c80df415c38ddc209aadafcb1763d"
     },
     "images/characters/ria/ria_casual_pose02_teary.png": {
       "from": "chatgpt-v002/ria_casual_pose02_teary_v002.png",
-      "sha256": "747ce55c6b820daf28bd801395f71382764f4bbe1783236233220be85d7a6962",
+      "sha256": "5ff8f9b44019c020e45258984d81cd0a9bc7e133c2a0913493dfd13bc5119892",
       "source_sha256": "e3d4e62bf724c77b5874080fa3afdeb989bfb26951b3e64e445827a970e7ebff"
     },
     "images/characters/ria/ria_home_pose01_blush.png": {
-      "from": "ria_home_pose01_blush_v003.png",
-      "sha256": "66ba9008ce593d294bf87b4be46b256d029cdd0be175c1ec1f213b588484909b",
+      "from": "chatgpt-v001/ria_home_pose01_blush_v003.png",
+      "sha256": "288188a5a968f2168df2515cf00d9c8b9742fb7f9858211f244da36859fee8da",
       "source_sha256": "7b61722eb7be63ccfa53238b67df9e154e557ecaaf6e075778fefff8448c1b5c"
     },
     "images/characters/ria/ria_home_pose01_neutral.png": {
-      "from": "ria_home_pose01_neutral_v002.png",
-      "sha256": "cfcff8043a7bf90e1abbda54f3d25b9459da0ede48b6149f7386c8772fb4fadf",
+      "from": "chatgpt-v001/ria_home_pose01_neutral_v002.png",
+      "sha256": "87f8b9069434a6059a48333769cb15708b809151257196afa86e6c60112d001c",
       "source_sha256": "18a4b69c4d3b73f98aa1e0607151d11130d467de9514fc51f96c8dc0b00aa40f"
     },
     "images/characters/ria/ria_home_pose01_smile.png": {
-      "from": "ria_home_pose01_smile_v002.png",
-      "sha256": "c11638d849dd8d27e0da579a8cdf9c2771711fc6c7196c17f43fb79ffce587de",
+      "from": "chatgpt-v001/ria_home_pose01_smile_v002.png",
+      "sha256": "01e4c6451c5253aa42f3adb902966466960f7d875ef5c78d9bf0c206e964ab5b",
       "source_sha256": "c5a87b8f28e46d96cc3e6130ef1b4565a9b6fd8b53eee0ddbc2eed68b31e62d4"
     },
     "images/characters/ria/ria_home_pose02_blush.png": {
       "from": "chatgpt-v001/ria_home_pose02_blush_v001.png",
-      "sha256": "9e468367619f9a6bbdbd47330c9423be2bcec41975c5c62fdc4fdb3791ae925b",
+      "sha256": "42add83d0c0072f69c4d058a10f6857dca09388bbce91cafa8b49b5f483ed971",
       "source_sha256": "ba17bcdaad04cca29a247291fcfb3441273515e43a44b8f8ef8411ca2c7ec0ff"
     },
     "images/characters/ria/ria_home_pose02_neutral.png": {
       "from": "chatgpt-v001/ria_home_pose02_neutral_v001.png",
-      "sha256": "42bbbc4c2ef382400dd029eba2a0c5c13638b28be77780a7e6899f8a78406500",
+      "sha256": "bf60b46c9f67b3429bbcf1aa732162cc3175311d8416e0b960c837f692354b25",
       "source_sha256": "1398aa533d7c4d2851b9e26e80210d2f83c652cc80af21b1802744925b302b0d"
     },
     "images/characters/ria/ria_home_pose02_sad.png": {
       "from": "chatgpt-v001/ria_home_pose02_sad_v001.png",
-      "sha256": "e8d980bd26967108092cf63798f8fc593af1aec9f45a71ac536332e4114f798b",
+      "sha256": "c0cc30a98d6355982b89ad4593912b09fd97fa67a7e7477a519c9e10a0ff0c5e",
       "source_sha256": "0808a38bb997c75de0f4b76d11b2117793617a1ce997db93bbcf2f0fad31071c"
     },
     "images/characters/ria/ria_home_pose02_serious.png": {
       "from": "chatgpt-v001/ria_home_pose02_serious_v001.png",
-      "sha256": "ea35561941744fe861ccb6694ec0482e40b461072398f23b5ea885bda27fc7ae",
+      "sha256": "61c7121e534437052ec507c353afb7093716e6faf25f88f34ba47712f55dc1ae",
       "source_sha256": "5af717c02c93d76048cb635fbf80bb1df53a95590bc70ceb003cf3d4a7096f7b"
     },
     "images/characters/ria/ria_home_pose02_smile.png": {
       "from": "chatgpt-v001/ria_home_pose02_smile_v001.png",
-      "sha256": "57472e2e94b70b6003d621a055002ae0a7828111749adc7200ac071fb67cf4b6",
+      "sha256": "176998b2951a86234fad5b6d3d50182317dab53d270ddd4fe6b50e95c67d2af3",
       "source_sha256": "114b3af590bf52b6ebcbcd4734a7f609ef233e574175b0572600548e7c4dddce"
     },
     "images/characters/ria/ria_home_pose02_surprise.png": {
       "from": "chatgpt-v001/ria_home_pose02_surprise_v001.png",
-      "sha256": "0cc2aca62a6c6134013e249ffbd8e40ad6f603d7cc9f906e0700bd79f6c55046",
+      "sha256": "1cc031c27dac5181e34e9d028ecb2ba61df2f8ec85bb7e66873c205892909f34",
       "source_sha256": "307166695d0d2ad054a1229c57397b8c41dadaed2d43d8c3991b908116f8122e"
     },
     "images/characters/ria/ria_office_pose01_blush.png": {
@@ -438,10 +486,22 @@
       "source_sha256": "270adfa0847c7c99fbcd4d6dda46cc99fcaacf0e2e65dd406a3457843cfdc098",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
     },
+    "images/characters/ria/ria_office_pose02_laugh.png": {
+      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose02_laugh.png",
+      "sha256": "753637c708289dae7c0d6efec0677a05b35010f2afaa0390d99be58dbd259544",
+      "source_sha256": "1ea9b30428f9a37093d6a159680c683f36dc5d918bb09dc1666fc72be97eca99",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+    },
     "images/characters/ria/ria_office_pose02_neutral.png": {
       "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose02_neutral.png",
       "sha256": "cefbdfd6515c5a2751da7e699be60294a21ca7d7e76dd9af318dcd2df1a7c192",
       "source_sha256": "71fe05d0fbe078676ce2ec7c0a993f02f83c6c247b5ff4e17affb7ae199c6064",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+    },
+    "images/characters/ria/ria_office_pose02_pout.png": {
+      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose02_pout.png",
+      "sha256": "e98717aef034131e05bfa8cb8150b32a0dfc0835e777b965750e3333ec46fa83",
+      "source_sha256": "4eae3fd32706a414df0b67c33fd10377699de22f72fb0bfd5589fbc4b0fd73e8",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
     },
     "images/characters/ria/ria_office_pose02_sad.png": {
@@ -474,10 +534,22 @@
       "source_sha256": "5b8d2b4b83c5770bd6584816b67ce3a917aaf10203b968f9f680a2a9988fc763",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
     },
+    "images/characters/ria/ria_office_pose03_laugh.png": {
+      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose03_laugh.png",
+      "sha256": "6c1859e81169872c3090d69b644360f316e297ceb365ec0f7981fb1b070e94f9",
+      "source_sha256": "79cece41064da6fc3cf635d45860a6e1ebd92b405ca2d9e9c1b4fe748a470307",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+    },
     "images/characters/ria/ria_office_pose03_neutral.png": {
       "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose03_neutral.png",
       "sha256": "6fd6710140022250c3a202bea52294ce522de445d1e4ceefa2bed82092589a3a",
       "source_sha256": "3b2cff0a32e0f33acaab7c8e7ea6564e862323b5a6c0b3fa0e68a6e4c8c3a1a6",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+    },
+    "images/characters/ria/ria_office_pose03_pout.png": {
+      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose03_pout.png",
+      "sha256": "35f1d5c46a04d5af4b91b08f1561e36978a7d24a3954f098d39775d3243bf272",
+      "source_sha256": "5b6593bbd5a5d7511e3a90f4d1bce68924463ee63903edc42336b6fa63efbb4b",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
     },
     "images/characters/ria/ria_office_pose03_sad.png": {
@@ -504,138 +576,162 @@
       "source_sha256": "4c9cdb025ebcf5d1f800c183da926d652e09824552d245378eb2adc12290e7ab",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
     },
-    "images/characters/ria/ria_office_pose02_laugh.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose02_laugh.png",
-      "sha256": "753637c708289dae7c0d6efec0677a05b35010f2afaa0390d99be58dbd259544",
-      "source_sha256": "1ea9b30428f9a37093d6a159680c683f36dc5d918bb09dc1666fc72be97eca99",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+    "images/characters/ria/ria_special_pose01_blush.png": {
+      "from": "special-outfit-v001/ria_special_pose01_blush.png",
+      "sha256": "fe669fabba28ee235f599a0c755c5a93548dc10b06728967996689ca22b9a422",
+      "source_sha256": "0d414a88d73a6be136420f5346943c27600fe2059982e39d006378841f47d732",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
     },
-    "images/characters/ria/ria_office_pose02_pout.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose02_pout.png",
-      "sha256": "e98717aef034131e05bfa8cb8150b32a0dfc0835e777b965750e3333ec46fa83",
-      "source_sha256": "4eae3fd32706a414df0b67c33fd10377699de22f72fb0bfd5589fbc4b0fd73e8",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+    "images/characters/ria/ria_special_pose01_laugh.png": {
+      "from": "special-outfit-v001/ria_special_pose01_laugh.png",
+      "sha256": "d3cd9d6225734028d7c540f1a3bdf50e8511ab93b7817f5c7635cf209ecf71d9",
+      "source_sha256": "03484424aa35bbc8ad447fe56a50bd7ddde672401b0cdd8cb19e9f6ad8b95e68",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
     },
-    "images/characters/ria/ria_office_pose03_laugh.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose03_laugh.png",
-      "sha256": "6c1859e81169872c3090d69b644360f316e297ceb365ec0f7981fb1b070e94f9",
-      "source_sha256": "79cece41064da6fc3cf635d45860a6e1ebd92b405ca2d9e9c1b4fe748a470307",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+    "images/characters/ria/ria_special_pose01_neutral.png": {
+      "from": "special-outfit-v001/ria_special_pose01_neutral.png",
+      "sha256": "0badecc1613cc55220ab18f1ca52221e867c6a273e28a9bcfd9acb2c2b56a323",
+      "source_sha256": "a2688214d5e59affa13b11578f5307c1a4554eee546e03e3c58628e3a7ba90f1",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
     },
-    "images/characters/ria/ria_office_pose03_pout.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose03_pout.png",
-      "sha256": "35f1d5c46a04d5af4b91b08f1561e36978a7d24a3954f098d39775d3243bf272",
-      "source_sha256": "5b6593bbd5a5d7511e3a90f4d1bce68924463ee63903edc42336b6fa63efbb4b",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+    "images/characters/ria/ria_special_pose01_pout.png": {
+      "from": "special-outfit-v001/ria_special_pose01_pout.png",
+      "sha256": "0cd894e7d81ae35968742992a2397f47b0e5f41732aefc948821fb8809e0b4ac",
+      "source_sha256": "6e4f460e96edd6d55aa47ba5fa38aa9811628f568fe01bd7c49c1a87c69230b0",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/ria/ria_special_pose01_sad.png": {
+      "from": "special-outfit-v001/ria_special_pose01_sad.png",
+      "sha256": "881d1a57d0f94904daf71b01a0533fdf7bbdfbbd663beeb1f96afe68e3e9fdd5",
+      "source_sha256": "955a3388295b6b50fb03b53cb2b5eba00511897fb4c1a3b56f915ea9ca200351",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/ria/ria_special_pose01_serious.png": {
+      "from": "special-outfit-v001/ria_special_pose01_serious.png",
+      "sha256": "a35bb3035095587975c7c61bf9eb52849863c618e3f529542faa9e883bfa1b0c",
+      "source_sha256": "b8c08fb73137281452eeec656cff65b27c8174291012b0272619e9b72a727ab1",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/ria/ria_special_pose01_smile.png": {
+      "from": "special-outfit-v001/ria_special_pose01_smile.png",
+      "sha256": "ad30c194f2a0e162507dc124c3c4d0fa5d7fd1eb96ab27bf355a812a0591a634",
+      "source_sha256": "cf8752bd4b66b726acfb356195e377295281997f2d0c48172db27585e1ca7bea",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/ria/ria_special_pose01_surprise.png": {
+      "from": "special-outfit-v001/ria_special_pose01_surprise.png",
+      "sha256": "1ade22365c2a20362362c2f8926f36247ba883fd5ef62252bde93c037c1af2dc",
+      "source_sha256": "db89bbf6f0bcd81a62bbf0969901c0976f091599acce5b9cf51ff2a9591291ea",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
     },
     "images/characters/ria/ria_winter_pose01_blush.png": {
-      "from": "ria_winter_pose01_blush_v003.png",
-      "sha256": "9e6021eb5a5049ae87db31a3859ab76b33fd9a03f1fbc92669e396ffb1cc33f8",
+      "from": "chatgpt-v001/ria_winter_pose01_blush_v003.png",
+      "sha256": "cedcd5e347da808f053cf62f68f39409cd28c99fb9d1fe98dbaac19444748f20",
       "source_sha256": "b426f6bd772f037f17eefc5e803533455d8cb47c449628704727ef6e0f53d4f9"
     },
     "images/characters/ria/ria_winter_pose01_neutral.png": {
-      "from": "ria_winter_pose01_neutral_v002.png",
-      "sha256": "2cb011588d7612ceb3ad566bdb8ccc9884eab37110ab69eaa3094c74bbde9c1d",
+      "from": "chatgpt-v001/ria_winter_pose01_neutral_v002.png",
+      "sha256": "478fa2c5170847d7610bc32fb92d5710a5bd33c80f5e4af737fe1e9a5b6a0541",
       "source_sha256": "978946f4338971e079077afb261f458ea2eee73ff0ec19569ac1860a4484f366"
     },
     "images/characters/ria/ria_winter_pose01_smile.png": {
-      "from": "ria_winter_pose01_smile_v002.png",
-      "sha256": "000e7bd8fac33020d3334013408193b8713513929b855cb911faa6cca20d45db",
+      "from": "chatgpt-v001/ria_winter_pose01_smile_v002.png",
+      "sha256": "00693b4d127b9f5057f8a01b8bbc9db6b2ae2309fc5a738c020946f8db212609",
       "source_sha256": "c7694fbbdfe90eb0a461472d53403bb6f387a66217966b749c8fce42a61fd701"
     },
     "images/characters/seoyun/seoyun_casual_pose01_blush.png": {
       "from": "chatgpt-v001/seoyun_casual_pose01_blush_v003.png",
-      "sha256": "ae0090996e87b998de7a2b7547719ce76abe513a82d881f3cd1fed2093fa21c8",
+      "sha256": "18f82581f41f7ce13bcaf3f6c8325a06eb210fcb573a683cec65095abf592b94",
       "source_sha256": "76ca8580d8601e7abf79f25838e93f7f1ced0588e6e6f9f5366d6cbaf5dc820e"
     },
     "images/characters/seoyun/seoyun_casual_pose01_neutral.png": {
       "from": "chatgpt-v001/seoyun_casual_pose01_neutral_v003.png",
-      "sha256": "bc1075e494b32482129e21255882168b83efef57dc5b26e058671916f4a285d9",
+      "sha256": "d205b4932c8e60bce9c7b0c4940a8d6bb1005f26877241ac46b6a64f4255b7d7",
       "source_sha256": "995924d9727bb09e00857daa41ecd8d80db35e6c1c404ac54c32688b0e1e4ce2"
     },
     "images/characters/seoyun/seoyun_casual_pose01_smile.png": {
       "from": "chatgpt-v001/seoyun_casual_pose01_smile_v003.png",
-      "sha256": "d4cb0067328d62302a03fe7c1f2d77a3b97a1e5433d96461c1ff7490cb3bb2ec",
+      "sha256": "aa40d01ca0a592cc66c5f848d19b8c13c0937f2b9177432e87012e6195f5730b",
       "source_sha256": "ce6ce238683c9f627e6b8dc85bbb35602ad95b42fda537d3ac233743921d3b2d"
     },
     "images/characters/seoyun/seoyun_casual_pose02_blush.png": {
       "from": "chatgpt-v001/seoyun_casual_pose02_blush_v003.png",
-      "sha256": "34edab961d535c74c87a178600c30208eb80f8ee1c4340b5ffcd83396f824e73",
+      "sha256": "500a5420323626745787644e82bbfca87bb1c87b397afa481b9b202194e5af03",
       "source_sha256": "45835a723ab4f0a097e5a730461c928647298ce02d98cb79a4c6f061119ccf77"
     },
     "images/characters/seoyun/seoyun_casual_pose02_neutral.png": {
       "from": "chatgpt-v001/seoyun_casual_pose02_neutral_v003.png",
-      "sha256": "89084fecbf8a453653343c28f2d9c8ff125bb81549bd8b82e62aa9393d2a75f7",
+      "sha256": "a6b578266f206805304d5329e337e7744267e5e2bca6573332560888cb5fa094",
       "source_sha256": "dec7b48e882b14c13a39a3a473c5167d488dec0aad1b7e1805d46ea82b820f6f"
     },
     "images/characters/seoyun/seoyun_casual_pose02_sad.png": {
       "from": "chatgpt-v001/seoyun_casual_pose02_sad_v003.png",
-      "sha256": "a3e53d92d14cbe9519e5f3e25f6d33380830e6cffbbd59a1e2b0678a4957f4ed",
+      "sha256": "e4b4305750bb4fd43faa16b33d951beace21e0091b6da7bdfde1cf047524e540",
       "source_sha256": "2cb9e2187a66da157b10668d041ba9e9858611966bbd8410640d74db27312605"
     },
     "images/characters/seoyun/seoyun_casual_pose02_serious.png": {
       "from": "chatgpt-v001/seoyun_casual_pose02_serious_v003.png",
-      "sha256": "5dbea3b64080d5246be8472de408222a2842974acac8d858f6bfcc39e61d393a",
+      "sha256": "892222caeca437d563fc83079afdfae6da9a3e63fa496c41d7426731fb9b7631",
       "source_sha256": "5c16ddfe0b54e6ee7ad767b7c4b9393ba92c2a2c330e43864c65f694ef3c37b8"
     },
     "images/characters/seoyun/seoyun_casual_pose02_smile.png": {
       "from": "chatgpt-v001/seoyun_casual_pose02_smile_v003.png",
-      "sha256": "1e077c097845ad2d46a862c54049c283e8141f3dacf0b5eb21f1b3f5f4a52376",
+      "sha256": "ff40e36fcb461a328b914b9cfb3835e7546c53e503860ddb9bc6842853288498",
       "source_sha256": "59efc87ac6afff62fe3e7d6132a994c424e9182960011eb4163605277fc57cd7"
     },
     "images/characters/seoyun/seoyun_casual_pose02_surprise.png": {
       "from": "chatgpt-v001/seoyun_casual_pose02_surprise_v003.png",
-      "sha256": "7409cc7179854606b8163a3e0fa9faf421b0946758daf41827c0fab3d3573bb1",
+      "sha256": "97190a2629236e0c8a0a6c4720acb4da1a8cd8addecd7e797b68683ad0823d8f",
       "source_sha256": "0c17df2af8a376b1d5d544e3482072b4ad005cd1a26894d61ebc529eeac8b3e1"
     },
     "images/characters/seoyun/seoyun_casual_pose02_teary.png": {
       "from": "chatgpt-v002/seoyun_casual_pose02_teary_v003.png",
-      "sha256": "db2e787e149732f07bc4121d932d5bbeb372f6df49fdfa2ddb9f471338312237",
+      "sha256": "9b659e234853a4ebacad20313760b6c26c75962582ea96fc677a73b97f6f48cb",
       "source_sha256": "1e89e7d6d8baf5d70fc47ee5f7654692d060f4ccb5d9c7847c235b7cd1d8e62b"
     },
     "images/characters/seoyun/seoyun_home_pose01_blush.png": {
-      "from": "seoyun_home_pose01_blush_v001.png",
-      "sha256": "c2781667dad0e81b54dfa0d6fa1be2bb75f83168981f00cf677208c5f56a23fb",
+      "from": "chatgpt-v001/seoyun_home_pose01_blush_v001.png",
+      "sha256": "919e15c31a77c28daa4c408a7b2713101378c7f64a7137ef141145a1a4b4aa0e",
       "source_sha256": "49684686b1fb59aea7d187245b1064eb50c7f36980333c44f67fd8f13545b83e"
     },
     "images/characters/seoyun/seoyun_home_pose01_neutral.png": {
-      "from": "seoyun_home_pose01_neutral_v001.png",
-      "sha256": "675e852c33c98bc85ef32ee0ef58aef7e8dc585399d99972797cb5914b113b0b",
+      "from": "chatgpt-v001/seoyun_home_pose01_neutral_v001.png",
+      "sha256": "a06c591ef4ae48ba463a1eed0dbedd704e57f4192c66a04f90ef068dfcb46ba2",
       "source_sha256": "94c512c31de71b4b07ec957933e8897c5c430960cda77f6fbcc246ea2dfe4dee"
     },
     "images/characters/seoyun/seoyun_home_pose01_smile.png": {
-      "from": "seoyun_home_pose01_smile_v001.png",
-      "sha256": "17a99a77e56d5c15c41215820ae8caf89830fd8e9f700900c22c8d28613e286f",
+      "from": "chatgpt-v001/seoyun_home_pose01_smile_v001.png",
+      "sha256": "aea816ff18a23e59d5e2dd5e27dee6d34eb41c0b5955afe69886fb9397d8bff1",
       "source_sha256": "6231c1c8b67ca14b2109b947f02676c1710fe12fd685cf2469451dbf226bf8a6"
     },
     "images/characters/seoyun/seoyun_home_pose02_blush.png": {
       "from": "chatgpt-v001/seoyun_home_pose02_blush_v001.png",
-      "sha256": "e0142524c355f82ab3079f8703989d50429295fd76a0055191948884bbeb05b1",
+      "sha256": "18fc57c19538bce4937188a2e1e3bf85d8458d94b9c540fadb72ac1dd6177b22",
       "source_sha256": "b48391066376da450f5489ec85d4dc770b421b7352758c975c8f9078603d2a3a"
     },
     "images/characters/seoyun/seoyun_home_pose02_neutral.png": {
       "from": "chatgpt-v001/seoyun_home_pose02_neutral_v001.png",
-      "sha256": "3c9ac9d2d2012465354f17077ff4afaf684437381f035721573134943d2ec3d2",
+      "sha256": "d29ead35521684d451f08bc1a6b4f9f5d660266c6ef7ecbcd4585a8651f6ad76",
       "source_sha256": "a6f0bda8cbf3906ef628910bcfcad0bb2065358eb083b0aa60037daa8f766eeb"
     },
     "images/characters/seoyun/seoyun_home_pose02_sad.png": {
       "from": "chatgpt-v001/seoyun_home_pose02_sad_v001.png",
-      "sha256": "6b647e5e1b802cfaa2f4d0ad393b8f91c3a8907e48b37811be12691d30458948",
+      "sha256": "62d3b065a4d232c40d963699d19d9aadaa542ed8b08fdcf8ae1451b6b953970e",
       "source_sha256": "7b911e2dd58cbf55b0dd38e2cc25c0cadba922d0dd35a1458d5706c9349da989"
     },
     "images/characters/seoyun/seoyun_home_pose02_serious.png": {
       "from": "chatgpt-v001/seoyun_home_pose02_serious_v001.png",
-      "sha256": "53255bc2b2d1ba05bae5d5708814db49b281757aa5e5d56257b23fad1e7f1020",
+      "sha256": "a653a3300b39b04333eeebf0c00a6075d319c7dc43756738c8ca4485d5df2d80",
       "source_sha256": "158e0cf3606402d96ff0267c666598716f6981ca4783acb83aff149607bd35e2"
     },
     "images/characters/seoyun/seoyun_home_pose02_smile.png": {
       "from": "chatgpt-v001/seoyun_home_pose02_smile_v001.png",
-      "sha256": "3d1be0032b946bdb5c8cf50500eaede51383366456899c43b7573bfd4d3584b5",
+      "sha256": "404c6013dd8fad5f1e148bc22e0065ef2a45f043995b68d2e0f89389e27f97ce",
       "source_sha256": "8c3f103bd8552bfa625984b30fbab62acd51d4338bc05bb5cadff76a3bea6f1b"
     },
     "images/characters/seoyun/seoyun_home_pose02_surprise.png": {
       "from": "chatgpt-v001/seoyun_home_pose02_surprise_v001.png",
-      "sha256": "1dfa82b3018cdb79674af71b064147a30c54cf0bf5d24d53592e174aa144f8d5",
+      "sha256": "83737a48f8a6f40ece7d6f9706081e8d7fb248d0a245ac5f8a6e2d3acfaa8f9f",
       "source_sha256": "6f77050476dcb926221e3655d4419601db0854efd3f3de538a3197b9e4d8a7a1"
     },
     "images/characters/seoyun/seoyun_office_pose01_blush.png": {
@@ -692,10 +788,28 @@
       "source_sha256": "a878a6eaf8c9b30e7609acbba1044548419451de9fd64e6df8259d00ff570a68",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
+    "images/characters/seoyun/seoyun_office_pose02_laugh.png": {
+      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_laugh.png",
+      "sha256": "4f7d36be49a7577de6895b1d16613057ddc609e85064a53e5ba9440245e4a40b",
+      "source_sha256": "75316d199589bfe12eb3ba8495dc8f4c83183ed94579616418c4e522bcc4e450",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01); laugh redone with eyes open (2026-12-01)"
+    },
     "images/characters/seoyun/seoyun_office_pose02_neutral.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_neutral.png",
       "sha256": "320529325a2596f5c124d9e16e445f5dfe082e6e0be225ddb370fb1ecf20aaf7",
       "source_sha256": "5140b18b009e9e9c1adcdd46ad07265555f56cea52e28d34da43d4d2eece0fc9",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+    },
+    "images/characters/seoyun/seoyun_office_pose02_pout.png": {
+      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_pout.png",
+      "sha256": "8eebb00fc2010ffbd368d70908961056fe3c074119ce84a8b5de96299b55f2ba",
+      "source_sha256": "9189df0eb27aa3c750a34ef33164a27e8c43e72d56018cb0420425b05d2f2df0",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+    },
+    "images/characters/seoyun/seoyun_office_pose02_sad.png": {
+      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_sad.png",
+      "sha256": "0df3d58535f7b8029da28c3215772187d9e5a8b7245ba8a5f8b8eeda492110fe",
+      "source_sha256": "a7dba95fdb68d7b0c1ddf07dcabb491e2ec584de8410628872945338f68421b6",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose02_serious.png": {
@@ -710,16 +824,40 @@
       "source_sha256": "9a201020203772eb586274786fe5353ef9f74db757fd36740f3c02dab3c4cd44",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
+    "images/characters/seoyun/seoyun_office_pose02_surprise.png": {
+      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_surprise.png",
+      "sha256": "b963c70bf4593cea6b6be6eb85b0d98be3a7a9543755e76f7f1c0c723f265c15",
+      "source_sha256": "0e8afb859958612ef35d918f99ccdb35163e56737b1e401f019698c97b124ff1",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+    },
     "images/characters/seoyun/seoyun_office_pose03_blush.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_blush.png",
       "sha256": "bcea839cf6ee62e71c83ea612beb10374be21fd5e81e8ad26b896d057ac8882f",
       "source_sha256": "ec0938fe539c27ddaa2e202f70dbf62f3633852561ea4d09f0f3e678b90edb74",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
+    "images/characters/seoyun/seoyun_office_pose03_laugh.png": {
+      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_laugh.png",
+      "sha256": "a4694aab5c2b0af06236d2fb8e83628c8550e0d03ce814cba5dc7ef763b269a5",
+      "source_sha256": "7da462ef046d101c453fe372e46b4a93fbbf9ec4f21dc4265736c71c4758be86",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01); laugh redone with eyes open (2026-12-01)"
+    },
     "images/characters/seoyun/seoyun_office_pose03_neutral.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_neutral.png",
       "sha256": "3b71df010a17ac0fe4c88620a0696fd4d1179bd903314a81e743c95384e6004e",
       "source_sha256": "d5023155f44111ca12cac19aa3a5c80b9a27426ce62a23a1ea34234c4a0e73ba",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+    },
+    "images/characters/seoyun/seoyun_office_pose03_pout.png": {
+      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_pout.png",
+      "sha256": "9c4b9abc48663d74a366eb89f3413baee7b97413a414b9c75dd4377ee9d8009a",
+      "source_sha256": "b868b64cff349c471828714ab47bf8833d311ab3b98d98b084b83da3f566f50f",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+    },
+    "images/characters/seoyun/seoyun_office_pose03_sad.png": {
+      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_sad.png",
+      "sha256": "f39453e35cec31883e0c56d2ad758a3d6f8db6699bdd72fa78afc214a5a298cb",
+      "source_sha256": "315eb70a793e04010473467be966b8cad0b549c25456aab069a63f17a03b15e6",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
     "images/characters/seoyun/seoyun_office_pose03_serious.png": {
@@ -734,192 +872,198 @@
       "source_sha256": "bc225d238bb2f388b69e376e4369c04370013b827bff79be96eec077e9c65f49",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
-    "images/characters/seoyun/seoyun_office_pose02_laugh.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_laugh.png",
-      "sha256": "4f7d36be49a7577de6895b1d16613057ddc609e85064a53e5ba9440245e4a40b",
-      "source_sha256": "75316d199589bfe12eb3ba8495dc8f4c83183ed94579616418c4e522bcc4e450",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01); laugh redone with eyes open (2026-12-01)"
-    },
-    "images/characters/seoyun/seoyun_office_pose02_pout.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_pout.png",
-      "sha256": "8eebb00fc2010ffbd368d70908961056fe3c074119ce84a8b5de96299b55f2ba",
-      "source_sha256": "9189df0eb27aa3c750a34ef33164a27e8c43e72d56018cb0420425b05d2f2df0",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
-    },
-    "images/characters/seoyun/seoyun_office_pose02_sad.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_sad.png",
-      "sha256": "0df3d58535f7b8029da28c3215772187d9e5a8b7245ba8a5f8b8eeda492110fe",
-      "source_sha256": "a7dba95fdb68d7b0c1ddf07dcabb491e2ec584de8410628872945338f68421b6",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
-    },
-    "images/characters/seoyun/seoyun_office_pose02_surprise.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_surprise.png",
-      "sha256": "b963c70bf4593cea6b6be6eb85b0d98be3a7a9543755e76f7f1c0c723f265c15",
-      "source_sha256": "0e8afb859958612ef35d918f99ccdb35163e56737b1e401f019698c97b124ff1",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
-    },
-    "images/characters/seoyun/seoyun_office_pose03_laugh.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_laugh.png",
-      "sha256": "a4694aab5c2b0af06236d2fb8e83628c8550e0d03ce814cba5dc7ef763b269a5",
-      "source_sha256": "7da462ef046d101c453fe372e46b4a93fbbf9ec4f21dc4265736c71c4758be86",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01); laugh redone with eyes open (2026-12-01)"
-    },
-    "images/characters/seoyun/seoyun_office_pose03_pout.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_pout.png",
-      "sha256": "9c4b9abc48663d74a366eb89f3413baee7b97413a414b9c75dd4377ee9d8009a",
-      "source_sha256": "b868b64cff349c471828714ab47bf8833d311ab3b98d98b084b83da3f566f50f",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
-    },
-    "images/characters/seoyun/seoyun_office_pose03_sad.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_sad.png",
-      "sha256": "f39453e35cec31883e0c56d2ad758a3d6f8db6699bdd72fa78afc214a5a298cb",
-      "source_sha256": "315eb70a793e04010473467be966b8cad0b549c25456aab069a63f17a03b15e6",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
-    },
     "images/characters/seoyun/seoyun_office_pose03_surprise.png": {
       "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_surprise.png",
       "sha256": "0a9c812e2445a0e9164a9ddb7e329c596edab9d3e7d5ba9dddf1924a94790574",
       "source_sha256": "2fc5fd785c5bb2e29d63528607069b9604187c2107dee315162e28ab1570ee65",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
     },
+    "images/characters/seoyun/seoyun_special_pose01_blush.png": {
+      "from": "special-outfit-v001/seoyun_special_pose01_blush.png",
+      "sha256": "3f2d93517a8dd44f2901f1f80a78542a24b0e321b9da544a5582856b8d3103f1",
+      "source_sha256": "fad20f21244ac2dd990dfc09bc411eca92192b25ca483071c69d4475eb76692c",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/seoyun/seoyun_special_pose01_laugh.png": {
+      "from": "special-outfit-v001/seoyun_special_pose01_laugh.png",
+      "sha256": "589dad5cc2897ee985590026a61f6bd15ceaea3b190db677f1e9f99a42262d09",
+      "source_sha256": "c0c819ca4ea767ce6ffb339f53cea258768aac10a92ec5054570cdd1be74a3a7",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/seoyun/seoyun_special_pose01_neutral.png": {
+      "from": "special-outfit-v001/seoyun_special_pose01_neutral.png",
+      "sha256": "d2aa2d341e1ede6eec74b37bff49ea379e57ee806bd17e837018c4c81ce004c5",
+      "source_sha256": "47cb5ac03262559cd1d84e3177fca4eeef07ab4ca0d84ce494ef2cb902639207",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/seoyun/seoyun_special_pose01_pout.png": {
+      "from": "special-outfit-v001/seoyun_special_pose01_pout.png",
+      "sha256": "246b9c08bdd5ff90a6721746b9a5ab6f678347b2c48d38232c4268a99e6eea6c",
+      "source_sha256": "49a75bd9744672e214c8a244d4d278b7b46b27020fb268c996ab2d92ee07aa62",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/seoyun/seoyun_special_pose01_sad.png": {
+      "from": "special-outfit-v001/seoyun_special_pose01_sad.png",
+      "sha256": "c44d107482153efb209601b9722fe22a508c8cfebba9294fcb9cd777504443f0",
+      "source_sha256": "50377279fab63c53291c18a80822efc1f74c337c7addcc911e030e60c5655051",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/seoyun/seoyun_special_pose01_serious.png": {
+      "from": "special-outfit-v001/seoyun_special_pose01_serious.png",
+      "sha256": "b0d4bf9a6ac93ee98e195d0ab00084013870b467a36703dad2b6b2b8f42ca0ea",
+      "source_sha256": "e5ac67181eea286f94d153cf3ba0d52c408634bed8b58cd3fa6fcc3c686a8fa2",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/seoyun/seoyun_special_pose01_smile.png": {
+      "from": "special-outfit-v001/seoyun_special_pose01_smile.png",
+      "sha256": "0ea52813fea7cd8d29f58494a646db760fffb1f0ed20ecad43e6ba4aa321f874",
+      "source_sha256": "09a0d01064c8682ffcc5f64bb2cf6d05955a03c0fc074b6faea856678d890e93",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/seoyun/seoyun_special_pose01_surprise.png": {
+      "from": "special-outfit-v001/seoyun_special_pose01_surprise.png",
+      "sha256": "c9a5fb4cfd216be75d445240c379e0f23a0c6d803e6b70c70e62a9be08769757",
+      "source_sha256": "2c590023577c8ee2f00c7dbb302a6594a1ff7c477a97d0394a03d7bed36d8e43",
+      "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
     "images/characters/seoyun/seoyun_winter_pose01_blush.png": {
-      "from": "seoyun_winter_pose01_blush_v001.png",
-      "sha256": "5c3192e06648f082612680a04606d305f7eb7c94421c29e4af104680dea95bac",
+      "from": "chatgpt-v001/seoyun_winter_pose01_blush_v001.png",
+      "sha256": "2a208d765171ed59030f3b6df1f7f0365c013d9ca645f6a66f0ea97fb4d859ef",
       "source_sha256": "81c2c3164c90bca44050ce44afd5e2c8b5d0178d2ffbc84e90f7c7b08979f8ff"
     },
     "images/characters/seoyun/seoyun_winter_pose01_neutral.png": {
-      "from": "seoyun_winter_pose01_neutral_v001.png",
-      "sha256": "72de976a33cb31094bd3440c83585cce4c0b476535c65553b889d62c5926d8f5",
+      "from": "chatgpt-v001/seoyun_winter_pose01_neutral_v001.png",
+      "sha256": "0f720ebf01d9cc1ff3150331a8ab9e05dd5e0b87a11529a947ac8b94f2cd83f7",
       "source_sha256": "a5752c69984bfe3d485e8c8435c4acec1784de7fc4f2b7f5e484771ef9e822cc"
     },
     "images/characters/seoyun/seoyun_winter_pose01_smile.png": {
-      "from": "seoyun_winter_pose01_smile_v001.png",
-      "sha256": "77b2209ee3f6927bac90c9333470d063229bd664e2c174353149625903b50a1c",
+      "from": "chatgpt-v001/seoyun_winter_pose01_smile_v001.png",
+      "sha256": "0f0017d579fd9a6668ae6e3c842cd871f325479e4e12a50bb35b3f5949fb42a1",
       "source_sha256": "43828e812fef8d3f7688979e572553ae8d1c4cf6732474ecd9999cdef9f8dfdd"
     },
     "images/characters/yujin/yujin_casual_pose01_blush.png": {
-      "from": "yujin_casual_pose01_blush_v001.png",
-      "sha256": "86acd723bd3d45ab02899b6b63912917ba5708a869c695871d681ac667422bd1",
+      "from": "chatgpt-v001/yujin_casual_pose01_blush_v001.png",
+      "sha256": "fb2920b765579d458f6d6d9c7508573867bf5cb1f8a29afdded5cc89ba9f862c",
       "source_sha256": "e6c8a186b4b84d94e1c4b5b96b2f5712472fbf7dd82cf2654dd31a652886c172"
     },
     "images/characters/yujin/yujin_casual_pose01_neutral.png": {
-      "from": "yujin_casual_pose01_neutral_v001.png",
-      "sha256": "7b818c6e4c76c4739035de77cbd7de3c2f76d3bdeb15f7c193e863c4cd18af58",
+      "from": "chatgpt-v001/yujin_casual_pose01_neutral_v001.png",
+      "sha256": "362c292d9831cb9aa0d446836945b15dc5ea8a4e4a43a2834cd6b55fdc3b6d4f",
       "source_sha256": "8943ca51bdb2ed9c308e5ae5c1d1fed9fd98c1a766ab4e34bdde679fccdda884"
     },
     "images/characters/yujin/yujin_casual_pose01_sad.png": {
       "from": "chatgpt-v001/yujin_casual_pose01_sad_v001.png",
-      "sha256": "8bf01312a21c4a747ad987293b91327e68656eeb0bf66eb8685473d8a49cc16b",
+      "sha256": "94b1d09b04e5d334208424103a1fcf3810b3bb2658af6ad45593d7055c11f2eb",
       "source_sha256": "c73db73e24b482dbc73bad7227f65c72eee7f59f35854c5572248d081a289abe"
     },
     "images/characters/yujin/yujin_casual_pose01_serious.png": {
       "from": "chatgpt-v001/yujin_casual_pose01_serious_v001.png",
-      "sha256": "70a63e4ac8254944e40035f55f02a6cd09be4940ce850608fd8f823a23fbfe8b",
+      "sha256": "f8a965e7ebfa364245086a858f1e3c61992e6610f8d00162098ff521c98e145a",
       "source_sha256": "577b5a1ba7d3c29ade5ffc859bc52dc0ab0e21a10f82ba710e0c07caa0d13e34"
     },
     "images/characters/yujin/yujin_casual_pose01_smile.png": {
-      "from": "yujin_casual_pose01_smile_v001.png",
-      "sha256": "b2fa7b210ea23e6c07a3e7361bc1f4e1967f2c3f3df97ee52ccfb15d8ed4308d",
+      "from": "chatgpt-v001/yujin_casual_pose01_smile_v001.png",
+      "sha256": "e2d1ed4c83dd26015344df4da1b35982897b3ec1fc00cfc78fdeef11c77bc461",
       "source_sha256": "7d4e3e74ffbe535ccb3c2ef8e99e2021c6dcf5d89d18ff58c9e563d7c08ea193"
     },
     "images/characters/yujin/yujin_casual_pose01_surprise.png": {
       "from": "chatgpt-v001/yujin_casual_pose01_surprise_v001.png",
-      "sha256": "2de1451e0374481bfb2da56ccffc853496e0c9321674390fd217a8f1bbec5de3",
+      "sha256": "4722b5d3e8bfb55cd835b61ad4ad27db73f87a85ca157b96450f945b839767f0",
       "source_sha256": "f9caa79a37b1d57e45141783daa503cd394fff25e4eade7499e6db4d339322ab"
     },
     "images/characters/yujin/yujin_casual_pose01_teary.png": {
       "from": "chatgpt-v002/yujin_casual_pose01_teary_v001.png",
-      "sha256": "8f70d59567ebe6df75766cbf776850e7df162fe73a6e33e58447776c96152a3e",
+      "sha256": "8e29ea5686ebd9b6f35c318cb8c18d3abd85ae64582f9ace606b05235c7f4ae4",
       "source_sha256": "44b8194bf8266801765e7f0c83aa9b2724c0c4a31bea9796744bb44bd50752ff"
     },
     "images/characters/yujin/yujin_casual_pose02_blush.png": {
       "from": "chatgpt-v002/yujin_casual_pose02_blush_v001.png",
-      "sha256": "ef17fb855db56afd21b593071c0e587c713f7085b048e3a7d11a15fe38c114fe",
+      "sha256": "6d4f73e5c07adde694ed1a67b613b9e862b7d250e102aa3c2ca28b38583b0fd0",
       "source_sha256": "2fcde38defc001e949c1f97c03804a0b6a1515156e5985be533bead5c65ab287"
     },
     "images/characters/yujin/yujin_casual_pose02_neutral.png": {
       "from": "chatgpt-v002/yujin_casual_pose02_neutral_v001.png",
-      "sha256": "b71984f8987a6e675629281c5c1d4d11b327dc646d2fbb5aea85f43052896960",
+      "sha256": "3887b2fa48cf30f436daa79449c0e705b125d7cbd4c9ca14b5c40e4efcdd9b3a",
       "source_sha256": "b233eec1a55893c6474adbd85c8ddefdf7246db840c4487e33c1947bce022a9f"
     },
     "images/characters/yujin/yujin_casual_pose02_sad.png": {
       "from": "chatgpt-v002/yujin_casual_pose02_sad_v001.png",
-      "sha256": "0b5f1f026946afa4a6d996f7904f5aab72554b5c15e3d4c3076e800c1bb13b40",
+      "sha256": "e3320c22d3b6476d3e873dea5edcf2a27afc0e6b4e38559cd0c72ce682c91917",
       "source_sha256": "93d168a12b0d304e6a7b79043bf9ac37222c3f88c4c0edcdc092fd7e6a1f3e6a"
     },
     "images/characters/yujin/yujin_casual_pose02_serious.png": {
       "from": "chatgpt-v002/yujin_casual_pose02_serious_v001.png",
-      "sha256": "a5279bacead13cce96a71d5fc1b45cfbc03f5a99304bdf0252eb56e78171d714",
+      "sha256": "ed412d6a6e871c0aeb95502686c82f1ef6d9f9608b2982490d776fbf7fbdd03e",
       "source_sha256": "ac1089e6fd7b0e03b609620803a030d224b7b573410904435685071c44da4ce4"
     },
     "images/characters/yujin/yujin_casual_pose02_smile.png": {
       "from": "chatgpt-v002/yujin_casual_pose02_smile_v001.png",
-      "sha256": "eb775788e060305fb6d356dac1fc9fe7006375a9e375882d2a5e0764a9b84529",
+      "sha256": "8e102e8aed6611fce94005c88371c442d85c01f2e46fe47814fc7718cda8b419",
       "source_sha256": "aba454a558070ce013bc2a1eab90662353dc3c3887630f88b9376c30a8270a2f"
     },
     "images/characters/yujin/yujin_casual_pose02_surprise.png": {
       "from": "chatgpt-v002/yujin_casual_pose02_surprise_v001.png",
-      "sha256": "70412fd497bd146db93ae0d47cf61863f84eddb82489beacc0c65e3e6b8f94bf",
+      "sha256": "2560c76dbd0696a7e1c05cab86d8f6e1f8b5fe218f8bdc78c89c052598675508",
       "source_sha256": "6205c582552b6e9637dbc5be0408a8a5470b95cc9d0cacb9c10bcab8504b3279"
     },
     "images/characters/yujin/yujin_home_pose01_blush.png": {
-      "from": "yujin_home_pose01_blush_v002.png",
-      "sha256": "1e122ba01d0c9fb663c8b8bb211ece00e2cdcf78a093e240f48f540c1594a62c",
+      "from": "chatgpt-v001/yujin_home_pose01_blush_v002.png",
+      "sha256": "955a031a813d44b35e4b06fb6223066e8a53e243581b60bd9a1099cdcbd88eef",
       "source_sha256": "8a30c6b308bc7851af1910476c95c4cf5db66c05ce4202a78074ecbd245c0cdf"
     },
     "images/characters/yujin/yujin_home_pose01_neutral.png": {
-      "from": "yujin_home_pose01_neutral_v002.png",
-      "sha256": "504226988068e6bb2da69941da55bf49a1a37e52b0325f92b633b4aafe2c9f18",
+      "from": "chatgpt-v001/yujin_home_pose01_neutral_v002.png",
+      "sha256": "031fa524abd619ebb37395d767c1b918b7873551807a5b2fc3285883dc36780f",
       "source_sha256": "ee885d935ea25b0396a51d2e090d512ab49d3be43284dec25c64f5f2dc0efcfd"
     },
     "images/characters/yujin/yujin_home_pose01_sad.png": {
       "from": "chatgpt-v001/yujin_home_pose01_sad_v001.png",
-      "sha256": "5c75233a8ba13453c95029d92ceee54a3b20b4d15bcfe9b271f1b34a7c8e7c68",
+      "sha256": "ec1233c8c6aa9eba712e0017656b65da62b111e1bc71d14167b7116725f07a36",
       "source_sha256": "bd50eef326f87c6788166ff87b6805e12a3747db1de6ad5ac538a4d1190566a8"
     },
     "images/characters/yujin/yujin_home_pose01_serious.png": {
       "from": "chatgpt-v001/yujin_home_pose01_serious_v001.png",
-      "sha256": "e881847d6486db8322aa0a169bb44425321f78f0fa49f6c9760e8aea140ef0ca",
+      "sha256": "9d6b7288a81b0f8fff6f4de15a3b18f90070206db68405d33c3cf233224535fc",
       "source_sha256": "5125f10342743a0a951a73dcf5e64580794d818b183334a55597884774067b50"
     },
     "images/characters/yujin/yujin_home_pose01_smile.png": {
-      "from": "yujin_home_pose01_smile_v002.png",
-      "sha256": "9fd0168a3c2b2dc5d15f77e811c786426cbe020bf90511c912fc172568466cf6",
+      "from": "chatgpt-v001/yujin_home_pose01_smile_v002.png",
+      "sha256": "752dcc6bec1d1fc3a187504c2010a6d5869ef8fcfedcb5107287fe8f965212f8",
       "source_sha256": "8ea2a84ae964c767c076c7d924521b16f107f18422a8c71f51201b45251874e8"
     },
     "images/characters/yujin/yujin_home_pose01_surprise.png": {
       "from": "chatgpt-v001/yujin_home_pose01_surprise_v001.png",
-      "sha256": "0f9818404db6aad09fdec2cb56440329eb832655b6e5e503a2c9f7ac5a93fa5b",
+      "sha256": "1c18f7e6eecf760ac569b50390bfef65a136f767e252fbf6235a42ccb5b1ab0b",
       "source_sha256": "cea9ce90e0d56d7a22a831fa14385aca869e63b1e6e6011572946b49a4fa0ffe"
     },
     "images/characters/yujin/yujin_home_pose02_blush.png": {
       "from": "chatgpt-v002/yujin_home_pose02_blush_v002.png",
-      "sha256": "b3d76cd58367c6442733f6067629cd775cf3c9345a959194bbd50cdae38f8033",
+      "sha256": "bb5e308103683524a75060c8253dde5f17dde613b646f86847a4bd74bb345f55",
       "source_sha256": "00d0f8d26fbe961e2e244097e771a024121459cdcb9222a9349fa91766524b9f"
     },
     "images/characters/yujin/yujin_home_pose02_neutral.png": {
       "from": "chatgpt-v002/yujin_home_pose02_neutral_v002.png",
-      "sha256": "01ca6925a6caad633eb6f7f3030c954bf50aa1d76ef463cbc03915dae77fb25f",
+      "sha256": "e401581856ec8bb22bd38089b4ac230ee65e9d2753dc192931c59eddf7f8f677",
       "source_sha256": "74a0303a6d0f4a346d1ce227b389cf16c9595d2f24ad21af0307fa113404ed6b"
     },
     "images/characters/yujin/yujin_home_pose02_sad.png": {
       "from": "chatgpt-v002/yujin_home_pose02_sad_v002.png",
-      "sha256": "681d0a220a911cc89ee5d9fb4f148db81f1d6748582a6b5cba45c24f84bd16f3",
+      "sha256": "b1ad6fddb07714216a444a26d301a3aa92879c3b118bc2c4f78f44d4a0161753",
       "source_sha256": "446f4fbf175099cd8fd2e258526fa62870aeb02cbe679fafc6dbe7ef5ab5629b"
     },
     "images/characters/yujin/yujin_home_pose02_serious.png": {
       "from": "chatgpt-v002/yujin_home_pose02_serious_v002.png",
-      "sha256": "668f986f4c13af4e7f7a15d43187e608cacff08b54852d06796d3474c3986483",
+      "sha256": "7673c881401699c375d6d3580e4eba3e17654379d81a3d3f00438e0dd2de7126",
       "source_sha256": "1cb3947b6fa7b770ffbd5f1a8cd1eb3b79a5925a8daa003432a3c3acf5d802da"
     },
     "images/characters/yujin/yujin_home_pose02_smile.png": {
       "from": "chatgpt-v002/yujin_home_pose02_smile_v002.png",
-      "sha256": "392006592d949c80f4d52f45fcdc254183af1b00cbe17bb774ce830e71a53774",
+      "sha256": "0997dfed045028c4aa9423a6b60f89a312c881fae872c283700a07ea3188c6ff",
       "source_sha256": "bf4a72bd531b8eb843180bbfc0a56f3361ef788db63fbb23315e82925d36c684"
     },
     "images/characters/yujin/yujin_home_pose02_surprise.png": {
       "from": "chatgpt-v002/yujin_home_pose02_surprise_v002.png",
-      "sha256": "b00da2571ec4b982314aca10aa6397a7029d7df394f8c756653eb7e351b17e09",
+      "sha256": "813199853dd2665551e62adcc496110b433381b4e5bff5866af7bcd6a16c7355",
       "source_sha256": "69f8ffd6ebacdb9ae26ae0acc0e9f5db5df56cb8a7464f07c6dd0ac9a7f83a92"
     },
     "images/characters/yujin/yujin_office_pose01_blush.png": {
@@ -976,10 +1120,22 @@
       "source_sha256": "b2594e5650913c4ca30642f3ef0cf3a9a149ea5ab8fde8bba5730bfaa7c386fb",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
     },
+    "images/characters/yujin/yujin_office_pose02_laugh.png": {
+      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose02_laugh.png",
+      "sha256": "4549861a3245a9b48871dc52e6ce2d070c1fc7721113ec3fed2fdc2f759eb61c",
+      "source_sha256": "3d7b3466f8b6acf9639284e683a9e31cf4d343fafe9d93666613084e8ad3be3a",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+    },
     "images/characters/yujin/yujin_office_pose02_neutral.png": {
       "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose02_neutral.png",
       "sha256": "88b05b240c0fda5fd4d3f317e95286cea4daa6afab408e16988e1bd47dbebdef",
       "source_sha256": "bf3e7d8f4023717b825bd1ce9cadf8be60e0fffca1fc824b9046d3764738f94d",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+    },
+    "images/characters/yujin/yujin_office_pose02_pout.png": {
+      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose02_pout.png",
+      "sha256": "b60d049fe6166c716ae0c66e01b57da2be0038826802045e1b8e037949077c54",
+      "source_sha256": "aff1b7c332fdf3313d59399c5d7613f8f37c9da0a5dbf3fb3cd04497064e08bc",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose02_sad.png": {
@@ -1012,10 +1168,22 @@
       "source_sha256": "b9aad157cb49fd678e33b1fff27cb4682a56cab759a8a67ab68746161cc90024",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
     },
+    "images/characters/yujin/yujin_office_pose03_laugh.png": {
+      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose03_laugh.png",
+      "sha256": "c8a62d810a8f1ecb43a9fd5309e9740882ceaef18c0fb53d4a7b8d1a67286800",
+      "source_sha256": "5f6a6d0f9e7736b66fcb8cd2015c6497f5b08bee2de5dc0c5feeab41c11b5f63",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+    },
     "images/characters/yujin/yujin_office_pose03_neutral.png": {
       "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose03_neutral.png",
       "sha256": "fc5685760935b76e01b70b57d98c14df7276e2c3a295403f23d2e28e344944e6",
       "source_sha256": "35698d05d77022d2a31159d225b3a5c26fd8bf03250ab97c52c6483d52a58a22",
+      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+    },
+    "images/characters/yujin/yujin_office_pose03_pout.png": {
+      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose03_pout.png",
+      "sha256": "60e4efa7e0fb221ffecfdd8c29b9300d5bcb942ec938bc8145069c1bd25ddabb",
+      "source_sha256": "7a05e965c02cd2c9593e6a2f21bc532001593451be6941000c70a3e25acf815e",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
     },
     "images/characters/yujin/yujin_office_pose03_sad.png": {
@@ -1042,236 +1210,68 @@
       "source_sha256": "d135bea7bca469362d1be09460975d87d3872f371541aadd6ac86820749634d2",
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
     },
-    "images/characters/yujin/yujin_office_pose02_laugh.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose02_laugh.png",
-      "sha256": "4549861a3245a9b48871dc52e6ce2d070c1fc7721113ec3fed2fdc2f759eb61c",
-      "source_sha256": "3d7b3466f8b6acf9639284e683a9e31cf4d343fafe9d93666613084e8ad3be3a",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
-    },
-    "images/characters/yujin/yujin_office_pose02_pout.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose02_pout.png",
-      "sha256": "b60d049fe6166c716ae0c66e01b57da2be0038826802045e1b8e037949077c54",
-      "source_sha256": "aff1b7c332fdf3313d59399c5d7613f8f37c9da0a5dbf3fb3cd04497064e08bc",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
-    },
-    "images/characters/yujin/yujin_office_pose03_laugh.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose03_laugh.png",
-      "sha256": "c8a62d810a8f1ecb43a9fd5309e9740882ceaef18c0fb53d4a7b8d1a67286800",
-      "source_sha256": "5f6a6d0f9e7736b66fcb8cd2015c6497f5b08bee2de5dc0c5feeab41c11b5f63",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
-    },
-    "images/characters/yujin/yujin_office_pose03_pout.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose03_pout.png",
-      "sha256": "60e4efa7e0fb221ffecfdd8c29b9300d5bcb942ec938bc8145069c1bd25ddabb",
-      "source_sha256": "7a05e965c02cd2c9593e6a2f21bc532001593451be6941000c70a3e25acf815e",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
-    },
-    "images/characters/yujin/yujin_winter_pose01_blush.png": {
-      "from": "yujin_winter_pose01_blush_v001.png",
-      "sha256": "55213858e6c6b0f126395a3cd3968ded0e1ed7c3bac0840061375165661f0cc2",
-      "source_sha256": "982e4dc225d817c6f882e229c4fa307d12c74c6b0d4bbcaa70778ae01ee2aee6"
-    },
-    "images/characters/yujin/yujin_winter_pose01_neutral.png": {
-      "from": "yujin_winter_pose01_neutral_v001.png",
-      "sha256": "1ada08b7b6d3d0ae924f95fc25650bf70b0e880bb53cd60168943c66cacf2a92",
-      "source_sha256": "d9255f56f138a022657e0041732d2aaecd26b6cbfe945043ae0c4c4612c5dcbd"
-    },
-    "images/characters/yujin/yujin_winter_pose01_smile.png": {
-      "from": "yujin_winter_pose01_smile_v001.png",
-      "sha256": "10e11b8bb9ed6c5c5ac543768cf9b5b76a253bd931a680ff81652208e0472ada",
-      "source_sha256": "89bc9d57dd41d210d76c928fefff51dc4ff48ebfa32fb2e9953ad3ed210b9412"
-    },
-    "images/characters/jihyun/jihyun_special_pose01_blush.png": {
-      "from": "jihyun_special_pose01_blush.png",
-      "sha256": "09af66a3fac802abcbe4c4ecb9498fed25b3b730d7dac03aa2c5070bc3ef5d86",
-      "source_sha256": "5283d4da8b231b984df121f00da7568ecf1752e44fbca0d92f3a23070238f9e7",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/jihyun/jihyun_special_pose01_laugh.png": {
-      "from": "jihyun_special_pose01_laugh.png",
-      "sha256": "76df03d007e916e63e19ad174465706948c35f87cc0b607077fe8e859b94f207",
-      "source_sha256": "48bd15ce205bdc32fd7ac6c11293089c66a2296fbc29e16a7f57a91d79b43f02",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/jihyun/jihyun_special_pose01_neutral.png": {
-      "from": "jihyun_special_pose01_neutral.png",
-      "sha256": "ca2c6dcf6fbb165f6d91043b6eb0d759238eacb57c3eb30d44f6abc3f72336b0",
-      "source_sha256": "a6b9edd6056bad9712a6bffa7154764ee19a9827d9639ca0040a375243175a78",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/jihyun/jihyun_special_pose01_pout.png": {
-      "from": "jihyun_special_pose01_pout.png",
-      "sha256": "a718ea2510a6b71df8b400678a34e9260497f94dc79d9ee956d946a16a5b9a47",
-      "source_sha256": "0bd8dae584c76efed597bb1a026d8605c1718007710ac9de264620ae52af9715",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/jihyun/jihyun_special_pose01_sad.png": {
-      "from": "jihyun_special_pose01_sad.png",
-      "sha256": "727b33dc2694b08dcecf893c115b7b47734eeddc46725a64ed8345c9983365b6",
-      "source_sha256": "647611b7939b4cf7679a4a5d7e307ac92b2f57011a064b0d8d614f1b96959a85",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/jihyun/jihyun_special_pose01_serious.png": {
-      "from": "jihyun_special_pose01_serious.png",
-      "sha256": "bd3143c42a74b5a2861c86eb3462378437a933f1805c8a26ecdc5e08b52d5332",
-      "source_sha256": "af9f97a9a19b9255eb6db1cffb8bad1e459ef04688234b9148706603df5edf68",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/jihyun/jihyun_special_pose01_smile.png": {
-      "from": "jihyun_special_pose01_smile.png",
-      "sha256": "962b2e2d5b958dcd93ab110d8be6e3a1cf618cdeac17724dd2696dbedcf70ef8",
-      "source_sha256": "e1519bbed1289aa8616adc75fd9996ef8d3499176e84aeba468250b1a3dfabd2",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/jihyun/jihyun_special_pose01_surprise.png": {
-      "from": "jihyun_special_pose01_surprise.png",
-      "sha256": "ecfca67ae2c29707996bbbb49155d016e3a543b2e6928351142593224d3bea82",
-      "source_sha256": "907cd55e87b1d43bd9adad236d37f7667b2e9be8fc34373ee067ee3f29dcf6a0",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/ria/ria_special_pose01_blush.png": {
-      "from": "ria_special_pose01_blush.png",
-      "sha256": "89aac60f891338c1ad742610e922347b0786a8f606a3af6241fe573885e069e3",
-      "source_sha256": "0d414a88d73a6be136420f5346943c27600fe2059982e39d006378841f47d732",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/ria/ria_special_pose01_laugh.png": {
-      "from": "ria_special_pose01_laugh.png",
-      "sha256": "1a0dcaa4ec465ba1110552240c04a137d96a0b1569feaf922826155b670d7b83",
-      "source_sha256": "03484424aa35bbc8ad447fe56a50bd7ddde672401b0cdd8cb19e9f6ad8b95e68",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/ria/ria_special_pose01_neutral.png": {
-      "from": "ria_special_pose01_neutral.png",
-      "sha256": "9b9315ee2b65659d51ffc2a7bf3e28e2eff678dda313d784857019cfb99c0cb3",
-      "source_sha256": "a2688214d5e59affa13b11578f5307c1a4554eee546e03e3c58628e3a7ba90f1",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/ria/ria_special_pose01_pout.png": {
-      "from": "ria_special_pose01_pout.png",
-      "sha256": "ab6c8bf8b9babac2f7b2a9210220ee5a521508c910332b7f860a2ba568abca57",
-      "source_sha256": "6e4f460e96edd6d55aa47ba5fa38aa9811628f568fe01bd7c49c1a87c69230b0",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/ria/ria_special_pose01_sad.png": {
-      "from": "ria_special_pose01_sad.png",
-      "sha256": "8d462a3a7d024ee47ec022c4a7eb24d5b0795b1cfb658c6bf930e8560fe8b234",
-      "source_sha256": "955a3388295b6b50fb03b53cb2b5eba00511897fb4c1a3b56f915ea9ca200351",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/ria/ria_special_pose01_serious.png": {
-      "from": "ria_special_pose01_serious.png",
-      "sha256": "564489f742f6ae2e35060f439707a422bc418da1fa7d30de4cd65c162ea2eead",
-      "source_sha256": "b8c08fb73137281452eeec656cff65b27c8174291012b0272619e9b72a727ab1",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/ria/ria_special_pose01_smile.png": {
-      "from": "ria_special_pose01_smile.png",
-      "sha256": "782c4c2470cb8e5f2af51bcd9e373d82a81fb3d8f34f44170005f1fd3b54d1e0",
-      "source_sha256": "cf8752bd4b66b726acfb356195e377295281997f2d0c48172db27585e1ca7bea",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/ria/ria_special_pose01_surprise.png": {
-      "from": "ria_special_pose01_surprise.png",
-      "sha256": "3f26e7eb27cdf41746bd7b92be8dc8b69dbb001e3fc75a26d5b29ff199e1dca5",
-      "source_sha256": "db89bbf6f0bcd81a62bbf0969901c0976f091599acce5b9cf51ff2a9591291ea",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/seoyun/seoyun_special_pose01_blush.png": {
-      "from": "seoyun_special_pose01_blush.png",
-      "sha256": "d2bf80503818d809b8c807ee298cd00f598538c96bf65c43f08b663735d2237f",
-      "source_sha256": "fad20f21244ac2dd990dfc09bc411eca92192b25ca483071c69d4475eb76692c",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/seoyun/seoyun_special_pose01_laugh.png": {
-      "from": "seoyun_special_pose01_laugh.png",
-      "sha256": "b965ef2c323b6c46872edf942f70942d25a2330f43103a2db3aeafdefac93a3d",
-      "source_sha256": "c0c819ca4ea767ce6ffb339f53cea258768aac10a92ec5054570cdd1be74a3a7",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/seoyun/seoyun_special_pose01_neutral.png": {
-      "from": "seoyun_special_pose01_neutral.png",
-      "sha256": "f3c1809b12c3e1e7796a2e00508a97acf0f70716eef9d59a47e69da2a0b5744e",
-      "source_sha256": "47cb5ac03262559cd1d84e3177fca4eeef07ab4ca0d84ce494ef2cb902639207",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/seoyun/seoyun_special_pose01_pout.png": {
-      "from": "seoyun_special_pose01_pout.png",
-      "sha256": "e0fab1e55964693e24b0dfb3393444d2c8e872ed6a82937395e48f33382492f2",
-      "source_sha256": "49a75bd9744672e214c8a244d4d278b7b46b27020fb268c996ab2d92ee07aa62",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/seoyun/seoyun_special_pose01_sad.png": {
-      "from": "seoyun_special_pose01_sad.png",
-      "sha256": "39f80a720c153fd1ecf50900ae87cfc2c1f07130fbce1aa8ad6f5ce26ce7042e",
-      "source_sha256": "50377279fab63c53291c18a80822efc1f74c337c7addcc911e030e60c5655051",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/seoyun/seoyun_special_pose01_serious.png": {
-      "from": "seoyun_special_pose01_serious.png",
-      "sha256": "7299e34580ec95935c84200d9f564bb5d73cf9ef33d9697aa85456aff029e371",
-      "source_sha256": "e5ac67181eea286f94d153cf3ba0d52c408634bed8b58cd3fa6fcc3c686a8fa2",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/seoyun/seoyun_special_pose01_smile.png": {
-      "from": "seoyun_special_pose01_smile.png",
-      "sha256": "867a43200a4fdecf1bda1daf35578fc1f16080b5f153e3d79fba8cb3410a10bc",
-      "source_sha256": "09a0d01064c8682ffcc5f64bb2cf6d05955a03c0fc074b6faea856678d890e93",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
-    "images/characters/seoyun/seoyun_special_pose01_surprise.png": {
-      "from": "seoyun_special_pose01_surprise.png",
-      "sha256": "5803bd5db2260f45a369cda5b1778d941a56acc29f24810815d0aafb1f291341",
-      "source_sha256": "2c590023577c8ee2f00c7dbb302a6594a1ff7c477a97d0394a03d7bed36d8e43",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
-    },
     "images/characters/yujin/yujin_special_pose01_blush.png": {
-      "from": "yujin_special_pose01_blush.png",
-      "sha256": "007068c04757f71a696384630a7f0062f558131807e8fc960680610663dd4a00",
+      "from": "special-outfit-v001/yujin_special_pose01_blush.png",
+      "sha256": "040fed2fdcae4350b1882ad60ad537268dec8f56fe5c70e3fcc38328e32f99a3",
       "source_sha256": "c7e59a2a5a6d05f9b23aed384de972221a7113ecee667fc35184919b652498a5",
       "note": "R12 date outfit (codex/special-outfit-v001)"
     },
     "images/characters/yujin/yujin_special_pose01_laugh.png": {
-      "from": "yujin_special_pose01_laugh.png",
-      "sha256": "ee7309096ba522d68668e5b133b466aa2a5be3b5d596337a0b45b06b0b8a01c0",
+      "from": "special-outfit-v001/yujin_special_pose01_laugh.png",
+      "sha256": "c2ac5e5ca8cdec531465179b3b75b3ef7613936a5798750ed42e954d157cca61",
       "source_sha256": "5a7d89d89006b78166591ba3cd2fd8270dd90863853bf59b20e165611e9487f8",
       "note": "R12 date outfit (codex/special-outfit-v001)"
     },
     "images/characters/yujin/yujin_special_pose01_neutral.png": {
-      "from": "yujin_special_pose01_neutral.png",
-      "sha256": "7a92d52daf2f0ad1e62f5d306926b969cd4d6033c4c3fced56b9151e6683425a",
+      "from": "special-outfit-v001/yujin_special_pose01_neutral.png",
+      "sha256": "715298f542213d3540a8d831c3cfa35f5f39f5a3aebc7d1f13c32bed6a8e718b",
       "source_sha256": "da3969f2b084197025ab221bfe47a1d2446acd819f9b8a7ce7b43746234e4957",
       "note": "R12 date outfit (codex/special-outfit-v001)"
     },
     "images/characters/yujin/yujin_special_pose01_pout.png": {
-      "from": "yujin_special_pose01_pout.png",
-      "sha256": "217fe7957c857cfffd0eac57bccd4a2cbe84274dc48874cc9e29c4d4141a5be6",
+      "from": "special-outfit-v001/yujin_special_pose01_pout.png",
+      "sha256": "c204fbbabe37dec2079bd02bfe5658f14e51644dd3b48c3a4b02607695893cfe",
       "source_sha256": "1e41cbda62f25aa9de14104e277f4b311c951712ce92f42d4b868c6941beac3b",
       "note": "R12 date outfit (codex/special-outfit-v001)"
     },
     "images/characters/yujin/yujin_special_pose01_sad.png": {
-      "from": "yujin_special_pose01_sad.png",
-      "sha256": "773a9927eac0220d8a10f9986cbcf860f0e1e27ce3647cad5d5f8b753ebb8685",
+      "from": "special-outfit-v001/yujin_special_pose01_sad.png",
+      "sha256": "e49ad57df20d2b08bb9e263bfadb752f1c524dd407527347b9e574270476955a",
       "source_sha256": "312068ff662531da45ff3c1ab91f598cfac4cedfb4d2812259199c61b8f4828a",
       "note": "R12 date outfit (codex/special-outfit-v001)"
     },
     "images/characters/yujin/yujin_special_pose01_serious.png": {
-      "from": "yujin_special_pose01_serious.png",
-      "sha256": "d2dd49535f290cc622afce7b91435074b5569ec950cc5f66277c26081783e447",
+      "from": "special-outfit-v001/yujin_special_pose01_serious.png",
+      "sha256": "1f7dccbae2dfcef5c35459e285c92a4d66503b0bf41562ba3ab384381954ae86",
       "source_sha256": "0f1def800e929d98b2703792ebaa0d5a537449133d47cc1b9fd123e50ad469c6",
       "note": "R12 date outfit (codex/special-outfit-v001)"
     },
     "images/characters/yujin/yujin_special_pose01_smile.png": {
-      "from": "yujin_special_pose01_smile.png",
-      "sha256": "30c016c97d0b1dbb16a86809244dc10131c1a0118f8cab3366c589d42e3eb2a5",
+      "from": "special-outfit-v001/yujin_special_pose01_smile.png",
+      "sha256": "27581cd645bf67fe0f0c07b82f97fe0401014269a62e3fae6281805493e46f56",
       "source_sha256": "b25d7331f5d897007b02e01b164669b9efdfb550b16a9541bdbca1fac066ff98",
       "note": "R12 date outfit (codex/special-outfit-v001)"
     },
     "images/characters/yujin/yujin_special_pose01_surprise.png": {
-      "from": "yujin_special_pose01_surprise.png",
-      "sha256": "07ddecc66bdbea4ea543cfc616f5ef97aed330ab08ab0f1409994d17cd86b722",
+      "from": "special-outfit-v001/yujin_special_pose01_surprise.png",
+      "sha256": "53bd8948dd0be5732d4c546887b48792f739c66480732ccd7ed671f10d529ca3",
       "source_sha256": "00f8d657978cc373fdbe0e44e736d60cd04a02793c4917994af807c3faf5e797",
       "note": "R12 date outfit (codex/special-outfit-v001)"
+    },
+    "images/characters/yujin/yujin_winter_pose01_blush.png": {
+      "from": "chatgpt-v001/yujin_winter_pose01_blush_v001.png",
+      "sha256": "4cea391f3a57deed5aef2541744774ac4d0a5134d01e70a195611edd8b312b43",
+      "source_sha256": "982e4dc225d817c6f882e229c4fa307d12c74c6b0d4bbcaa70778ae01ee2aee6"
+    },
+    "images/characters/yujin/yujin_winter_pose01_neutral.png": {
+      "from": "chatgpt-v001/yujin_winter_pose01_neutral_v001.png",
+      "sha256": "a452daa7269e1bf21b24d6d69ceb1431929562a726890b4cc64dff279c1d1dab",
+      "source_sha256": "d9255f56f138a022657e0041732d2aaecd26b6cbfe945043ae0c4c4612c5dcbd"
+    },
+    "images/characters/yujin/yujin_winter_pose01_smile.png": {
+      "from": "chatgpt-v001/yujin_winter_pose01_smile_v001.png",
+      "sha256": "26e549f18f29d7bafd199c2e8fed9627ac26e302132a2c4407275c995cc2e9ee",
+      "source_sha256": "89bc9d57dd41d210d76c928fefff51dc4ff48ebfa32fb2e9953ad3ed210b9412"
     }
   },
   "runtime_size": "676x1014 (66% of 1024x1536, premultiplied Lanczos). Regenerate from the source files for higher resolutions."
