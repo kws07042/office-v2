@@ -44,7 +44,8 @@ if "--shape" in sys.argv:
     def skin(im):
         a = np.asarray(Image.alpha_composite(Image.new("RGBA", im.size, E.GRAY), im).convert("RGB")).astype(int)
         r, gg, b = a[..., 0], a[..., 1], a[..., 2]
-        s = ((r > 185) & (gg > 135) & (b > 115) & (r - b > 12) & (r - b < 95) & (r >= gg)).astype(np.uint8)
+        # 피부는 G-B 차이가 작다(금발 머리는 G-B가 커서 빠짐, 리아).
+        s = ((r > 185) & (gg > 135) & (b > 115) & (r - b > 12) & (r - b < 95) & (r >= gg) & (gg - b < 30)).astype(np.uint8)
         s[cut_y:] = 0
         s = cv2.morphologyEx(s, cv2.MORPH_CLOSE, np.ones((15, 15), np.uint8))
         n_, lab_ = cv2.connectedComponents(s)
