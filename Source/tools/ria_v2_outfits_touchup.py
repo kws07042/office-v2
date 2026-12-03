@@ -73,7 +73,7 @@ for f in sorted(glob.glob(os.path.join(src, "*.png"))):
     im = np.asarray(Image.open(f).convert("RGBA")).copy()
     rgb, a = im[..., :3].copy(), im[..., 3].copy()
     log = ["초록 %d" % degreen(rgb, a)]
-    if "_special_" in n:
+    if "_special_" in n and n.startswith("ria_"):  # 서윤 등 푸른 하이라이트가 원래 디자인인 머리에는 쓰지 않음
         log.append("정수리 %d" % hair_highlight(rgb, a, (400, 20, 640, 200)))
     Image.fromarray(np.dstack([rgb, a])).save(os.path.join(dst, n), optimize=True)
     print(n, " / ".join(log))
