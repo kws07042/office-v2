@@ -26,8 +26,11 @@ man=json.load(open("Source/game/images/characters/SPRITES.json")); files=man["fi
 for k,f in sorted(latest(["chatgpt-v001","chatgpt-v002"]).items()):
     if k in REJECT or not re.match(r"^(ria|jihyun|yujin|seoyun)_(office|casual|home|winter|special)_pose0\d_[a-z]+$",k): continue
     rel=f"images/characters/{k.split('_')[0]}/{k}.png"; out="Source/game/"+rel; s=sha(f)
+    if files.get(rel,{}).get("locked"): continue  # 다른 후보(예: v2 그림체 통일본)로 바꾼 그림은 건드리지 않음
     if os.path.exists(out) and files.get(rel,{}).get("source_sha256")==s: continue
-    resize_premul(Image.open(f),(676,1014)).save(out,optimize=True)
+    # 2026-12-03 1080p 전환: 게임 입상은 1024x1536(원본 크기). 예전에는 676x1014로 줄였다.
+    src_im=Image.open(f).convert("RGBA")
+    (src_im if src_im.size==(1024,1536) else resize_premul(src_im,(1024,1536))).save(out,optimize=True)
     files[rel]={"from":os.path.relpath(f,C),"sha256":sha(out),"source_sha256":s}; done.append(k)
 man["files"]=dict(sorted(files.items())); json.dump(man,open("Source/game/images/characters/SPRITES.json","w"),ensure_ascii=False,indent=1)
 art=json.load(open("Source/game/images/ART_RUNTIME.json"))
