@@ -109,8 +109,8 @@ screen bond_flash(kind):
 
 transform bond_shake:
     xoffset 0
+    linear 0.06 xoffset -5
+    linear 0.06 xoffset 5
     linear 0.06 xoffset -3
     linear 0.06 xoffset 3
-    linear 0.06 xoffset -2
-    linear 0.06 xoffset 2
     linear 0.06 xoffset 0

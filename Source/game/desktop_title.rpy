@@ -75,35 +75,35 @@ init -2 python:
         return items
 
 style desk_icon_button is button:
-    xysize (104, 96)
-    padding (4, 8, 4, 6)
+    xysize (156, 144)
+    padding (6, 12, 6, 9)
     background None
     hover_background silk("glass", "#7FB2FF", 0.28, 8, "#A9CCFF")
 style desk_icon_text is default:
     font "fonts/GowunDodum-Regular.ttf"
-    size 15
+    size 23
     color "#FFFFFF"
-    outlines [(2, "#00000099", 0, 1)]
+    outlines [(3, "#00000099", 0, 2)]
     text_align 0.5
     xalign 0.5
-    line_spacing -2
+    line_spacing -3
 style desk_start_item is button:
-    xsize 356
-    padding (14, 9, 14, 9)
+    xsize 534
+    padding (21, 14, 21, 14)
     background None
     hover_background silk("glass", "#FFFFFF", 0.1, 8)
 style desk_start_text is default:
     font "fonts/GowunDodum-Regular.ttf"
-    size 19
+    size 29
     color "#F2EBF8"
 style desk_start_caption is default:
     font "fonts/PlayfairDisplay-Italic.ttf"
-    size 13
+    size 20
     color "#FFFFFF77"
     yalign 0.5
 style desk_tiny is default:
     font "fonts/GowunDodum-Regular.ttf"
-    size 14
+    size 21
     color "#FFFFFFCC"
 
 screen main_menu():
@@ -115,7 +115,7 @@ screen main_menu():
     else:
         $ items = desktop_items()
         $ clock, today = desktop_clock()
-        add "images/cg/title_keyvisual.jpg"
+        add "images/cg/title_keyvisual.jpg" xysize (1920, 1080)
         timer 20.0 repeat True action Function(renpy.restart_interaction)
 
         # 바탕화면 아이콘: 세로 4칸씩 채운다.
@@ -124,66 +124,66 @@ screen main_menu():
                 id bid
                 style "desk_icon_button"
                 selected False
-                xpos 16 + (n // 4) * 108 ypos 16 + (n % 4) * 100
+                xpos 24 + (n // 4) * 162 ypos 24 + (n % 4) * 150
                 at ((silk_menu_in(n),) if silk_motion_on() else (silk_still,))
                 action ([SetScreenVariable("start_open", False)] + (act if isinstance(act, list) else [act]))
                 alt label.replace("\n", " ")
                 if n == 0:
                     default_focus True
                 vbox:
-                    xalign 0.5 spacing 5
-                    add silk("dicon", icon, size=(50, 50)) xalign 0.5
+                    xalign 0.5 spacing 8
+                    add silk("dicon", icon, size=(75, 75)) xalign 0.5
                     text label style "desk_icon_text"
 
         # 포스트잇
         fixed:
-            xpos 360 ypos 26 xysize (220, 150)
+            xpos 540 ypos 39 xysize (330, 225)
             at Transform(rotate=-2.5, rotate_pad=False)
-            add silk("note", size=(220, 150))
+            add silk("note", size=(330, 225))
             vbox:
-                xpos 18 ypos 16 spacing 2
-                text "오늘 할 일" font "fonts/Jua-Regular.ttf" size 21 color "#4A3A10"
-                text "{s}· 행사장 안내판 고치기{/s}" font "fonts/GowunDodum-Regular.ttf" size 15 color "#4A3A1088"
-                text "· 피칭 자료 3장까지" font "fonts/GowunDodum-Regular.ttf" size 15 color "#4A3A10"
-                text "· 6시 정시 퇴근!!" font "fonts/GowunDodum-Regular.ttf" size 15 color "#4A3A10"
+                xpos 27 ypos 24 spacing 3
+                text "오늘 할 일" font "fonts/Jua-Regular.ttf" size 32 color "#4A3A10"
+                text "{s}· 행사장 안내판 고치기{/s}" font "fonts/GowunDodum-Regular.ttf" size 23 color "#4A3A1088"
+                text "· 피칭 자료 3장까지" font "fonts/GowunDodum-Regular.ttf" size 23 color "#4A3A10"
+                text "· 6시 정시 퇴근!!" font "fonts/GowunDodum-Regular.ttf" size 23 color "#4A3A10"
 
         # 로고
         vbox:
             at ((silk_logo_in,) if silk_motion_on() else (silk_still,))
-            xpos 36 yanchor 1.0 ypos 648 spacing -4
-            text "After Work, With You" font "fonts/PlayfairDisplay-Italic.ttf" size 21 color "#FFE3E9" outlines [(2, "#3B0B2288", 0, 1)] xpos 4
+            xpos 54 yanchor 1.0 ypos 972 spacing -6
+            text "After Work, With You" font "fonts/PlayfairDisplay-Italic.ttf" size 32 color "#FFE3E9" outlines [(3, "#3B0B2288", 0, 2)] xpos 6
             text "퇴근 후{color=#F2C14E},{/color} 우리":
                 font "fonts/Jua-Regular.ttf"
-                size 72
-                kerning -1
+                size 108
+                kerning -1.5
                 color "#FFFFFF"
-                outlines [(3, "#3B0B22AA", 0, 3)]
+                outlines [(5, "#3B0B22AA", 0, 5)]
 
         # 시작 메뉴
         if start_open:
             button:
-                xysize (1280, 664) background None action SetScreenVariable("start_open", False)
+                xysize (1920, 996) background None action SetScreenVariable("start_open", False)
             frame:
                 id "desktop_start_menu"
-                xpos 10 yanchor 1.0 ypos 656 xsize 388
-                padding (16, 16, 16, 14)
+                xpos 15 yanchor 1.0 ypos 984 xsize 582
+                padding (24, 24, 24, 21)
                 background silk("glass", "#211A38", 0.96, 14, "#FFFFFF")
                 at ((silk_menu_in(0),) if silk_motion_on() else (silk_still,))
                 vbox:
-                    spacing 2
+                    spacing 3
                     hbox:
-                        spacing 12
+                        spacing 18
                         fixed:
-                            xysize (44, 44)
+                            xysize (66, 66)
                             add silk("flat", "#555566", 22)
-                            text "도" font "fonts/Jua-Regular.ttf" size 20 color "#FFFFFF" align (0.5, 0.5)
+                            text "도" font "fonts/Jua-Regular.ttf" size 30 color "#FFFFFF" align (0.5, 0.5)
                         vbox:
                             yalign 0.5
-                            text "도현" font "fonts/GowunDodum-Regular.ttf" size 18 color "#FFFFFF"
-                            text "GY브랜딩 · 연말 피칭 TF" style "desk_tiny" size 13 color "#FFFFFF99"
-                    null height 10
-                    add Solid("#FFFFFF22") ysize 1
-                    null height 6
+                            text "도현" font "fonts/GowunDodum-Regular.ttf" size 27 color "#FFFFFF"
+                            text "GY브랜딩 · 연말 피칭 TF" style "desk_tiny" size 20 color "#FFFFFF99"
+                    null height 15
+                    add Solid("#FFFFFF22") ysize 2
+                    null height 9
                     for icon, label, act, bid in items:
                         button:
                             style "desk_start_item"
@@ -191,53 +191,53 @@ screen main_menu():
                             action ([SetScreenVariable("start_open", False)] + (act if isinstance(act, list) else [act]))
                             alt label.replace("\n", " ")
                             hbox:
-                                spacing 12
-                                add silk("dicon", icon, size=(26, 26)) yalign 0.5
+                                spacing 18
+                                add silk("dicon", icon, size=(39, 39)) yalign 0.5
                                 text label.replace("\n", " · ") style "desk_start_text" yalign 0.5
 
         # 작업 표시줄
         frame:
-            xpos 0 ypos 664 xysize (1280, 56) padding (10, 8, 18, 8)
+            xpos 0 ypos 996 xysize (1920, 84) padding (15, 12, 27, 12)
             background silk("glass", "#1B1530", 0.88, 0)
             hbox:
-                spacing 8 yalign 0.5
+                spacing 12 yalign 0.5
                 button:
                     id "desktop_start_button"
-                    xysize (118, 40)
+                    xysize (177, 60)
                     background silk("startbtn")
                     hover_background silk("startbtn")
                     action ToggleScreenVariable("start_open")
                     alt "시작 메뉴"
                     at ((silk_menu_hover,) if silk_motion_on() else (silk_still,))
-                    text "퇴근 후{color=#F2C14E},{/color}" font "fonts/Jua-Regular.ttf" size 21 color "#FFFFFF" align (0.5, 0.5)
+                    text "퇴근 후{color=#F2C14E},{/color}" font "fonts/Jua-Regular.ttf" size 32 color "#FFFFFF" align (0.5, 0.5)
                 frame:
-                    ysize 40 padding (14, 0, 14, 0)
+                    ysize 60 padding (21, 0, 21, 0)
                     background silk("glass", "#FFFFFF", 0.07, 8)
                     text "피칭_최종_진짜최종.pptx" style "desk_tiny" yalign 0.5
             hbox:
-                xalign 1.0 yalign 0.5 spacing 16
-                text ("ver " + config.version) style "desk_tiny" size 12 color "#FFFFFF77" yalign 0.5
-                add silk("dicon", "wifi", size=(20, 20)) yalign 0.5
+                xalign 1.0 yalign 0.5 spacing 24
+                text ("ver " + config.version) style "desk_tiny" size 18 color "#FFFFFF77" yalign 0.5
+                add silk("dicon", "wifi", size=(30, 30)) yalign 0.5
                 vbox:
                     yalign 0.5
                     text clock style "desk_tiny" color "#FFFFFF" xalign 1.0
-                    text today style "desk_tiny" size 12 xalign 1.0
+                    text today style "desk_tiny" size 18 xalign 1.0
 
         key "game_menu" action SetScreenVariable("start_open", False)
 
         # 개발 중 확인용 진입점. 배포판(개발자 모드 꺼짐)에서는 보이지 않는다.
         if config.developer:
             vbox:
-                xanchor 1.0 xpos 1248 ypos 24 spacing 5
+                xanchor 1.0 xpos 1872 ypos 36 spacing 8
                 textbutton "테스트 장면" id "preview_toggle" action ToggleScreenVariable("show_preview_links") style "silk_small_button" xalign 1.0
                 if show_preview_links:
                     hbox:
-                        spacing 6 xalign 1.0
+                        spacing 9 xalign 1.0
                         textbutton "화면 배치 확인" action Start("cream_preview_start") id "cream_preview_button" style "silk_small_button"
                         textbutton "R02 대화 확인" action Start("ria_r02_preview") id "ria_r02_preview_button" style "silk_small_button"
                         textbutton "R08 메신저 확인" action Start("office_phone_preview") id "phone_preview_button" style "silk_small_button"
                     hbox:
-                        spacing 6 xalign 1.0
+                        spacing 9 xalign 1.0
                         textbutton "유진 전체 대본 확인" action Start("yujin_early_preview") id "yujin_preview_button" style "silk_small_button"
                         textbutton "지현 전체 대본 확인" action Start("jihyun_early_preview") id "jihyun_preview_button" style "silk_small_button"
                         textbutton "서윤 전체 대본 확인" action Start("seoyun_preview") id "seoyun_preview_button" style "silk_small_button"

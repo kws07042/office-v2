@@ -41,8 +41,11 @@ init -9 python:
             if self.fixed_size:
                 width, height = self.fixed_size
             width, height = max(1, int(width)), max(1, int(height))
-            body = self.builder(width, height, *self.args)
-            markup = '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d">%s</svg>' % (width, height, body)
+            # 그림 함수는 720p 기준 크기(실제의 1/LAYOUT_SCALE)로 SVG를 짜고, viewBox로 실제 크기에 맞춰 그린다.
+            # 테두리 두께·둥근 모서리·그림자 같은 그림 안 숫자가 화면 해상도와 함께 커진다.
+            lw, lh = max(1, int(round(width / LAYOUT_SCALE))), max(1, int(round(height / LAYOUT_SCALE)))
+            body = self.builder(lw, lh, *self.args)
+            markup = '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" preserveAspectRatio="none">%s</svg>' % (width, height, lw, lh, body)
             data = markup.encode("utf-8")
             picture = renpy.display.im.Data(data, "silk-%s.svg" % hashlib.sha1(data).hexdigest())
             child = renpy.render(picture, width, height, st, at)
@@ -265,27 +268,27 @@ transform silk_tilt:
     rotate_pad False
     subpixel True
 
-image silk ground = SilkSVG(silk_b_ground, size=(1280, 720))
+image silk ground = SilkSVG(silk_b_ground, size=(1920, 1080))
 
 style silk_choice_button is button:
     background silk("flat", "#FFF8F2EE", 14)
     hover_background silk("flat", "#9A2144", 14)
     selected_background silk("flat", "#9A2144", 14)
-    padding (28, 16, 30, 18)
-    yminimum 66
+    padding (42, 24, 45, 27)
+    yminimum 99
     xfill True
     keyboard_focus True
 style silk_choice_num is default:
     font "fonts/Pretendard-Regular.otf"
-    size 20
-    kerning 1.5
+    size 30
+    kerning 2.25
     color "#8E1C3D"
     hover_color "#E9C98E"
     selected_color "#E9C98E"
     outlines []
 style silk_choice_sub is default:
     font "fonts/Pretendard-Regular.otf"
-    size 15
+    size 23
     color "#6E4553"
     hover_color "#F3E7EA"
     selected_color "#F3E7EA"
@@ -293,23 +296,23 @@ style silk_choice_sub is default:
 
 style silk_choice_text is default:
     font "fonts/Pretendard-Regular.otf"
-    size 20
+    size 30
     color "#2A1420"
     hover_color "#FFFDFB"
     selected_color "#FFFDFB"
     outlines []
-    line_spacing 5
+    line_spacing 8
     yalign 0.5
 
 style silk_quick_button is button:
     background None
     hover_background None
     insensitive_background None
-    padding (9, 6, 10, 6)
+    padding (14, 9, 15, 9)
 style silk_quick_text is default:
     font "fonts/Pretendard-Regular.otf"
-    size 13
-    kerning 0.8
+    size 20
+    kerning 1.2
     color "#FFF8F2A8"
     hover_color "#E9C98E"
     selected_color "#E9C98E"
@@ -321,12 +324,12 @@ style silk_menu_button is button:
     background silk_surface("quiet")
     hover_background silk_surface("selected")
     selected_background silk_surface("selected")
-    padding (10, 10, 14, 15)
-    xsize 224
-    ysize 77
+    padding (15, 15, 21, 23)
+    xsize 336
+    ysize 116
 style silk_menu_text is default:
     font "fonts/Jua-Regular.ttf"
-    size 24
+    size 36
     color "#3B0B22"
     hover_color "#FFFDFB"
     selected_color "#FFFDFB"
@@ -334,7 +337,7 @@ style silk_menu_text is default:
     xalign 0.5
 style silk_menu_caption is default:
     font "fonts/PlayfairDisplay-Italic.ttf"
-    size 13
+    size 20
     color "#6E4553"
     hover_color "#F6E4DC"
     selected_color "#F6E4DC"
@@ -344,36 +347,36 @@ style silk_menu_caption is default:
 style silk_small_button is button:
     background silk_surface("button")
     hover_background silk_surface("hover")
-    padding (16, 8, 20, 13)
+    padding (24, 12, 30, 20)
 style silk_small_button_text is button_text:
-    size 15
+    size 23
 
 # 타이틀 세로 메뉴
 style silk_title_button is button:
     background None
     hover_background None
-    padding (0, 6, 24, 6)
-    xminimum 330
+    padding (0, 9, 36, 9)
+    xminimum 495
 style silk_title_text is default:
     font "fonts/GowunDodum-Regular.ttf"
-    size 23
+    size 35
     color "#FFF8F2"
     hover_color "#E9C98E"
     selected_color "#E9C98E"
-    outlines [(1, "#1E0C1644", 0, 1)]
+    outlines [(2, "#1E0C1644", 0, 2)]
 style silk_title_caption is default:
     font "fonts/PlayfairDisplay-Italic.ttf"
-    size 14
+    size 21
     color "#E9C98EB0"
     hover_color "#E9C98E"
     outlines []
 style silk_title_small is button:
     background None
     hover_background None
-    padding (6, 4)
+    padding (9, 6)
 style silk_title_small_text is default:
     font "fonts/Pretendard-Regular.otf"
-    size 13
+    size 20
     color "#FFF8F2B0"
     hover_color "#E9C98E"
     outlines []

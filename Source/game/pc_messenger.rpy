@@ -61,13 +61,13 @@ style pc_text is default:
     font "fonts/Pretendard-Regular.otf"
     color "#222226"
     outlines []
-    size 16
+    size 24
 style pc_small is pc_text:
-    size 13
+    size 20
     color "#8B8B95"
 style pc_contact_button is button:
-    xsize 330
-    padding (16, 12, 14, 12)
+    xsize 495
+    padding (24, 18, 21, 18)
     background None
     hover_background Solid("#ECEEF3")
     selected_background Solid("#E3E9F7")
@@ -85,30 +85,30 @@ screen pc_messenger_choice(items):
     # 창
     frame:
         id "pc_messenger"
-        xalign 0.5 ypos 40 xysize (1000, 572) padding (0, 0)
+        xalign 0.5 ypos 60 xysize (1500, 858) padding (0, 0)
         background pc_glass("#FFFFFF", 1.0, 8)
         at ((silk_menu_in(0),) if silk_motion_on() else (silk_still,))
         # 제목 줄
         frame:
-            xysize (1000, 38) padding (16, 0) background pc_glass("#F3F3F5", 1.0, 8)
-            text "GY톡" style "pc_text" size 14 color "#55555E" yalign 0.5
+            xysize (1500, 57) padding (24, 0) background pc_glass("#F3F3F5", 1.0, 8)
+            text "GY톡" style "pc_text" size 21 color "#55555E" yalign 0.5
             hbox:
-                xalign 1.0 yalign 0.5 spacing 22
-                add Solid("#77777F") xysize (11, 1) yalign 0.5
-                add silk("glass", "#FFFFFF", 0.0, 1, "#55555E") xysize (11, 11) yalign 0.5
-                text "×" style "pc_text" size 18 color "#55555E" yalign 0.5
-        add Solid("#E2E2E6") ypos 38 xysize (1000, 1)
+                xalign 1.0 yalign 0.5 spacing 33
+                add Solid("#77777F") xysize (17, 2) yalign 0.5
+                add silk("glass", "#FFFFFF", 0.0, 1, "#55555E") xysize (17, 17) yalign 0.5
+                text "×" style "pc_text" size 27 color "#55555E" yalign 0.5
+        add Solid("#E2E2E6") ypos 57 xysize (1500, 2)
 
         # 친구 목록
         frame:
-            xpos 0 ypos 39 xysize (330, 533) padding (0, 0) background Solid("#FAFAFB")
+            xpos 0 ypos 59 xysize (495, 800) padding (0, 0) background Solid("#FAFAFB")
             vbox:
                 frame:
-                    xpos 14 ypos 14 xysize (302, 34) padding (12, 0) background pc_glass("#EEEEF1", 1.0, 6)
+                    xpos 21 ypos 21 xysize (453, 51) padding (18, 0) background pc_glass("#EEEEF1", 1.0, 6)
                     text "이름, 부서 검색" style "pc_small" yalign 0.5
-                null height 26
-                text ("연말 피칭 TF · %d" % len(people)) style "pc_small" xpos 16
-                null height 6
+                null height 39
+                text ("연말 피칭 TF · %d" % len(people)) style "pc_small" xpos 24
+                null height 9
                 for (key, name, dept, status, dot), item in people:
                     button:
                         id "pc_contact_" + key
@@ -118,88 +118,88 @@ screen pc_messenger_choice(items):
                         action item.action
                         alt renpy.substitute(item.caption)
                         hbox:
-                            spacing 12
+                            spacing 18
                             fixed:
-                                xysize (48, 48)
+                                xysize (72, 72)
                                 add pc_avatar(key, 48)
-                                add silk("flat", "#FAFAFB", 8) xysize (16, 16) xpos 36 ypos 36
-                                add silk("flat", dot, 6) xysize (12, 12) xpos 38 ypos 38
+                                add silk("flat", "#FAFAFB", 8) xysize (24, 24) xpos 54 ypos 54
+                                add silk("flat", dot, 6) xysize (18, 18) xpos 57 ypos 57
                             vbox:
-                                yalign 0.5 spacing 2
+                                yalign 0.5 spacing 3
                                 hbox:
-                                    spacing 6
-                                    text name style "pc_text" size 17
+                                    spacing 9
+                                    text name style "pc_text" size 26
                                     text dept style "pc_small" yalign 1.0
-                                text status style "pc_small" size 14 color "#6E6E78"
-            add Solid("#ECECF0") xpos 329 xysize (1, 533)
-            text "나 · 도현 (기획팀)" style "pc_small" xpos 16 ypos 500
+                                text status style "pc_small" size 21 color "#6E6E78"
+            add Solid("#ECECF0") xpos 494 xysize (2, 800)
+            text "나 · 도현 (기획팀)" style "pc_small" xpos 24 ypos 750
 
         # 대화 창
         frame:
-            xpos 331 ypos 39 xysize (669, 533) padding (0, 0) background Solid("#BCC9D8")
+            xpos 497 ypos 59 xysize (1004, 800) padding (0, 0) background Solid("#BCC9D8")
             frame:
-                xysize (669, 54) padding (20, 0) background Solid("#FFFFFF")
+                xysize (1004, 81) padding (30, 0) background Solid("#FFFFFF")
                 hbox:
-                    yalign 0.5 spacing 10
-                    text info[1] style "pc_text" size 18
+                    yalign 0.5 spacing 15
+                    text info[1] style "pc_text" size 27
                     text info[2] style "pc_small" yalign 1.0
-            add Solid("#E2E2E6") ypos 54 xysize (669, 1)
+            add Solid("#E2E2E6") ypos 81 xysize (1004, 2)
             vbox:
-                xpos 24 ypos 76 xsize 621 spacing 10
+                xpos 36 ypos 114 xsize 932 spacing 15
                 frame:
-                    xalign 0.5 padding (12, 3) background pc_glass("#000000", 0.18, 10)
+                    xalign 0.5 padding (18, 5) background pc_glass("#000000", 0.18, 10)
                     text "오늘" style "pc_small" color "#FFFFFF"
                 for sender, body, at_time in pc_c08_thread(shown):
                     if sender == "dohyun":
                         hbox:
-                            xalign 1.0 spacing 6
-                            text at_time style "pc_small" size 11 color "#4A5866" yalign 1.0
+                            xalign 1.0 spacing 9
+                            text at_time style "pc_small" size 17 color "#4A5866" yalign 1.0
                             frame:
-                                padding (14, 9) background pc_glass("#3E6FD8", 1.0, 12)
-                                text body style "pc_text" color "#FFFFFF" size 16
+                                padding (21, 14) background pc_glass("#3E6FD8", 1.0, 12)
+                                text body style "pc_text" color "#FFFFFF" size 24
                     else:
                         hbox:
-                            spacing 6
+                            spacing 9
                             frame:
-                                padding (14, 9) background pc_glass("#FFFFFF", 1.0, 12)
-                                text body style "pc_text" size 16
-                            text at_time style "pc_small" size 11 color "#4A5866" yalign 1.0
+                                padding (21, 14) background pc_glass("#FFFFFF", 1.0, 12)
+                                text body style "pc_text" size 24
+                            text at_time style "pc_small" size 17 color "#4A5866" yalign 1.0
             # 아래: 이 사람이 어떤 연애인지 + 안내
             frame:
-                xpos 0 ypos 393 xysize (669, 140) padding (22, 16, 22, 14) background Solid("#FFFFFF")
+                xpos 0 ypos 590 xysize (1004, 210) padding (33, 24, 33, 21) background Solid("#FFFFFF")
                 vbox:
-                    spacing 8
+                    spacing 12
                     if shown_item is not None:
-                        text pc_caption_note(renpy.substitute(shown_item.caption)) style "pc_text" size 17 color "#2B2B33"
-                    text "회사 메신저로 할 말은 아니다. 이름을 누르면 이 사람에게 휴대폰으로 따로 연락한다." style "pc_small" size 14
+                        text pc_caption_note(renpy.substitute(shown_item.caption)) style "pc_text" size 26 color "#2B2B33"
+                    text "회사 메신저로 할 말은 아니다. 이름을 누르면 이 사람에게 휴대폰으로 따로 연락한다." style "pc_small" size 21
                     if shown_item is not None:
                         textbutton (info[1] + "에게 휴대폰으로 연락하기"):
                             id "pc_pick_" + shown
                             action shown_item.action
                             alt info[1] + "에게 휴대폰으로 연락하기"
-                            padding (16, 8) background pc_glass("#3E6FD8", 1.0, 6) hover_background pc_glass("#2F59B5", 1.0, 6)
-                            text_style "pc_text" text_color "#FFFFFF" text_size 15
+                            padding (24, 12) background pc_glass("#3E6FD8", 1.0, 6) hover_background pc_glass("#2F59B5", 1.0, 6)
+                            text_style "pc_text" text_color "#FFFFFF" text_size 23
 
     # 다섯 번째 이후 항목(동료로 지내기 등)은 창 밖 아래에 글자 버튼으로.
     for n, item in enumerate(extra):
         textbutton renpy.substitute(item.caption):
             id "pc_extra_%d" % n
-            xalign 0.5 ypos 626 + n * 30
+            xalign 0.5 ypos 939 + n * 45
             action item.action
             background None
-            text_style "pc_text" text_size 15 text_color "#FFFFFFB0" text_hover_color "#FFFFFF"
+            text_style "pc_text" text_size 23 text_color "#FFFFFFB0" text_hover_color "#FFFFFF"
 
     # 작업 표시줄(타이틀의 바탕화면과 같은 모양)
     frame:
-        xpos 0 ypos 664 xysize (1280, 56) padding (10, 8, 18, 8)
+        xpos 0 ypos 996 xysize (1920, 84) padding (15, 12, 27, 12)
         background silk("glass", "#1B1530", 0.88, 0)
         hbox:
-            spacing 8 yalign 0.5
+            spacing 12 yalign 0.5
             frame:
-                xysize (118, 40) padding (0, 0) background silk("startbtn")
-                text "퇴근 후{color=#F2C14E},{/color}" font "fonts/Jua-Regular.ttf" size 21 color "#FFFFFF" align (0.5, 0.5)
+                xysize (177, 60) padding (0, 0) background silk("startbtn")
+                text "퇴근 후{color=#F2C14E},{/color}" font "fonts/Jua-Regular.ttf" size 32 color "#FFFFFF" align (0.5, 0.5)
             frame:
-                ysize 40 padding (14, 0) background silk("glass", "#FFFFFF", 0.14, 8)
+                ysize 60 padding (21, 0) background silk("glass", "#FFFFFF", 0.14, 8)
                 text "GY톡" style "desk_tiny" yalign 0.5
         text "오후 5:50" style "desk_tiny" color "#FFFFFF" xalign 1.0 yalign 0.5
 
@@ -228,54 +228,54 @@ screen pc_chat_screen(contact, rows, when="오후"):
         timer 0.05 action Return()
     add Solid("#0E0A1680")
     button:
-        xysize (1280, 720) background None action step
+        xysize (1920, 1080) background None action step
     frame:
         id "pc_chat_window"
-        xalign 0.5 ypos 70 xysize (760, 500) padding (0, 0)
+        xalign 0.5 ypos 105 xysize (1140, 750) padding (0, 0)
         background silk("glass", "#FFFFFF", 1.0, 8)
         at ((silk_menu_in(0),) if silk_motion_on() else (silk_still,))
         frame:
-            xysize (760, 38) padding (16, 0) background silk("glass", "#F3F3F5", 1.0, 8)
-            text "GY톡" style "pc_text" size 14 color "#55555E" yalign 0.5
+            xysize (1140, 57) padding (24, 0) background silk("glass", "#F3F3F5", 1.0, 8)
+            text "GY톡" style "pc_text" size 21 color "#55555E" yalign 0.5
             hbox:
-                xalign 1.0 yalign 0.5 spacing 22
-                add Solid("#77777F") xysize (11, 1) yalign 0.5
-                add silk("glass", "#FFFFFF", 0.0, 1, "#55555E") xysize (11, 11) yalign 0.5
-                text "×" style "pc_text" size 18 color "#55555E" yalign 0.5
+                xalign 1.0 yalign 0.5 spacing 33
+                add Solid("#77777F") xysize (17, 2) yalign 0.5
+                add silk("glass", "#FFFFFF", 0.0, 1, "#55555E") xysize (17, 17) yalign 0.5
+                text "×" style "pc_text" size 27 color "#55555E" yalign 0.5
         frame:
-            ypos 38 xysize (760, 62) padding (18, 0) background Solid("#FFFFFF")
+            ypos 57 xysize (1140, 93) padding (27, 0) background Solid("#FFFFFF")
             hbox:
-                yalign 0.5 spacing 12
+                yalign 0.5 spacing 18
                 fixed:
-                    xysize (40, 40)
+                    xysize (60, 60)
                     add pc_avatar(contact, 40)
-                    add silk("flat", "#FFFFFF", 7) xysize (14, 14) xpos 29 ypos 29
-                    add silk("flat", info[4], 5) xysize (10, 10) xpos 31 ypos 31
+                    add silk("flat", "#FFFFFF", 7) xysize (21, 21) xpos 44 ypos 44
+                    add silk("flat", info[4], 5) xysize (15, 15) xpos 47 ypos 47
                 vbox:
                     yalign 0.5
                     hbox:
-                        spacing 8
-                        text info[1] style "pc_text" size 18
+                        spacing 12
+                        text info[1] style "pc_text" size 27
                         text info[2] style "pc_small" yalign 1.0
-                    text info[3] style "pc_small" size 13
-        add Solid("#E2E2E6") ypos 100 xysize (760, 1)
+                    text info[3] style "pc_small" size 20
+        add Solid("#E2E2E6") ypos 150 xysize (1140, 2)
         frame:
-            ypos 101 xysize (760, 399) padding (24, 18, 24, 18) background Solid("#BCC9D8")
+            ypos 152 xysize (1140, 599) padding (36, 27, 36, 27) background Solid("#BCC9D8")
             vbox:
-                xfill True spacing 10 yalign 1.0
+                xfill True spacing 15 yalign 1.0
                 for sender, body in rows[:n]:
                     if sender == "dohyun":
                         frame:
-                            xalign 1.0 xmaximum 480 padding (14, 9) background silk("glass", "#3E6FD8", 1.0, 12)
-                            text body style "pc_text" color "#FFFFFF" size 17
+                            xalign 1.0 xmaximum 720 padding (21, 14) background silk("glass", "#3E6FD8", 1.0, 12)
+                            text body style "pc_text" color "#FFFFFF" size 26
                     else:
                         frame:
-                            xmaximum 480 padding (14, 9) background silk("glass", "#FFFFFF", 1.0, 12)
-                            text body style "pc_text" size 17
+                            xmaximum 720 padding (21, 14) background silk("glass", "#FFFFFF", 1.0, 12)
+                            text body style "pc_text" size 26
     textbutton ("다음" if more else "닫기"):
         id "pc_next"
-        xalign 0.5 ypos 590
-        padding (22, 8) background silk("glass", "#FFFFFF", 0.9, 6) hover_background silk("glass", "#FFFFFF", 1.0, 6)
-        text_style "pc_text" text_size 15
+        xalign 0.5 ypos 885
+        padding (33, 12) background silk("glass", "#FFFFFF", 0.9, 6) hover_background silk("glass", "#FFFFFF", 1.0, 6)
+        text_style "pc_text" text_size 23
         action step
     key "dismiss" action step

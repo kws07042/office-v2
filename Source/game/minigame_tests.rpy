@@ -49,7 +49,7 @@ testsuite minigame_checks:
         # 뷰파인더(가운데)를 잡아 왼쪽 위 끝까지 끌고 찍으면 그 앵글이 기록집에 남는다.
         run [SetField(persistent, "mg_pending", "photo"), Start("minigame_free")]
         pause 0.3
-        drag pos (520, 384) to pos (250, 230) steps 12
+        drag pos (780, 576) to pos (375, 345) steps 12
         pause 0.3
         screenshot "mg-3b-photo-drag.png"
         click id "photo_shoot"

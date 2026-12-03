@@ -123,9 +123,9 @@ init -2 python:
         return 3 if d <= 0.35 else (2 if d <= 1.1 else 1)
 
     # 뷰파인더: 사진 위에서 잡고 끌어 앵글을 고른다. 안쪽은 움직이는 동안 그 자리의 밝은 사진을 그린다.
-    PHOTO_W, PHOTO_H = 960, 540          # 화면에 깔린 사진 크기
-    VIEW_W, VIEW_H = 480, 270            # 뷰파인더 크기
-    PHOTO_STEP_X, PHOTO_STEP_Y = 240.0, 135.0   # 칸 1개 = 이만큼(px)
+    PHOTO_W, PHOTO_H = 1440, 810         # 화면에 깔린 사진 크기(1080p)
+    VIEW_W, VIEW_H = 720, 405            # 뷰파인더 크기
+    PHOTO_STEP_X, PHOTO_STEP_Y = 360.0, 202.5   # 칸 1개 = 이만큼(px)
 
     class PhotoWindow(renpy.Displayable):
         def __init__(self, path, **kwargs):
@@ -140,9 +140,9 @@ init -2 python:
             y = PHOTO_STEP_Y if y is None else y
             r = renpy.Render(VIEW_W, VIEW_H)
             r.blit(renpy.render(Transform(photo_crop_at(self.path, x, y), xysize=(VIEW_W, VIEW_H)), VIEW_W, VIEW_H, st, at), (0, 0))
-            for (bx, by, bw, bh) in ((0, 0, VIEW_W, 4), (0, VIEW_H - 4, VIEW_W, 4), (0, 0, 4, VIEW_H), (VIEW_W - 4, 0, 4, VIEW_H)):
+            for (bx, by, bw, bh) in ((0, 0, VIEW_W, 6), (0, VIEW_H - 6, VIEW_W, 6), (0, 0, 6, VIEW_H), (VIEW_W - 6, 0, 6, VIEW_H)):
                 r.blit(renpy.render(Solid("#FFFDFB"), bw, bh, st, at), (bx, by))
-            mark = renpy.render(Text("+", size=34, color="#FFFDFB", outlines=[]), VIEW_W, VIEW_H, st, at)
+            mark = renpy.render(Text("+", size=51, color="#FFFDFB", outlines=[]), VIEW_W, VIEW_H, st, at)
             r.blit(mark, (VIEW_W // 2 - mark.width // 2, VIEW_H // 2 - mark.height // 2))
             renpy.redraw(self, 0)
             return r
@@ -193,12 +193,12 @@ init -2 python:
     def photo_crop(spot, cell):
         # 실제 그림 크기에 맞춰 뷰파인더가 덮던 영역을 잘라낸다(배경 그림은 1280×720보다 클 수 있다).
         path = PHOTO_SPOTS[spot][0]
-        return photo_crop_at(path, cell[0] * 240.0, cell[1] * 135.0)
+        return photo_crop_at(path, cell[0] * PHOTO_STEP_X, cell[1] * PHOTO_STEP_Y)
 
     def photo_crop_at(path, x, y):
         iw, ih = renpy.image_size(path)
-        sx, sy = iw / 960.0, ih / 540.0
-        return Crop((int(x * sx), int(y * sy), int(480 * sx), int(270 * sy)), path)
+        sx, sy = iw / float(PHOTO_W), ih / float(PHOTO_H)
+        return Crop((int(x * sx), int(y * sy), int(VIEW_W * sx), int(VIEW_H * sy)), path)
 
     # ---------- 4. 한 줄로 줄이기 ----------
     TRIM_ROUNDS = [
@@ -219,12 +219,12 @@ init -2 python:
     # ---------- 5. 어디가 달라졌어요? ----------
     # 블록: (이름, x, y, w, h)  /  원래·수정 시안의 내용
     SPOT_BLOCKS = [
-        ("head", 30, 30, 330, 90), ("sub", 30, 130, 330, 40), ("img", 30, 180, 200, 170),
-        ("arrow", 245, 180, 115, 80), ("date", 245, 270, 115, 80), ("logo", 30, 360, 330, 40),
+        ("head", 45, 45, 495, 135), ("sub", 45, 195, 495, 60), ("img", 45, 270, 300, 255),
+        ("arrow", 368, 270, 172, 120), ("date", 368, 405, 172, 120), ("logo", 45, 540, 495, 60),
     ]
-    SPOT_ORIG = {"head": ("퇴근길 향기", "#B3123F", 40), "sub": ("오늘의 끝에 한 모금", "#3B0B22", 20), "img": ("병 사진", "#F2C14E", 22),
-                 "arrow": ("→", "#3B0B22", 44), "date": ("11.24\n토", "#3B0B22", 22), "logo": ("ONBIT", "#6E4553", 18)}
-    SPOT_EDIT = dict(SPOT_ORIG, head=("퇴근길 향기", "#2F6E8F", 40), arrow=("←", "#3B0B22", 44), date=("11.24", "#3B0B22", 22))
+    SPOT_ORIG = {"head": ("퇴근길 향기", "#B3123F", 60), "sub": ("오늘의 끝에 한 모금", "#3B0B22", 30), "img": ("병 사진", "#F2C14E", 33),
+                 "arrow": ("→", "#3B0B22", 66), "date": ("11.24\n토", "#3B0B22", 33), "logo": ("ONBIT", "#6E4553", 27)}
+    SPOT_EDIT = dict(SPOT_ORIG, head=("퇴근길 향기", "#2F6E8F", 60), arrow=("←", "#3B0B22", 66), date=("11.24", "#3B0B22", 33))
     SPOT_ANSWERS = {"head", "arrow", "date"}
     # 그림 시안 2쌍. 칸 번호(3x4, 왼쪽 위부터 1~12)가 어느 '달라진 곳'에 속하는지.
     SPOT_PAIRS = [
@@ -254,7 +254,7 @@ init -2 python:
     # 화살표 글자는 윈도에서 파란 그림 글자로 바뀌므로, 같은 → 를 돌려서 그린다.
     MG_ARROW_ANGLE = {"←": 180, "↑": -90, "→": 0, "↓": 90, "↗︎": -45, "↖︎": -135}
 
-    def mg_arrow(d, size=26, color="#3B0B22"):
+    def mg_arrow(d, size=39, color="#3B0B22"):
         return Transform(Text("→", font="fonts/Pretendard-Regular.otf", size=size, color=color, outlines=[]), rotate=MG_ARROW_ANGLE.get(d, 0), rotate_pad=False)
 
     def mg_portrait(who, face="neutral"):
@@ -264,7 +264,7 @@ init -2 python:
     def mg_face_thumb(who):
         path = mg_portrait(who, "smile")
         k = sprite_scale(path)
-        return Transform(Crop(tuple(int(round(v * k)) for v in (218, 0, 240, 240)), path), xysize=(96, 96))
+        return Transform(Crop(tuple(int(round(v * k)) for v in (218, 0, 240, 240)), path), xysize=(144, 144))
 
     def mg_stars(score, top):
         if not top:
@@ -277,21 +277,21 @@ init -2 python:
 style mg_title is default:
     font "fonts/GowunDodum-Regular.ttf"
     bold True
-    size 34
+    size 51
     color "#3B0B22"
 style mg_text is default:
     font "fonts/GowunDodum-Regular.ttf"
-    size 20
+    size 30
     color "#3B0B22"
 style mg_small is mg_text:
-    size 16
+    size 24
     color "#6E4553"
 style mg_button is default:
     background silk("flat", "#FFF8F2", 24)
     hover_background silk("flat", "#F6D9DF", 24)
     selected_background silk("flat", "#3B0B22", 24)
     insensitive_background silk("flat", "#EDE6E1", 24)
-    padding (22, 11)
+    padding (33, 17)
 style mg_button_text is mg_text:
     hover_color "#B3123F"
     insensitive_color "#B5A8AC"
@@ -307,7 +307,7 @@ style mg_accent_button_text is mg_button_text:
 
 transform mg_host_in:
     on show:
-        alpha 0.0 xoffset 40
+        alpha 0.0 xoffset 60
         easein 0.35 alpha 1.0 xoffset 0
     on replace:
         alpha 1.0 xoffset 0
@@ -323,9 +323,9 @@ screen mg_stamp(stamp, cx, cy):
     if stamp:
         text ("정답!" if stamp == "good" else "다시!"):
             at mg_stamp_anim
-            font "fonts/Jua-Regular.ttf" size 78
+            font "fonts/Jua-Regular.ttf" size 117
             color ("#F2C14E" if stamp == "good" else "#FFF8F2")
-            outlines [(5, ("#9A2144" if stamp == "good" else "#3B0B22"), 0, 0), (2, "#00000040", 0, 4)]
+            outlines [(8, ("#9A2144" if stamp == "good" else "#3B0B22"), 0, 0), (3, "#00000040", 0, 6)]
             xpos cx ypos cy xanchor 0.5 yanchor 0.5
 
 transform mg_pop:
@@ -339,36 +339,36 @@ screen mg_frame(title, subtitle="", game=None, msg="", face="neutral", host=True
     $ host_who, host_bg = MG_HOST.get(game, (None, None))
     add Solid("#F6EFE9")
     if host_bg and renpy.loadable(host_bg):
-        add Transform(host_bg, blur=16, xysize=(1280, 720))
+        add Transform(host_bg, blur=24, xysize=(1920, 1080))
         add Solid("#F6EFE9") alpha 0.78
-    add Solid("#2A1420") alpha 0.94 xysize (1280, 90)
-    add Solid("#E9C98E") xysize (1280, 2) ypos 90
+    add Solid("#2A1420") alpha 0.94 xysize (1920, 135)
+    add Solid("#E9C98E") xysize (1920, 3) ypos 135
     if host_who and host:
-        add mg_portrait(host_who, face) zoom 0.58 xanchor 0.5 xpos 1100 ypos 214
+        add mg_portrait(host_who, face) zoom 0.58 xanchor 0.5 xpos 1650 ypos 321
         frame:
-            xpos 900 ypos 104 xsize 356 padding (20, 12, 20, 16)
+            xpos 1350 ypos 156 xsize 534 padding (30, 18, 30, 24)
             background silk_surface("panel")
             vbox:
-                spacing 4
-                text MG_NAME[host_who] font "fonts/Jua-Regular.ttf" size 20 color cream_speaker_color(MG_NAME[host_who], history=True)
-                text (msg or MG_HELLO.get(game, "")) style "mg_text" size 18 line_spacing 4
+                spacing 6
+                text MG_NAME[host_who] font "fonts/Jua-Regular.ttf" size 30 color cream_speaker_color(MG_NAME[host_who], history=True)
+                text (msg or MG_HELLO.get(game, "")) style "mg_text" size 27 line_spacing 6
     vbox:
-        xpos 40 ypos 14 spacing 2
-        text title font silk_title_font(title) size 32 color "#FFF8F2"
+        xpos 60 ypos 21 spacing 3
+        text title font silk_title_font(title) size 48 color "#FFF8F2"
         if subtitle:
-            text subtitle style "mg_small" color "#E9C98E" xmaximum 1180
+            text subtitle style "mg_small" color "#E9C98E" xmaximum 1770
     transclude
 
-screen mg_bubble(who, msg, px=40, py=640):
+screen mg_bubble(who, msg, px=60, py=960):
     # 화면이 넓게 필요한 놀이에서는 아래쪽 말풍선 한 줄로 반응한다.
     if msg:
         frame:
-            xpos px ypos py padding (18, 10)
+            xpos px ypos py padding (27, 15)
             background silk_surface("panel")
             hbox:
-                spacing 10
-                text MG_NAME[who] font "fonts/Jua-Regular.ttf" size 18 color cream_speaker_color(MG_NAME[who], history=True) yalign 0.5
-                text msg style "mg_text" size 18 yalign 0.5
+                spacing 15
+                text MG_NAME[who] font "fonts/Jua-Regular.ttf" size 27 color cream_speaker_color(MG_NAME[who], history=True) yalign 0.5
+                text msg style "mg_text" size 27 yalign 0.5
 
 screen mg_offer(game):
     modal True
@@ -378,19 +378,19 @@ screen mg_offer(game):
     add Solid("#3B0B2299")
     frame:
         at mg_pop
-        xalign 0.5 yalign 0.45 xsize 680 padding (36, 30)
+        xalign 0.5 yalign 0.45 xsize 1020 padding (54, 45)
         background silk_surface("panel")
         hbox:
-            spacing 22
+            spacing 33
             if host_who:
                 add mg_face_thumb(host_who) yalign 0.0
             vbox:
-                spacing 14
+                spacing 21
                 text "미니게임 · " + info[0] style "mg_title"
                 text info[2] style "mg_text"
                 text "건너뛰어도 이야기는 그대로 이어집니다." style "mg_small"
                 hbox:
-                    spacing 14 xalign 1.0
+                    spacing 21 xalign 1.0
                     textbutton "건너뛰기" id "mg_skip" style "mg_button" action Return(False)
                     textbutton "해 보기" id "mg_go" style "mg_accent_button" action Return(True)
 
@@ -400,19 +400,19 @@ screen mg_result_card(game, score, top=None, verdict="", face="smile", detail=""
     use mg_frame(MG_INFO[game][0], "결과", game, line, face):
         frame:
             at mg_pop
-            xpos 40 ypos 130 xsize 820 padding (44, 36)
+            xpos 60 ypos 195 xsize 1230 padding (66, 54)
             background silk_surface("panel")
             vbox:
-                spacing 18
+                spacing 27
                 hbox:
-                    spacing 14
+                    spacing 21
                     for k in range(3):
-                        add silk("heart", k < stars, size=(58, 58))
-                text lines[stars] font "fonts/Jua-Regular.ttf" size 40 color "#3B0B22"
-                text (detail or ("점수 %d / %d" % (score, top))) style "mg_text" size 24
-                text "최고 기록 %s" % persistent.minigame_best.get(game, "-") style "mg_small" size 18
-                null height 6
-                textbutton "계속" id "mg_result_ok" style "mg_accent_button" text_size 24 action Return(True)
+                        add silk("heart", k < stars, size=(87, 87))
+                text lines[stars] font "fonts/Jua-Regular.ttf" size 60 color "#3B0B22"
+                text (detail or ("점수 %d / %d" % (score, top))) style "mg_text" size 36
+                text "최고 기록 %s" % persistent.minigame_best.get(game, "-") style "mg_small" size 27
+                null height 9
+                textbutton "계속" id "mg_result_ok" style "mg_accent_button" text_size 36 action Return(True)
     key "dismiss" action Return(True)
 
 # ---------------- 1. 안내판 ----------------
@@ -421,46 +421,46 @@ screen mg_sign(rnd=0, tries=0, msg="", face="neutral", stamp=None):
     $ R = SIGN_ROUNDS[rnd]
     $ picked, d = mg_pick, mg_dir
     use mg_frame("안내판 옮기기", "%d / %d판 · %s" % (rnd + 1, len(SIGN_ROUNDS), R["goal"]), "sign", msg, face):
-        add silk("flat", "#FFF8F2C8", 20) xpos 26 ypos 104 xysize (688, 468)
+        add silk("flat", "#FFF8F2C8", 20) xpos 39 ypos 156 xysize (1032, 702)
         fixed:
-            xpos 40 ypos 118 xysize (660, 440)
+            xpos 60 ypos 177 xysize (990, 660)
             for y, row in enumerate(R["rows"]):
                 for x, ch in enumerate(row):
-                    $ cx, cy = x * 110, y * 110
+                    $ cx, cy = x * 165, y * 165
                     if ch == "E":
-                        frame xpos cx ypos cy xysize (106, 106) background silk("flat", "#3B0B22", 14):
+                        frame xpos cx ypos cy xysize (159, 159) background silk("flat", "#3B0B22", 14):
                             text "입구" style "mg_text" color "#FFFDFB" align (0.5, 0.5)
                     elif ch == "B":
-                        frame xpos cx ypos cy xysize (106, 106) background silk("flat", "#F2C14E", 14):
+                        frame xpos cx ypos cy xysize (159, 159) background silk("flat", "#F2C14E", 14):
                             text "부스" style "mg_text" align (0.5, 0.5)
                     elif ch == "P":
-                        frame xpos cx ypos cy xysize (106, 106) background silk("flat", "#9C8C91", 14):
+                        frame xpos cx ypos cy xysize (159, 159) background silk("flat", "#9C8C91", 14):
                             text "기둥" style "mg_text" color "#FFFDFB" align (0.5, 0.5)
                     elif ch.isdigit():
-                        button xpos cx ypos cy xysize (106, 106) id ("sign_slot_" + ch):
+                        button xpos cx ypos cy xysize (159, 159) id ("sign_slot_" + ch):
                             background silk("flat", ("#9A2144" if picked == ch else "#FFFFFF"), 14)
                             hover_background silk("flat", "#F6D9DF", 14)
                             action SetVariable("mg_pick", ch)
                             if picked == ch:
-                                add mg_arrow(d, 46, "#FFFDFB") align (0.5, 0.5)
+                                add mg_arrow(d, 69, "#FFFDFB") align (0.5, 0.5)
                             else:
-                                text "자리 " + ch style "mg_text" size 18 color "#6E4553" align (0.5, 0.5)
+                                text "자리 " + ch style "mg_text" size 27 color "#6E4553" align (0.5, 0.5)
                     else:
-                        add silk("flat", "#E8DCD3", 14) xpos cx ypos cy xysize (106, 106)
+                        add silk("flat", "#E8DCD3", 14) xpos cx ypos cy xysize (159, 159)
         hbox:
-            xpos 40 ypos 584 spacing 6
+            xpos 60 ypos 876 spacing 9
             text "방향" style "mg_text" yalign 0.5
-            null width 6
+            null width 9
             for dd in SIGN_DIRS:
                 button:
-                    style "mg_button" xysize (56, 50) id ("sign_dir_" + str(SIGN_DIRS.index(dd)))
+                    style "mg_button" xysize (84, 75) id ("sign_dir_" + str(SIGN_DIRS.index(dd)))
                     action SetVariable("mg_dir", dd) selected (d == dd)
-                    add mg_arrow(dd, 26, ("#FFFDFB" if d == dd else "#3B0B22")) align (0.5, 0.5)
+                    add mg_arrow(dd, 39, ("#FFFDFB" if d == dd else "#3B0B22")) align (0.5, 0.5)
         hbox:
-            xpos 40 ypos 646 spacing 12
+            xpos 60 ypos 969 spacing 18
             textbutton "여기에 놓기" id "sign_place" style "mg_accent_button" sensitive (picked is not None) action Return(("place", picked, d))
             textbutton "그만하기" id "sign_quit" style "mg_button" action Return(("quit", None, None))
-        use mg_stamp(stamp, 370, 338)
+        use mg_stamp(stamp, 555, 507)
 
 label mg_sign_game:
     $ sign_score = 0
@@ -505,61 +505,61 @@ screen mg_card(c, button_id=None, action=None):
     $ bread = c in BREADS
     $ img = "images/minigame/card_" + CARD_ART[c] + ".png"
     button:
-        xysize (150, 200)
+        xysize (225, 300)
         id button_id
         background None
         action action
         at mg_card_hover
         fixed:
-            xysize (150, 200)
+            xysize (225, 300)
             if renpy.loadable(img):
-                add Transform(img, xysize=(150, 200))
+                add Transform(img, xysize=(225, 300))
             else:
                 add Solid("#FBE7C8" if bread else "#DDEFD8")
-            add Solid("#E0A84B" if bread else "#8DBF8A") xysize (150, 4) ypos 196
+            add Solid("#E0A84B" if bread else "#8DBF8A") xysize (225, 6) ypos 294
             vbox:
-                xalign 0.5 ypos 128 spacing 2
-                text c style "mg_text" size 22 xalign 0.5
-                text ("짝: " + (PAIRS[c] if bread else [b for b, t in PAIRS.items() if t == c][0])) style "mg_small" size 13 xalign 0.5
+                xalign 0.5 ypos 192 spacing 3
+                text c style "mg_text" size 33 xalign 0.5
+                text ("짝: " + (PAIRS[c] if bread else [b for b, t in PAIRS.items() if t == c][0])) style "mg_small" size 20 xalign 0.5
 
 transform mg_card_hover:
     on idle:
         ease 0.12 yoffset 0
     on hover:
-        ease 0.12 yoffset -10
+        ease 0.12 yoffset -15
 
 screen mg_hand(cards, label):
     vbox:
-        spacing 6
+        spacing 9
         text label style "mg_text"
         hbox:
-            spacing 6
+            spacing 9
             for c in cards:
                 $ img = "images/minigame/card_" + CARD_ART[c] + ".png"
                 fixed:
-                    xysize (72, 96)
+                    xysize (108, 144)
                     if renpy.loadable(img):
-                        add Transform(img, xysize=(72, 96))
+                        add Transform(img, xysize=(108, 144))
                     else:
                         add Solid("#FBE7C8" if c in BREADS else "#DDEFD8")
-                        text c style "mg_small" size 12 align (0.5, 0.5)
+                        text c style "mg_small" size 18 align (0.5, 0.5)
             for k in range(5 - len(cards)):
-                add Solid("#FFFDFB88") xysize (72, 96)
+                add Solid("#FFFDFB88") xysize (108, 144)
 
 screen mg_cards(g):
     use mg_frame("빵·차 카드게임", "짝 하나 3점 · 세 가지 짝을 모두 모으면 +2 · 각자 다섯 장", "cards", g["log"], g.get("face", "neutral")):
-        add silk("flat", "#FFF8F2C8", 20) xpos 26 ypos 104 xysize (690, 586)
+        add silk("flat", "#FFF8F2C8", 20) xpos 39 ypos 156 xysize (1035, 879)
         vbox:
-            xpos 44 ypos 116 spacing 12
+            xpos 66 ypos 174 spacing 18
             use mg_hand(g["rival"], "지현 (%d점)" % cards_score(g["rival"]))
             text "가운데 카드 · 한 장을 고르세요" style "mg_small"
             hbox:
-                spacing 14
+                spacing 21
                 for i, c in enumerate(g["market"]):
                     use mg_card(c, "card_market_%d" % i, CardsPick(g, i) if g["turn"] == "me" else None)
             use mg_hand(g["me"], "내 카드 (%d점)" % cards_score(g["me"]))
         hbox:
-            xpos 740 ypos 640 spacing 12
+            xpos 1110 ypos 960 spacing 18
             if g["turn"] == "done":
                 textbutton "결과 보기" id "cards_done" style "mg_accent_button" action Return("done")
             textbutton "그만하기" id "cards_quit" style "mg_button" action Return("quit")
@@ -584,7 +584,7 @@ screen mg_photo(spot):
     default vf = photo_make_viewfinder(path, mg_cell)
     use mg_frame("기록집 사진", "오늘 남기고 싶은 것: " + hint, "photo"):
         frame:
-            xpos 34 ypos 108 padding (6, 6, 6, 6)
+            xpos 51 ypos 162 padding (9, 9, 9, 9)
             background silk("flat", "#2A1420", 10)
             fixed:
                 xysize (PHOTO_W, PHOTO_H)
@@ -594,17 +594,17 @@ screen mg_photo(spot):
                     id "photo_area"
                     xysize (PHOTO_W, PHOTO_H)
                     background None
-                    action PhotoJump(vf, 40, 114)
+                    action PhotoJump(vf, 60, 171)
                 add vf
         vbox:
-            xpos 1030 ypos 120 spacing 14 xsize 220
+            xpos 1545 ypos 180 spacing 21 xsize 330
             text "뷰파인더를 잡고 끌어 앵글을 고르세요. 사진을 누르면 그 자리로 옮겨지고, 방향키로도 움직일 수 있어요." style "mg_small"
-            textbutton "찰칵" id "photo_shoot" style "mg_accent_button" text_size 28 action PhotoShoot(vf)
+            textbutton "찰칵" id "photo_shoot" style "mg_accent_button" text_size 42 action PhotoShoot(vf)
             textbutton "그만하기" id "photo_quit" style "mg_button" action Return(None)
-    key "K_LEFT" action PhotoNudge(vf, -40, 0)
-    key "K_RIGHT" action PhotoNudge(vf, 40, 0)
-    key "K_UP" action PhotoNudge(vf, 0, -30)
-    key "K_DOWN" action PhotoNudge(vf, 0, 30)
+    key "K_LEFT" action PhotoNudge(vf, -60, 0)
+    key "K_RIGHT" action PhotoNudge(vf, 60, 0)
+    key "K_UP" action PhotoNudge(vf, 0, -45)
+    key "K_DOWN" action PhotoNudge(vf, 0, 45)
 
 transform mg_flash:
     alpha 0.9
@@ -614,15 +614,15 @@ screen mg_photo_result(spot, cell, score):
     use mg_frame("기록집 사진", ("좋은 사진!" if score == 3 else ("괜찮은 사진" if score == 2 else "흔들린 한 장도 기록")), "photo"):
         frame:
             at mg_pop
-            xalign 0.5 ypos 104 padding (12, 12, 12, 40)
+            xalign 0.5 ypos 156 padding (18, 18, 18, 60)
             background Solid("#FFFDFB")
-            add Transform(photo_crop(spot, cell), xysize=(760, 428))
+            add Transform(photo_crop(spot, cell), xysize=(1140, 642))
         hbox:
-            xalign 0.5 ypos 560 spacing 10
+            xalign 0.5 ypos 840 spacing 15
             for k in range(3):
-                add silk("heart", k < score, size=(30, 30))
-        text ["", "다음엔 " + PHOTO_SPOTS[spot][2] + " 쪽을 노려 보자.", "조금만 옮기면 더 좋았겠다.", "딱 그 장면이다."][score] style "mg_text" xalign 0.5 ypos 600
-        textbutton "기록집에 넣기" id "photo_keep" style "mg_accent_button" xalign 0.5 ypos 640 action Return(True)
+                add silk("heart", k < score, size=(45, 45))
+        text ["", "다음엔 " + PHOTO_SPOTS[spot][2] + " 쪽을 노려 보자.", "조금만 옮기면 더 좋았겠다.", "딱 그 장면이다."][score] style "mg_text" xalign 0.5 ypos 900
+        textbutton "기록집에 넣기" id "photo_keep" style "mg_accent_button" xalign 0.5 ypos 960 action Return(True)
     add Solid("#FFFFFF") at mg_flash
 
 label mg_photo_game(spot="free"):
@@ -646,35 +646,35 @@ screen mg_trim(rnd=0, msg="", face="neutral", stamp=None):
     $ n = trim_len(R["chips"], off)
     use mg_frame("한 줄로 줄이기", "%d / %d · %s" % (rnd + 1, len(TRIM_ROUNDS), R["brief"]), "trim", msg, face):
         vbox:
-            xpos 40 ypos 110 spacing 16 xsize 820
+            xpos 60 ypos 165 spacing 24 xsize 1230
             text "낱말 조각을 눌러 빼거나 다시 넣으세요." style "mg_small"
             hbox:
-                box_wrap True spacing 10 xsize 820
+                box_wrap True spacing 15 xsize 1230
                 for i, c in enumerate(R["chips"]):
                     $ gone = c in off
                     button:
                         id "trim_chip_%d" % i
-                        padding (14, 10)
+                        padding (21, 15)
                         background Solid("#EDE6E1" if gone else "#FFFDFB")
                         hover_background Solid("#F6D9DF")
                         action SetVariable("mg_off", (off - {c}) if gone else (off | {c}))
                         text c style "mg_text" color ("#B5A8AC" if gone else "#3B0B22") strikethrough gone
-            frame background silk_surface("panel") padding (24, 18) xsize 820:
+            frame background silk_surface("panel") padding (36, 27) xsize 1230:
                 vbox:
-                    spacing 8
-                    text (trim_text(R["chips"], off) or "...") style "mg_text" size 26
+                    spacing 12
+                    text (trim_text(R["chips"], off) or "...") style "mg_text" size 39
                     hbox:
-                        spacing 12
+                        spacing 18
                         frame:
-                            xsize 400 ysize 10 padding (0, 0)
+                            xsize 600 ysize 15 padding (0, 0)
                             background Solid("#EDE6E1")
-                            add Solid("#B3123F" if n > R["limit"] else "#2F7A3B") xsize max(1, int(400 * min(1.0, float(n) / max(1, len("".join(R["chips"]))))))
+                            add Solid("#B3123F" if n > R["limit"] else "#2F7A3B") xsize max(1, int(600 * min(1.0, float(n) / max(1, len("".join(R["chips"]))))))
                         text "%d / %d자 (띄어쓰기 제외)" % (n, R["limit"]) style "mg_small" color ("#B3123F" if n > R["limit"] else "#2F7A3B") yalign 0.5
             hbox:
-                spacing 12
+                spacing 18
                 textbutton "이걸로 보내기" id "trim_submit" style "mg_accent_button" action Return(("submit", off))
                 textbutton "그만하기" id "trim_quit" style "mg_button" action Return(("quit", off))
-        use mg_stamp(stamp, 450, 330)
+        use mg_stamp(stamp, 675, 495)
 
 label mg_trim_game:
     $ trim_score = 0
@@ -719,7 +719,7 @@ label mg_trim_game:
 
 screen mg_spot_poster(data, px, clickable=False, found=set()):
     fixed:
-        xpos px ypos 120 xysize (390, 430)
+        xpos px ypos 180 xysize (585, 645)
         add Solid("#FFFDFB")
         for name, bx, by, bw, bh in SPOT_BLOCKS:
             $ label, color, size = data[name]
@@ -734,44 +734,44 @@ screen mg_spot_poster(data, px, clickable=False, found=set()):
             else:
                 text label style "mg_text" font ("fonts/Pretendard-Regular.otf" if name == "arrow" else "fonts/GowunDodum-Regular.ttf") color color size size xpos bx + bw // 2 ypos by + bh // 2 xanchor 0.5 yanchor 0.5 text_align 0.5
         if not clickable:
-            add Solid("#EDE3DC") xpos 30 ypos 180 xysize (200, 4)
+            add Solid("#EDE3DC") xpos 45 ypos 270 xysize (300, 6)
 
 screen mg_spot(found=set(), misses=0, rnd=0, msg="", stamp=None):
     if spot_art_ready():
         $ P = SPOT_PAIRS[rnd]
         use mg_frame("어디가 달라졌어요?", "%d / %d · 오른쪽 수정 시안에서 달라진 곳을 누르세요" % (rnd + 1, len(SPOT_PAIRS)), "spot", host=False):
             hbox:
-                xanchor 1.0 xpos 1240 ypos 34 spacing 18
+                xanchor 1.0 xpos 1860 ypos 51 spacing 27
                 hbox:
-                    spacing 4
+                    spacing 6
                     for k in range(3):
-                        add silk("heart", k < len(found), size=(26, 26))
+                        add silk("heart", k < len(found), size=(39, 39))
                 text "남은 기회 %d" % (3 - misses) style "mg_text" color "#FFF8F2" yalign 0.5
-            text "원래 시안" style "mg_small" xpos 140 ypos 108
-            text "수정 시안" style "mg_small" xpos 690 ypos 108
-            add ("images/minigame/%s_orig.png" % P["img"]) xpos 140 ypos 132
+            text "원래 시안" style "mg_small" xpos 210 ypos 162
+            text "수정 시안" style "mg_small" xpos 1035 ypos 162
+            add ("images/minigame/%s_orig.png" % P["img"]) xpos 210 ypos 198 xysize (675, 750)
             fixed:
-                xpos 690 ypos 132 xysize (450, 500)
-                add ("images/minigame/%s_edit.png" % P["img"])
+                xpos 1035 ypos 198 xysize (675, 750)
+                add ("images/minigame/%s_edit.png" % P["img"]) xysize (675, 750)
                 for n in range(1, 13):
                     $ g = P["groups"].get(n)
                     button:
-                        xpos ((n - 1) % 3) * 150 ypos ((n - 1) // 3) * 125 xysize (150, 125)
+                        xpos ((n - 1) % 3) * 225 ypos int(((n - 1) // 3) * 187.5) xysize (225, 188)
                         id "spot_cell_%d" % n
                         background (Solid("#F2C14E66") if g in found else None)
                         hover_background Solid("#F6D9DF55")
                         action Return(g or "miss")
-            textbutton "그만하기" id "spot_quit" style "mg_button" xpos 40 ypos 650 action Return("quit")
-            use mg_bubble("yujin", msg or MG_HELLO["spot"], 190, 646)
-            use mg_stamp(stamp, 915, 380)
+            textbutton "그만하기" id "spot_quit" style "mg_button" xpos 60 ypos 975 action Return("quit")
+            use mg_bubble("yujin", msg or MG_HELLO["spot"], 285, 969)
+            use mg_stamp(stamp, 1373, 570)
     else:
         use mg_frame("어디가 달라졌어요?", "오른쪽 수정 시안에서 달라진 곳을 누르세요 · 찾은 곳 %d / 3 · 남은 기회 %d" % (len(found), 3 - misses), "spot", host=False):
-            text "원래 시안" style "mg_small" xpos 120 ypos 96
-            text "수정 시안" style "mg_small" xpos 720 ypos 96
-            use mg_spot_poster(SPOT_ORIG, 120)
-            use mg_spot_poster(SPOT_EDIT, 720, True, found)
-            textbutton "그만하기" id "spot_quit" style "mg_button" xpos 40 ypos 650 action Return("quit")
-            use mg_bubble("yujin", msg or MG_HELLO["spot"], 190, 646)
+            text "원래 시안" style "mg_small" xpos 180 ypos 144
+            text "수정 시안" style "mg_small" xpos 1080 ypos 144
+            use mg_spot_poster(SPOT_ORIG, 180)
+            use mg_spot_poster(SPOT_EDIT, 1080, True, found)
+            textbutton "그만하기" id "spot_quit" style "mg_button" xpos 60 ypos 975 action Return("quit")
+            use mg_bubble("yujin", msg or MG_HELLO["spot"], 285, 969)
 
 label mg_spot_game:
     $ spot_total = 0
@@ -863,35 +863,35 @@ screen minigame_hub():
     tag menu
     use mg_frame("미니게임", "이야기 속 장면을 다시 해 볼 수 있습니다.", "hub"):
         grid 3 2:
-            xpos 40 ypos 116 spacing 18
+            xpos 60 ypos 174 spacing 27
             for key in ("sign", "cards", "photo", "trim", "spot"):
                 $ info = MG_INFO[key]
                 $ who = MG_HOST[key][0]
                 $ best = persistent.minigame_best.get(key)
                 button:
                     id ("hub_" + key)
-                    xysize (384, 196) padding (20, 18)
+                    xysize (576, 294) padding (30, 27)
                     background silk_surface("panel")
                     hover_background silk_surface("hover")
                     action [SetField(persistent, "mg_pending", key), Start("minigame_free")]
                     at mg_card_hover
                     hbox:
-                        spacing 16
+                        spacing 24
                         if who:
                             add mg_face_thumb(who)
                         else:
-                            add Transform(Crop((320, 180, 640, 360), "images/bg/bg_street.jpg"), xysize=(96, 96))
+                            add Transform(Crop((320, 180, 640, 360), "images/bg/bg_street.jpg"), xysize=(144, 144))
                         vbox:
-                            spacing 6
-                            text info[0] font silk_title_font(info[0]) size 26 color "#3B0B22" hover_color "#FFFDFB"
+                            spacing 9
+                            text info[0] font silk_title_font(info[0]) size 39 color "#3B0B22" hover_color "#FFFDFB"
                             text "함께: " + info[1] style "mg_small" hover_color "#F3E7EA"
                             text ("최고 기록 %s" % best if best is not None else "아직 기록 없음") style "mg_small" hover_color "#F3E7EA"
             null
         hbox:
-            xpos 40 ypos 560 spacing 16
+            xpos 60 ypos 840 spacing 24
             textbutton ("이야기 중 미니게임 제안: " + ("켜짐" if persistent.minigames_on else "꺼짐")) id "hub_toggle" style "mg_button" action ToggleField(persistent, "minigames_on")
             text "기록집 사진 %d장" % len(persistent.album or []) style "mg_small" yalign 0.5
-        textbutton "돌아가기" id "hub_back" style "mg_button" xpos 40 ypos 640 action Return()
+        textbutton "돌아가기" id "hub_back" style "mg_button" xpos 60 ypos 960 action Return()
 
 label minigame_free:
     $ game = persistent.mg_pending or "sign"

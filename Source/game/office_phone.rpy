@@ -65,12 +65,12 @@ style phone_button is button:
     background phone_surface("button")
     hover_background phone_surface("hover")
     selected_background phone_surface("selected")
-    padding (15, 10)
+    padding (23, 15)
     keyboard_focus True
 style phone_button_text is phone_text:
-    size 18
+    size 27
     hover_color "#69424b"
-    line_spacing 4
+    line_spacing 6
 screen office_phone(replies=None, waiting=False):
     modal not cream_menu_open()
     zorder 40
@@ -94,7 +94,7 @@ transform phone_dot(delay=0.0):
     yoffset 0 alpha 0.45
     pause delay
     block:
-        ease 0.22 yoffset -5 alpha 1.0
+        ease 0.22 yoffset -8 alpha 1.0
         ease 0.22 yoffset 0 alpha 0.45
         pause 0.5
         repeat
@@ -103,31 +103,31 @@ style phone_chip_button is button:
     background None
     hover_background silk("flat", "#F3E7EA", 14)
     selected_background silk("flat", "#F3E7EA", 14)
-    padding (6, 4, 8, 4)
+    padding (9, 6, 12, 6)
     keyboard_focus True
 style phone_send_button is button:
     background silk("pill", "#B3123F", "#3B0B22", "#3B0B22", None, 3, 4)
     hover_background silk("pill", "#3B0B22", "#3B0B22", "#B3123F", None, 3, 4)
-    padding (20, 9, 24, 14)
+    padding (30, 14, 36, 21)
     keyboard_focus True
 style phone_send_button_text is phone_text:
-    size 16
+    size 24
     color "#FFFDFB"
     font "fonts/Jua-Regular.ttf"
 style phone_reply_button is button:
     background silk("pill", "#FFFDFB", "#3B0B22", "#3B0B22", 18, 3, 4)
     hover_background silk("pill", "#3B0B22", "#3B0B22", "#B3123F", 18, 3, 4)
     xfill True
-    yminimum 44
-    padding (16, 9, 20, 14)
+    yminimum 66
+    padding (24, 14, 30, 21)
     keyboard_focus True
 style phone_reply_button_text is phone_text:
-    size 16
+    size 24
     color "#3B0B22"
     hover_color "#FFFDFB"
     text_align 0.0
     xalign 0.0
-    line_spacing 3
+    line_spacing 5
 style phone_side_button is silk_small_button
 style phone_side_button_text is silk_small_button_text
 
@@ -141,153 +141,153 @@ screen office_phone_contents(replies, waiting, archive):
         key "dismiss" action Return("next")
     style_prefix "phone"
     $ choosing_reply = bool(replies and selected == phone_active_contact and not archive and not waiting)
-    $ message_height = 292 if choosing_reply else (410 if archive else 398)
+    $ message_height = 438 if choosing_reply else (615 if archive else 597)
     $ contact_rows = phone_threads.get(selected, [])
-    $ chat_top = 150
+    $ chat_top = 225
     $ below = chat_top + message_height
     add Solid("#1B0F16b8")
 
     frame:
         at (silk_phone_rise if (silk_motion_on() and silk_phone_fresh_now and not archive and not renpy.is_in_test()) else silk_still)
-        xalign 0.5 yalign 0.5 xsize 404 ysize 684 padding (9, 9)
+        xalign 0.5 yalign 0.5 xsize 606 ysize 1026 padding (14, 14)
         background silk("flat", "#1B0F16", 38)
         frame:
-            xsize 386 ysize 666 padding (0, 0)
+            xsize 579 ysize 999 padding (0, 0)
             background silk("flat", "#FFFDFB", 30)
             # 상태 표시줄
-            text phone_status_time(location) xpos 24 ypos 13 size 14 color "#3B0B22"
-            add "gui/window/phone_status.svg" xpos 290 ypos 14 xysize (74, 15)
-            add silk("flat", "#1B0F16", 6) xalign 0.5 ypos 12 xysize (64, 16)
+            text phone_status_time(location) xpos 36 ypos 20 size 21 color "#3B0B22"
+            add "gui/window/phone_status.svg" xpos 435 ypos 21 xysize (111, 23)
+            add silk("flat", "#1B0F16", 6) xalign 0.5 ypos 18 xysize (96, 24)
             # 대화 상대
-            use window_phone_avatar(44, 18, 42, selected)
-            text phone_names(selected) xpos 72 ypos 43 size 21 font "fonts/Jua-Regular.ttf" color "#3B0B22"
-            text ("지난 대화" if archive else ("입력 중…" if (waiting and selected == phone_active_contact) else "대화 중")) xpos 73 ypos 70 size 12 color ("#B3123F" if (waiting and not archive) else "#8A6B76")
+            use window_phone_avatar(66, 27, 63, selected)
+            text phone_names(selected) xpos 108 ypos 65 size 32 font "fonts/Jua-Regular.ttf" color "#3B0B22"
+            text ("지난 대화" if archive else ("입력 중…" if (waiting and selected == phone_active_contact) else "대화 중")) xpos 110 ypos 105 size 18 color ("#B3123F" if (waiting and not archive) else "#8A6B76")
             if archive:
-                textbutton "닫기" id "phone_archive_close" xanchor 1.0 xpos 368 ypos 46 action Hide("office_phone_archive") style "phone_side_button"
+                textbutton "닫기" id "phone_archive_close" xanchor 1.0 xpos 552 ypos 69 action Hide("office_phone_archive") style "phone_side_button"
             # 대화방 바꾸기
             hbox:
-                xpos 14 ypos 100 spacing 2
+                xpos 21 ypos 150 spacing 3
                 for contact, name, initial in PHONE_CONTACTS:
                     button:
                         id ("phone_contact_" + contact)
                         style "phone_chip_button"
-                        xsize 88
+                        xsize 132
                         selected (selected == contact)
                         action [SetLocalVariable("selected", contact), Function(phone_mark_read, contact)]
                         alt name
                         hbox:
-                            spacing 5 xalign 0.5
-                            use window_phone_avatar(22, 0, 0, contact)
-                            text name size 13 yalign 0.5 color ("#3B0B22" if selected == contact else "#8A6B76")
+                            spacing 8 xalign 0.5
+                            use window_phone_avatar(33, 0, 0, contact)
+                            text name size 20 yalign 0.5 color ("#3B0B22" if selected == contact else "#8A6B76")
                             if phone_unread(contact):
-                                add silk("flat", "#B3123F", 4) xysize (7, 7) yalign 0.2
-            add Solid("#E9DEE1") xpos 0 ypos (chat_top - 1) xysize (386, 1)
+                                add silk("flat", "#B3123F", 4) xysize (11, 11) yalign 0.2
+            add Solid("#E9DEE1") xpos 0 ypos (chat_top - 1) xysize (579, 2)
             # 대화 내용
-            add Solid("#DFE8EE") xpos 0 ypos chat_top xsize 386 ysize message_height
+            add Solid("#DFE8EE") xpos 0 ypos chat_top xsize 579 ysize message_height
             viewport:
                 id "phone_messages"
-                xpos 16 ypos (chat_top + 10) xsize 346 ysize (message_height - 20)
+                xpos 24 ypos (chat_top + 15) xsize 519 ysize (message_height - 30)
                 mousewheel True draggable True
                 yadjustment phone_messages_adj
                 vbox:
-                    xsize 346 spacing 10
+                    xsize 519 spacing 15
                     if not contact_rows:
-                        null height 60
-                        text "아직 주고받은 메시지가 없어요." size 15 color "#5E7482" xalign 0.5
+                        null height 90
+                        text "아직 주고받은 메시지가 없어요." size 23 color "#5E7482" xalign 0.5
                     $ previous_moment = None
                     for row_index, row in enumerate(contact_rows):
                         $ moment = row.get("moment", "이전 대화")
                         if moment != previous_moment:
                             frame:
-                                xalign 0.5 padding (12, 3)
+                                xalign 0.5 padding (18, 5)
                                 background silk("flat", "#C9D6DE", 11)
-                                text moment size 12 color "#4A5F6C" xmaximum 260 text_align 0.5
+                                text moment size 18 color "#4A5F6C" xmaximum 390 text_align 0.5
                         $ previous_moment = moment
                         $ mine = row["sender"] in ("dohyun", "ria_shared")
                         hbox:
                             at ((silk_bubble_pop if (row_index == len(contact_rows) - 1 and not archive and silk_motion_on()) else silk_still))
                             xalign (1.0 if mine else 0.0)
-                            spacing 7
+                            spacing 11
                             if not mine:
-                                use window_phone_avatar(30, 0, 0, selected)
+                                use window_phone_avatar(45, 0, 0, selected)
                             vbox:
-                                spacing 3
+                                spacing 5
                                 if not mine or row["sender"] == "ria_shared":
-                                    text ("리아 · 함께 보낸 메시지" if mine else phone_names(selected)) size 12 color "#5E7482" xalign (1.0 if mine else 0.0)
+                                    text ("리아 · 함께 보낸 메시지" if mine else phone_names(selected)) size 18 color "#5E7482" xalign (1.0 if mine else 0.0)
                                 frame:
-                                    xmaximum 262 padding (13, 9, 13, 10)
+                                    xmaximum 393 padding (20, 14, 20, 15)
                                     background silk("flat", ("#FFE25A" if mine else "#FFFFFF"), 16)
                                     vbox:
-                                        spacing 6
-                                        text row["text"] substitute False size 16 xmaximum 236 line_spacing 4 color "#2A2025"
+                                        spacing 9
+                                        text row["text"] substitute False size 24 xmaximum 354 line_spacing 6 color "#2A2025"
                                         if row.get("media"):
                                             $ media = row["media"]
                                             button:
                                                 id ("phone_photo_" + media)
-                                                padding (8, 6)
+                                                padding (12, 9)
                                                 background silk("flat", "#F3E7EA", 10)
                                                 hover_background silk("flat", "#E9D3D9", 10)
                                                 action [Function(phone_note_photo, media), Show("office_phone_photo", media=media)]
                                                 if phone_media_ready(media):
-                                                    add Transform(PHONE_MEDIA[media]["path"], xysize=(208, 116), fit="contain")
+                                                    add Transform(PHONE_MEDIA[media]["path"], xysize=(312, 174), fit="contain")
                                                 else:
-                                                    text "사진 준비 중 · 눌러서 확대" size 13 color "#B3123F"
+                                                    text "사진 준비 중 · 눌러서 확대" size 20 color "#B3123F"
                     if waiting and selected == phone_active_contact and not archive:
                         hbox:
-                            spacing 7
-                            use window_phone_avatar(30, 0, 0, selected)
+                            spacing 11
+                            use window_phone_avatar(45, 0, 0, selected)
                             frame:
-                                padding (14, 13)
+                                padding (21, 20)
                                 background silk("flat", "#FFFFFF", 16)
                                 hbox:
-                                    spacing 5
+                                    spacing 8
                                     for d in range(3):
-                                        add silk("flat", "#8A6B76", 4) xysize (8, 8) at (phone_dot(0.15 * d) if silk_motion_on() else silk_still)
-            vbar value YScrollValue("phone_messages") style "office_scrollbar" xpos 372 ypos (chat_top + 10) ysize (message_height - 20)
-            add Solid("#E9DEE1") xpos 0 ypos below xysize (386, 1)
+                                        add silk("flat", "#8A6B76", 4) xysize (12, 12) at (phone_dot(0.15 * d) if silk_motion_on() else silk_still)
+            vbar value YScrollValue("phone_messages") style "office_scrollbar" xpos 558 ypos (chat_top + 15) ysize (message_height - 30)
+            add Solid("#E9DEE1") xpos 0 ypos below xysize (579, 2)
 
             # 아래쪽: 답장 / 다음 / 안내
             if archive:
                 $ photos = [row["media"] for row in contact_rows if row.get("media")]
-                text "이 회차에서 받은 메시지만 표시합니다." xpos 22 ypos (below + 16) size 13 color "#8A6B76"
+                text "이 회차에서 받은 메시지만 표시합니다." xpos 33 ypos (below + 24) size 20 color "#8A6B76"
                 if photos:
                     textbutton "최근 사진 다시 보기":
                         id "phone_archive_photo"
-                        xpos 20 ypos (below + 44) style "phone_side_button"
+                        xpos 30 ypos (below + 66) style "phone_side_button"
                         action [Function(phone_note_photo, photos[-1]), Show("office_phone_photo", media=photos[-1])]
             elif selected != phone_active_contact:
-                text (phone_names(phone_active_contact) + " 대화가 기다리고 있어요.") xpos 22 ypos (below + 16) size 14 xmaximum 340 color "#8A6B76"
-                textbutton "진행 중인 대화로 돌아가기" xpos 20 ypos (below + 44) action SetLocalVariable("selected", phone_active_contact) style "phone_send_button"
+                text (phone_names(phone_active_contact) + " 대화가 기다리고 있어요.") xpos 33 ypos (below + 24) size 21 xmaximum 510 color "#8A6B76"
+                textbutton "진행 중인 대화로 돌아가기" xpos 30 ypos (below + 66) action SetLocalVariable("selected", phone_active_contact) style "phone_send_button"
             elif waiting:
                 frame:
-                    xpos 18 ypos (below + 22) xsize 232 ysize 42 padding (16, 0)
+                    xpos 27 ypos (below + 33) xsize 348 ysize 63 padding (24, 0)
                     background silk("flat", "#F3ECEE", 21)
-                    text (phone_names(phone_active_contact) + " 님이 입력 중…") size 14 color "#8A6B76" yalign 0.5
-                textbutton "바로 보기" id "phone_next" xanchor 1.0 xpos 370 ypos (below + 20) action Return("next") style "phone_send_button"
+                    text (phone_names(phone_active_contact) + " 님이 입력 중…") size 21 color "#8A6B76" yalign 0.5
+                textbutton "바로 보기" id "phone_next" xanchor 1.0 xpos 555 ypos (below + 30) action Return("next") style "phone_send_button"
             elif replies:
-                text "답장 고르기" xpos 22 ypos (below + 10) size 13 color "#B3123F" font "fonts/Jua-Regular.ttf"
+                text "답장 고르기" xpos 33 ypos (below + 15) size 20 color "#B3123F" font "fonts/Jua-Regular.ttf"
                 viewport:
                     id "phone_replies"
-                    xpos 18 ypos (below + 34) xsize 346 ysize 170
+                    xpos 27 ypos (below + 51) xsize 519 ysize 255
                     mousewheel True draggable True arrowkeys True
                     vbox:
-                        xsize 344 spacing 6
+                        xsize 516 spacing 9
                         for value, caption in replies:
                             textbutton caption:
                                 id ("phone_reply_" + value)
                                 action Return(value)
                                 style "phone_reply_button"
-                vbar value YScrollValue("phone_replies") style "office_scrollbar" xpos 372 ypos (below + 34) ysize 170
+                vbar value YScrollValue("phone_replies") style "office_scrollbar" xpos 558 ypos (below + 51) ysize 255
             else:
                 frame:
-                    xpos 18 ypos (below + 22) xsize 232 ysize 42 padding (16, 0)
+                    xpos 27 ypos (below + 33) xsize 348 ysize 63 padding (24, 0)
                     background silk("flat", "#F3ECEE", 21)
-                    text "눌러서 다음 메시지" size 14 color "#A3959B" yalign 0.5
-                textbutton "다음 ▸" id "phone_next" xanchor 1.0 xpos 370 ypos (below + 20) action Return("next") style "phone_send_button"
-            add silk("flat", "#1B0F16", 2) xalign 0.5 ypos 651 xysize (110, 4)
+                    text "눌러서 다음 메시지" size 21 color "#A3959B" yalign 0.5
+                textbutton "다음 ▸" id "phone_next" xanchor 1.0 xpos 555 ypos (below + 30) action Return("next") style "phone_send_button"
+            add silk("flat", "#1B0F16", 2) xalign 0.5 ypos 977 xysize (165, 6)
 
     vbox:
-        xpos 862 ypos 470 spacing 8
+        xpos 1293 ypos 705 spacing 12
         if not archive:
             textbutton "되돌리기" action Rollback() style "phone_side_button"
         textbutton "저장" action ShowMenu("save") style "phone_side_button"
@@ -311,23 +311,23 @@ screen office_phone_photo(media):
     key "game_menu" action Hide("office_phone_photo")
     add Solid("#292326ed")
     frame:
-        xalign 0.5 yalign 0.5 xsize 880 ysize 604 padding (28, 24)
+        xalign 0.5 yalign 0.5 xsize 1320 ysize 906 padding (42, 36)
         background Solid("#f0ebe2")
         vbox:
-            spacing 14
-            text PHONE_MEDIA[media]["title"] size 24 color "#69424b"
+            spacing 21
+            text PHONE_MEDIA[media]["title"] size 36 color "#69424b"
             fixed:
-                xsize 824 ysize 442
+                xsize 1236 ysize 663
                 if phone_media_ready(media):
-                    add Transform(PHONE_MEDIA[media]["path"], xysize=(824, 442), fit="contain") xalign 0.5 yalign 0.5
+                    add Transform(PHONE_MEDIA[media]["path"], xysize=(1236, 663), fit="contain") xalign 0.5 yalign 0.5
                 else:
                     add Solid("#e5dcd1")
                     vbox:
-                        xalign 0.5 yalign 0.5 spacing 16
-                        text "사진 준비 중" size 34 xalign 0.5 color "#69424b"
-                        text "실제 이미지가 들어오면 이 자리에서 확대됩니다." size 21 color "#62545c"
-                        text "빈 자리는 사진 감상 완료로 기록하지 않습니다." size 17 color "#62545c"
-            textbutton "대화로 돌아가기" id "phone_photo_close" action Hide("office_phone_photo") text_size 20 xalign 0.5
+                        xalign 0.5 yalign 0.5 spacing 24
+                        text "사진 준비 중" size 51 xalign 0.5 color "#69424b"
+                        text "실제 이미지가 들어오면 이 자리에서 확대됩니다." size 32 color "#62545c"
+                        text "빈 자리는 사진 감상 완료로 기록하지 않습니다." size 26 color "#62545c"
+            textbutton "대화로 돌아가기" id "phone_photo_close" action Hide("office_phone_photo") text_size 30 xalign 0.5
 
 label phone_deliver(mid, sender, body, media=None, important=False, contact="ria"):
     $ phone_active_contact = contact

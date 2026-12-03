@@ -59,20 +59,20 @@ init 6 python:
 
 # ── 장 제목 카드 ───────────────────────────────────────────────
 transform silk_card_band:
-    xoffset -1400 alpha 1.0
+    xoffset -2100 alpha 1.0
     easein 0.45 xoffset 0
     pause 1.5
-    easeout 0.4 xoffset 1400
+    easeout 0.4 xoffset 2100
 
 transform silk_card_text(delay=0.0):
-    alpha 0.0 xoffset -30
+    alpha 0.0 xoffset -45
     pause (0.25 + delay)
     easein 0.35 alpha 1.0 xoffset 0
     pause (1.25 - delay)
     easeout 0.3 alpha 0.0
 
 transform silk_card_badge:
-    alpha 0.0 yoffset 12
+    alpha 0.0 yoffset 18
     pause 0.2
     easein 0.4 alpha 1.0 yoffset 0
     pause 1.35
@@ -84,29 +84,29 @@ screen silk_chapter_card(code, title, place):
     timer 2.5 action Hide("silk_chapter_card")
     fixed:
         at silk_card_band
-        add "gui/window/card_band.png" ypos 238
-        add "gui/window/name_line.png" xysize (980, 2) ypos 238 matrixcolor TintMatrix("#E9C98E") alpha 0.8
-        add "gui/window/name_line.png" xysize (980, 2) ypos 360 matrixcolor TintMatrix("#E9C98E") alpha 0.8
+        add "gui/window/card_band.png" ypos 357 xysize (1920, 186)
+        add "gui/window/name_line.png" xysize (1470, 3) ypos 357 matrixcolor TintMatrix("#E9C98E") alpha 0.8
+        add "gui/window/name_line.png" xysize (1470, 3) ypos 540 matrixcolor TintMatrix("#E9C98E") alpha 0.8
     hbox:
-        xpos 150 ypos 300 yanchor 0.5 spacing 28
+        xpos 225 ypos 450 yanchor 0.5 spacing 42
         vbox:
             at silk_card_badge
             yalign 0.5 spacing 0
-            text "CHAPTER" font "fonts/PlayfairDisplay-Italic.ttf" size 16 color "#E9C98E" kerning 2.5 xalign 0.5 outlines []
-            text code font "fonts/Pretendard-Regular.otf" size 46 color "#FFFFFF" kerning 2 xalign 0.5 outlines []
-        add Solid("#E9C98E") xysize (1, 76) yalign 0.5 alpha 0.7 at silk_card_text(0.0)
+            text "CHAPTER" font "fonts/PlayfairDisplay-Italic.ttf" size 24 color "#E9C98E" kerning 3.75 xalign 0.5 outlines []
+            text code font "fonts/Pretendard-Regular.otf" size 69 color "#FFFFFF" kerning 3 xalign 0.5 outlines []
+        add Solid("#E9C98E") xysize (2, 114) yalign 0.5 alpha 0.7 at silk_card_text(0.0)
         vbox:
-            yalign 0.5 spacing 6
-            text title font silk_title_font(title) size 40 color "#FFFFFF" outlines [] at silk_card_text(0.0)
-            text place size 16 color "#F3E7EA" kerning 0.8 outlines [] at silk_card_text(0.15)
+            yalign 0.5 spacing 9
+            text title font silk_title_font(title) size 60 color "#FFFFFF" outlines [] at silk_card_text(0.0)
+            text place size 24 color "#F3E7EA" kerning 1.2 outlines [] at silk_card_text(0.15)
 
 # ── 타이틀 화면 분위기 ─────────────────────────────────────────
-image silk title hearts = SnowBlossom(Transform(silk("heart", True, size=(16, 16)), alpha=0.28), count=14, border=40, xspeed=(-18, 18), yspeed=(-60, -25), start=0, fast=True, horizontal=False)
-image silk title dots = SnowBlossom(Transform(silk("flat", "#FFFDFB", 6), xysize=(6, 6), alpha=0.55), count=22, border=20, xspeed=(-10, 10), yspeed=(-30, -12), start=0, fast=True, horizontal=False)
+image silk title hearts = SnowBlossom(Transform(silk("heart", True, size=(24, 24)), alpha=0.28), count=14, border=60, xspeed=(-27, 27), yspeed=(-90, -38), start=0, fast=True, horizontal=False)
+image silk title dots = SnowBlossom(Transform(silk("flat", "#FFFDFB", 6), xysize=(9, 9), alpha=0.55), count=22, border=30, xspeed=(-15, 15), yspeed=(-45, -18), start=0, fast=True, horizontal=False)
 
 transform silk_logo_float:
     yoffset 0
-    ease 2.6 yoffset -6
+    ease 2.6 yoffset -9
     ease 2.6 yoffset 0
     repeat
 
@@ -115,12 +115,12 @@ transform silk_logo_in:
     easein 0.6 alpha 1.0 zoom 1.0
 
 transform silk_band_in:
-    xoffset -300 alpha 0.0
+    xoffset -450 alpha 0.0
     easein 0.55 xoffset 0 alpha 1.0
 
 # ── 메신저 ─────────────────────────────────────────────────────
 transform silk_phone_rise:
-    yoffset 90 alpha 0.0
+    yoffset 135 alpha 0.0
     easein_back 0.42 yoffset 0 alpha 1.0
 
 transform silk_bubble_pop:
@@ -145,22 +145,22 @@ transform silk_heart_rise(dx=0, delay=0.0):
         easein 0.25 alpha 1.0 zoom 1.1
         easeout 0.6 alpha 0.0
     parallel:
-        easeout 0.85 yoffset -46 xoffset dx
+        easeout 0.85 yoffset -69 xoffset dx
 
 screen silk_heart_burst():
     zorder 41
     timer 1.4 action Hide("silk_heart_burst")
     if not main_menu and not event_cut_active:
         for i, (x, dx, d) in enumerate([(974, -12, 0.0), (998, 2, 0.12), (1020, 14, 0.24)]):
-            add silk("heart", True, size=(18, 18)) xpos x ypos 30 at silk_heart_rise(dx, d)
+            add silk("heart", True, size=(27, 27)) xpos x ypos 45 at silk_heart_rise(dx, d)
 
 # ── 입상(원화가 들어오면 바로 적용) ─────────────────────────────
 transform silk_bust_idle:
     on show:
-        alpha 0.0 yoffset 14
+        alpha 0.0 yoffset 21
         easein 0.32 alpha 1.0 yoffset 0
         block:
-            ease 2.4 yoffset -3
+            ease 2.4 yoffset -5
             ease 2.4 yoffset 0
             repeat
     on hide:

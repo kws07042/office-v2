@@ -108,19 +108,20 @@ init -3 python:
 
     def art_stage_display(st_time, at):
         cg_path = art_cg_path()
+        # 배경·CG 그림은 1280x720이라 1920x1080 화면에 맞춰 키운다.
         if cg_path:
-            return Image(cg_path), None
+            return Transform(cg_path, xysize=(config.screen_width, config.screen_height)), None
         bg = art_bg_path()
         if not bg:
             return Null(), None
         time = art_time()
-        layers = [Image(bg)]
+        layers = [Transform(bg, xysize=(config.screen_width, config.screen_height))]
         if time == "evening":
             layers.append(Solid("#ff9a5229"))
             layers.append(Solid("#3b1f4a2e"))
         elif time == "night":
             layers.append(Solid("#0d163885"))
-        return Fixed(*layers, xysize=(1280, 720)), None
+        return Fixed(*layers, xysize=(config.screen_width, config.screen_height)), None
 
     def art_stage_has_picture():
         return bool(art_cg_path() or art_bg_path())

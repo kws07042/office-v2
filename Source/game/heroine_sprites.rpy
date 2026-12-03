@@ -222,6 +222,7 @@ init -4 python:
     # 무대에 놓는 크기: 전신을 자르지 않고 그려 다리는 대화창 뒤·아래로 이어지게 한다.
     # 184장 중 손이 가장 낮은 그림(리아 생활복 pose02)의 손끝이 569px이라, 92%로 줄이고 ypos 2에 두면
     # 모든 히로인의 손이 대화창 윗선(536) 위에 보인다. 게임용 사본은 676×1014.
+    # (위 숫자는 1280x720 기준. 1920x1080 전환 뒤 화면 좌표는 LAYOUT_SCALE배: 대화창 윗선 804.)
     SPRITE_SIZE = (676, 1014)
 
     # 고해상도 입상(예: 1024×1536)은 같은 배치를 그대로 키운 그림이다. 픽셀 좌표로 자르는 곳은 이 배율을 곱한다.
@@ -231,7 +232,7 @@ init -4 python:
         except Exception:
             return 1.0
     SPRITE_ZOOM = 0.92
-    SPRITE_YPOS = 2
+    SPRITE_YPOS = 3
 
     # 입상 크기 맞추기: 그림마다 인물이 캔버스를 채우는 높이가 조금씩 달라(936~989px) 옷을 갈아입으면
     # 눈높이가 바뀌고, 네 명의 키도 모두 같아 보였다. 그림마다 실제 머리끝·발끝(SPRITE_METRICS.json)을 재서
@@ -242,15 +243,15 @@ init -4 python:
             SPRITE_METRICS = _sp_json.load(_sp_file)
     except Exception:
         SPRITE_METRICS = {}
-    SPRITE_BASE_HEIGHT = 960 * SPRITE_ZOOM          # 기준 키(화면 px): 지금까지 평균 크기
-    SPRITE_FEET_Y = SPRITE_YPOS + (27 + 960) * SPRITE_ZOOM
+    SPRITE_BASE_HEIGHT = 960 * SPRITE_ZOOM * LAYOUT_SCALE          # 기준 키(화면 px): 지금까지 평균 크기
+    SPRITE_FEET_Y = SPRITE_YPOS + (27 + 960) * SPRITE_ZOOM * LAYOUT_SCALE
     HEROINE_HEIGHT = {"seoyun": 1.0, "jihyun": 0.985, "ria": 0.97, "yujin": 0.955}
     OUTFIT_SHOE = {"home": 0.985}
 
     def heroine_sprite_fit(path, who, outfit):
         box = SPRITE_METRICS.get(path)
         if not box:
-            return SPRITE_ZOOM, 0
+            return SPRITE_ZOOM * LAYOUT_SCALE, 0
         top, bottom = box
         zoom = SPRITE_BASE_HEIGHT * HEROINE_HEIGHT.get(who, 1.0) * OUTFIT_SHOE.get(outfit, 1.0) / float(bottom - top)
         return zoom, int(round(SPRITE_FEET_Y - bottom * zoom - SPRITE_YPOS))

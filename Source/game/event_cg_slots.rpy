@@ -90,12 +90,12 @@ screen event_main_panel(event_id, variant, page):
     $ resolved = event_resolve_cg(event_id, variant, page["asset_id"])
     $ cg_caption = "CG " + str(resolved["base_index"]) + " / 3"
     if resolved["path"]:
-        add resolved["path"] xpos 60 ypos 174 xysize (1160, 405) fit "contain"
+        add resolved["path"] xpos 90 ypos 261 xysize (1740, 608) fit "contain"
         frame:
-            xpos 60 ypos 174 padding (15, 10) background Solid("#211a29e8")
-            text cg_caption size 22
+            xpos 90 ypos 261 padding (23, 15) background Solid("#211a29e8")
+            text cg_caption size 33
     else:
         # 본장면 그림이 아직 없으면: 같은 장면의 전후 그림을 흐리게 깔고(event_cut), 작은 표시만 남긴다.
         frame:
-            xpos 60 ypos 174 padding (15, 10) background Solid("#211a29c8")
-            text cg_caption size 20 color "#e6cdb9"
+            xpos 90 ypos 261 padding (23, 15) background Solid("#211a29c8")
+            text cg_caption size 30 color "#e6cdb9"

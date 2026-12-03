@@ -64,7 +64,7 @@ testsuite cream_ui_checks:
         assert eval cream_stage_mode() == "night"
         assert eval cream_ria_visible() == bool(renpy.loadable("images/characters/ria/ui_master_v2.png"))
         screenshot "cream-night-dialogue.png"
-        move pos (1200, 440)
+        move pos (1800, 660)
         advance until screen "choice"
         pause 0.2
         screenshot "cream-night-choices.png"
@@ -130,7 +130,7 @@ testsuite cream_ui_checks:
         assert eval renpy.get_physical_size()[0] >= 1700
         assert eval isinstance(cream_round("button"), CreamRoundedPanel)
         screenshot "clear-r14-scaled-1792.png"
-        run renpy.set_physical_size((1280,720))
+        run renpy.set_physical_size((1920,1080))
 
     teardown:
         exit

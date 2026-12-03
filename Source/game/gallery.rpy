@@ -99,7 +99,7 @@ screen gallery():
     default tab = "ria"
     use mg_frame("회상 갤러리", "본 장면은 다시 볼 수 있어요 · 전체 %d / %d" % gallery_total()):
         hbox:
-            xpos 40 ypos 104 spacing 8
+            xpos 60 ypos 156 spacing 12
             for key, name in GALLERY_TABS:
                 $ seen, total = gallery_count(key)
                 textbutton (name + ("  %d/%d" % (seen, total) if total is not None else "  %d장" % seen)):
@@ -113,62 +113,62 @@ screen gallery():
         if tab == "album":
             $ photos = list(reversed(persistent.album or []))
             if not photos:
-                text "데이트에서 '기록집 사진'을 찍으면 여기에 모입니다." style "mg_text" xpos 40 ypos 170
+                text "데이트에서 '기록집 사진'을 찍으면 여기에 모입니다." style "mg_text" xpos 60 ypos 255
             else:
                 frame:
-                    xpos 40 ypos 160 xysize (1220, 460) padding (0, 0) background None
+                    xpos 60 ypos 240 xysize (1830, 690) padding (0, 0) background None
                     viewport:
                         mousewheel True draggable True scrollbars "vertical"
-                        vscrollbar_xsize 6 vscrollbar_base_bar Solid("#E1D7CF") vscrollbar_thumb Solid("#B3123F") vscrollbar_unscrollable "hide"
+                        vscrollbar_xsize 9 vscrollbar_base_bar Solid("#E1D7CF") vscrollbar_thumb Solid("#B3123F") vscrollbar_unscrollable "hide"
                         vbox:
-                            spacing 14
+                            spacing 21
                             for row in range(0, len(photos), 4):
                                 hbox:
-                                    spacing 14
+                                    spacing 21
                                     for i, ph in [(k, photos[k]) for k in range(row, min(row + 4, len(photos)))]:
                                                 if ph.get("spot") in PHOTO_SPOTS:
                                                     button:
                                                         id "gallery_photo_%d" % i
-                                                        xysize (284, 182) padding (6, 6)
+                                                        xysize (426, 273) padding (9, 9)
                                                         background Solid("#FFFDFB")
                                                         hover_background Solid("#F6D9DF")
                                                         action Show("gallery_view", kind="photo", items=photos, index=i)
                                                         vbox:
-                                                            add Transform(photo_crop(ph["spot"], tuple(ph["cell"])), xysize=(272, 153))
-                                                            text ("★" * ph.get("score", 1)) style "mg_small" size 12 font "fonts/Pretendard-Regular.otf"
+                                                            add Transform(photo_crop(ph["spot"], tuple(ph["cell"])), xysize=(408, 230))
+                                                            text ("★" * ph.get("score", 1)) style "mg_small" size 18 font "fonts/Pretendard-Regular.otf"
         else:
             $ items = gallery_items(tab)
             frame:
-                xpos 40 ypos 160 xysize (1220, 460) padding (0, 0) background None
+                xpos 60 ypos 240 xysize (1830, 690) padding (0, 0) background None
                 viewport:
                     mousewheel True draggable True scrollbars "vertical"
-                    vscrollbar_xsize 6 vscrollbar_base_bar Solid("#E1D7CF") vscrollbar_thumb Solid("#B3123F") vscrollbar_unscrollable "hide"
+                    vscrollbar_xsize 9 vscrollbar_base_bar Solid("#E1D7CF") vscrollbar_thumb Solid("#B3123F") vscrollbar_unscrollable "hide"
                     vbox:
-                        spacing 14
+                        spacing 21
                         for row in range(0, len(items), 4):
                             hbox:
-                                spacing 14
+                                spacing 21
                                 for i, name in [(k, items[k]) for k in range(row, min(row + 4, len(items)))]:
                                             $ seen = gallery_seen(name)
                                             button:
                                                 id "gallery_cg_" + name
-                                                xysize (284, 190) padding (6, 6)
+                                                xysize (426, 285) padding (9, 9)
                                                 background Solid("#FFFDFB")
                                                 hover_background Solid("#F6D9DF")
                                                 insensitive_background Solid("#EDE6E1")
                                                 sensitive seen
                                                 action Show("gallery_view", kind="cg", items=[n for n in items if gallery_seen(n)], index=[n for n in items if gallery_seen(n)].index(name) if seen else 0)
                                                 vbox:
-                                                    spacing 4
+                                                    spacing 6
                                                     if seen:
-                                                        add Transform(gallery_path(name), xysize=(272, 153))
+                                                        add Transform(gallery_path(name), xysize=(408, 230))
                                                     else:
                                                         fixed:
-                                                            xysize (272, 153)
+                                                            xysize (408, 230)
                                                             add Solid("#D9CDC6")
-                                                            text "?" style "mg_title" size 56 color "#FFFDFB" align (0.5, 0.5)
-                                                    text (gallery_label(name) if seen else "아직 보지 않은 장면") style "mg_small" size 14
-        textbutton "돌아가기" id "gallery_back" style "mg_button" xpos 40 ypos 640 action Return()
+                                                            text "?" style "mg_title" size 84 color "#FFFDFB" align (0.5, 0.5)
+                                                    text (gallery_label(name) if seen else "아직 보지 않은 장면") style "mg_small" size 21
+        textbutton "돌아가기" id "gallery_back" style "mg_button" xpos 60 ypos 960 action Return()
         key "game_menu" action Return()
 
 screen gallery_view(kind, items, index=0):
@@ -178,17 +178,17 @@ screen gallery_view(kind, items, index=0):
     $ i = max(0, min(i, len(items) - 1))
     add Solid("#1E1418")
     if kind == "cg":
-        add Transform(gallery_path(items[i]), xysize=(1280, 720))
+        add Transform(gallery_path(items[i]), xysize=(1920, 1080))
     else:
         $ ph = items[i]
-        add Transform(photo_crop(ph["spot"], tuple(ph["cell"])), xysize=(1280, 720))
+        add Transform(photo_crop(ph["spot"], tuple(ph["cell"])), xysize=(1920, 1080))
     button:
-        xysize (1280, 720)
+        xysize (1920, 1080)
         background None
         id "gallery_view_close_area"
         action Hide("gallery_view")
     hbox:
-        xalign 0.5 ypos 664 spacing 12
+        xalign 0.5 ypos 996 spacing 18
         textbutton "이전" id "gallery_prev" style "mg_button" sensitive (i > 0) action SetScreenVariable("i", i - 1)
         text "%d / %d" % (i + 1, len(items)) style "mg_text" color "#FFFDFB" yalign 0.5
         textbutton "다음" id "gallery_next" style "mg_button" sensitive (i < len(items) - 1) action SetScreenVariable("i", i + 1)

@@ -48,22 +48,22 @@ init 7 python:
     def silk_pick(index, count, intimate):
         if not silk_motion_on():
             return
-        bottom = 446 if intimate else 470
-        y = bottom - (count - index) * 74 + 4
+        bottom = 669 if intimate else 705
+        y = bottom - (count - index) * 111 + 6
         renpy.show_screen("silk_pick_flash", y=y, _tag="silk_pick_flash")
 
 # ── 장소 전환: 무대 위로 얇은 실크 커튼이 스친다 ──────────────────
 transform silk_sweep:
-    xoffset -1500 alpha 0.0
+    xoffset -2250 alpha 0.0
     linear 0.08 alpha 1.0
-    ease 0.55 xoffset 1500
+    ease 0.55 xoffset 2250
     linear 0.05 alpha 0.0
 
 screen silk_location_sweep():
     zorder 34
     timer 0.75 action Hide("silk_location_sweep")
-    add Solid("#B3123F33") xsize 520 ysize 510 at silk_sweep
-    add Solid("#FFFDFB55") xsize 90 ysize 510 xpos 470 at silk_sweep
+    add Solid("#B3123F33") xsize 780 ysize 765 at silk_sweep
+    add Solid("#FFFDFB55") xsize 135 ysize 765 xpos 705 at silk_sweep
 
 # ── 선택한 줄이 한 번 반짝인다 ─────────────────────────────────
 transform silk_pick_glow:
@@ -74,7 +74,7 @@ transform silk_pick_glow:
 screen silk_pick_flash(y):
     zorder 31
     timer 0.5 action Hide("silk_pick_flash")
-    add silk("flat", "#FFFDFB", 32) xalign 0.5 ypos y xysize (624, 66) at silk_pick_glow
+    add silk("flat", "#FFFDFB", 32) xalign 0.5 ypos y xysize (936, 99) at silk_pick_glow
 
 # ── 엔딩 카드 ─────────────────────────────────────────────────
 transform silk_end_veil:
@@ -91,7 +91,7 @@ transform silk_end_word:
     easeout 0.6 alpha 0.0
 
 transform silk_end_line(delay=0.0):
-    alpha 0.0 yoffset 16
+    alpha 0.0 yoffset 24
     pause (0.9 + delay)
     easein 0.5 alpha 1.0 yoffset 0
     pause (2.7 - delay)
@@ -110,10 +110,10 @@ screen silk_ending_card(who, title, good, true_end=False, normal_end=False):
     add Solid("#3B0B22d9") at silk_end_veil
     if good:
         add "silk title hearts" at silk_end_veil
-    text ("True End" if true_end else ("Normal End" if normal_end else ("The End" if good else "Another Day"))) font "fonts/PlayfairDisplay-Italic.ttf" size 92 color "#FFFDFB" xalign 0.5 ypos 190 at silk_end_word
-    add Solid("#B3123F") xysize (360, 3) xalign 0.5 ypos 316 at silk_end_rule
-    text who font "fonts/Jua-Regular.ttf" size 30 color "#F3E7EA" xalign 0.5 ypos 338 at silk_end_line(0.0)
-    text title font silk_title_font(title) size 44 color "#FFFDFB" xalign 0.5 ypos 384 at silk_end_line(0.2)
+    text ("True End" if true_end else ("Normal End" if normal_end else ("The End" if good else "Another Day"))) font "fonts/PlayfairDisplay-Italic.ttf" size 138 color "#FFFDFB" xalign 0.5 ypos 285 at silk_end_word
+    add Solid("#B3123F") xysize (540, 5) xalign 0.5 ypos 474 at silk_end_rule
+    text who font "fonts/Jua-Regular.ttf" size 45 color "#F3E7EA" xalign 0.5 ypos 507 at silk_end_line(0.0)
+    text title font silk_title_font(title) size 66 color "#FFFDFB" xalign 0.5 ypos 576 at silk_end_line(0.2)
 
 # ── 크레딧 ────────────────────────────────────────────────────
 define silk_credits_rows = [
@@ -143,8 +143,8 @@ define silk_credits_rows = [
 ]
 
 transform silk_credits_roll:
-    yoffset 760
-    linear 26.0 yoffset -1100
+    yoffset 1140
+    linear 26.0 yoffset -1650
 
 screen silk_credits():
     tag menu
@@ -154,25 +154,25 @@ screen silk_credits():
     key "game_menu" action Return()
     key "dismiss" action Return()
     vbox:
-        xalign 0.5 spacing 14
+        xalign 0.5 spacing 21
         at silk_credits_roll
         for kind, value in silk_credits_rows:
             if kind == "title":
-                text value font "fonts/Jua-Regular.ttf" size 64 color "#3B0B22" xalign 0.5
+                text value font "fonts/Jua-Regular.ttf" size 96 color "#3B0B22" xalign 0.5
             elif kind == "sub":
-                text value font "fonts/PlayfairDisplay-Italic.ttf" size 28 color "#B3123F" xalign 0.5
+                text value font "fonts/PlayfairDisplay-Italic.ttf" size 42 color "#B3123F" xalign 0.5
             elif kind == "head":
-                text value font "fonts/Jua-Regular.ttf" size 22 color "#B3123F" xalign 0.5
+                text value font "fonts/Jua-Regular.ttf" size 33 color "#B3123F" xalign 0.5
             elif kind == "name":
-                text value size 24 color "#3B0B22" xalign 0.5
+                text value size 36 color "#3B0B22" xalign 0.5
             else:
-                null height 24
+                null height 36
     timer 27.5 action Return()
-    textbutton "닫기" action Return() style "silk_small_button" xanchor 1.0 xpos 1248 ypos 24
+    textbutton "닫기" action Return() style "silk_small_button" xanchor 1.0 xpos 1872 ypos 36
 
 # ── 갤러리 ────────────────────────────────────────────────────
 transform silk_tile_in(i=0):
-    alpha 0.0 yoffset 12
+    alpha 0.0 yoffset 18
     pause (0.05 * i)
     easein 0.3 alpha 1.0 yoffset 0
 

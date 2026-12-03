@@ -106,22 +106,22 @@ screen event_cut(event_id, variant, cursor):
     if page["kind"] == "main" and not event_resolve_cg(event_id, variant, page["asset_id"])["path"]:
         $ backdrop = event_after_path(event_id, variant) or event_intro_asset(event_id, variant)["path"]
         if backdrop:
-            add Transform(backdrop, xysize=(1280, 720), blur=28, matrixcolor=BrightnessMatrix(-0.32) * SaturationMatrix(0.7))
+            add Transform(backdrop, xysize=(1920, 1080), blur=42, matrixcolor=BrightnessMatrix(-0.32) * SaturationMatrix(0.7))
     $ full_art = has_art and page["kind"] != "main"
     if full_art:
         # 도입·이후 대화: 그림을 화면 가득, 글은 아래에 반투명 판으로 얹는다.
-        add resolved["path"] xysize (1280, 720)
-        add Solid("#120c10a8") xysize (1280, 280) ypos 440
+        add resolved["path"] xysize (1920, 1080)
+        add Solid("#120c10a8") xysize (1920, 420) ypos 660
         frame:
-            xpos 40 ypos 26 padding (16, 8) background Solid("#120c10b0")
+            xpos 60 ypos 39 padding (24, 12) background Solid("#120c10b0")
             hbox:
-                spacing 14
-                text (event["title"] + "  ·  " + part_name + " " + str(page["part_index"]) + " / " + str(page["part_count"])) size 20 color "#f0dccd" substitute False
-                text outfit_name size 18 color "#e4cfc9" yalign 0.5
+                spacing 21
+                text (event["title"] + "  ·  " + part_name + " " + str(page["part_index"]) + " / " + str(page["part_count"])) size 30 color "#f0dccd" substitute False
+                text outfit_name size 27 color "#e4cfc9" yalign 0.5
     else:
         text (event["title"] + "  ·  " + part_name + " " + str(page["part_index"]) + " / " + str(page["part_count"])):
-            xpos 60 ypos 80 size 30 color "#e6cdb9"
-        text outfit_name xpos 60 ypos 124 size 21 color "#e4cfc9"
+            xpos 90 ypos 120 size 45 color "#e6cdb9"
+        text outfit_name xpos 90 ypos 186 size 32 color "#e4cfc9"
     $ mlines = event_main_lines(event_id, variant, page)
     $ line_i = min(event_line, len(mlines) - 1) if mlines else 0
     $ next_action = SetVariable("event_line", line_i + 1) if mlines and line_i < len(mlines) - 1 else Return("next")
@@ -132,38 +132,38 @@ screen event_cut(event_id, variant, cursor):
         $ kind, value = mlines[line_i]
         frame:
             id "event_main_line"
-            xpos 60 ypos 430 xsize 1160 ysize 150 padding (28, 16)
+            xpos 90 ypos 645 xsize 1740 ysize 225 padding (42, 24)
             background Solid("#120c10e0")
             vbox:
-                spacing 8
+                spacing 12
                 if kind == "narration":
-                    text event_line_text(value) size 23 color "#e4cfc9" italic True substitute False
+                    text event_line_text(value) size 35 color "#e4cfc9" italic True substitute False
                 else:
-                    text (phone_names(event_id.split("_")[0]) if kind == "heroine" else "도현") size 22 color ("#f3a7bb" if kind == "heroine" else "#a9c8f0") substitute False
-                    text event_line_text(value) size 26 color "#FFFFFF" substitute False
-            text (str(line_i + 1) + " / " + str(len(mlines))) size 16 color "#b9a5aa" xalign 1.0 yalign 1.0
+                    text (phone_names(event_id.split("_")[0]) if kind == "heroine" else "도현") size 33 color ("#f3a7bb" if kind == "heroine" else "#a9c8f0") substitute False
+                    text event_line_text(value) size 39 color "#FFFFFF" substitute False
+            text (str(line_i + 1) + " / " + str(len(mlines))) size 24 color "#b9a5aa" xalign 1.0 yalign 1.0
     if beat:
         frame:
-            xpos 60 ypos (454 if full_art else 174) xsize 1160 ysize (146 if full_art else 405)
-            background (None if full_art else Solid("#382e34")) padding ((0, 0) if full_art else (30, 25))
+            xpos 90 ypos (681 if full_art else 261) xsize 1740 ysize (219 if full_art else 608)
+            background (None if full_art else Solid("#382e34")) padding ((0, 0) if full_art else (45, 38))
             vbox:
-                spacing (6 if full_art else 15)
+                spacing (9 if full_art else 23)
                 if not full_art:
-                    text beat["title"] size 30 color "#e6cdb9" substitute False
-                text beat["narration"] size (20 if full_art else 23) color "#e4cfc9" substitute False
-                text (phone_names(event_id.split("_")[0]) + "  " + (beat["heroine"] if "heroine" in beat else ri(*beat["ria"]))) size (23 if full_art else 26) color "#FFFFFF" substitute False
-                text ("도현  " + ri(*beat["dohyun"])) size (23 if full_art else 26) color "#FFFFFF" substitute False
+                    text beat["title"] size 45 color "#e6cdb9" substitute False
+                text beat["narration"] size (30 if full_art else 35) color "#e4cfc9" substitute False
+                text (phone_names(event_id.split("_")[0]) + "  " + (beat["heroine"] if "heroine" in beat else ri(*beat["ria"]))) size (35 if full_art else 39) color "#FFFFFF" substitute False
+                text ("도현  " + ri(*beat["dohyun"])) size (35 if full_art else 39) color "#FFFFFF" substitute False
                 if not has_art:
-                    text ("표정 변화 자리 · 그림 준비 중" if expression else "장면 대본 미리보기 · 그림 준비 중") size 18 color "#cdb7b9"
+                    text ("표정 변화 자리 · 그림 준비 중" if expression else "장면 대본 미리보기 · 그림 준비 중") size 27 color "#cdb7b9"
     hbox:
-        xpos 60 ypos 610 spacing 20
-        textbutton "이전 컷" id "cut_previous" action prev_action sensitive (cursor > 0 or line_i > 0) text_size 23
+        xpos 90 ypos 915 spacing 30
+        textbutton "이전 컷" id "cut_previous" action prev_action sensitive (cursor > 0 or line_i > 0) text_size 35
         textbutton ("다음 대사" if mlines and line_i < len(mlines) - 1 else ("다음 컷" if cursor < len(pages) - 1 else "장면 마치기")):
             id "cut_next"
             action next_action
-            text_size 23
-        textbutton "연출 건너뛰기" id "cut_skip" action Return("skip") text_size 23
-    text "좌우 화살표로 이동 · Enter로 다음 · 위 메뉴에서 저장 가능" xpos 60 ypos 683 size 18 color "#cdb7b9"
+            text_size 35
+        textbutton "연출 건너뛰기" id "cut_skip" action Return("skip") text_size 35
+    text "좌우 화살표로 이동 · Enter로 다음 · 위 메뉴에서 저장 가능" xpos 90 ypos 1025 size 27 color "#cdb7b9"
     key "K_LEFT" action prev_action
     key "K_RIGHT" action next_action
     key "K_RETURN" action next_action
