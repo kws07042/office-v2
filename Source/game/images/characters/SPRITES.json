@@ -1,134 +1,181 @@
 {
-  "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v001 (지현·리아·유진 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v002 (네 히로인 업무복 무광 그림체 v2) + ria-v2-outfits-v001 (리아 사복·집·특별·겨울 v2 그림체 통일) + seoyun-v2-outfits-v001 (서윤 사복·집·특별·겨울 v2 그림체 통일, 분홍 안쪽 머리 없음)",
-  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시), 2026-12-01 (서윤 pose02·03 턱 길이 수정 지시), 2026-12-01 (지현 얼굴형 순하게 F1 s404), 2026-12-03 (리아 사복·집·특별·겨울 30장 v2 그림체 통일·연결 지시), 2026-12-03 (서윤 사복·집·특별·겨울 30장 v2 통일·연결 지시, 업무복은 그대로), 2026-12-03 (리아·서윤 사복류 얼굴형까지 업무복과 맞춤 지시), 2026-12-03 (서윤 입가 점 제거 지시), 2026-12-04 (서윤 슬픔 표정 왼쪽 눈 아래 여분의 점 제거 지시)",
+  "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v001 (지현·리아·유진 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v002 (네 히로인 업무복 무광 그림체 v2) + ria-v2-outfits-v001 (리아 사복·집·특별·겨울 v2 그림체 통일) + seoyun-v2-outfits-v001 (서윤 사복·집·특별·겨울 v2 그림체 통일, 분홍 안쪽 머리 없음) + jihyun-v2-outfits-v001 + yujin-v2-outfits-v001 (지현·유진 사복·집·특별·겨울 v2 통일)",
+  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시), 2026-12-01 (서윤 pose02·03 턱 길이 수정 지시), 2026-12-01 (지현 얼굴형 순하게 F1 s404), 2026-12-03 (리아 사복·집·특별·겨울 30장 v2 그림체 통일·연결 지시), 2026-12-03 (서윤 사복·집·특별·겨울 30장 v2 통일·연결 지시, 업무복은 그대로), 2026-12-03 (리아·서윤 사복류 얼굴형까지 업무복과 맞춤 지시), 2026-12-03 (서윤 입가 점 제거 지시), 2026-12-04 (서윤 슬픔 표정 왼쪽 눈 아래 여분의 점 제거 지시), 2026-12-04 (지현·유진 사복류 72장 게임 연결 지시, 업무복은 다음에 네 히로인 함께 다시)",
   "files": {
     "images/characters/jihyun/jihyun_casual_pose01_blush.png": {
-      "from": "chatgpt-v001/jihyun_casual_pose01_blush_v004.png",
-      "sha256": "6f273131f3451201c17a7e1442671aa8cdb69caab154fe6ab0cfa4c57fc409f6",
-      "source_sha256": "7d712fac92ec8580ca78735075f128578602d4a5a0fc5dd94c6711cb265b070a",
-      "note": "coat belt removed (PR #29)"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose01_blush.png",
+      "sha256": "c6692e49371f3c7cae06a27b4072b23df55e4e558e9690174eb1f064aebe1bb1",
+      "source_sha256": "c6692e49371f3c7cae06a27b4072b23df55e4e558e9690174eb1f064aebe1bb1",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose01_neutral.png": {
-      "from": "chatgpt-v001/jihyun_casual_pose01_neutral_v004.png",
-      "sha256": "0af120c923458e5cab242926da8496a3b6c81671f89bf9ad871d6c821a0e5981",
-      "source_sha256": "695d9022423a90fbf87ca3877c143fe18e802d1635341c591d2cf55cec367e7b",
-      "note": "coat belt removed (PR #29)"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose01_neutral.png",
+      "sha256": "c6947e0a68f25c208d70dd5e912ee7b867aeccc411bbb9fb2fb8d013da8a7016",
+      "source_sha256": "c6947e0a68f25c208d70dd5e912ee7b867aeccc411bbb9fb2fb8d013da8a7016",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose01_sad.png": {
-      "from": "chatgpt-v001/jihyun_casual_pose01_sad_v004.png",
-      "sha256": "7bef15aa4623171bcad9a450299345de6c3eb5e68aa93cfa393a6d87783a62af",
-      "source_sha256": "b38eb31e025e2e39a71be4ad7c6c8d33c86fc1fcd9681f871eb7980687809869"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose01_sad.png",
+      "sha256": "e831272897e4e2e58846166fae427cb777b9ee9f229c35b409e659a100a1c53d",
+      "source_sha256": "e831272897e4e2e58846166fae427cb777b9ee9f229c35b409e659a100a1c53d",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose01_serious.png": {
-      "from": "chatgpt-v001/jihyun_casual_pose01_serious_v004.png",
-      "sha256": "6d4b2f3dd2e3227c015b696a98edeb402a37f5aa3cb1e4023f03335195b6524c",
-      "source_sha256": "32b59e03cccf0559998673e3ffe886d34d316218a610f5b4868b941cb284a2cc"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose01_serious.png",
+      "sha256": "d7f2b37700ba79450f6d49dd09c838794d899954eea9f87df22f6bb18ed06dad",
+      "source_sha256": "d7f2b37700ba79450f6d49dd09c838794d899954eea9f87df22f6bb18ed06dad",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose01_smile.png": {
-      "from": "chatgpt-v001/jihyun_casual_pose01_smile_v004.png",
-      "sha256": "4aa3b55ec30380283e2ad2322aaf726b1f23261732bcdaafa57f06e0ca46e7f6",
-      "source_sha256": "c6814ef12d82e23f65e8e3c1e29fb16a5615231f56d3b04a1525986049b8cc99",
-      "note": "coat belt removed (PR #29)"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose01_smile.png",
+      "sha256": "3f4a71207c7e0b15f91909bf3601bd0bbc1e9d68ece518b11784f03b512ca4fa",
+      "source_sha256": "3f4a71207c7e0b15f91909bf3601bd0bbc1e9d68ece518b11784f03b512ca4fa",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose01_surprise.png": {
-      "from": "chatgpt-v001/jihyun_casual_pose01_surprise_v004.png",
-      "sha256": "e33d97a6056bbdd18c74309c2a34d7be53c70b5243d7947b316ad6dcd08bfc88",
-      "source_sha256": "a829dc3c1a21487f0a6e67e747ec9c01dfdb98a567f890ae4fbc05287bf23357"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose01_surprise.png",
+      "sha256": "7114ef5b0bcc7e7a6cbe821d8bfd4837dd2168fd5de23c18bd3e2f76fc030610",
+      "source_sha256": "7114ef5b0bcc7e7a6cbe821d8bfd4837dd2168fd5de23c18bd3e2f76fc030610",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose02_blush.png": {
-      "from": "chatgpt-v002/jihyun_casual_pose02_blush_v004.png",
-      "sha256": "ab280c2a0e7eeca944f5a48a85e1b380085b010a8bccaba62c7066b6b59f1252",
-      "source_sha256": "626d0009ccbba9c15baec862914d6de8cc4a2523ac0f945e23a9c88be8ad8d7d"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose02_blush.png",
+      "sha256": "f8bfb0e98231fc4ebcf5d7a09062989307c2816db00fc2be8d387a0d57ae6304",
+      "source_sha256": "f8bfb0e98231fc4ebcf5d7a09062989307c2816db00fc2be8d387a0d57ae6304",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose02_neutral.png": {
-      "from": "chatgpt-v002/jihyun_casual_pose02_neutral_v004.png",
-      "sha256": "7c195c00868b7e964118563589dd26044af7241962889bc74ad61d4a6f7fc95a",
-      "source_sha256": "5476dc9dbfb94fb368d0a718f916d87bd21e16de0551ddb8c068cb0d7c9e57df"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose02_neutral.png",
+      "sha256": "0e4abce2582d4729f07fd8194b8a2de3c6da5f9e3e841206a9c2e3a96bb3c43d",
+      "source_sha256": "0e4abce2582d4729f07fd8194b8a2de3c6da5f9e3e841206a9c2e3a96bb3c43d",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose02_sad.png": {
-      "from": "chatgpt-v002/jihyun_casual_pose02_sad_v004.png",
-      "sha256": "a6d43ee8c35ff06501ffdb4fd5b18eb29032f60b99e68a5653265218d101ea38",
-      "source_sha256": "afa3ba83f90456a94642c298007717751c0efa8b25f4d3ce0fb284d669d372ff"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose02_sad.png",
+      "sha256": "88aecb2d6371b561597ed287b40db01acbd180cf74c53f6de3347c5f0148cb57",
+      "source_sha256": "88aecb2d6371b561597ed287b40db01acbd180cf74c53f6de3347c5f0148cb57",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose02_serious.png": {
-      "from": "chatgpt-v002/jihyun_casual_pose02_serious_v004.png",
-      "sha256": "bd5f3654e913d123d1c14bf932062d099cca9aa3ba9fb0aae11eb6fcba64ae87",
-      "source_sha256": "cfda4048dec92e61c93dd6dba5d03605707a74b9adbae9a97f870210f58b883b"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose02_serious.png",
+      "sha256": "a075f3050555fa4c39ad607b6f50c5eaa6f4ead31ba9d29c10e837bfdb7b1bbf",
+      "source_sha256": "a075f3050555fa4c39ad607b6f50c5eaa6f4ead31ba9d29c10e837bfdb7b1bbf",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose02_smile.png": {
-      "from": "chatgpt-v002/jihyun_casual_pose02_smile_v004.png",
-      "sha256": "9569ba5f9add5bcbb2c1f652e018433b9b73cf4e4e378dad79df4c17bb827506",
-      "source_sha256": "a6c5d0bd859380db28d5f54e2ad130a9c8ce8c4bf2a961e0f921d17dd1865dc5"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose02_smile.png",
+      "sha256": "dfde875ee14034bb025c1f7c9d6789cd978be07edb6fdaf10a2c8424a47dabb0",
+      "source_sha256": "dfde875ee14034bb025c1f7c9d6789cd978be07edb6fdaf10a2c8424a47dabb0",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose02_surprise.png": {
-      "from": "chatgpt-v002/jihyun_casual_pose02_surprise_v004.png",
-      "sha256": "fbd1a47ddf16a221bcb0f84df9023cad45475b96a75933dfbd91d9eb51f3b708",
-      "source_sha256": "23c43a5463e7519d6b0b5293638ab23a5ab4de9dbcd777716721c3a0cff525fd"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose02_surprise.png",
+      "sha256": "c1a1eee8454984c968a7e8b4315749ed698c658aa9ff859a6166bc822daa8db3",
+      "source_sha256": "c1a1eee8454984c968a7e8b4315749ed698c658aa9ff859a6166bc822daa8db3",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose02_teary.png": {
-      "from": "chatgpt-v002/jihyun_casual_pose02_teary_v004.png",
-      "sha256": "700f5e70cdbcd0d9ca4df26c4d156b66c98b8704659a4bbb4ca58fb5ba36c294",
-      "source_sha256": "0406c3a610cd41395abc322a627f95f155dbaf0934f4fa06be9554d930f97907"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose02_teary.png",
+      "sha256": "d18ecad4c095943d6e3a9446f0bf9ebbaae1152a56f9699182d67ee67d56278f",
+      "source_sha256": "d18ecad4c095943d6e3a9446f0bf9ebbaae1152a56f9699182d67ee67d56278f",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose01_blush.png": {
-      "from": "chatgpt-v001/jihyun_home_pose01_blush_v003.png",
-      "sha256": "c3f9171d71567ad70819712de74050c217719248ff01511c25c451b2498e444e",
-      "source_sha256": "54129d874dfa87022052dc0cf3db18e51dce100a7ae5b371c0680a83b67070ca"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_home_pose01_blush.png",
+      "sha256": "885e5e8b09af3e0276079645cfda24e0e2bcb3199d13dac8692b6e62dee4e2f3",
+      "source_sha256": "885e5e8b09af3e0276079645cfda24e0e2bcb3199d13dac8692b6e62dee4e2f3",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose01_neutral.png": {
-      "from": "chatgpt-v001/jihyun_home_pose01_neutral_v003.png",
-      "sha256": "e6dedc6f7a0c1d16cab73fcd9c7c2bb6b12e9e6047d0664d33c5c7b6839779ec",
-      "source_sha256": "0d7f9f54f88068b8f5debe1789d097a2f7de75030559dc9966b2bc962bc17ad3"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_home_pose01_neutral.png",
+      "sha256": "c0059fb839c268891d2e395ba6baef9c78ec154302075b678162fe231d61a2d7",
+      "source_sha256": "c0059fb839c268891d2e395ba6baef9c78ec154302075b678162fe231d61a2d7",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose01_sad.png": {
-      "from": "chatgpt-v001/jihyun_home_pose01_sad_v001.png",
-      "sha256": "c9cf73d029734aa52878205c9181e1d883671ea37cecc779af1be6ba83e18076",
-      "source_sha256": "1a9e063ffd36f17bc2717f8c8886ebb893e0d81a01ef60890be72a9c84f9e346"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_home_pose01_sad.png",
+      "sha256": "a00bf423647b17b8201794584deb2a6e1f214e427052f9906d9ba9e96e1f6c42",
+      "source_sha256": "a00bf423647b17b8201794584deb2a6e1f214e427052f9906d9ba9e96e1f6c42",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose01_serious.png": {
-      "from": "chatgpt-v001/jihyun_home_pose01_serious_v001.png",
-      "sha256": "e2c626ce854b6c76c240ced9bb75bd67a1b0bbac91f3eb03665b2ee0114d3cbe",
-      "source_sha256": "6338784e09da077452f7799d67d4e12e27216e2c9f0c9c077d31992f18e97a86"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_home_pose01_serious.png",
+      "sha256": "c174cab41acd8f78a3cb8a0d9d7f00298f9d842771081cc4649fb4ba6cb8759d",
+      "source_sha256": "c174cab41acd8f78a3cb8a0d9d7f00298f9d842771081cc4649fb4ba6cb8759d",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose01_smile.png": {
-      "from": "chatgpt-v001/jihyun_home_pose01_smile_v003.png",
-      "sha256": "ea09c504815357a5aa755ba701389f1d3077cd97952d340403119487c907d440",
-      "source_sha256": "c9bca204cdfdb27e05d73dc31adb98d3aca260628820e955892b227a120db380"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_home_pose01_smile.png",
+      "sha256": "f1be1096f7258043f6770f54129e01f4f2a8c0f24c9ad6658fca3656f73be144",
+      "source_sha256": "f1be1096f7258043f6770f54129e01f4f2a8c0f24c9ad6658fca3656f73be144",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose01_surprise.png": {
-      "from": "chatgpt-v001/jihyun_home_pose01_surprise_v001.png",
-      "sha256": "bb1c3fca67896b014745d6c463854ecd7cc3f19fcc293d587014ebb9a9daf17a",
-      "source_sha256": "8e9398e277c633236ec355ef4332dc3b215d826c1e7bc0814191c0c5e4e44591"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_home_pose01_surprise.png",
+      "sha256": "0e6a03d2897f6a0b02964ab2a39b1f3ed76136f539b7c19fc853177f9fcc44c7",
+      "source_sha256": "0e6a03d2897f6a0b02964ab2a39b1f3ed76136f539b7c19fc853177f9fcc44c7",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose02_blush.png": {
-      "from": "chatgpt-v002/jihyun_home_pose02_blush_v001.png",
-      "sha256": "5cdefa6a4c1c8e21217a2244fd6ca94ff3e6018ddfd176215833a14c8d705391",
-      "source_sha256": "a02f5328a2436b76df691dd047ba6acd1a91691ae9ea77fd56e50973affdf4d4"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_home_pose02_blush.png",
+      "sha256": "e46d69ed9f044bcd63359a9ce97f529af0ac625a3e40a89906ab332ea4bbda54",
+      "source_sha256": "e46d69ed9f044bcd63359a9ce97f529af0ac625a3e40a89906ab332ea4bbda54",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose02_neutral.png": {
-      "from": "chatgpt-v002/jihyun_home_pose02_neutral_v001.png",
-      "sha256": "26190f40aec99e41a7d084b06243bea262d88fcdf8e7dd86c3590dc9440486b2",
-      "source_sha256": "1fe76765fb6293626248ae80677327f1209c8bf5c2ff7857cc649cd4396b0bb9"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_home_pose02_neutral.png",
+      "sha256": "9f5d075da3dc4a5dc7c68a8b89740038230f060c99d6a5b2b6d090b35a5ac0d8",
+      "source_sha256": "9f5d075da3dc4a5dc7c68a8b89740038230f060c99d6a5b2b6d090b35a5ac0d8",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose02_sad.png": {
-      "from": "chatgpt-v002/jihyun_home_pose02_sad_v001.png",
-      "sha256": "7bec56aa50d23fa364cca5c8a74e2f5190f4222232e3cb4905f136a21a02ec36",
-      "source_sha256": "26812c5d3c107cff060b55bd15dc44b27367bbae91d66efb069e5b8f20858cab"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_home_pose02_sad.png",
+      "sha256": "3ebb580752ed8ae5ce8ead18cf50a55e7e09deed6a78b342d310da409dd34cca",
+      "source_sha256": "3ebb580752ed8ae5ce8ead18cf50a55e7e09deed6a78b342d310da409dd34cca",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose02_serious.png": {
-      "from": "chatgpt-v002/jihyun_home_pose02_serious_v001.png",
-      "sha256": "9f833596eb8e89e14a0ce2abd6c071043c75891a53d33ec10d49e918135d41f8",
-      "source_sha256": "d56c15e48f909a9757032ebab19c1195bf559de383569e94b55a0da1955176fc"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_home_pose02_serious.png",
+      "sha256": "8a51000833b981aae21fab4961abfae0a22c1acb9bb18baa5bd505e0f1d7009e",
+      "source_sha256": "8a51000833b981aae21fab4961abfae0a22c1acb9bb18baa5bd505e0f1d7009e",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose02_smile.png": {
-      "from": "chatgpt-v002/jihyun_home_pose02_smile_v001.png",
-      "sha256": "185cc242711bb16c23afe5504a9645e5921cf36b60588a47be32b22620d7576d",
-      "source_sha256": "18a3325c83e65d08c8906fe7e6fe4aa49a4f5deb80b07d5749d39ac1db360f2a"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_home_pose02_smile.png",
+      "sha256": "94fa56d053f67a7657b48994124019e02cd72a10c609359c7f551ed6123cef92",
+      "source_sha256": "94fa56d053f67a7657b48994124019e02cd72a10c609359c7f551ed6123cef92",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose02_surprise.png": {
-      "from": "chatgpt-v002/jihyun_home_pose02_surprise_v001.png",
-      "sha256": "b71fa48244c852d222e65db80c0a0d86d8020f740df37a54ec782381765f786d",
-      "source_sha256": "9312da86451bfc195ed342ff0cee666777fc554da6ec948e95cef5137977405a"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_home_pose02_surprise.png",
+      "sha256": "56f4e8d48cf8ca6f5c611c59b7fb43e623109a42d6397a5bcda6bc7245319d49",
+      "source_sha256": "56f4e8d48cf8ca6f5c611c59b7fb43e623109a42d6397a5bcda6bc7245319d49",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_blush.png": {
       "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_blush.png",
@@ -275,67 +322,81 @@
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
     },
     "images/characters/jihyun/jihyun_special_pose01_blush.png": {
-      "from": "special-outfit-v001/jihyun_special_pose01_blush.png",
-      "sha256": "519404d0ae5e9a2010f59348fb5547da179d8d3bd6fbe3d5c01e77b6d320d806",
-      "source_sha256": "5283d4da8b231b984df121f00da7568ecf1752e44fbca0d92f3a23070238f9e7",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_special_pose01_blush.png",
+      "sha256": "24643c2c99fd626549563a2cc932b1f7f8819badefaf529ce86e65f711fa9813",
+      "source_sha256": "24643c2c99fd626549563a2cc932b1f7f8819badefaf529ce86e65f711fa9813",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_special_pose01_laugh.png": {
-      "from": "special-outfit-v001/jihyun_special_pose01_laugh.png",
-      "sha256": "5dfd5d0e27ce85948935909eca2e97e45fd2147a8514bccdcfba5d948d834d54",
-      "source_sha256": "48bd15ce205bdc32fd7ac6c11293089c66a2296fbc29e16a7f57a91d79b43f02",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_special_pose01_laugh.png",
+      "sha256": "e1c51cabdfa059783d6f7bafd8bacf5b4c5eda6c64a5bbd097fe9f9264647d08",
+      "source_sha256": "e1c51cabdfa059783d6f7bafd8bacf5b4c5eda6c64a5bbd097fe9f9264647d08",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_special_pose01_neutral.png": {
-      "from": "special-outfit-v001/jihyun_special_pose01_neutral.png",
-      "sha256": "eaeeb4c8322902ff16646e83d86a9932df3dda10476dd4d19e8b607c223a52f7",
-      "source_sha256": "a6b9edd6056bad9712a6bffa7154764ee19a9827d9639ca0040a375243175a78",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_special_pose01_neutral.png",
+      "sha256": "833e9575fc4dd24709d394be1a8de78c908ee894db12ec040e5d4dcad44a8e8f",
+      "source_sha256": "833e9575fc4dd24709d394be1a8de78c908ee894db12ec040e5d4dcad44a8e8f",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_special_pose01_pout.png": {
-      "from": "special-outfit-v001/jihyun_special_pose01_pout.png",
-      "sha256": "4023409d8f0fd0ae63ea3b51b87df3163a4e5a19db0f00ccf52b9baaefa8b1b9",
-      "source_sha256": "0bd8dae584c76efed597bb1a026d8605c1718007710ac9de264620ae52af9715",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_special_pose01_pout.png",
+      "sha256": "d82d2867dd6358dfb81b00e34e8835091af417b4d65e623a35703a39947ab7c4",
+      "source_sha256": "d82d2867dd6358dfb81b00e34e8835091af417b4d65e623a35703a39947ab7c4",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_special_pose01_sad.png": {
-      "from": "special-outfit-v001/jihyun_special_pose01_sad.png",
-      "sha256": "c44cc77775587e498b2feda9a07a4da9e3862eabf762f31495843f9248c8699b",
-      "source_sha256": "647611b7939b4cf7679a4a5d7e307ac92b2f57011a064b0d8d614f1b96959a85",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_special_pose01_sad.png",
+      "sha256": "0ba295beb275fed9fed138883169f507af85c37a5f77d7bd4e3418b1e80bcd94",
+      "source_sha256": "0ba295beb275fed9fed138883169f507af85c37a5f77d7bd4e3418b1e80bcd94",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_special_pose01_serious.png": {
-      "from": "special-outfit-v001/jihyun_special_pose01_serious.png",
-      "sha256": "f9c35f1af43371f5a155799e38600b024488fde08a457293e79ff2558efaf584",
-      "source_sha256": "af9f97a9a19b9255eb6db1cffb8bad1e459ef04688234b9148706603df5edf68",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_special_pose01_serious.png",
+      "sha256": "28af6805301dc701337b6fb8c5908ddc4f17b3365a6cc41439b9562d22e2b608",
+      "source_sha256": "28af6805301dc701337b6fb8c5908ddc4f17b3365a6cc41439b9562d22e2b608",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_special_pose01_smile.png": {
-      "from": "special-outfit-v001/jihyun_special_pose01_smile.png",
-      "sha256": "495dc4cb946a0de9bc1979a65eea7a50c8674dcc30ca28a2155a3661409094ad",
-      "source_sha256": "e1519bbed1289aa8616adc75fd9996ef8d3499176e84aeba468250b1a3dfabd2",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_special_pose01_smile.png",
+      "sha256": "9a7c2c9beb1b0261e76a3d8b8b9181d48d7711f4bbe1ea66960b0a11922f7bdd",
+      "source_sha256": "9a7c2c9beb1b0261e76a3d8b8b9181d48d7711f4bbe1ea66960b0a11922f7bdd",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_special_pose01_surprise.png": {
-      "from": "special-outfit-v001/jihyun_special_pose01_surprise.png",
-      "sha256": "6baada07b0388fb8b4045f7893a6007e8e6f45d2f192efc49745bf00b46375f9",
-      "source_sha256": "907cd55e87b1d43bd9adad236d37f7667b2e9be8fc34373ee067ee3f29dcf6a0",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_special_pose01_surprise.png",
+      "sha256": "49c970920122e17faacec2d1dde1b304e388c8e35eb9ea722c21c2a6cfe77167",
+      "source_sha256": "49c970920122e17faacec2d1dde1b304e388c8e35eb9ea722c21c2a6cfe77167",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_winter_pose01_blush.png": {
-      "from": "chatgpt-v001/jihyun_winter_pose01_blush_v003.png",
-      "sha256": "9ec16a00f19edc75e337dc8711b662811b0a10b87698d8ecfb2bd1a20d537942",
-      "source_sha256": "8f4f6fcea3de9c742d134a151e0f36b7bf2dc038e0ad0c46236bf3535f13a0a5"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_winter_pose01_blush.png",
+      "sha256": "ef859b2abb2ecc5ce0bcee8ef0b4abbaf891cb1011a63a0dfb47c0e31cd3b7c1",
+      "source_sha256": "ef859b2abb2ecc5ce0bcee8ef0b4abbaf891cb1011a63a0dfb47c0e31cd3b7c1",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_winter_pose01_neutral.png": {
-      "from": "chatgpt-v001/jihyun_winter_pose01_neutral_v003.png",
-      "sha256": "91626216422e03c4e5c4029a0c8b5475e81276900c4242e1cb9134666f9ead23",
-      "source_sha256": "d95187ba5e756fa205bb0137cb12d634961dfd26bacc63c8944c3518273dbf5e"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_winter_pose01_neutral.png",
+      "sha256": "012585d7e7de414bcb13e40f7cd9d3e5901d6382d59257c1bd22ab69e7362dfd",
+      "source_sha256": "012585d7e7de414bcb13e40f7cd9d3e5901d6382d59257c1bd22ab69e7362dfd",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_winter_pose01_smile.png": {
-      "from": "chatgpt-v001/jihyun_winter_pose01_smile_v003.png",
-      "sha256": "2b865d1f816774863f3d331629ce06de18a7a27d94f4501c57ade9ea34d5f993",
-      "source_sha256": "2bb63f7ac280b343fdd2f55c252547c15480a4b76e3e052761032056cdb1c598"
+      "from": "jihyun-v2-outfits-v001/final_1024/jihyun_winter_pose01_smile.png",
+      "sha256": "5a09820a94bb865ccb9185650a409755fe020df59bd5050b6f22cf10e7077eb8",
+      "source_sha256": "5a09820a94bb865ccb9185650a409755fe020df59bd5050b6f22cf10e7077eb8",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/ria/ria_casual_pose01_blush.png": {
       "from": "ria-v2-outfits-v001/final_1024/ria_casual_pose01_blush.png",
@@ -1046,129 +1107,179 @@
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_blush.png": {
-      "from": "chatgpt-v001/yujin_casual_pose01_blush_v001.png",
-      "sha256": "fb2920b765579d458f6d6d9c7508573867bf5cb1f8a29afdded5cc89ba9f862c",
-      "source_sha256": "e6c8a186b4b84d94e1c4b5b96b2f5712472fbf7dd82cf2654dd31a652886c172"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_casual_pose01_blush.png",
+      "sha256": "721612d3ebeef866d8eec6aaf36766c139d1bbd23ae74a09933dccf5de75c120",
+      "source_sha256": "721612d3ebeef866d8eec6aaf36766c139d1bbd23ae74a09933dccf5de75c120",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_neutral.png": {
-      "from": "chatgpt-v001/yujin_casual_pose01_neutral_v001.png",
-      "sha256": "362c292d9831cb9aa0d446836945b15dc5ea8a4e4a43a2834cd6b55fdc3b6d4f",
-      "source_sha256": "8943ca51bdb2ed9c308e5ae5c1d1fed9fd98c1a766ab4e34bdde679fccdda884"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_casual_pose01_neutral.png",
+      "sha256": "6993c39e8e06720ecd5a0b7331be467211342a77ad91bf7340f8d057328986c3",
+      "source_sha256": "6993c39e8e06720ecd5a0b7331be467211342a77ad91bf7340f8d057328986c3",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_sad.png": {
-      "from": "chatgpt-v001/yujin_casual_pose01_sad_v001.png",
-      "sha256": "94b1d09b04e5d334208424103a1fcf3810b3bb2658af6ad45593d7055c11f2eb",
-      "source_sha256": "c73db73e24b482dbc73bad7227f65c72eee7f59f35854c5572248d081a289abe"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_casual_pose01_sad.png",
+      "sha256": "63476cf4c9285b973991474abebaa9c5f84115e100afb41e43e822194dfd82bb",
+      "source_sha256": "63476cf4c9285b973991474abebaa9c5f84115e100afb41e43e822194dfd82bb",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_serious.png": {
-      "from": "chatgpt-v001/yujin_casual_pose01_serious_v001.png",
-      "sha256": "f8a965e7ebfa364245086a858f1e3c61992e6610f8d00162098ff521c98e145a",
-      "source_sha256": "577b5a1ba7d3c29ade5ffc859bc52dc0ab0e21a10f82ba710e0c07caa0d13e34"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_casual_pose01_serious.png",
+      "sha256": "bca59cfe0abb6a6470056dcb8e4c9ea87a272d51730501ee95ac37aa7b56ce5b",
+      "source_sha256": "bca59cfe0abb6a6470056dcb8e4c9ea87a272d51730501ee95ac37aa7b56ce5b",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_smile.png": {
-      "from": "chatgpt-v001/yujin_casual_pose01_smile_v001.png",
-      "sha256": "e2d1ed4c83dd26015344df4da1b35982897b3ec1fc00cfc78fdeef11c77bc461",
-      "source_sha256": "7d4e3e74ffbe535ccb3c2ef8e99e2021c6dcf5d89d18ff58c9e563d7c08ea193"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_casual_pose01_smile.png",
+      "sha256": "6455245cc77a2a40330ffea7a1d58401f55c5ff69840c97f40ab237511350768",
+      "source_sha256": "6455245cc77a2a40330ffea7a1d58401f55c5ff69840c97f40ab237511350768",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_surprise.png": {
-      "from": "chatgpt-v001/yujin_casual_pose01_surprise_v001.png",
-      "sha256": "4722b5d3e8bfb55cd835b61ad4ad27db73f87a85ca157b96450f945b839767f0",
-      "source_sha256": "f9caa79a37b1d57e45141783daa503cd394fff25e4eade7499e6db4d339322ab"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_casual_pose01_surprise.png",
+      "sha256": "40a58d5ad400f4477e76b36e71a034f29b4be82c5cbe2c9f8837418940f9c7fa",
+      "source_sha256": "40a58d5ad400f4477e76b36e71a034f29b4be82c5cbe2c9f8837418940f9c7fa",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_teary.png": {
-      "from": "chatgpt-v002/yujin_casual_pose01_teary_v001.png",
-      "sha256": "8e29ea5686ebd9b6f35c318cb8c18d3abd85ae64582f9ace606b05235c7f4ae4",
-      "source_sha256": "44b8194bf8266801765e7f0c83aa9b2724c0c4a31bea9796744bb44bd50752ff"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_casual_pose01_teary.png",
+      "sha256": "9681a17b68a14457fe722660ce78ac1426412b07eb6e93e1e2f3f1b327c8b7ab",
+      "source_sha256": "9681a17b68a14457fe722660ce78ac1426412b07eb6e93e1e2f3f1b327c8b7ab",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_casual_pose02_blush.png": {
-      "from": "chatgpt-v002/yujin_casual_pose02_blush_v001.png",
-      "sha256": "6d4f73e5c07adde694ed1a67b613b9e862b7d250e102aa3c2ca28b38583b0fd0",
-      "source_sha256": "2fcde38defc001e949c1f97c03804a0b6a1515156e5985be533bead5c65ab287"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_casual_pose02_blush.png",
+      "sha256": "661d1ba1a64030ae48239038e688eebee0ceb87cb75f5841f090a2b3aa80c006",
+      "source_sha256": "661d1ba1a64030ae48239038e688eebee0ceb87cb75f5841f090a2b3aa80c006",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_casual_pose02_neutral.png": {
-      "from": "chatgpt-v002/yujin_casual_pose02_neutral_v001.png",
-      "sha256": "3887b2fa48cf30f436daa79449c0e705b125d7cbd4c9ca14b5c40e4efcdd9b3a",
-      "source_sha256": "b233eec1a55893c6474adbd85c8ddefdf7246db840c4487e33c1947bce022a9f"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_casual_pose02_neutral.png",
+      "sha256": "25897d3d41f06b678f433a6f11fb8b4ca8a300b264940b7527d7df6813356cca",
+      "source_sha256": "25897d3d41f06b678f433a6f11fb8b4ca8a300b264940b7527d7df6813356cca",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_casual_pose02_sad.png": {
-      "from": "chatgpt-v002/yujin_casual_pose02_sad_v001.png",
-      "sha256": "e3320c22d3b6476d3e873dea5edcf2a27afc0e6b4e38559cd0c72ce682c91917",
-      "source_sha256": "93d168a12b0d304e6a7b79043bf9ac37222c3f88c4c0edcdc092fd7e6a1f3e6a"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_casual_pose02_sad.png",
+      "sha256": "47529cfd87685b7d1f70838cc051fb6738587e2eecee6b3403e40c139a252c3a",
+      "source_sha256": "47529cfd87685b7d1f70838cc051fb6738587e2eecee6b3403e40c139a252c3a",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_casual_pose02_serious.png": {
-      "from": "chatgpt-v002/yujin_casual_pose02_serious_v001.png",
-      "sha256": "ed412d6a6e871c0aeb95502686c82f1ef6d9f9608b2982490d776fbf7fbdd03e",
-      "source_sha256": "ac1089e6fd7b0e03b609620803a030d224b7b573410904435685071c44da4ce4"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_casual_pose02_serious.png",
+      "sha256": "4a3f73a43ceb3a229e0563cbc7e9de95fc0bb8397a13362f07a5edddd2dc00ec",
+      "source_sha256": "4a3f73a43ceb3a229e0563cbc7e9de95fc0bb8397a13362f07a5edddd2dc00ec",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_casual_pose02_smile.png": {
-      "from": "chatgpt-v002/yujin_casual_pose02_smile_v001.png",
-      "sha256": "8e102e8aed6611fce94005c88371c442d85c01f2e46fe47814fc7718cda8b419",
-      "source_sha256": "aba454a558070ce013bc2a1eab90662353dc3c3887630f88b9376c30a8270a2f"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_casual_pose02_smile.png",
+      "sha256": "0abd79a071951c95c8ffa9b07ba2105bdc395c8f85947191aa66df6a96597081",
+      "source_sha256": "0abd79a071951c95c8ffa9b07ba2105bdc395c8f85947191aa66df6a96597081",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_casual_pose02_surprise.png": {
-      "from": "chatgpt-v002/yujin_casual_pose02_surprise_v001.png",
-      "sha256": "2560c76dbd0696a7e1c05cab86d8f6e1f8b5fe218f8bdc78c89c052598675508",
-      "source_sha256": "6205c582552b6e9637dbc5be0408a8a5470b95cc9d0cacb9c10bcab8504b3279"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_casual_pose02_surprise.png",
+      "sha256": "24daea5e1a347d8ffa2f8af45b484a302e1391f5dee5c8662dabf7a3a4552493",
+      "source_sha256": "24daea5e1a347d8ffa2f8af45b484a302e1391f5dee5c8662dabf7a3a4552493",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_home_pose01_blush.png": {
-      "from": "chatgpt-v001/yujin_home_pose01_blush_v002.png",
-      "sha256": "955a031a813d44b35e4b06fb6223066e8a53e243581b60bd9a1099cdcbd88eef",
-      "source_sha256": "8a30c6b308bc7851af1910476c95c4cf5db66c05ce4202a78074ecbd245c0cdf"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_home_pose01_blush.png",
+      "sha256": "a446ce0bb33e2d24ce338915ba545f75b96bfd65cc693d18c314c737ae706191",
+      "source_sha256": "a446ce0bb33e2d24ce338915ba545f75b96bfd65cc693d18c314c737ae706191",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_home_pose01_neutral.png": {
-      "from": "chatgpt-v001/yujin_home_pose01_neutral_v002.png",
-      "sha256": "031fa524abd619ebb37395d767c1b918b7873551807a5b2fc3285883dc36780f",
-      "source_sha256": "ee885d935ea25b0396a51d2e090d512ab49d3be43284dec25c64f5f2dc0efcfd"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_home_pose01_neutral.png",
+      "sha256": "1f6ad4fee8cb5d47017d7749bcbf7e7346e8339a93df2547827e27c2e1714b55",
+      "source_sha256": "1f6ad4fee8cb5d47017d7749bcbf7e7346e8339a93df2547827e27c2e1714b55",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_home_pose01_sad.png": {
-      "from": "chatgpt-v001/yujin_home_pose01_sad_v001.png",
-      "sha256": "ec1233c8c6aa9eba712e0017656b65da62b111e1bc71d14167b7116725f07a36",
-      "source_sha256": "bd50eef326f87c6788166ff87b6805e12a3747db1de6ad5ac538a4d1190566a8"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_home_pose01_sad.png",
+      "sha256": "f273eaf6890792b26729cc1d4fcb2e957a82d8a6a4c7251684470af9295f47e0",
+      "source_sha256": "f273eaf6890792b26729cc1d4fcb2e957a82d8a6a4c7251684470af9295f47e0",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_home_pose01_serious.png": {
-      "from": "chatgpt-v001/yujin_home_pose01_serious_v001.png",
-      "sha256": "9d6b7288a81b0f8fff6f4de15a3b18f90070206db68405d33c3cf233224535fc",
-      "source_sha256": "5125f10342743a0a951a73dcf5e64580794d818b183334a55597884774067b50"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_home_pose01_serious.png",
+      "sha256": "1153a23a172c4dcec3a7ecf7a511d1eb79a15c6962f297869d5ddb07534d6ed8",
+      "source_sha256": "1153a23a172c4dcec3a7ecf7a511d1eb79a15c6962f297869d5ddb07534d6ed8",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_home_pose01_smile.png": {
-      "from": "chatgpt-v001/yujin_home_pose01_smile_v002.png",
-      "sha256": "752dcc6bec1d1fc3a187504c2010a6d5869ef8fcfedcb5107287fe8f965212f8",
-      "source_sha256": "8ea2a84ae964c767c076c7d924521b16f107f18422a8c71f51201b45251874e8"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_home_pose01_smile.png",
+      "sha256": "ca529d0e8ba38be29807f1b562e78d6b5867e0718efd34043e25b300a7c401e5",
+      "source_sha256": "ca529d0e8ba38be29807f1b562e78d6b5867e0718efd34043e25b300a7c401e5",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_home_pose01_surprise.png": {
-      "from": "chatgpt-v001/yujin_home_pose01_surprise_v001.png",
-      "sha256": "1c18f7e6eecf760ac569b50390bfef65a136f767e252fbf6235a42ccb5b1ab0b",
-      "source_sha256": "cea9ce90e0d56d7a22a831fa14385aca869e63b1e6e6011572946b49a4fa0ffe"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_home_pose01_surprise.png",
+      "sha256": "bae36ac0e4e83659bf647ca658329c8501c307835fe3dfcaf8b1bde85822c937",
+      "source_sha256": "bae36ac0e4e83659bf647ca658329c8501c307835fe3dfcaf8b1bde85822c937",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_home_pose02_blush.png": {
-      "from": "chatgpt-v002/yujin_home_pose02_blush_v002.png",
-      "sha256": "bb5e308103683524a75060c8253dde5f17dde613b646f86847a4bd74bb345f55",
-      "source_sha256": "00d0f8d26fbe961e2e244097e771a024121459cdcb9222a9349fa91766524b9f"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_home_pose02_blush.png",
+      "sha256": "742bbb15fcb85d5a4be609c7ffc4c2ccac0d5dd9ee2dde9d3221df32e21d33ef",
+      "source_sha256": "742bbb15fcb85d5a4be609c7ffc4c2ccac0d5dd9ee2dde9d3221df32e21d33ef",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_home_pose02_neutral.png": {
-      "from": "chatgpt-v002/yujin_home_pose02_neutral_v002.png",
-      "sha256": "e401581856ec8bb22bd38089b4ac230ee65e9d2753dc192931c59eddf7f8f677",
-      "source_sha256": "74a0303a6d0f4a346d1ce227b389cf16c9595d2f24ad21af0307fa113404ed6b"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_home_pose02_neutral.png",
+      "sha256": "498e402ecf43e0395892ba10ce2654583b14cb84e0922123bae0c4ac7f9bd218",
+      "source_sha256": "498e402ecf43e0395892ba10ce2654583b14cb84e0922123bae0c4ac7f9bd218",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_home_pose02_sad.png": {
-      "from": "chatgpt-v002/yujin_home_pose02_sad_v002.png",
-      "sha256": "b1ad6fddb07714216a444a26d301a3aa92879c3b118bc2c4f78f44d4a0161753",
-      "source_sha256": "446f4fbf175099cd8fd2e258526fa62870aeb02cbe679fafc6dbe7ef5ab5629b"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_home_pose02_sad.png",
+      "sha256": "4fea1f4a0f8545f2a91a47b50847b6257a42fb75c066bc1a79e55aca84f4b9db",
+      "source_sha256": "4fea1f4a0f8545f2a91a47b50847b6257a42fb75c066bc1a79e55aca84f4b9db",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_home_pose02_serious.png": {
-      "from": "chatgpt-v002/yujin_home_pose02_serious_v002.png",
-      "sha256": "7673c881401699c375d6d3580e4eba3e17654379d81a3d3f00438e0dd2de7126",
-      "source_sha256": "1cb3947b6fa7b770ffbd5f1a8cd1eb3b79a5925a8daa003432a3c3acf5d802da"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_home_pose02_serious.png",
+      "sha256": "0c4ebd93b7a45ad61d3b2c86b86d86e79d456f52e50ec812fd4c4f0e0f0e2486",
+      "source_sha256": "0c4ebd93b7a45ad61d3b2c86b86d86e79d456f52e50ec812fd4c4f0e0f0e2486",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_home_pose02_smile.png": {
-      "from": "chatgpt-v002/yujin_home_pose02_smile_v002.png",
-      "sha256": "0997dfed045028c4aa9423a6b60f89a312c881fae872c283700a07ea3188c6ff",
-      "source_sha256": "bf4a72bd531b8eb843180bbfc0a56f3361ef788db63fbb23315e82925d36c684"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_home_pose02_smile.png",
+      "sha256": "2a14a22b907e37b9664750087e978fd8e5150b46eae1815e31720da54e264ff8",
+      "source_sha256": "2a14a22b907e37b9664750087e978fd8e5150b46eae1815e31720da54e264ff8",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_home_pose02_surprise.png": {
-      "from": "chatgpt-v002/yujin_home_pose02_surprise_v002.png",
-      "sha256": "813199853dd2665551e62adcc496110b433381b4e5bff5866af7bcd6a16c7355",
-      "source_sha256": "69f8ffd6ebacdb9ae26ae0acc0e9f5db5df56cb8a7464f07c6dd0ac9a7f83a92"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_home_pose02_surprise.png",
+      "sha256": "70a388134a43069e22087552c5541dc0f7684ae06bd7ad18b6ea5dd1a6632750",
+      "source_sha256": "70a388134a43069e22087552c5541dc0f7684ae06bd7ad18b6ea5dd1a6632750",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose01_blush.png": {
       "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose01_blush.png",
@@ -1315,67 +1426,81 @@
       "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
     },
     "images/characters/yujin/yujin_special_pose01_blush.png": {
-      "from": "special-outfit-v001/yujin_special_pose01_blush.png",
-      "sha256": "040fed2fdcae4350b1882ad60ad537268dec8f56fe5c70e3fcc38328e32f99a3",
-      "source_sha256": "c7e59a2a5a6d05f9b23aed384de972221a7113ecee667fc35184919b652498a5",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_special_pose01_blush.png",
+      "sha256": "be616411c3ac2ba97993d30484e91b8e2c5df8509a6c4ab44796f44ddfbcdd00",
+      "source_sha256": "be616411c3ac2ba97993d30484e91b8e2c5df8509a6c4ab44796f44ddfbcdd00",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_special_pose01_laugh.png": {
-      "from": "special-outfit-v001/yujin_special_pose01_laugh.png",
-      "sha256": "c2ac5e5ca8cdec531465179b3b75b3ef7613936a5798750ed42e954d157cca61",
-      "source_sha256": "5a7d89d89006b78166591ba3cd2fd8270dd90863853bf59b20e165611e9487f8",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_special_pose01_laugh.png",
+      "sha256": "499c8abff9d82dd864e911804416d7afa46850f58d0217e28e374956b8cc8eec",
+      "source_sha256": "499c8abff9d82dd864e911804416d7afa46850f58d0217e28e374956b8cc8eec",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_special_pose01_neutral.png": {
-      "from": "special-outfit-v001/yujin_special_pose01_neutral.png",
-      "sha256": "715298f542213d3540a8d831c3cfa35f5f39f5a3aebc7d1f13c32bed6a8e718b",
-      "source_sha256": "da3969f2b084197025ab221bfe47a1d2446acd819f9b8a7ce7b43746234e4957",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_special_pose01_neutral.png",
+      "sha256": "ffb3d2c39e9fa36d9418a0c2a00a3413b760e1b708bb0f5bf89d9e16e83214d8",
+      "source_sha256": "ffb3d2c39e9fa36d9418a0c2a00a3413b760e1b708bb0f5bf89d9e16e83214d8",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_special_pose01_pout.png": {
-      "from": "special-outfit-v001/yujin_special_pose01_pout.png",
-      "sha256": "c204fbbabe37dec2079bd02bfe5658f14e51644dd3b48c3a4b02607695893cfe",
-      "source_sha256": "1e41cbda62f25aa9de14104e277f4b311c951712ce92f42d4b868c6941beac3b",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_special_pose01_pout.png",
+      "sha256": "1fda25b375a82d2a84dfce3133d865c4da5d9360805e486daaebc153f9975f01",
+      "source_sha256": "1fda25b375a82d2a84dfce3133d865c4da5d9360805e486daaebc153f9975f01",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_special_pose01_sad.png": {
-      "from": "special-outfit-v001/yujin_special_pose01_sad.png",
-      "sha256": "e49ad57df20d2b08bb9e263bfadb752f1c524dd407527347b9e574270476955a",
-      "source_sha256": "312068ff662531da45ff3c1ab91f598cfac4cedfb4d2812259199c61b8f4828a",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_special_pose01_sad.png",
+      "sha256": "8f12d0f898df87a90d54a51d6b23aabdeaa7c617f234eef33071371f72dae7fb",
+      "source_sha256": "8f12d0f898df87a90d54a51d6b23aabdeaa7c617f234eef33071371f72dae7fb",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_special_pose01_serious.png": {
-      "from": "special-outfit-v001/yujin_special_pose01_serious.png",
-      "sha256": "1f7dccbae2dfcef5c35459e285c92a4d66503b0bf41562ba3ab384381954ae86",
-      "source_sha256": "0f1def800e929d98b2703792ebaa0d5a537449133d47cc1b9fd123e50ad469c6",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_special_pose01_serious.png",
+      "sha256": "1c5b54209cd388c87257c45ada4425140c4ce19892b1d3aa82d42c216440a615",
+      "source_sha256": "1c5b54209cd388c87257c45ada4425140c4ce19892b1d3aa82d42c216440a615",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_special_pose01_smile.png": {
-      "from": "special-outfit-v001/yujin_special_pose01_smile.png",
-      "sha256": "27581cd645bf67fe0f0c07b82f97fe0401014269a62e3fae6281805493e46f56",
-      "source_sha256": "b25d7331f5d897007b02e01b164669b9efdfb550b16a9541bdbca1fac066ff98",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_special_pose01_smile.png",
+      "sha256": "ed514c6cc7dcb773d05496617bfcfe0f3ece98de4cbcbf8d40730d1890064e13",
+      "source_sha256": "ed514c6cc7dcb773d05496617bfcfe0f3ece98de4cbcbf8d40730d1890064e13",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_special_pose01_surprise.png": {
-      "from": "special-outfit-v001/yujin_special_pose01_surprise.png",
-      "sha256": "53bd8948dd0be5732d4c546887b48792f739c66480732ccd7ed671f10d529ca3",
-      "source_sha256": "00f8d657978cc373fdbe0e44e736d60cd04a02793c4917994af807c3faf5e797",
-      "note": "R12 date outfit (codex/special-outfit-v001)"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_special_pose01_surprise.png",
+      "sha256": "ab3e136dcc0e47e5f4cfbf1e53008f5b77c350aa89f20f98dab41a33349fb3b0",
+      "source_sha256": "ab3e136dcc0e47e5f4cfbf1e53008f5b77c350aa89f20f98dab41a33349fb3b0",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_winter_pose01_blush.png": {
-      "from": "chatgpt-v001/yujin_winter_pose01_blush_v001.png",
-      "sha256": "4cea391f3a57deed5aef2541744774ac4d0a5134d01e70a195611edd8b312b43",
-      "source_sha256": "982e4dc225d817c6f882e229c4fa307d12c74c6b0d4bbcaa70778ae01ee2aee6"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_winter_pose01_blush.png",
+      "sha256": "c360f1c45546a82d0311439b357d77349cc47b40dd2dd1592453ebf7b2f2cee6",
+      "source_sha256": "c360f1c45546a82d0311439b357d77349cc47b40dd2dd1592453ebf7b2f2cee6",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_winter_pose01_neutral.png": {
-      "from": "chatgpt-v001/yujin_winter_pose01_neutral_v001.png",
-      "sha256": "a452daa7269e1bf21b24d6d69ceb1431929562a726890b4cc64dff279c1d1dab",
-      "source_sha256": "d9255f56f138a022657e0041732d2aaecd26b6cbfe945043ae0c4c4612c5dcbd"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_winter_pose01_neutral.png",
+      "sha256": "c10eee012db8303c9f7ba728e108727b1918e35772ba364ab19a62b3df7fdddf",
+      "source_sha256": "c10eee012db8303c9f7ba728e108727b1918e35772ba364ab19a62b3df7fdddf",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     },
     "images/characters/yujin/yujin_winter_pose01_smile.png": {
-      "from": "chatgpt-v001/yujin_winter_pose01_smile_v001.png",
-      "sha256": "26e549f18f29d7bafd199c2e8fed9627ac26e302132a2c4407275c995cc2e9ee",
-      "source_sha256": "89bc9d57dd41d210d76c928fefff51dc4ff48ebfa32fb2e9953ad3ed210b9412"
+      "from": "yujin-v2-outfits-v001/final_1024/yujin_winter_pose01_smile.png",
+      "sha256": "374826bf6e21f429e8cf4b27fe250144d8506fb273fb16fb64925dd8c29e7ee9",
+      "source_sha256": "374826bf6e21f429e8cf4b27fe250144d8506fb273fb16fb64925dd8c29e7ee9",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04",
+      "locked": true
     }
   },
   "runtime_size": "676x1014 (66% of 1024x1536, premultiplied Lanczos). Regenerate from the source files for higher resolutions."
