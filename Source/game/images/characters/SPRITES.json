@@ -1,6 +1,6 @@
 {
-  "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v001 (지현·리아·유진 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v002 (네 히로인 업무복 무광 그림체 v2) + ria-v2-outfits-v001 (리아 사복·집·특별·겨울 v2 그림체 통일) + seoyun-v2-outfits-v001 (서윤 사복·집·특별·겨울 v2 그림체 통일, 분홍 안쪽 머리 없음) + jihyun-v2-outfits-v001 + yujin-v2-outfits-v001 (지현·유진 사복·집·특별·겨울 v2 통일)",
-  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시), 2026-12-01 (서윤 pose02·03 턱 길이 수정 지시), 2026-12-01 (지현 얼굴형 순하게 F1 s404), 2026-12-03 (리아 사복·집·특별·겨울 30장 v2 그림체 통일·연결 지시), 2026-12-03 (서윤 사복·집·특별·겨울 30장 v2 통일·연결 지시, 업무복은 그대로), 2026-12-03 (리아·서윤 사복류 얼굴형까지 업무복과 맞춤 지시), 2026-12-03 (서윤 입가 점 제거 지시), 2026-12-04 (서윤 슬픔 표정 왼쪽 눈 아래 여분의 점 제거 지시), 2026-12-04 (지현·유진 사복류 72장 게임 연결 지시, 업무복은 다음에 네 히로인 함께 다시)",
+  "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v001 (지현·리아·유진 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v002 (네 히로인 업무복 무광 그림체 v2) + ria-v2-outfits-v001 (리아 사복·집·특별·겨울 v2 그림체 통일) + seoyun-v2-outfits-v001 (서윤 사복·집·특별·겨울 v2 그림체 통일, 분홍 안쪽 머리 없음) + jihyun-v2-outfits-v001 + yujin-v2-outfits-v001 (지현·유진 사복·집·특별·겨울 v2 통일) + heroine-office-v3-v001 (네 히로인 업무복 v3, 사복과 같은 방식·얼굴)",
+  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시), 2026-12-01 (서윤 pose02·03 턱 길이 수정 지시), 2026-12-01 (지현 얼굴형 순하게 F1 s404), 2026-12-03 (리아 사복·집·특별·겨울 30장 v2 그림체 통일·연결 지시), 2026-12-03 (서윤 사복·집·특별·겨울 30장 v2 통일·연결 지시, 업무복은 그대로), 2026-12-03 (리아·서윤 사복류 얼굴형까지 업무복과 맞춤 지시), 2026-12-03 (서윤 입가 점 제거 지시), 2026-12-04 (서윤 슬픔 표정 왼쪽 눈 아래 여분의 점 제거 지시), 2026-12-04 (지현·유진 사복류 72장 게임 연결 지시, 업무복은 다음에 네 히로인 함께 다시), 2026-12-05 (업무복 다시 만들기 지시, 목선 레이스·서윤 머리색 수정·전수 확대 검수), 2026-12-06 (유진·서윤 pose03 레이스·유진 컵 손가락 수정 후 업무복 v3 96장 게임 연결 지시)",
   "files": {
     "images/characters/jihyun/jihyun_casual_pose01_blush.png": {
       "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose01_blush.png",
@@ -178,148 +178,172 @@
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_blush.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_blush.png",
-      "sha256": "b1349115b26c49c351ce816e961b207a36e9dbce04dde0ba2806f7019fe8d5f5",
-      "source_sha256": "996973c4d6831834baf9e279e0e8ce4ebb626568e701f20006274ed68b452a8a",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_blush.png",
+      "sha256": "a50557205024ba37c543e7afdebc98ab46be4fa5b1b1b3ffc3094a60335ab6c0",
+      "source_sha256": "a50557205024ba37c543e7afdebc98ab46be4fa5b1b1b3ffc3094a60335ab6c0",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_laugh.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_laugh.png",
-      "sha256": "326d7159f07635b949111c6c70c90e0a6e6899300d9dacd338a5e94ceba8c8bc",
-      "source_sha256": "4b8ccb448a391be338dafc519aaf89b95fe2d6a6aa8b32740524da1a93706206",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_laugh.png",
+      "sha256": "5096c7550ab9dac9894b117dd8355fa1bc2249ab9d6c7f1ab9be846826fb11bc",
+      "source_sha256": "5096c7550ab9dac9894b117dd8355fa1bc2249ab9d6c7f1ab9be846826fb11bc",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_neutral.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_neutral.png",
-      "sha256": "247ee169d215f66107226530407cd4f0a833bebae09a489203041b9b9cb8727a",
-      "source_sha256": "30ec1dc01bc17ce154aa623e40f366b09b296027cdda6f8f71066b0b2a1f6399",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_neutral.png",
+      "sha256": "8e43ef91999ff9c93eeaa287f6f327085ab99a360fca1137e0cc66860b4a7e02",
+      "source_sha256": "8e43ef91999ff9c93eeaa287f6f327085ab99a360fca1137e0cc66860b4a7e02",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_pout.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_pout.png",
-      "sha256": "c4aab95d43cbc6b241e7fabee3ca0f6161a588e20464c136aa3a3e14e03d72dc",
-      "source_sha256": "60eac53c730ffe8b3506729329e00031452465e388ff679b54459ba7d43866e5",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_pout.png",
+      "sha256": "12a3c33b44360a02fdd0a7d05a9fecbf7c2e5f82b929262993b021de68d6a250",
+      "source_sha256": "12a3c33b44360a02fdd0a7d05a9fecbf7c2e5f82b929262993b021de68d6a250",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_sad.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_sad.png",
-      "sha256": "b8b958fec16e02d13eaa88731705b0fe58c2599a7dc8e2b20f7c6e53e6365b54",
-      "source_sha256": "d0168daaec8efa2988f8555b1051f1aecd7c1e2a867e03d97fe99bbdda5ebcc5",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_sad.png",
+      "sha256": "b88440a4b1f80d335b12af59b7d5943d44ca1f98065619372c1b0349293cc02f",
+      "source_sha256": "b88440a4b1f80d335b12af59b7d5943d44ca1f98065619372c1b0349293cc02f",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_serious.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_serious.png",
-      "sha256": "bbfde3974a391232a809f195a78ae62822fd5cc458d72ade51c2e7b129dbf225",
-      "source_sha256": "d15920895fe0e2186b6bd2cd3e1b4e0f916561906c4345f0f66539d6c4cd94c9",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_serious.png",
+      "sha256": "507e242c02083e8962b915cef33f51c8f3edd3c007fe158aa066f4841546f0e0",
+      "source_sha256": "507e242c02083e8962b915cef33f51c8f3edd3c007fe158aa066f4841546f0e0",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_smile.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_smile.png",
-      "sha256": "ad17fe23b4222bec4f0cecd9357e8494b8ab62083e819ceccd786f554eb4a957",
-      "source_sha256": "71231a941dd2b6962cd93a8b85c4c3c01396d138093fc422ff99cf0c2227167f",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_smile.png",
+      "sha256": "d9a2236893e7ac7bfdce86435f5aea5199846d5e3c65a48e77d3d60b8e32f5a3",
+      "source_sha256": "d9a2236893e7ac7bfdce86435f5aea5199846d5e3c65a48e77d3d60b8e32f5a3",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_surprise.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose01_surprise.png",
-      "sha256": "b2bba127f716ae5cd5c46f1a926ed2ae13705deb91871326e8e9a91e7109448e",
-      "source_sha256": "009483d30c7d4b5c3a7d9b115744a5adf09c7f3a13b6379d2c5b16ac7bf1fa1f",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_surprise.png",
+      "sha256": "ba3e695cd194d254520fddae7b20b6a3c61d05b92c97b00969dc27260601d7fc",
+      "source_sha256": "ba3e695cd194d254520fddae7b20b6a3c61d05b92c97b00969dc27260601d7fc",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose02_blush.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_blush.png",
-      "sha256": "40aa615370f5cf72aacfea50167a5a74dad5467784e289270868018273151440",
-      "source_sha256": "a4af5f622736e527d1bbb88da157d6ddc2706984a671e6c7159731e029415a9b",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose02_blush.png",
+      "sha256": "54e35fc562da026e3f1c64f6e6d598f1ace09c2e160938328c15a572f56c11d9",
+      "source_sha256": "54e35fc562da026e3f1c64f6e6d598f1ace09c2e160938328c15a572f56c11d9",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose02_laugh.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_laugh.png",
-      "sha256": "f1afac24ff3b6b966686d3d0b7ae1d8308fd0cf1fcc39b8650ac2bb0722a89c8",
-      "source_sha256": "daf28592456a9250367c99ab06a37f5e783a50b73cd437e7d50fd9c29604f97d",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose02_laugh.png",
+      "sha256": "fbb3421d227b068d6c58b843e9529e9e0f99c076a174c60b2946da1ca4fa2895",
+      "source_sha256": "fbb3421d227b068d6c58b843e9529e9e0f99c076a174c60b2946da1ca4fa2895",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose02_neutral.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_neutral.png",
-      "sha256": "a2c1fd2924e931d5a4eec2902ac7245781674fc515880b5f60d7802e2b78d04b",
-      "source_sha256": "dcf78ccbf5809c840e86e88d06da2614382a1c168142622ed625702bf62097b6",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose02_neutral.png",
+      "sha256": "64c0ce3f68beb350bbcbeeed500d80cbe92c4091daa23e2529ab08c38d70f4bb",
+      "source_sha256": "64c0ce3f68beb350bbcbeeed500d80cbe92c4091daa23e2529ab08c38d70f4bb",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose02_pout.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_pout.png",
-      "sha256": "5f09e432284c93dccf11a4416e7b95d320e7e94a3271c6bab80d4d31aa6a780c",
-      "source_sha256": "7f072e46c897dfdf3335cc13a2628487a9b7560018b023861d4c5ba18a856751",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose02_pout.png",
+      "sha256": "34d51e86e4544bb775aaf8e5a0fc919fab38a4ed3bcfaa7cb621cdaf45052ffb",
+      "source_sha256": "34d51e86e4544bb775aaf8e5a0fc919fab38a4ed3bcfaa7cb621cdaf45052ffb",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose02_sad.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_sad.png",
-      "sha256": "edffa5128e6e3c44ba41a87e99fa1cd440f42f7528305ceab95e2e567f89b487",
-      "source_sha256": "a65611f0baa4ebd400ca292adb5901c3b92a4117f85420894f0daa19bc3772f2",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose02_sad.png",
+      "sha256": "2d51938c173db527b866b384f59b0c48bee433a9defb13d19dcce7edff6ee9c1",
+      "source_sha256": "2d51938c173db527b866b384f59b0c48bee433a9defb13d19dcce7edff6ee9c1",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose02_serious.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_serious.png",
-      "sha256": "3ed0a6ec9b92fad825be1ebae16feb9ad97336ae2a22149a3b9a175d29c35ea5",
-      "source_sha256": "392b00d30d4e11b27b4e686ed43557cb06597c1368936bfb8f38306ec0737334",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose02_serious.png",
+      "sha256": "3342ec474fab22a7a8462c8778df0f97ec12f8663a2a2ca9859dab6b04cbb0ef",
+      "source_sha256": "3342ec474fab22a7a8462c8778df0f97ec12f8663a2a2ca9859dab6b04cbb0ef",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose02_smile.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_smile.png",
-      "sha256": "13ea5ce31b38e29681218a67b6471270271884bcbd7710664038dfe270300b77",
-      "source_sha256": "050cfc32dad2606d6c2d11eda1e4ab0dc151301d06296b66dffb338c98c893c7",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose02_smile.png",
+      "sha256": "3dd7a0d60319248eef9b52be2bf84a910b9b916a3abd8e06e88aa5934d16595b",
+      "source_sha256": "3dd7a0d60319248eef9b52be2bf84a910b9b916a3abd8e06e88aa5934d16595b",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose02_surprise.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose02_surprise.png",
-      "sha256": "52f0b5f79167cca81f369715ddbd0d5a708f3ead079f339b9abcd81da2c10a9d",
-      "source_sha256": "e97a0de3ed652d45c733f03645bf152e0f768947957cc8eecb50203c86a0f468",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose02_surprise.png",
+      "sha256": "ebe65c7334bc403eb9ebd74e35e793d831ce035769634e62d52f1a10c1f56567",
+      "source_sha256": "ebe65c7334bc403eb9ebd74e35e793d831ce035769634e62d52f1a10c1f56567",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose03_blush.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_blush.png",
-      "sha256": "d2b37ea96a0edf222ce3da90bb21d0ff85bcc79341fa0392c4f3a5fc32ab44dc",
-      "source_sha256": "78e30fc0d20854d450647c35adc9e6a6387e3f37010f36cb0c88c76c5ca65519",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose03_blush.png",
+      "sha256": "c0678d52f18bfea2142d6e262614705c2af3405b91f99234734ad3b36fb474ae",
+      "source_sha256": "c0678d52f18bfea2142d6e262614705c2af3405b91f99234734ad3b36fb474ae",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose03_laugh.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_laugh.png",
-      "sha256": "10cf6b94c4afb7682a74318b982c66fae566a0467c87180066938eafe08992ef",
-      "source_sha256": "4a8521b78f530778175da2555da55bf183762857b669191b15ef7df605aeda4d",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose03_laugh.png",
+      "sha256": "7c89fa411f4698fc9f3320bc871d590f077a7c7073f27db39618583b5ec0dd99",
+      "source_sha256": "7c89fa411f4698fc9f3320bc871d590f077a7c7073f27db39618583b5ec0dd99",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose03_neutral.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_neutral.png",
-      "sha256": "32c02b67cc5fbc80d458dfe5285125fa7fa556e0d46a91864684a9b71cf33f63",
-      "source_sha256": "5ac08b666bcdcfe51682e85fa3bd9e7370b394e30857d1588d5b67ab87e7ce35",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose03_neutral.png",
+      "sha256": "b91836ec2fac55800bbbab7f2d9fdbfbd791a569483451ebd3c3630a4b8eeb0a",
+      "source_sha256": "b91836ec2fac55800bbbab7f2d9fdbfbd791a569483451ebd3c3630a4b8eeb0a",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose03_pout.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_pout.png",
-      "sha256": "e1a07aa94592e82516bb1be9cc792cad05bf496d570389ab9e217855dcf79aa2",
-      "source_sha256": "df15f9aa82304fd7f40ef0c62837837141fcba50ee34f33bc960bdd0aa65521c",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose03_pout.png",
+      "sha256": "657004e5a13d5f03124c44087329838fddc00366edf93679599550c140db93d2",
+      "source_sha256": "657004e5a13d5f03124c44087329838fddc00366edf93679599550c140db93d2",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose03_sad.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_sad.png",
-      "sha256": "73cd8a71003c65f4da13f00937f230b1a890b72055ba892894c48b372bd4e6d4",
-      "source_sha256": "ba246acbb8ef5bd45603485e68c992b279778ef63e96e103f13f927e339123b9",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose03_sad.png",
+      "sha256": "f931205ddea11b0751fd17dd19cf18f71f98d97c3d1c5a48962619d8281d86d2",
+      "source_sha256": "f931205ddea11b0751fd17dd19cf18f71f98d97c3d1c5a48962619d8281d86d2",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose03_serious.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_serious.png",
-      "sha256": "e1a6065d75769eca93455e6b0bc5e171d632285eff659afb27957ae22b706cfa",
-      "source_sha256": "6b25db6b4acc7961ba252b9a85ff901175c2b42f5778d21ea31ca98fec1b4567",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose03_serious.png",
+      "sha256": "8861d06ab2fe9279618d9e51f2f589ce8d361e119d50878a6729ba75ff25c4a0",
+      "source_sha256": "8861d06ab2fe9279618d9e51f2f589ce8d361e119d50878a6729ba75ff25c4a0",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose03_smile.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_smile.png",
-      "sha256": "18e49626ef7961aa089a3ab7c5a11d6f344cba3101b0a212f41eacb9b387a366",
-      "source_sha256": "5f5a7a4aaaa10d1ab1ebb1f10394e1c56492c4b628bde3ad73337400bc5c2c9b",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose03_smile.png",
+      "sha256": "6347740c383c3d7da4261847f060f537c14cfae994f76cfdadf9080057554654",
+      "source_sha256": "6347740c383c3d7da4261847f060f537c14cfae994f76cfdadf9080057554654",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose03_surprise.png": {
-      "from": "heroine-office-master-v002/jihyun/unified_2048/jihyun_office_pose03_surprise.png",
-      "sha256": "0d8a470a425e1322ca709359c6f83fd2564db3fc93ba8b50dbf324ac3b85008b",
-      "source_sha256": "591ce2d92c471381f339a54317734d57950bd24ceba2e6ea5ac5397f9d0a9d29",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; softer face (F1 s404, 2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose03_surprise.png",
+      "sha256": "a1c63320e93dba5c15283a450c09b7bf1b2a6fd4fd994faff29a68fd5801b372",
+      "source_sha256": "a1c63320e93dba5c15283a450c09b7bf1b2a6fd4fd994faff29a68fd5801b372",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/jihyun/jihyun_special_pose01_blush.png": {
       "from": "jihyun-v2-outfits-v001/final_1024/jihyun_special_pose01_blush.png",
@@ -532,148 +556,172 @@
       "locked": true
     },
     "images/characters/ria/ria_office_pose01_blush.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose01_blush.png",
-      "sha256": "1008c7954e542aa657190ccb9af020cf21ff13e086c8948ec956641ff39236a3",
-      "source_sha256": "597adfd2bfe5c931ae5f53dca533547ef046fe0dfe142ff12150c33589fca1bb",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_blush.png",
+      "sha256": "784a768bf16c8b53b12f076c7322863a2f287a8d1232fd9e53390c495b8421ae",
+      "source_sha256": "784a768bf16c8b53b12f076c7322863a2f287a8d1232fd9e53390c495b8421ae",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose01_laugh.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose01_laugh.png",
-      "sha256": "f171c7e63283c35278a60e4c77e97f6241fb6e33006df8f58327d0b53820743d",
-      "source_sha256": "476ef6552f6500510c40762c886fa14780240af908881b1791794dc55f5268f8",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_laugh.png",
+      "sha256": "dad3a65be58b66160f3b93a90b59c73c586b1d3e756e76eb7506a55f2d89eb2d",
+      "source_sha256": "dad3a65be58b66160f3b93a90b59c73c586b1d3e756e76eb7506a55f2d89eb2d",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose01_neutral.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose01_neutral.png",
-      "sha256": "3ecd00b8eb5e123f327030e838d946824d202c210cf65df5f6daefef52b9f549",
-      "source_sha256": "da63ee58e066f7581af19f997a7cf1fd3d49f0288f1044283c5c66922e43439d",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_neutral.png",
+      "sha256": "8616e19b102b5086c25ed399fab4c7269803790fd0e5ff18d5c11b40572f1d2e",
+      "source_sha256": "8616e19b102b5086c25ed399fab4c7269803790fd0e5ff18d5c11b40572f1d2e",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose01_pout.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose01_pout.png",
-      "sha256": "6b69b1cd3be8514021f0b9bfd0cc8d2052faa6928c1d446335b276f5a194a569",
-      "source_sha256": "4645c65ed8739fca032230632ce45cc9fd0d476e8e6b72ec37ec5a8975c6fb5e",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_pout.png",
+      "sha256": "2501e41bd16208b1f406ed4ade973194e408e453d031bc17fabe6328034c74da",
+      "source_sha256": "2501e41bd16208b1f406ed4ade973194e408e453d031bc17fabe6328034c74da",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose01_sad.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose01_sad.png",
-      "sha256": "593c0458e4aa4d6ff01b01505a87a21887132a37434e26e65ac8030620bae662",
-      "source_sha256": "923a5a0ac378cc100e7418bf6d2e9c8858aefbdbb2a2ae2f009ddebbbd38c3af",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_sad.png",
+      "sha256": "dc3bfd65cbf5a3acbf75dca06942ab53e0cbcc83c0aa3c227a0854eebf8f8f32",
+      "source_sha256": "dc3bfd65cbf5a3acbf75dca06942ab53e0cbcc83c0aa3c227a0854eebf8f8f32",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose01_serious.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose01_serious.png",
-      "sha256": "d17ca60bff9bd13885e17c36c4c7d024131dbb5f65683a6c0bb404df8c67ae79",
-      "source_sha256": "53f92405b47d157149473547391ef4a8451750ed488dedad3211e72c4596a007",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_serious.png",
+      "sha256": "3fb1d04169a1d21599f081f4748669f0df763f96ae57fddf19150c966cf5ce6e",
+      "source_sha256": "3fb1d04169a1d21599f081f4748669f0df763f96ae57fddf19150c966cf5ce6e",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose01_smile.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose01_smile.png",
-      "sha256": "d7ca6a82a38bca1d574bc629285999929f83f1763a1f2aae457e4b84798dca62",
-      "source_sha256": "ab439ca6f8a64aa8ec47321879fc4eb406daad97418d610d10ae46a226f0c515",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_smile.png",
+      "sha256": "2ab053014c60c45056bca51993343af16d82086939a614b882a0b58264df8946",
+      "source_sha256": "2ab053014c60c45056bca51993343af16d82086939a614b882a0b58264df8946",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose01_surprise.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose01_surprise.png",
-      "sha256": "57df363f8f8b8a0f520639aaac6000e6d29fdfdc76bb56ab293afbaa54cecd6a",
-      "source_sha256": "e746ef33c024d2bea5c0857138465af01fe30a67e18adb3b3c65fe0eb9aff59d",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_surprise.png",
+      "sha256": "9c9aec73badeac6ef7b70574ecdc82ced4efdb089e0ee87062831057b609ff34",
+      "source_sha256": "9c9aec73badeac6ef7b70574ecdc82ced4efdb089e0ee87062831057b609ff34",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose02_blush.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose02_blush.png",
-      "sha256": "bcdf33e5992990d39ec6dc94057aa7ecf6a18cff2d22373da943ef0ca4d30de6",
-      "source_sha256": "270adfa0847c7c99fbcd4d6dda46cc99fcaacf0e2e65dd406a3457843cfdc098",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_blush.png",
+      "sha256": "b25b2f7a8a024f2062a29f40cbe04a246c2db932e5d22164c202fd506864db17",
+      "source_sha256": "b25b2f7a8a024f2062a29f40cbe04a246c2db932e5d22164c202fd506864db17",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose02_laugh.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose02_laugh.png",
-      "sha256": "753637c708289dae7c0d6efec0677a05b35010f2afaa0390d99be58dbd259544",
-      "source_sha256": "1ea9b30428f9a37093d6a159680c683f36dc5d918bb09dc1666fc72be97eca99",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_laugh.png",
+      "sha256": "a9974eaabed40959ad5d636b4ebda32338685cd52ebf0b818526561da69e5685",
+      "source_sha256": "a9974eaabed40959ad5d636b4ebda32338685cd52ebf0b818526561da69e5685",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose02_neutral.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose02_neutral.png",
-      "sha256": "cefbdfd6515c5a2751da7e699be60294a21ca7d7e76dd9af318dcd2df1a7c192",
-      "source_sha256": "71fe05d0fbe078676ce2ec7c0a993f02f83c6c247b5ff4e17affb7ae199c6064",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_neutral.png",
+      "sha256": "cd18191482517c44bf2858e2c7aaa0603165c1af3f6838dc126b8d4e7f5cd893",
+      "source_sha256": "cd18191482517c44bf2858e2c7aaa0603165c1af3f6838dc126b8d4e7f5cd893",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose02_pout.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose02_pout.png",
-      "sha256": "e98717aef034131e05bfa8cb8150b32a0dfc0835e777b965750e3333ec46fa83",
-      "source_sha256": "4eae3fd32706a414df0b67c33fd10377699de22f72fb0bfd5589fbc4b0fd73e8",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_pout.png",
+      "sha256": "99dca2368a710e2650c247d9ee5f89f611f73334a1d7bd11aac42f6289c064cf",
+      "source_sha256": "99dca2368a710e2650c247d9ee5f89f611f73334a1d7bd11aac42f6289c064cf",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose02_sad.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose02_sad.png",
-      "sha256": "ba53b0a40e3fb2508681a4d9f118f0f23f434b2073c05fefacfcda82bdc5d6e2",
-      "source_sha256": "9766bc8430cf0ebb33b20d5382281d7023767d6a39c7547edaf3e56914bf10b5",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_sad.png",
+      "sha256": "5c564ddf8ee28528a2a547897a369efd97f0ffb7b59bfb73436e993f766ffe65",
+      "source_sha256": "5c564ddf8ee28528a2a547897a369efd97f0ffb7b59bfb73436e993f766ffe65",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose02_serious.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose02_serious.png",
-      "sha256": "cd971311cf6bea9114acbcea89fb1ea11f8f7b13ccd9026040986aca48dcd702",
-      "source_sha256": "4a947dfa50fd7d362d7c403dd1ca15f7487021b1a7dec3eed99cdfc556b11020",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_serious.png",
+      "sha256": "b5c7b42f1bae5001aa5ce9fad55b66929e3c7719cb14e2a1e67ca6e16874be9c",
+      "source_sha256": "b5c7b42f1bae5001aa5ce9fad55b66929e3c7719cb14e2a1e67ca6e16874be9c",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose02_smile.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose02_smile.png",
-      "sha256": "8acf3665f98656f3a164564608d769e14719e902bc15e613c2c209158e1e1e73",
-      "source_sha256": "c12ed5dcf642f1d27381a7e483e3a5ba84212d302430c3d030872ffb53b9aba7",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_smile.png",
+      "sha256": "5a60fa5df1c75cdb4f1310ee796161c401e7c6d72485414cf2f4ac8691b6c6cf",
+      "source_sha256": "5a60fa5df1c75cdb4f1310ee796161c401e7c6d72485414cf2f4ac8691b6c6cf",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose02_surprise.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose02_surprise.png",
-      "sha256": "ccc97571ec5b3a8ef032d4f51c039fcb6fd3f08f8bd63c1f2ecad144b97e93df",
-      "source_sha256": "97cf8e29aaba044438e23ffe03bfa5302d758ece77c3e253741cded3dfe52c7a",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_surprise.png",
+      "sha256": "58a12085d155be78dc67dc149c9bdf586e3f79606cc585fc8a584ee9bc72c128",
+      "source_sha256": "58a12085d155be78dc67dc149c9bdf586e3f79606cc585fc8a584ee9bc72c128",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose03_blush.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose03_blush.png",
-      "sha256": "2a764d992a8d032c8ce052e6385ca15489ecb392114f62764591eb373c615196",
-      "source_sha256": "5b8d2b4b83c5770bd6584816b67ce3a917aaf10203b968f9f680a2a9988fc763",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_blush.png",
+      "sha256": "4c863f440ad4fe780cd52b8cd21a6060e67f463e87e62df308ae10c245412f1a",
+      "source_sha256": "4c863f440ad4fe780cd52b8cd21a6060e67f463e87e62df308ae10c245412f1a",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose03_laugh.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose03_laugh.png",
-      "sha256": "6c1859e81169872c3090d69b644360f316e297ceb365ec0f7981fb1b070e94f9",
-      "source_sha256": "79cece41064da6fc3cf635d45860a6e1ebd92b405ca2d9e9c1b4fe748a470307",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_laugh.png",
+      "sha256": "070cdfbba2e56e318bcbc9a93f936a61ce73be89dd1c664dfb738015445e3f2d",
+      "source_sha256": "070cdfbba2e56e318bcbc9a93f936a61ce73be89dd1c664dfb738015445e3f2d",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose03_neutral.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose03_neutral.png",
-      "sha256": "6fd6710140022250c3a202bea52294ce522de445d1e4ceefa2bed82092589a3a",
-      "source_sha256": "3b2cff0a32e0f33acaab7c8e7ea6564e862323b5a6c0b3fa0e68a6e4c8c3a1a6",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_neutral.png",
+      "sha256": "e8e528b9a72d65d543f36a9d65fd9901d781815622ad0fc988df00e51c1c9cc5",
+      "source_sha256": "e8e528b9a72d65d543f36a9d65fd9901d781815622ad0fc988df00e51c1c9cc5",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose03_pout.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose03_pout.png",
-      "sha256": "35f1d5c46a04d5af4b91b08f1561e36978a7d24a3954f098d39775d3243bf272",
-      "source_sha256": "5b6593bbd5a5d7511e3a90f4d1bce68924463ee63903edc42336b6fa63efbb4b",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_pout.png",
+      "sha256": "44ee4f2d593be468dc4831ea674064963f6530bc1c082076235c6102f51aac97",
+      "source_sha256": "44ee4f2d593be468dc4831ea674064963f6530bc1c082076235c6102f51aac97",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose03_sad.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose03_sad.png",
-      "sha256": "beabdea0e907fd3139861b70b4c4d071febf35e8dfe393e6f093510c3545099c",
-      "source_sha256": "4748cf35f153b328de1049551f7ef0d79dbe905a95465f4c432750b4b9fb39d8",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_sad.png",
+      "sha256": "85676b5b2168558c2dac0c5803715d95d29cf88ff2b2c566de8c69f31c4ca6c3",
+      "source_sha256": "85676b5b2168558c2dac0c5803715d95d29cf88ff2b2c566de8c69f31c4ca6c3",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose03_serious.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose03_serious.png",
-      "sha256": "fee32fc1b42661d8df0f48631206192157e44c92cca593e56cf18a06f4843105",
-      "source_sha256": "4b5af573c144bae209876e6fdd7f32f9d35e393f2c60b7d85f78c60af3597d76",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_serious.png",
+      "sha256": "634e5cb0dec80d459c3d58cb14d8aba94276536b535db8897bba41f8404a6cc3",
+      "source_sha256": "634e5cb0dec80d459c3d58cb14d8aba94276536b535db8897bba41f8404a6cc3",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose03_smile.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose03_smile.png",
-      "sha256": "62ef82b309238558df3243af49c472b7b57f7c315db8a37ebcb862fe1cf57a89",
-      "source_sha256": "777e9be10492410637b9377d8cf9512db73f534aedc445afdba98951feb63511",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_smile.png",
+      "sha256": "d559eab22078b6938df9218f8650b35e07670e34a71872fc21bb0ecbfa54fbef",
+      "source_sha256": "d559eab22078b6938df9218f8650b35e07670e34a71872fc21bb0ecbfa54fbef",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_office_pose03_surprise.png": {
-      "from": "heroine-office-master-v002/ria/unified_2048/ria_office_pose03_surprise.png",
-      "sha256": "2648c6663401a511418acf06385506299b65cb393f2ccda2eda0280f564844fa",
-      "source_sha256": "4c9cdb025ebcf5d1f800c183da926d652e09824552d245378eb2adc12290e7ab",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_surprise.png",
+      "sha256": "2129cd06dedc49b9a3483302f72b68cb5b3ca40a06275ea8867dd94d8909670d",
+      "source_sha256": "2129cd06dedc49b9a3483302f72b68cb5b3ca40a06275ea8867dd94d8909670d",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/ria/ria_special_pose01_blush.png": {
       "from": "ria-v2-outfits-v001/final_1024/ria_special_pose01_blush.png",
@@ -886,148 +934,172 @@
       "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose01_blush.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose01_blush.png",
-      "sha256": "e6b7d74da4e63c35ebadc45c29214df6e27d73de03a6c9535bab362b845172f3",
-      "source_sha256": "9d996cdb03fdc4e288b78727fbadecd93d0d86610b1af46e3002d0ddea1f9805",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose01_blush.png",
+      "sha256": "0958396387ee57693423aa1eaef03742e8d1483142fb9b858318c8d3569a7b2b",
+      "source_sha256": "0958396387ee57693423aa1eaef03742e8d1483142fb9b858318c8d3569a7b2b",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose01_laugh.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose01_laugh.png",
-      "sha256": "131d8d2b3241b989c4f1c8d80a3f88218b5135c2df48bf5977c1e639452aaa4f",
-      "source_sha256": "a884cc91c06bfc377fc54794110e55cc5db45e01bde902c05b15b361ab562bd5",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; laugh redone with eyes open (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose01_laugh.png",
+      "sha256": "fc130fa07d1b22e03e462a1f9ec9c2b0de1172b965d6c60f520cac914cbfd210",
+      "source_sha256": "fc130fa07d1b22e03e462a1f9ec9c2b0de1172b965d6c60f520cac914cbfd210",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose01_neutral.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose01_neutral.png",
-      "sha256": "0158a6e7bb4e31a863c205cb861eee8008192db5569c0281478b882c041c4d58",
-      "source_sha256": "2158d066de82b98c95944adc428a6bf082f8315fa28d03cdded8a1d5c8386634",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose01_neutral.png",
+      "sha256": "718bf4fd57ea285a45a2cdc0ca4ae83c71366c0f54828b36f53b1876ef262298",
+      "source_sha256": "718bf4fd57ea285a45a2cdc0ca4ae83c71366c0f54828b36f53b1876ef262298",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose01_pout.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose01_pout.png",
-      "sha256": "c904cb2a646c974052a618fa4887bd2852ddd7b57ee88bc82a61f61a5db0c224",
-      "source_sha256": "d6484245b76d879ce5e03213bba021706b8559e749a0a7d4a21b6cf8d1593ec1",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose01_pout.png",
+      "sha256": "e9d67151aa16c14e402bc2da37b30735debcfa97a05dfa944b875d8006e07ba3",
+      "source_sha256": "e9d67151aa16c14e402bc2da37b30735debcfa97a05dfa944b875d8006e07ba3",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose01_sad.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose01_sad.png",
-      "sha256": "b9b8d8dc5165a468f472ea473166a65365da0c8c9a75f4f139ac0f2549df41c1",
-      "source_sha256": "9a382a25de24d13574cfb20496b756094d5fbb559fc802acc7166c07304bf132",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose01_sad.png",
+      "sha256": "00c5021d8d115b9af0ed386f71da0fc03da4f36f0662bc39f5768c103316cb83",
+      "source_sha256": "00c5021d8d115b9af0ed386f71da0fc03da4f36f0662bc39f5768c103316cb83",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose01_serious.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose01_serious.png",
-      "sha256": "a260c6d213b4384cbde645854c94de2d0fdc9988003aa6f7fe24f4c2047810f6",
-      "source_sha256": "b3fded2a3dbd393f4d83bab3bc71defdd0a4cc0d7eafc09b76e604a12f3f63d8",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose01_serious.png",
+      "sha256": "8b6773f978070abe23b23844e68503f69e4801304a266cc76beb57cb8171daa8",
+      "source_sha256": "8b6773f978070abe23b23844e68503f69e4801304a266cc76beb57cb8171daa8",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose01_smile.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose01_smile.png",
-      "sha256": "30fd6ec06a6d5cbea550fc65211dd353d38f9232465edd7c2682b1dbfe36e783",
-      "source_sha256": "e17224182d1ab3c1ab22e2d9ca25369fa2146e64291fe8338c838cb5a90ad07f",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose01_smile.png",
+      "sha256": "39ee9522b48c0c277692f59269ff736299044bd4d47763964454e4b8e813cdb8",
+      "source_sha256": "39ee9522b48c0c277692f59269ff736299044bd4d47763964454e4b8e813cdb8",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose01_surprise.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose01_surprise.png",
-      "sha256": "be4095e49349761834d9e71098088eee7e4016665a5ee7c309aae6112ca6d34d",
-      "source_sha256": "fd408417d57ec51d1c5deb5fff45da403bfed10f4289d6e4dba3f736e463cde2",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose01_surprise.png",
+      "sha256": "d1b0d3d40ed86a86a971fc73d0be45673ee5e22f73d4d9811849b693e5dfffe3",
+      "source_sha256": "d1b0d3d40ed86a86a971fc73d0be45673ee5e22f73d4d9811849b693e5dfffe3",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose02_blush.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_blush.png",
-      "sha256": "6c18927c5a8b02e8bef0d89f769be52b05f488aa33897356de2df4c715a26a3c",
-      "source_sha256": "a878a6eaf8c9b30e7609acbba1044548419451de9fd64e6df8259d00ff570a68",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose02_blush.png",
+      "sha256": "e31496359bd76a2333dc0f629db5a97424bbec6907dea890ff5ddb23015c2b62",
+      "source_sha256": "e31496359bd76a2333dc0f629db5a97424bbec6907dea890ff5ddb23015c2b62",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose02_laugh.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_laugh.png",
-      "sha256": "4f7d36be49a7577de6895b1d16613057ddc609e85064a53e5ba9440245e4a40b",
-      "source_sha256": "75316d199589bfe12eb3ba8495dc8f4c83183ed94579616418c4e522bcc4e450",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01); laugh redone with eyes open (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose02_laugh.png",
+      "sha256": "1f1146d6161590c41bb7ddd0e28a80d12eb480079e95c9809ece6cde7f118c39",
+      "source_sha256": "1f1146d6161590c41bb7ddd0e28a80d12eb480079e95c9809ece6cde7f118c39",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose02_neutral.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_neutral.png",
-      "sha256": "320529325a2596f5c124d9e16e445f5dfe082e6e0be225ddb370fb1ecf20aaf7",
-      "source_sha256": "5140b18b009e9e9c1adcdd46ad07265555f56cea52e28d34da43d4d2eece0fc9",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose02_neutral.png",
+      "sha256": "d90fb961130bd2e57c5f92eafc6bf8133d657d3da13811e6260ce08e4753f77d",
+      "source_sha256": "d90fb961130bd2e57c5f92eafc6bf8133d657d3da13811e6260ce08e4753f77d",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose02_pout.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_pout.png",
-      "sha256": "8eebb00fc2010ffbd368d70908961056fe3c074119ce84a8b5de96299b55f2ba",
-      "source_sha256": "9189df0eb27aa3c750a34ef33164a27e8c43e72d56018cb0420425b05d2f2df0",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose02_pout.png",
+      "sha256": "67f0a9a6591cf16a82f18a56c3654c28751be6c93923e282db0b1aba8b35ac13",
+      "source_sha256": "67f0a9a6591cf16a82f18a56c3654c28751be6c93923e282db0b1aba8b35ac13",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose02_sad.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_sad.png",
-      "sha256": "0df3d58535f7b8029da28c3215772187d9e5a8b7245ba8a5f8b8eeda492110fe",
-      "source_sha256": "a7dba95fdb68d7b0c1ddf07dcabb491e2ec584de8410628872945338f68421b6",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose02_sad.png",
+      "sha256": "64ad27d2bc864cd3c7c877c045adb052c395bade8f41945b00368285634ac2f8",
+      "source_sha256": "64ad27d2bc864cd3c7c877c045adb052c395bade8f41945b00368285634ac2f8",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose02_serious.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_serious.png",
-      "sha256": "e19feba5d35b5d0d823c65ac03339220cbf399cf06b0eac0e913d0f9d719a7fa",
-      "source_sha256": "220b49d3884909a7752f6b39b38f8e08ec08bb069191dc0516cc432f60a08195",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose02_serious.png",
+      "sha256": "18a984ab42627a9e70206f1599f304be65c098a0b677972bd57473b74ede234f",
+      "source_sha256": "18a984ab42627a9e70206f1599f304be65c098a0b677972bd57473b74ede234f",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose02_smile.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_smile.png",
-      "sha256": "b767be7ff1c7e0c9e6b5eca005f310b1651c58f7aefc2c7ce4959737bc717ba1",
-      "source_sha256": "9a201020203772eb586274786fe5353ef9f74db757fd36740f3c02dab3c4cd44",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose02_smile.png",
+      "sha256": "18edbf20218dc80b14c99373697fab076a7ce8b449fbfad253bfec66746c66cb",
+      "source_sha256": "18edbf20218dc80b14c99373697fab076a7ce8b449fbfad253bfec66746c66cb",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose02_surprise.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose02_surprise.png",
-      "sha256": "b963c70bf4593cea6b6be6eb85b0d98be3a7a9543755e76f7f1c0c723f265c15",
-      "source_sha256": "0e8afb859958612ef35d918f99ccdb35163e56737b1e401f019698c97b124ff1",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose02_surprise.png",
+      "sha256": "b83dce57b71df37fe60f44a3eef8ea5637b3cda57882cc0d4d92d81d2bbcac4d",
+      "source_sha256": "b83dce57b71df37fe60f44a3eef8ea5637b3cda57882cc0d4d92d81d2bbcac4d",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose03_blush.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_blush.png",
-      "sha256": "bcea839cf6ee62e71c83ea612beb10374be21fd5e81e8ad26b896d057ac8882f",
-      "source_sha256": "ec0938fe539c27ddaa2e202f70dbf62f3633852561ea4d09f0f3e678b90edb74",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose03_blush.png",
+      "sha256": "3bdc72998b6b95eea83cde2cedf44e56ebde9a4453ec54a8ab1ea84691500cb2",
+      "source_sha256": "3bdc72998b6b95eea83cde2cedf44e56ebde9a4453ec54a8ab1ea84691500cb2",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose03_laugh.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_laugh.png",
-      "sha256": "a4694aab5c2b0af06236d2fb8e83628c8550e0d03ce814cba5dc7ef763b269a5",
-      "source_sha256": "7da462ef046d101c453fe372e46b4a93fbbf9ec4f21dc4265736c71c4758be86",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01); laugh redone with eyes open (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose03_laugh.png",
+      "sha256": "b1dd8d27b360595c1232f969f8480ac83094b6088598493fbc34a6e4bd21e341",
+      "source_sha256": "b1dd8d27b360595c1232f969f8480ac83094b6088598493fbc34a6e4bd21e341",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose03_neutral.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_neutral.png",
-      "sha256": "3b71df010a17ac0fe4c88620a0696fd4d1179bd903314a81e743c95384e6004e",
-      "source_sha256": "d5023155f44111ca12cac19aa3a5c80b9a27426ce62a23a1ea34234c4a0e73ba",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose03_neutral.png",
+      "sha256": "5167d54ec8500b597414d2fc24107b2d4c2ed77fd18a1e08d4fe8f696ebe7825",
+      "source_sha256": "5167d54ec8500b597414d2fc24107b2d4c2ed77fd18a1e08d4fe8f696ebe7825",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose03_pout.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_pout.png",
-      "sha256": "9c4b9abc48663d74a366eb89f3413baee7b97413a414b9c75dd4377ee9d8009a",
-      "source_sha256": "b868b64cff349c471828714ab47bf8833d311ab3b98d98b084b83da3f566f50f",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose03_pout.png",
+      "sha256": "af35acb0d408f4ffc6122903e2630bc9eb8cae9a588f6ce7088c88afc3dac218",
+      "source_sha256": "af35acb0d408f4ffc6122903e2630bc9eb8cae9a588f6ce7088c88afc3dac218",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose03_sad.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_sad.png",
-      "sha256": "f39453e35cec31883e0c56d2ad758a3d6f8db6699bdd72fa78afc214a5a298cb",
-      "source_sha256": "315eb70a793e04010473467be966b8cad0b549c25456aab069a63f17a03b15e6",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose03_sad.png",
+      "sha256": "4865f874cf970f8b715b97a32a3009d7b171a59f1af89742cd61a744e56d6ef4",
+      "source_sha256": "4865f874cf970f8b715b97a32a3009d7b171a59f1af89742cd61a744e56d6ef4",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose03_serious.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_serious.png",
-      "sha256": "eb39e641a860a0b5507ad29794f29e3f9c5cc1bc6a113d941f0a33ac8d29d675",
-      "source_sha256": "707da7184f14f2507cbe37b84dae49b8de46ab548db13e20209f84a06a94c1ba",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose03_serious.png",
+      "sha256": "bcb37ab3f648f4f66c97a87430b7ad2c0f4a30b387c28dab260c6054dac0347c",
+      "source_sha256": "bcb37ab3f648f4f66c97a87430b7ad2c0f4a30b387c28dab260c6054dac0347c",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose03_smile.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_smile.png",
-      "sha256": "0990fa145dfc6479f124aa65c46a1f3aafaeafb879647b4f485ab1e398c4e74e",
-      "source_sha256": "bc225d238bb2f388b69e376e4369c04370013b827bff79be96eec077e9c65f49",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose03_smile.png",
+      "sha256": "c5dac6836f31e56ee9609cae118244c5fe0d8031114f4b340f8db1d6f35d6dd1",
+      "source_sha256": "c5dac6836f31e56ee9609cae118244c5fe0d8031114f4b340f8db1d6f35d6dd1",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_office_pose03_surprise.png": {
-      "from": "heroine-office-master-v002/seoyun/unified_2048/seoyun_office_pose03_surprise.png",
-      "sha256": "0a9c812e2445a0e9164a9ddb7e329c596edab9d3e7d5ba9dddf1924a94790574",
-      "source_sha256": "2fc5fd785c5bb2e29d63528607069b9604187c2107dee315162e28ab1570ee65",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536; jaw restored from master (2026-12-01)"
+      "from": "heroine-office-v3-v001/final_1024/seoyun_office_pose03_surprise.png",
+      "sha256": "0a3c7fbf790f4bbd17491de542b0a57e73226198eb7bc0ce7f723de3aa5785a3",
+      "source_sha256": "0a3c7fbf790f4bbd17491de542b0a57e73226198eb7bc0ce7f723de3aa5785a3",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/seoyun/seoyun_special_pose01_blush.png": {
       "from": "seoyun-v2-outfits-v001/final_1024/seoyun_special_pose01_blush.png",
@@ -1282,148 +1354,172 @@
       "locked": true
     },
     "images/characters/yujin/yujin_office_pose01_blush.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose01_blush.png",
-      "sha256": "9345b5db281e47ddf44e43f425251f5c1684183e9d313d7cb78d6558d0564fe8",
-      "source_sha256": "0da7fa88debf0bef599478f678c098031bbaf9f7c6ea690896938d5edadfeb7d",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose01_blush.png",
+      "sha256": "f476262b1001d7e4257b90f0213e0caf41471d40362dcbdcfb77f4c9e0abf788",
+      "source_sha256": "f476262b1001d7e4257b90f0213e0caf41471d40362dcbdcfb77f4c9e0abf788",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose01_laugh.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose01_laugh.png",
-      "sha256": "77ca3482e40b82ba7096ec0dc1669ca2925a1bafeb21b94fbacf82e666fa9f88",
-      "source_sha256": "f7b50d0ebf59effc775e5a06d1b2710b7b448558b0043b254b76aa77cd74daae",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose01_laugh.png",
+      "sha256": "f303315e9dc7d3ea7a874e7c244d8df8753d1f204bc013617f7c59803b2729f8",
+      "source_sha256": "f303315e9dc7d3ea7a874e7c244d8df8753d1f204bc013617f7c59803b2729f8",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose01_neutral.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose01_neutral.png",
-      "sha256": "e11792052d0fc60aa062de3bbf5ce1265cd42aa731e431b9ca41045b8fabd032",
-      "source_sha256": "a9a588b80a0f55b9c9ba30ab2ad110165ac3dd139dbd780c928e9c8d9c39eb68",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose01_neutral.png",
+      "sha256": "d9336d3b7164c979fbe1d5368aa26a9e922abc5e81915b9ee6fea2fcb46cfd1f",
+      "source_sha256": "d9336d3b7164c979fbe1d5368aa26a9e922abc5e81915b9ee6fea2fcb46cfd1f",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose01_pout.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose01_pout.png",
-      "sha256": "f47325498fd8259aeda53516a97b601d4fa6e534760bd0b04d4a8d69b77d43b5",
-      "source_sha256": "fe3aeff34bc81c0e0bca5b1fef6e183b984b835300b8eaf0fcb82d857d04d8d6",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose01_pout.png",
+      "sha256": "c0a1f10258f91e8bb09ca258a43194dbd09689c0c9c2966172f3764b0b0e5ad2",
+      "source_sha256": "c0a1f10258f91e8bb09ca258a43194dbd09689c0c9c2966172f3764b0b0e5ad2",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose01_sad.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose01_sad.png",
-      "sha256": "e05cf2c8d29cec10cc5f3ba34a2f5bc6b13248b4192875991e2adb0d4bbe0fc9",
-      "source_sha256": "53c31a616b967be75d6ce25c3ecfe9dae8cadc7c87b26549832e42dccf17731e",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose01_sad.png",
+      "sha256": "07308f96a50fe353e7774f7b6076b05f2bb986a0894877c64c3a8b7ce91cca6d",
+      "source_sha256": "07308f96a50fe353e7774f7b6076b05f2bb986a0894877c64c3a8b7ce91cca6d",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose01_serious.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose01_serious.png",
-      "sha256": "aa5d4feff865a1e750b90cb368328d16c4ee8234914ffbd6dd1d9e6204653fc1",
-      "source_sha256": "aa1ac350dc1b2e827744d53ce0b13e3ddcc0c4307dff7243dae693537c7839a7",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose01_serious.png",
+      "sha256": "0fa8686d3c1594a4435e6f3380986e60310fdddbd433b8f99fe08cc5b750fcf0",
+      "source_sha256": "0fa8686d3c1594a4435e6f3380986e60310fdddbd433b8f99fe08cc5b750fcf0",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose01_smile.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose01_smile.png",
-      "sha256": "095525094d03f6cf61cc03323405fd98ca8eb4b76f84975dd6a384819446844d",
-      "source_sha256": "a7b95027a495fdc1691767e9b61a5f413327950edfe312a627ee90e297923a97",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose01_smile.png",
+      "sha256": "7f0d3b5e98f82bc9e9e817a17bab22f5680dd45a24930db17393bb06ec63a8f7",
+      "source_sha256": "7f0d3b5e98f82bc9e9e817a17bab22f5680dd45a24930db17393bb06ec63a8f7",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose01_surprise.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose01_surprise.png",
-      "sha256": "0d46ca21eed580ec1a24f8254168d0e26fa3af4ba0369ba32c3ad527355df742",
-      "source_sha256": "7f1c31ddf1c1d62e209165e9e7c82957707b150a6e08e3a729c02dc95b5931f0",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose01_surprise.png",
+      "sha256": "eb7bc4ee196f2a03417ca2ddfd24ab979e0ca1ae5f7149ea400b05ddaf2a4749",
+      "source_sha256": "eb7bc4ee196f2a03417ca2ddfd24ab979e0ca1ae5f7149ea400b05ddaf2a4749",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose02_blush.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose02_blush.png",
-      "sha256": "d1b4464f6d4c4b66472d0683b44c59c808c599393c45bbdb2619901b44f90faa",
-      "source_sha256": "b2594e5650913c4ca30642f3ef0cf3a9a149ea5ab8fde8bba5730bfaa7c386fb",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose02_blush.png",
+      "sha256": "c4e1bf0569a342fe85b0010f38fd13b757847aa5c34ce9edb3d11012e2d1e8e5",
+      "source_sha256": "c4e1bf0569a342fe85b0010f38fd13b757847aa5c34ce9edb3d11012e2d1e8e5",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose02_laugh.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose02_laugh.png",
-      "sha256": "4549861a3245a9b48871dc52e6ce2d070c1fc7721113ec3fed2fdc2f759eb61c",
-      "source_sha256": "3d7b3466f8b6acf9639284e683a9e31cf4d343fafe9d93666613084e8ad3be3a",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose02_laugh.png",
+      "sha256": "214f905d9f7e10f188d367aa2704993e945d68488862155042f5f64dc638ba84",
+      "source_sha256": "214f905d9f7e10f188d367aa2704993e945d68488862155042f5f64dc638ba84",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose02_neutral.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose02_neutral.png",
-      "sha256": "88b05b240c0fda5fd4d3f317e95286cea4daa6afab408e16988e1bd47dbebdef",
-      "source_sha256": "bf3e7d8f4023717b825bd1ce9cadf8be60e0fffca1fc824b9046d3764738f94d",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose02_neutral.png",
+      "sha256": "e715a79dec2278baa320ec10225b06602d25341638f37b416018a67d6cc7cc0f",
+      "source_sha256": "e715a79dec2278baa320ec10225b06602d25341638f37b416018a67d6cc7cc0f",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose02_pout.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose02_pout.png",
-      "sha256": "b60d049fe6166c716ae0c66e01b57da2be0038826802045e1b8e037949077c54",
-      "source_sha256": "aff1b7c332fdf3313d59399c5d7613f8f37c9da0a5dbf3fb3cd04497064e08bc",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose02_pout.png",
+      "sha256": "051d8108b2981282c95780195d6647a956513165ba29f35b9c733b6921980d5c",
+      "source_sha256": "051d8108b2981282c95780195d6647a956513165ba29f35b9c733b6921980d5c",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose02_sad.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose02_sad.png",
-      "sha256": "6d920c6372a08b291a545e90a13ad0e1f0589358444b8a03deac176ac35182ab",
-      "source_sha256": "a723ba116b4c1d50916e4c86d1bf0b11557286134f8472175a5158b6f80f9273",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose02_sad.png",
+      "sha256": "3045be4fba0d60fbac79fee134d9be7e7fa7777c724e27745730cd74f8528d87",
+      "source_sha256": "3045be4fba0d60fbac79fee134d9be7e7fa7777c724e27745730cd74f8528d87",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose02_serious.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose02_serious.png",
-      "sha256": "40dfc16c51a49136bfa3a03196c8dc47993d08b2e52ed9b1b0f72b2ae0ff0146",
-      "source_sha256": "c65402ec62a96add258a1ce1f8881b8b218387a15ff637182f30a0a30ac627d3",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose02_serious.png",
+      "sha256": "86376e741aa84b2a01b3fb3710eb0a93cb01ccac1a6f9aa969401e9f81846337",
+      "source_sha256": "86376e741aa84b2a01b3fb3710eb0a93cb01ccac1a6f9aa969401e9f81846337",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose02_smile.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose02_smile.png",
-      "sha256": "5007ae7297c07bc06a4e05c6802b2349a816cd6256e22ff9cc87160c3e0bfe41",
-      "source_sha256": "7dc1e8d69a1c288b17677cf739d58feab895151dbda0c2b3bc843948a7cb9777",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose02_smile.png",
+      "sha256": "e8f730ea55477cfb86617941751a1dad47a2f5ce8642602c105fa95729083f7b",
+      "source_sha256": "e8f730ea55477cfb86617941751a1dad47a2f5ce8642602c105fa95729083f7b",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose02_surprise.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose02_surprise.png",
-      "sha256": "73d6c1bb6dde445fa3bdc7d0715c30cddde4de32c07d1af630e61dc3ece304d3",
-      "source_sha256": "4167fc6ccf9048d033679b69e7e47a343523034c569b513ba90a649ca187f740",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose02_surprise.png",
+      "sha256": "db1775c21918d75b8562b656d9a23cd9467ee46a39d37f4cec9ce476a275fdb4",
+      "source_sha256": "db1775c21918d75b8562b656d9a23cd9467ee46a39d37f4cec9ce476a275fdb4",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose03_blush.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose03_blush.png",
-      "sha256": "846b5a34d7b1d423fb7a90052519300b66b21c4b713d5245274304071d6709ba",
-      "source_sha256": "b9aad157cb49fd678e33b1fff27cb4682a56cab759a8a67ab68746161cc90024",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose03_blush.png",
+      "sha256": "afd30c7807613df6b0346c1fd155bbdae6436b493afa36c2a3f200a43a8449d7",
+      "source_sha256": "afd30c7807613df6b0346c1fd155bbdae6436b493afa36c2a3f200a43a8449d7",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose03_laugh.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose03_laugh.png",
-      "sha256": "c8a62d810a8f1ecb43a9fd5309e9740882ceaef18c0fb53d4a7b8d1a67286800",
-      "source_sha256": "5f6a6d0f9e7736b66fcb8cd2015c6497f5b08bee2de5dc0c5feeab41c11b5f63",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose03_laugh.png",
+      "sha256": "38ed3389fc6159017c83a8d626ded10f7dd69e3f79920952513798926d1fa4f3",
+      "source_sha256": "38ed3389fc6159017c83a8d626ded10f7dd69e3f79920952513798926d1fa4f3",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose03_neutral.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose03_neutral.png",
-      "sha256": "fc5685760935b76e01b70b57d98c14df7276e2c3a295403f23d2e28e344944e6",
-      "source_sha256": "35698d05d77022d2a31159d225b3a5c26fd8bf03250ab97c52c6483d52a58a22",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose03_neutral.png",
+      "sha256": "144f6ed036c9fe3f4b1e177fcb541cbfbbd7b1c230b28bf61ba639e43bf98675",
+      "source_sha256": "144f6ed036c9fe3f4b1e177fcb541cbfbbd7b1c230b28bf61ba639e43bf98675",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose03_pout.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose03_pout.png",
-      "sha256": "60e4efa7e0fb221ffecfdd8c29b9300d5bcb942ec938bc8145069c1bd25ddabb",
-      "source_sha256": "7a05e965c02cd2c9593e6a2f21bc532001593451be6941000c70a3e25acf815e",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose03_pout.png",
+      "sha256": "619fd057b23ad717da8e4bc8be840c88b5b8f6c5db91c481a689e4d55611f9af",
+      "source_sha256": "619fd057b23ad717da8e4bc8be840c88b5b8f6c5db91c481a689e4d55611f9af",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose03_sad.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose03_sad.png",
-      "sha256": "02696fde4c83712e53bb7ed3ae57ab6a12e40c959e99e95a29aa3aedbff6609b",
-      "source_sha256": "e5771b196d35e9d9d698b7cdef6c0f7646b054f5cbc003e7310d2abfa59c2e4d",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose03_sad.png",
+      "sha256": "6d39786c30f6b8e74863e04982add55013b4a67b1b5a91d486c32bbd0b386464",
+      "source_sha256": "6d39786c30f6b8e74863e04982add55013b4a67b1b5a91d486c32bbd0b386464",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose03_serious.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose03_serious.png",
-      "sha256": "1b498aa8344b9dcd27d0cd3775a17d4263d6f0580889386045b24af9565eac29",
-      "source_sha256": "d302ebd0488b8bf8d96107007e2f66856684185e26b7be09462ba9f2054dba3c",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose03_serious.png",
+      "sha256": "f12fc6b833b7e54cb77765e0c1f89c188e159b9fd0b509f9f7c6da9bacd4a0ae",
+      "source_sha256": "f12fc6b833b7e54cb77765e0c1f89c188e159b9fd0b509f9f7c6da9bacd4a0ae",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose03_smile.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose03_smile.png",
-      "sha256": "c1a02185f10cd7e78858adc58c92a13254e706c7c947302061629038752a176a",
-      "source_sha256": "1cca4cfef5e2b1fc3a6fed616ee0af0cec90c98de426f35c80fdfd9144bcc175",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose03_smile.png",
+      "sha256": "9564ee48d88a81975f7b38f4d50e6f3a435095d420263e2f38df6957027ac8ac",
+      "source_sha256": "9564ee48d88a81975f7b38f4d50e6f3a435095d420263e2f38df6957027ac8ac",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_office_pose03_surprise.png": {
-      "from": "heroine-office-master-v002/yujin/unified_2048/yujin_office_pose03_surprise.png",
-      "sha256": "5b32d6d61398e48d17e71ef3079b26bc94e368897c4fb2c082ef2e80e54aa96f",
-      "source_sha256": "d135bea7bca469362d1be09460975d87d3872f371541aadd6ac86820749634d2",
-      "note": "v2 matte style (Anima s7) master, shirt unbuttoned with lace glimpse, arms from v1 poses restyled, faces unified, 1024x1536"
+      "from": "heroine-office-v3-v001/final_1024/yujin_office_pose03_surprise.png",
+      "sha256": "063cbbeb94283a9a67a7b9da8f11caf1854cd5c11df482145989458984227d03",
+      "source_sha256": "063cbbeb94283a9a67a7b9da8f11caf1854cd5c11df482145989458984227d03",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06",
+      "locked": true
     },
     "images/characters/yujin/yujin_special_pose01_blush.png": {
       "from": "yujin-v2-outfits-v001/final_1024/yujin_special_pose01_blush.png",
