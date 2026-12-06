@@ -1,0 +1,7 @@
+shift -46 -77 match 0.118 saved jihyun_casual_pose02_neutral.png  jihyun_casual_pose02_neutral
+shift -46 -77 match 0.119 saved jihyun_casual_pose02_smile.png  jihyun_casual_pose02_smile
+shift -46 -77 match 0.133 saved jihyun_casual_pose02_blush.png  jihyun_casual_pose02_blush
+shift -46 -77 match 0.112 saved jihyun_casual_pose02_sad.png  jihyun_casual_pose02_sad
+shift -46 -77 match 0.114 saved jihyun_casual_pose02_serious.png  jihyun_casual_pose02_serious
+shift -46 -77 match 0.099 saved jihyun_casual_pose02_surprise.png  jihyun_casual_pose02_surprise
+shift -46 -77 match 0 saved jihyun_casual_pose02_teary.png  jihyun_casual_pose02_teary

@@ -1,0 +1,80 @@
+{
+  "jihyun_casual_pose01_blush.png": {
+    "sha256": "446a6da34a0ff3703f0bb4e601608f2f801081b4fe6b4d43b074291fe91806f0",
+    "source_sha256": "d7348843f0183de58a1d2b5a5f8300bc342b0252fead097ea38f1870395ad2c7",
+    "alpha_changed": 3674,
+    "color_fixed": 4414
+  },
+  "jihyun_casual_pose01_neutral.png": {
+    "sha256": "12fee1684a2154035502e8a29c50c1d2473e7e1b52aa907e629e647f46f26f39",
+    "source_sha256": "4105b9031fe585837bee81cbeeab2dbd6eaeee67f9fca716471cb9d3adec3d42",
+    "alpha_changed": 3674,
+    "color_fixed": 4414
+  },
+  "jihyun_casual_pose01_sad.png": {
+    "sha256": "dcf757104bdac4e3e36ad8b4698e9a3445f4051dcac95b2a2c79b0fe1373c501",
+    "source_sha256": "258258f6eda49c2656907043262e08e21497552b4412614ff89c161936f44288",
+    "alpha_changed": 3674,
+    "color_fixed": 4415
+  },
+  "jihyun_casual_pose01_serious.png": {
+    "sha256": "8c5bb24c07fa315518939445f63c9646334b58e56add9dc944e3ade4b9350f36",
+    "source_sha256": "eb78c6b568f1c2e2e666ddd58aa7caff97ffb4492fa5d047291e1e1e7461e883",
+    "alpha_changed": 3674,
+    "color_fixed": 4415
+  },
+  "jihyun_casual_pose01_smile.png": {
+    "sha256": "ab1d16943b802bda3054ac7dd8613c68eb984cef007899847dd6e12ec1351317",
+    "source_sha256": "f9996cdacc980c86f11f2464fddb442ff039c05365d9c3523a2df8ac2344f8aa",
+    "alpha_changed": 3674,
+    "color_fixed": 4415
+  },
+  "jihyun_casual_pose01_surprise.png": {
+    "sha256": "34a1fd405a24c999cd48caca26785ba54b09885e3480f3ee6caa7ed877a35284",
+    "source_sha256": "876b67ddbdfbe374b756b881aa63424aaa177080758a5e573c54790785d20d89",
+    "alpha_changed": 3674,
+    "color_fixed": 4415
+  },
+  "jihyun_casual_pose02_blush.png": {
+    "sha256": "d9cd716d4b66ef3c5bc4c9d36d205227b4000bc1c27dc913523670f85fd704af",
+    "source_sha256": "394bcc8ad923a58d3fd25f7a5437a06d58721060fed629d0fafcce17b91799f5",
+    "alpha_changed": 13221,
+    "color_fixed": 16887
+  },
+  "jihyun_casual_pose02_neutral.png": {
+    "sha256": "7607ece840ddd89c247b388a2642108bfc16d80a6a3f4e4413c58bbd41e8b616",
+    "source_sha256": "cd231b4bc753d6f2407e3d1ebbfc94a516e6dcc8c6f01c2175c8844c79cbc81e",
+    "alpha_changed": 13221,
+    "color_fixed": 16886
+  },
+  "jihyun_casual_pose02_sad.png": {
+    "sha256": "f8a8f1f141988115c780fae1ed47ea3a95b9261dab4b45a8fb81cc4c912c1529",
+    "source_sha256": "b5d11bddf8d3081996cd5f3204af06652c6aaf08516657df6ea5e71321ea8c94",
+    "alpha_changed": 13221,
+    "color_fixed": 16886
+  },
+  "jihyun_casual_pose02_serious.png": {
+    "sha256": "a0f0df76840ea82fb90d77177e0ae71e1af4a5e02ce7846ec9dbf99f34d7cd9c",
+    "source_sha256": "2d384394ed2834df281ac39d55f904f1c937741013cdb307d7c8a2c61cd2fd6c",
+    "alpha_changed": 13221,
+    "color_fixed": 16886
+  },
+  "jihyun_casual_pose02_smile.png": {
+    "sha256": "bc368dcab2fd37d8a78f6693e1a2370295115907208d079d0510fa8f76f72390",
+    "source_sha256": "2079de578ce0ed5155621158989c86f4e7fefc976378be4b7ae50814bb591cbf",
+    "alpha_changed": 13221,
+    "color_fixed": 16886
+  },
+  "jihyun_casual_pose02_surprise.png": {
+    "sha256": "48be1fd7791203a3696548a094c9d26cf63dce4b1ac9fc36607dc416ed2e7227",
+    "source_sha256": "6359e3e67f6390491f98b6a21f6fa1ca3148e4be42baf8035c5559521ab319bd",
+    "alpha_changed": 13221,
+    "color_fixed": 16886
+  },
+  "jihyun_casual_pose02_teary.png": {
+    "sha256": "943140e3f009da69a0d339218a30eb0e39b84f4d06e4aa611fd26d3de2de6828",
+    "source_sha256": "085ac6655523938c55a67a8980916d05af3ff7c93e4ccd68fea3ace6c82b9057",
+    "alpha_changed": 13221,
+    "color_fixed": 16886
+  }
+}
