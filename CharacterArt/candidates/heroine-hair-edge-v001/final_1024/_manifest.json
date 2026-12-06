@@ -179,168 +179,168 @@
    43,
    1510
   ],
-  "sha256": "79f18a31fabf8c7a2e16686dfda22c8a4b8e437bf421f9f392b09cd223e1a539"
+  "sha256": "64db639853edcb351ab8aa9345363fb4d99b3155a4f7cb67f4a19457a223d500"
  },
  "images/characters/jihyun/jihyun_office_pose01_laugh.png": {
   "metrics": [
    43,
    1510
   ],
-  "sha256": "31ae94aee571220f6c82f5724c46f8001ad508fffdf12125a89f76f4d39ad271"
+  "sha256": "9a0086b4301297392d91cc23c1be1f352dfb505ea418840f4bfefb0fae4b7dea"
  },
  "images/characters/jihyun/jihyun_office_pose01_neutral.png": {
   "metrics": [
    43,
    1510
   ],
-  "sha256": "b19318424cdb527566b72d96496cfff08b29fe04d9c7b3ec8017a95aef6480a7"
+  "sha256": "683ae0aa5597fa66c82487af144f936018f441d9edf75b0cf8aba8177d1c63b1"
  },
  "images/characters/jihyun/jihyun_office_pose01_pout.png": {
   "metrics": [
    43,
    1510
   ],
-  "sha256": "56cc0e175d4e9ba56178f3868ce279deccd5760aee768bb61c3e0d654dc86c60"
+  "sha256": "fc24c655d4b288b75170a7fdbfd7840b82cca09a90634a4c18d505635e35e376"
  },
  "images/characters/jihyun/jihyun_office_pose01_sad.png": {
   "metrics": [
    43,
    1510
   ],
-  "sha256": "aecca02d95f30bbee71b6bb7f44a1eb11e7e0ea3e42d4f24c3a92ec79771e43c"
+  "sha256": "30b1fd9883bea092f272a4c6d483711df310affb7135275fdd6c1c05a485914d"
  },
  "images/characters/jihyun/jihyun_office_pose01_serious.png": {
   "metrics": [
    43,
    1510
   ],
-  "sha256": "d041ad07f6e1edfbc4efeba92ca4b76490ec493efc5208a6f0ff324fa136378a"
+  "sha256": "c2b4b9abd65576ace5d95eedd0224fe14646be4d82a6a342da58773fe3dfb016"
  },
  "images/characters/jihyun/jihyun_office_pose01_smile.png": {
   "metrics": [
    43,
    1510
   ],
-  "sha256": "e5871d0deeefee5f6b8309402a96fd238be40156b870fe85bf5d9a69e7aeffac"
+  "sha256": "1db6f2e12b6f7079185e009f3dc2ecf35a04eed0222be34488e7774bd8a13820"
  },
  "images/characters/jihyun/jihyun_office_pose01_surprise.png": {
   "metrics": [
    43,
    1510
   ],
-  "sha256": "e1145f680e32060d301cf9fd1ace862bd5466de997d0c75b935b337726ef389b"
+  "sha256": "63dc2df86ed4190cf2053e02f4ff048aba107d76eab469335e992ce58ebeda82"
  },
  "images/characters/jihyun/jihyun_office_pose02_blush.png": {
   "metrics": [
    44,
    1508
   ],
-  "sha256": "af66e116e14deea9a0ce1d53e62ca8b99920b5a76ddb680ccebc8d0d33081632"
+  "sha256": "5a047467df29485c5c7dff3e315b1a70ad10d53735d82b8215295e92998fdedb"
  },
  "images/characters/jihyun/jihyun_office_pose02_laugh.png": {
   "metrics": [
    44,
    1508
   ],
-  "sha256": "3502c9dc839abcc6b40d81ff1989898bf3765f484f743286db04d616972c2702"
+  "sha256": "3670284e20884297f93a2aa62130df74de0e5947895c56a5518f3ba7043540e5"
  },
  "images/characters/jihyun/jihyun_office_pose02_neutral.png": {
   "metrics": [
    44,
    1508
   ],
-  "sha256": "3fa5415cc45f9efba35aea0e37fae8a83e295859f54236d64ad8781a863cf31c"
+  "sha256": "a76965d6fc47f3b82ae77747729e419785d599698d4c07aced1bcc92f6ba9de5"
  },
  "images/characters/jihyun/jihyun_office_pose02_pout.png": {
   "metrics": [
    44,
    1508
   ],
-  "sha256": "2f3f7546483e1667a37c319e5412d1919796df460d92fce243e4bdc84fe6b96e"
+  "sha256": "989b5dbf4e413f7a641e5ca5f9b57ef01e7cdd844d4e383ca32bb277b59395d2"
  },
  "images/characters/jihyun/jihyun_office_pose02_sad.png": {
   "metrics": [
    44,
    1508
   ],
-  "sha256": "bf96614cdc8195f81a6b5a88aaf7ea614ddeb4125a4e73a1adad6700b74e4821"
+  "sha256": "ce0dea19f16351f3944f5164b1b257a5485b854c9e5f6db515610af8e2a955dc"
  },
  "images/characters/jihyun/jihyun_office_pose02_serious.png": {
   "metrics": [
    44,
    1508
   ],
-  "sha256": "96bf4b2d530b9def3f3aab0910424d6df53543b8ba286cb03cfb4fd5e6498f2d"
+  "sha256": "d7f3119238fa105191e589c59063d96df4b4a941e129b246cd78189ebe2bb081"
  },
  "images/characters/jihyun/jihyun_office_pose02_smile.png": {
   "metrics": [
    44,
    1508
   ],
-  "sha256": "10b8d5dbfa2a120b68dd5cc24f2ac60599be133f64665d842e4ee02c9012b566"
+  "sha256": "405e4d734ba44b5e619f6359e323b9fc74b6c44aab950b30c9101b3a3758631c"
  },
  "images/characters/jihyun/jihyun_office_pose02_surprise.png": {
   "metrics": [
    44,
    1508
   ],
-  "sha256": "a2b84ac3a965cad3e06fa4ef3e98c3980fbe545d6927c105f4c5a6af398348c8"
+  "sha256": "30ff3f8e395df17c38ad08fda40bd11ee88dde99a03d914f16e34b094f19ca13"
  },
  "images/characters/jihyun/jihyun_office_pose03_blush.png": {
   "metrics": [
    44,
    1509
   ],
-  "sha256": "85b0e7b25857527c664c4d2a7fbe958b0966bedca1792d71f8b6ba013fd9dd9e"
+  "sha256": "e840d3b7169306d8ad3be0deb55ed5f730c09ff0834aa272bd3aa1d99336e895"
  },
  "images/characters/jihyun/jihyun_office_pose03_laugh.png": {
   "metrics": [
    44,
    1509
   ],
-  "sha256": "5474216311afcde509b2333ae383a805b405fc02912d7a688783419f35a20b12"
+  "sha256": "2369af283b1bd9c5c1b3d20a01dfa0221088a95b59d7626bf4081b636f60d1b4"
  },
  "images/characters/jihyun/jihyun_office_pose03_neutral.png": {
   "metrics": [
    44,
    1509
   ],
-  "sha256": "9456737a57dd1f3a4a2f6b57e4e5de9457f1e83e4362b6fe8ae70d419a75baa8"
+  "sha256": "543ce0da5ae3677b889ece015d34ee2042714a7e5586ca50e0a08548f4cbc034"
  },
  "images/characters/jihyun/jihyun_office_pose03_pout.png": {
   "metrics": [
    44,
    1509
   ],
-  "sha256": "491453d998282d1f582b8b5a28f2539f5bd7623841bdef8e588ae3587955d3c9"
+  "sha256": "787b65ad6d7f68f319b8a9652c9be6ab368c8a95d71b6cc28b641f52f2f3f108"
  },
  "images/characters/jihyun/jihyun_office_pose03_sad.png": {
   "metrics": [
    44,
    1509
   ],
-  "sha256": "53b344892fb56b114422b021aba8141ef3730b3cd2e3ad004c35f04f9cab785f"
+  "sha256": "11468a13b733dbfbb3bc4a36bfb7d7d6c6b2d7667e5d416a023426f6cdc140ff"
  },
  "images/characters/jihyun/jihyun_office_pose03_serious.png": {
   "metrics": [
    44,
    1509
   ],
-  "sha256": "cf64f9621e850e0bc237aeaf2e5ab27c2cb136404015e77d50c0d18db74bdc70"
+  "sha256": "89d97d1f64b65e2e970d35978fbad21510a889c92de3e55b3f76f9285524f785"
  },
  "images/characters/jihyun/jihyun_office_pose03_smile.png": {
   "metrics": [
    44,
    1509
   ],
-  "sha256": "7874d310e61ba027e5edb387132c98bd59f4511334e73a8a0ffc3b62c4a239e4"
+  "sha256": "d35539587d6f19334aa2945a16ff09b986821dfb72cf64566186d2e4fe2feea8"
  },
  "images/characters/jihyun/jihyun_office_pose03_surprise.png": {
   "metrics": [
    44,
    1509
   ],
-  "sha256": "c670d64b7a89c5793152a71ba127d69ce91f86634f4cea7753ba3ce524c6ae03"
+  "sha256": "e6f5fd015cd6e7c1a8fbf56587f06ece4be1d83fcbf4e772b5e7a0bc0a313181"
  },
  "images/characters/jihyun/jihyun_special_pose01_blush.png": {
   "metrics": [
@@ -557,168 +557,168 @@
    46,
    1515
   ],
-  "sha256": "2567ecac8e04c9c9ee49713787be5860ddcf4167990c01fcbbea255ef0de252b"
+  "sha256": "2f0383fd2e448f9d9685f15c8b3929b85e679a164115c163a01bb6e79ed54237"
  },
  "images/characters/ria/ria_office_pose01_laugh.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "a071ede213cbe3222be10ae882a472ad32549f20923dcb7c31694feb74fe85cf"
+  "sha256": "f7449c0f6efcd5cc00d317f15d23c22b1ad2a519bd8ec9a08b6c7f8d86c7d121"
  },
  "images/characters/ria/ria_office_pose01_neutral.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "eb41a8dcf15f621df0cda14dc4ba5db93d74687fb566bcd25b9e7aa38e12edfb"
+  "sha256": "17a3be9f315fcadf9993b98d29e4f7250d49a2c26c05e384fe5b5783fb86cdc1"
  },
  "images/characters/ria/ria_office_pose01_pout.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "e9f088048f29ef4a1ad8788b8681db9bfbeb65b65f0b334727913fdf105ce6c0"
+  "sha256": "8dc20853fd9327fd968347fb28d5a36f1847a1c386efae7df6459a55d88e2d99"
  },
  "images/characters/ria/ria_office_pose01_sad.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "4841bfd52bdc4ffe4eb26741179264f958541732c72732fd2cf2110820db36fb"
+  "sha256": "54cc8ae1a3e78db9bc59f7b33ab665e9f18f9068f049c88b1bceeef21e24ad38"
  },
  "images/characters/ria/ria_office_pose01_serious.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "1476612b6a8c502a96680f75df2d509dafeefbb99dd03ee901b816c4af9ba70c"
+  "sha256": "4d2e1df85ba0a0a6682de021143926db53293acf7f59b957b7dcabc3c1901e39"
  },
  "images/characters/ria/ria_office_pose01_smile.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "d7ea78abfeef95adfd015b8ad5a12b8a74c53014840aaedc459dcaa76be86e0a"
+  "sha256": "0c654e5e4f69f672d9e2e29ca1a49a05052220918f36d6cd6623554739d59b5f"
  },
  "images/characters/ria/ria_office_pose01_surprise.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "f9659a66891951c2b23dcc6ac07ec36aa7c2f7df649b678b9dfe97424f120eb9"
+  "sha256": "1f6119cfe9fbab839eefb231867363fb76a3c012c84815ce2dbf4356ae8db34e"
  },
  "images/characters/ria/ria_office_pose02_blush.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "7d1b429616d8d3b6531049f2b13baceafc010c196ebff0b3694fb5809d7f0122"
+  "sha256": "72c30f710c86cac0dde461c4e4ff5c5edad2bc8de783fa7c579d9e39b66a148f"
  },
  "images/characters/ria/ria_office_pose02_laugh.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "879166bc11f027c7c68f1229ec8292b62914d116e233f6281fed78351bf4d822"
+  "sha256": "576434375db16e120478f3dce1d0475b684548154a0d84265d824a05cb36dd9b"
  },
  "images/characters/ria/ria_office_pose02_neutral.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "3aabaa3b8787ec78371a8cd16386ce1c532644ea491f28c6e3db4c6c34a26066"
+  "sha256": "ad56db8f00a2d9434ba9e1b6a53bb46a087e0ed8d2dba180fc4901d31455e156"
  },
  "images/characters/ria/ria_office_pose02_pout.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "881377222971b0970e7885e91848a502260e21e5edbfd11fdd3e07215fe35440"
+  "sha256": "7370dac058436a6686d7b17f539b3a81ff40fb4b63e0c3bd23a3c39b8cd5cc90"
  },
  "images/characters/ria/ria_office_pose02_sad.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "a34825401778f52ca5d2db06d4305e38195d8fed81b0996e0f7d98fcd5a74ee5"
+  "sha256": "2ae6992fef4e800e68f13ea3e03a83e09ad0cb66402978a1f34807f277b7d736"
  },
  "images/characters/ria/ria_office_pose02_serious.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "9591925b443940413cce5122625e14c1c8b8d78b6a3c56e16249697adc34d9db"
+  "sha256": "5d1b687f9afda40c6a6a21775a8c8f21dc3bded0afa6fbac224e3b8a62862c49"
  },
  "images/characters/ria/ria_office_pose02_smile.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "aa58e17bda6a7aa2bdaba12df91d24c56a0dccede42d9a715a82cc7d719a2cdd"
+  "sha256": "144e7d99db141175ce6b7f4690bf9d6b7760f552b76af7b00d45cab5b9db1016"
  },
  "images/characters/ria/ria_office_pose02_surprise.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "e0034826c35157a6e1830e3130dd58afde07159eb150af511049195304bdcaeb"
+  "sha256": "88503882896f55c2dc44ae263d05e5661ec9c43bee09a6f046dd82b72a7e3d0e"
  },
  "images/characters/ria/ria_office_pose03_blush.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "c9efce69ea1b9f34bfaefeebc5e2b1fe8167e116a72f82b82228403e65c7d05b"
+  "sha256": "0eb827759b9aeaa3ab88fa3c899e671c133b10558cb78f5a4d22dbf4b35aad2d"
  },
  "images/characters/ria/ria_office_pose03_laugh.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "c2ed16297485cec0c732ba31ba80b9b5f31c2387def7e34d5e4b771c791e8ad2"
+  "sha256": "dd3f6706fb67212aaa079eac63b6af5fa84dc0c4b315dcc3b4e886d937f91d4a"
  },
  "images/characters/ria/ria_office_pose03_neutral.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "a4e032f810921abe6806207c747e73b5bec8095dd064e82c76d2fbb7dbda6d23"
+  "sha256": "6606e927dfbb609adfa1650aee9aee6c4a825b5251b1c12ab3c715782773c849"
  },
  "images/characters/ria/ria_office_pose03_pout.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "b7820a7c3c5b933308c00b11083c4bdc72bc282703e77fa893843938b6147aa1"
+  "sha256": "11a9d49d0b602e1f5dd572bd3554d84259d6915e8e34c6e1b3f28d7c3f94dc6b"
  },
  "images/characters/ria/ria_office_pose03_sad.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "5d4d3f7fcd389e807d8307eecbc801e9d3b0bde0838224432ce3da1d754af19b"
+  "sha256": "5fd0711fd40e55f8afa3656ef37292b94256b0e8f4a5193c2bc00aa9ca56d55f"
  },
  "images/characters/ria/ria_office_pose03_serious.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "458d6ef763cbb829dcc7fdc77b809ebcacb9a376bf4a0ca03a6c7db3caa3fe02"
+  "sha256": "2a6f82e8fcf0e7a6e71741451160b04132295816c0d3a764ac1e20a5e8932ba4"
  },
  "images/characters/ria/ria_office_pose03_smile.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "90d8099fda9f18d2e9d761139407de2bedabf9bda002bdea09d8df599792716f"
+  "sha256": "3457eaf77e4b9b890a7f61971c9b9160e216a01fa7d3df7443754428a97a838b"
  },
  "images/characters/ria/ria_office_pose03_surprise.png": {
   "metrics": [
    46,
    1515
   ],
-  "sha256": "caa8008636ea4247336b7e0fb9bbb4362b351eb85c80637623f0c49b5415d1a0"
+  "sha256": "56d8eda069a05faaa6ce66e1376f69a026ace89ac38fb4e33398896745e6afde"
  },
  "images/characters/ria/ria_special_pose01_blush.png": {
   "metrics": [
@@ -935,168 +935,168 @@
    44,
    1506
   ],
-  "sha256": "bda90e33eebf06e652b541e915043c10a26e18c3c32d0b70581d0f12101c9ba7"
+  "sha256": "0157624e361b19c616fc34001a98c3a10d2161355f1b819dda0eca41bade54a8"
  },
  "images/characters/seoyun/seoyun_office_pose01_laugh.png": {
   "metrics": [
    44,
    1506
   ],
-  "sha256": "87b7d3068212b685bf44de2e7e83d7fefe288cff46a7c3a95d8b5a5db2833a77"
+  "sha256": "bf77b67d4e63ab4f6ad96300e4d1e9c36fbc6640b0918dd5ef83c189c41ef5c8"
  },
  "images/characters/seoyun/seoyun_office_pose01_neutral.png": {
   "metrics": [
    44,
    1506
   ],
-  "sha256": "c890f844d52ea27288b95150fb6ee88e501a05e7c0f9112eb42956616e0c4f81"
+  "sha256": "e6e6b61d2479b5c765f29393900a5d973f4363a4d6c6b9491b589c9a9e94d082"
  },
  "images/characters/seoyun/seoyun_office_pose01_pout.png": {
   "metrics": [
    44,
    1506
   ],
-  "sha256": "1dab53d5993e9a9136e452c42f8f07a84c767c3bd3aa3d55c1f426b21f8b879c"
+  "sha256": "48be0497bafcb1ce9c725305689f3ce7dc98a366a10c7f1b4358823b94c0bea2"
  },
  "images/characters/seoyun/seoyun_office_pose01_sad.png": {
   "metrics": [
    44,
    1506
   ],
-  "sha256": "5073044be9243d79b48e8debb236afdb66bcd6670d29f7838556bf001d20fd3a"
+  "sha256": "212a6e31a75f3caec1fab5f773d5af253e9b948c7549c9b053fd5d5771466972"
  },
  "images/characters/seoyun/seoyun_office_pose01_serious.png": {
   "metrics": [
    44,
    1506
   ],
-  "sha256": "b04e4f80a4ab290df36e30c01a79b13072f165d03cde54ba64fad2b5295a2820"
+  "sha256": "19233255fb94fac87a2e26720f69abe77d62d45139f5a26939458e0058cb4470"
  },
  "images/characters/seoyun/seoyun_office_pose01_smile.png": {
   "metrics": [
    44,
    1506
   ],
-  "sha256": "57fbaff2541558282cc7f5e6a1e319791d245a9c6b1054e3e0665c6f3817e98d"
+  "sha256": "24c965c5dfb10a38059333f95da63be1705b8f33557b4aa3df1c4de73e0f68bb"
  },
  "images/characters/seoyun/seoyun_office_pose01_surprise.png": {
   "metrics": [
    44,
    1506
   ],
-  "sha256": "c95e0f6725f8779d1c0e6a6ea2c70ce248e702fb662c18e761aa72f84091d036"
+  "sha256": "8c6bc93746cf6b67a1e233d155a97f2611f26da9e1848b6b17692579a93b236c"
  },
  "images/characters/seoyun/seoyun_office_pose02_blush.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "60a3cdd19efbcdea050bf56c93924f56fcd2e099fd0da7f07814a153a63f2de9"
+  "sha256": "8456279a37dce24ebb6c783310aa4d9fed9cdfcafa1d867e88df0bda6d513827"
  },
  "images/characters/seoyun/seoyun_office_pose02_laugh.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "cb5c30463fa8d464a3ee2afbdcfd20ed78a3432072ac80437a6c39f0070fb466"
+  "sha256": "47cf5568a7c883f9f22740f6c4bb3d09849539fdedbe00bf6a039bccf251eaec"
  },
  "images/characters/seoyun/seoyun_office_pose02_neutral.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "991b910438803b2631578cdddf7270d4a9d71f6a87ba4f642832b4420feb3627"
+  "sha256": "54ca3740aaf600678139cd0be508373fe61f7519f20777581e1118d196f4703b"
  },
  "images/characters/seoyun/seoyun_office_pose02_pout.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "1e2fba102f16e5ef1246eb72805e498baaeeddbffb741e275b6d33832db8b9de"
+  "sha256": "015ee541475dfc77492f7a8244a2b9fdf6cf56fff110ae67c3b9331c4156cad8"
  },
  "images/characters/seoyun/seoyun_office_pose02_sad.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "f3e35afd9329a38a8c931c4f69c311fdd92caf5b88b1e9d1f362d7d87ee47744"
+  "sha256": "937b336dea9c561df912a62472c4c0a5b089f73b09f995980bec209a49887a7c"
  },
  "images/characters/seoyun/seoyun_office_pose02_serious.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "a4dcf3a1756c6c86aeb8c628c7aacb086de8ec18e961c9e658f54333bcaac781"
+  "sha256": "2d7cdc9e9e8fca2fdadf7d303e68654180ac583f73415c441bf2444d66e40c85"
  },
  "images/characters/seoyun/seoyun_office_pose02_smile.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "e03f4dc6d4b861a7c5f328d66d5809aee6023b3309063bb17ee68abf12aaa5b4"
+  "sha256": "df3b73d1adff9aded8b9d61919d027c4669dc544c0bee62eb5a7baf03b879ac2"
  },
  "images/characters/seoyun/seoyun_office_pose02_surprise.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "000f678032328198a204244100b84fced42535f6f91edbf5934a87163decc478"
+  "sha256": "f11b4dc8400c6aec83ce604e7a9797da90b7d82271cffbb2bf1c8c17083a401f"
  },
  "images/characters/seoyun/seoyun_office_pose03_blush.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "66836ec3b01d15048f1526fbd7d67ba03b79548d63548851e66ade5138a17eb0"
+  "sha256": "6aed43bfb541d5d85926d7c70673f0e858e7343e640d7164692a0139a1c43eee"
  },
  "images/characters/seoyun/seoyun_office_pose03_laugh.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "16c5e8d0ae13649e9758fd56961827bd385e167d0c17a41679cbe6e1d7fb3aed"
+  "sha256": "6a2d3674b8d9099d9dd4b5cd2b006b9d089332a23dc2655f77c39be2d0dc80fe"
  },
  "images/characters/seoyun/seoyun_office_pose03_neutral.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "91f1b96af00cd3862e25242c9aebf17794fe8d3964a0be75b3d655367888b84e"
+  "sha256": "c7bb8aaa13f7f53f3927cfa11062138f342cdf1bd3c0a6186ff12365970d4e0f"
  },
  "images/characters/seoyun/seoyun_office_pose03_pout.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "67c8cf77002f53f519165a41e8dbcd2ac48f33118a455edb6b4f3def35acb3d4"
+  "sha256": "465be6af2cee87a00a7fb2d1392c39547599818285442a4b739aed508e01dc52"
  },
  "images/characters/seoyun/seoyun_office_pose03_sad.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "b97f616036ed9925483e2995efa1461a29f342eac894f500aab2844b9dc9fea4"
+  "sha256": "d5e5e443b34d0dfc439c3129c4d51d184cbcc1c069c3ad1d41814b814e5e560c"
  },
  "images/characters/seoyun/seoyun_office_pose03_serious.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "ec2d939e262d782848d6313142ef3c7079ee0dce817562c61926b0ea4d38729a"
+  "sha256": "ce2b272c55561ea392539baaeacb36b8f0652a1b04fe09a01919910eab529bfd"
  },
  "images/characters/seoyun/seoyun_office_pose03_smile.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "51c0fe2c99b75902fa3c062d34a55d68f37719b30b1f6df765f12b2e9feb49cb"
+  "sha256": "0d9daf5ed3bf279a2e40636b0e510824ebabd3547a5ed6ff82e946f65837c15d"
  },
  "images/characters/seoyun/seoyun_office_pose03_surprise.png": {
   "metrics": [
    45,
    1506
   ],
-  "sha256": "75f245cd78ad6e9d399f03833352c436e94ae2982185602eceb3407f9d0029f3"
+  "sha256": "adc6a9624b2caa777f8136222a8226ebc2fa5d4258810e154df3767e4e4c852b"
  },
  "images/characters/seoyun/seoyun_special_pose01_blush.png": {
   "metrics": [
@@ -1355,168 +1355,168 @@
    38,
    1507
   ],
-  "sha256": "63a8774e3a93f12dc136a0907b795e6529015b63a5776bda3685c81661d03a94"
+  "sha256": "364423c590bd56ed88ab038ce85e14a1b51b83e7d28c825a37df9644881f96f2"
  },
  "images/characters/yujin/yujin_office_pose01_laugh.png": {
   "metrics": [
    38,
    1507
   ],
-  "sha256": "d0fd0e12f9fed374076e629ef381eae1936b15d13b13f219aa16af43d58752dc"
+  "sha256": "8a41023db69080c7c0edcc231800e1b2b4162e55a90cb9cb16b3d7c541ae10be"
  },
  "images/characters/yujin/yujin_office_pose01_neutral.png": {
   "metrics": [
    38,
    1507
   ],
-  "sha256": "c388f551ea955a156e5b1b1e20b4908d963f314b8758850832ecc864ae92605d"
+  "sha256": "c98fdf2d9c532c6bd70f1c88ae081a49e6cdb33a182d9f090c33f11f965b3ec2"
  },
  "images/characters/yujin/yujin_office_pose01_pout.png": {
   "metrics": [
    38,
    1507
   ],
-  "sha256": "b4c6e524daf8da8b093d2fc731e58f5c62e4ec6f08a909c8adad9f4bef4415a5"
+  "sha256": "9763642d93d003c7f3062ab0a1a51fffe1c3c582927d172e31235ff9f5ef95bc"
  },
  "images/characters/yujin/yujin_office_pose01_sad.png": {
   "metrics": [
    38,
    1507
   ],
-  "sha256": "dd6a82f996cbc124b1d824846d5b2ee33dc1e20ae2127fb8f325a14977a0ed07"
+  "sha256": "403f55b638fa6fd630084fa50730debedafceb40b15652ba1fd7ee1ebf521f2d"
  },
  "images/characters/yujin/yujin_office_pose01_serious.png": {
   "metrics": [
    38,
    1507
   ],
-  "sha256": "c52307dee45e19ec2c168a615393398b1eee468a00a34a2876d565b42b5fa7be"
+  "sha256": "da52c03a93c2431b4530ce01309867c7abfd6ceb8afc27ed0cd268e3e7370eec"
  },
  "images/characters/yujin/yujin_office_pose01_smile.png": {
   "metrics": [
    38,
    1507
   ],
-  "sha256": "942229a6b16a158e1c6674e75db65172e1c9d9775812a7c8c66afca642be6b56"
+  "sha256": "97018d1abdad5491f83ee2b47d39d904ac17408880311dbac275bbda7fde776c"
  },
  "images/characters/yujin/yujin_office_pose01_surprise.png": {
   "metrics": [
    38,
    1507
   ],
-  "sha256": "190968517192438d91fa2d2964231953e71b9fe89da67529d26f4fb37179db4f"
+  "sha256": "4dbed180f680fc4474618742aeefc4a959f270fe24a298cff5d9deb9f12cffb7"
  },
  "images/characters/yujin/yujin_office_pose02_blush.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "cf130d755272432c2e6418eb86cfee431a3f61ad77774a94b8d895e6ba2a4e8f"
+  "sha256": "f39cc6726b77e1251d90f8047e18cc65f69b9e574ab1c4f8bff651dc4cc7c8aa"
  },
  "images/characters/yujin/yujin_office_pose02_laugh.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "646a455b0369a4a7b72b895d9fe555df75d4fe28d065e991fee23702e198e305"
+  "sha256": "0447db1981d9b082785f5104c0f9837123fefb03d202cc7d700d319a69946854"
  },
  "images/characters/yujin/yujin_office_pose02_neutral.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "e3ce122b88516e50a550e56b7c0bfc20d9871b1828a777b2d5999e0958dcc10f"
+  "sha256": "65038d79aebd80e8c32d90067ca21f32e99a8d04da8869c08aa735060d390e1c"
  },
  "images/characters/yujin/yujin_office_pose02_pout.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "2efdc16d3c608b9749dc971e1bb7c2351e43baf38be69a673823b8b644631282"
+  "sha256": "b378afa61854f860792843a38e9e00101a174e5a54abd4138110ff74c1a03f11"
  },
  "images/characters/yujin/yujin_office_pose02_sad.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "94b6519c6e62185b8de04721ebd82bb43bd10b614b8d19ab26ec7aeb1907d1f3"
+  "sha256": "a4ad88a396a17c95ac1482c02b51e46c1f9ad291fa187b4971c24a0d921abdcf"
  },
  "images/characters/yujin/yujin_office_pose02_serious.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "43f237f9aaa083954b34e1d09c5b331c71080739f68b7dc1401d9c1888d9f275"
+  "sha256": "0776c1d499658facd79881c1eb4c684280eeaea10ae53033618ceb3ec8addd37"
  },
  "images/characters/yujin/yujin_office_pose02_smile.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "ff96e80cb780e1bce3a36f1d7a238b2ebf942f9ba4e7c596536504142d450064"
+  "sha256": "ac2cc8e1f7fedd104e7b792b3bcf384b0104becbbae4b295a6c75ab82d9789b0"
  },
  "images/characters/yujin/yujin_office_pose02_surprise.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "235023f7f750b4ed56cb2860353825bacf342a976e7c6135f8b729312ba47ab5"
+  "sha256": "11784720333ccb36c3fb9f1218f3719b88069a8f6e2127c70991971db8a9a509"
  },
  "images/characters/yujin/yujin_office_pose03_blush.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "431a9120d539a0f21236019f1d3d6786ba400d6dd2d82ad9ea56ead37ecebe58"
+  "sha256": "59f2a7f55baf3f565631905ea543b251c869a60a7a0da9356e2bc42a53669329"
  },
  "images/characters/yujin/yujin_office_pose03_laugh.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "51e444a3823c3686959d50a4c542e10a93bbdc3a3db82d351dc051451a3d062e"
+  "sha256": "2a9699586cbe4e7e6abbe525fbc4f26886d9dcc628f34b39a9af8b130905e7f0"
  },
  "images/characters/yujin/yujin_office_pose03_neutral.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "04221a964ce3adbadfaa29dffb52eef2e1de670928537c7efa3c7788328067fb"
+  "sha256": "5d5831a55a40089993234949e81ff6ec49c8be2aec876684fcbce5c94838467c"
  },
  "images/characters/yujin/yujin_office_pose03_pout.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "ae8851e36b94fe5b3e66f59c763d77eec5011274a564a0e80436ff1ab5dbfed6"
+  "sha256": "a667527295bce90b970c19f823c7d9fb5ea35922b5f9ff98525e1e5d6839ed3f"
  },
  "images/characters/yujin/yujin_office_pose03_sad.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "b93d11701efe5d7eddfe55e9915a737350f5dcde973395678db547bcaf82e87c"
+  "sha256": "d0f8cd18e4165b0ad76ac1bf10286b8ed18c5c0819a1b44c438dda4345f928bf"
  },
  "images/characters/yujin/yujin_office_pose03_serious.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "dfab30ad050c217fefcb19b2e3237b964020f17591e96315bed89f3d563b88dd"
+  "sha256": "63661ee0e0b0157935374bb1c35766545aa728b835be62d6d1a48ae71fba1b19"
  },
  "images/characters/yujin/yujin_office_pose03_smile.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "1e983061de9c6d020bbc4a6c2c5fca0031a73e3fe82762454e7f4150392594ef"
+  "sha256": "3d07623deb8e9bba62f1a1f0be41a5aba9ca632f90ba9cd1ff756ef3570c5ca6"
  },
  "images/characters/yujin/yujin_office_pose03_surprise.png": {
   "metrics": [
    39,
    1507
   ],
-  "sha256": "ecf3ee48630b10ba6c1380782e237538173f258ddfc1e18eafabf8f5d09b1da0"
+  "sha256": "c680b288b9aec6cd11e8b1f5e98e1e42d14af0fc04876da41f7cb7fe01ef4510"
  },
  "images/characters/yujin/yujin_special_pose01_blush.png": {
   "metrics": [
