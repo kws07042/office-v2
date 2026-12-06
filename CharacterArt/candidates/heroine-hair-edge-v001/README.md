@@ -60,3 +60,6 @@
 - 다른 안(손가락 새로 그리기 d0.6~0.8, 코트 주머니에 손 넣기)은 사용자 선택에 따라 쓰지 않음. 후보는 `work/winter_hand/`.
 - 반영: 타원(+6px) 안 변경만 표정 3장에 똑같이 넣음(region_fix가 타원 밖에 남긴 미세 차이는 버림). 머리 질감은 원래대로.
 - 확인: 해시 228/228 일치, `check_image_assets.py` 오류 0, 공식 SDK 8.5.3 `sprite_checks`·`sprite_hd_checks`·`art_checks`·`date_outfit_checks` 통과.
+- 그림체 맞춤(2026-12-06, 사용자 "원본 그림체 유지하면서 정상적으로"): 다시 그린 손이 하얗고 입체적이라 원본과 어긋나서,
+  `Source/tools/hand_cel_retone.py ... 175 200 2.5`로 손 피부를 원본 손 3색 팔레트로 다시 칠함(손 모양은 다듬은 것 그대로). 표정 3장 반영,
+  해시 228/228·`check_image_assets.py` 오류 0·공식 SDK 4종 통과.
