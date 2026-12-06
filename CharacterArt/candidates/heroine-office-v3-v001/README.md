@@ -105,3 +105,12 @@
 - 표정 88장 반영(앞 단계 카드 기준 차이, 맞춤 오차 0.2~0.7/255), 게임 파일·SPRITES.json·매니페스트·전신 미리보기 갱신.
 - 검사: 12포즈 2048 확대, 1024 원래 크기 상반신, 업무복 96장 해시·측정값·locked 일치, `check_image_assets.py` 228장 PASS_TECHNICAL·오류 0, 공식 SDK 8.5.3 화면 시험 PASSED(24조합, 새 카드 확인).
 - 앞 단계 2048 결과는 `work/badge_try/badge_final_v1/`(저장소에 넣지 않음).
+
+## 셔츠 안 레이스 덧댄 티 다시 그리기 (2026-12-06, 사용자 "셔츠 안 브라 보이는 사진 어색한 거 있으면 바로 수정")
+- 업무복 12포즈 목선 2~4배 확대 검토. 덧댄 피부 조각 경계가 흐릿하게 보이던 3곳만 고침(리아 pose01·02, 유진 pose01·03, 서윤 pose01은 자연스러워 그대로, 레이스 디자인은 사용자 결정대로 유지).
+  - 리아 pose03: 레이스 위 흐릿한 피부 조각 → `region_fix.py` 타원 (965,640,1140,830), denoise 0.55, lineart 0.5, seed 11.
+  - 유진 pose02: 단추 줄 옆으로 비껴 붙은 V·흐린 레이스 → 타원 (1000,630,1150,810), "narrow V opening along the center button placket", denoise 0.6, seed 5.
+  - 서윤 pose03: 펜 아래 뭉친 레이스 → 타원 (965,690,1095,800), denoise 0.5, lineart 0.6, seed 23(시드 5·11·7·31은 레이스가 덩어리져 안 씀).
+  - 파란 목줄은 다시 그리기 전 픽셀로 되돌림(`restore_badge_lanyard.py`). 결과 2048: `work/lace_fix/*_lacefix.png`(새 기본 몸).
+- 바뀐 부분만 1024 표정 24장(`heroine-hair-edge-v001/final_1024`)에 넣음(`propagate_body_fix.py`, y≥600, 맞춤 오차 0.42~0.94/255) → 게임 파일 교체.
+- 확인: 1024 3배 전후 비교, 표정끼리 몸 차이 0, 해시 228/228, `check_image_assets.py` 오류 0, 공식 SDK `office_sprite_checks` 24·`sprite_checks` 17 통과.
