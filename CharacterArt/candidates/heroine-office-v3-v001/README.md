@@ -114,3 +114,11 @@
   - 파란 목줄은 다시 그리기 전 픽셀로 되돌림(`restore_badge_lanyard.py`). 결과 2048: `work/lace_fix/*_lacefix.png`(새 기본 몸).
 - 바뀐 부분만 1024 표정 24장(`heroine-hair-edge-v001/final_1024`)에 넣음(`propagate_body_fix.py`, y≥600, 맞춤 오차 0.42~0.94/255) → 게임 파일 교체.
 - 확인: 1024 3배 전후 비교, 표정끼리 몸 차이 0, 해시 228/228, `check_image_assets.py` 오류 0, 공식 SDK `office_sprite_checks` 24·`sprite_checks` 17 통과.
+
+## 지현 pose03 블라우스 목선 통일 (2026-12-06)
+- 사용자 지적: pose03 셔츠가 어색함(깊은 V·가슴골). pose01·02는 윗단추 1~2개만 풀린 목선이라 같은 업무복인데 달라 보였다.
+- 사용자 결정: pose01·02처럼 살짝 풀린 목선으로 통일(끝까지 잠근 1차 수정본은 버림).
+- 처리: `badge_final/jihyun_pose03.png`에서 쇄골 아래 작은 V 삼각형((1066,630)-(1154,630)-(1110,712)) 밖 피부를 블라우스 색으로 덮고
+  가운데 단추선을 그은 뒤 `region_fix.py` 상자 990,590,1215,800, denoise 0.5, seed 11, line 0.35로 다시 그림(후보 5·11·23 중 11 채택).
+  사원증·목줄은 `restore_badge_lanyard.py`로 되돌리고(상자 1049,808,1160,946) `propagate_body_fix.py`로 1024 표정 8장에 반영(정렬 오차 0.47).
+- 결과: `work/blouse3/jihyun_pose03_blousefix.png`, `heroine-hair-edge-v001/final_1024/jihyun_office_pose03_*.png` 8장, 게임 연결.
