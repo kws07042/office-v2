@@ -52,3 +52,4 @@
   주변 머리색(명암 유지)으로 바꿈. 손은 피부 덩어리 볼록껍질 + 손 다각형으로 보호(첫 판에서 손가락 그림자가 붉게 물든 것을 고침). 알파 그대로.
 - 겨울 pose01 표정 3장(blush·neutral·smile), 몸 픽셀 표정끼리 동일. 남은 점: 엄지 옆 손 보호 영역 안의 작은 살구색 조각 몇 개는 그대로.
 - 확인: 해시 228/228 일치, `check_image_assets.py` 오류 0, 공식 SDK 8.5.3 `sprite_checks`·`sprite_hd_checks`·`art_checks`·`date_outfit_checks` 통과.
+- 되돌림(2026-12-06): 사용자가 원래 머리 질감을 선호("오른쪽은 점 찍힌 것 같음")해 겨울 pose01 3장을 ef7d7b1 상태로 되돌림. `jihyun_winter_strand_fix.py`는 기록용으로만 남김.
