@@ -56,14 +56,27 @@ def outfit_rule(who, place):
     if own: return "casual"
     if at_work or "평일" in place or any(d in place for d in ("월요일", "화요일", "수요일", "목요일", "금요일")): return "office"
     return "casual"
+def off_hours(who, place):
+    if any(w in place and (w + " 앞") not in place for w in C["HEROINE_HOME"].get(who, ())): return True
+    if any(w in place for w in C["HEROINE_HOME_MORNING"].get(who, ())): return True
+    return any(w in place for w in C["WEEKEND_WORDS"])
+def mem_applies(who, place, mem):
+    if not mem or not (mem[1] == place or continues(place)): return False
+    if mem[1] != place:
+        rule = outfit_rule(who, place)
+        if rule != mem[0]:
+            if rule == "home": return False
+            if mem[0] == "office" and off_hours(who, place): return False
+            if rule == "office" and (any(w in place for w in C["INDOOR_WORK_WORDS"]) or "회사 회의실" in place): return False
+    return True
 def outfit(who, place):
     if who in st["date_outfit"] and "아침" not in place and "다음 날" not in place and has_outfit(who, "special"): return "special"
     mem = st["memory"].get(who)
-    if mem and (mem[1] == place or continues(place)): return mem[0]
+    if mem_applies(who, place, mem): return mem[0]
     return outfit_rule(who, place)
 def anchor(who, place):
     mem = st["memory"].get(who)
-    if mem and (mem[1] == place or continues(place)): return mem[2]
+    if mem_applies(who, place, mem): return mem[2]
     return place
 def poses(who, o): return sorted(p for (w, oo, p) in SPRITE_SET if w == who and oo == o) or ["pose01"]
 def pose(who, o, place, face=None, here=None):

@@ -40,6 +40,15 @@ label sprite_preview:
     $ sprite_step = 12
     j "좋아! 자료는 네가, 현장은 내가~"
     $ sprite_step = 13
+    $ location = "같은 목요일 밤 · 지현의 집"
+    j "들어와. 신발은 거기 두면 돼."
+    $ sprite_step = 14
+    $ location = "금요일 오후 · 회의 공간"
+    j "시안은 두 장만 남기자."
+    $ sprite_step = 15
+    $ location = "같은 주 토요일 오후 · 동네 카페"
+    j "주말엔 일 얘기 금지."
+    $ sprite_step = 16
     return
 
 testsuite sprite_checks:
@@ -82,6 +91,15 @@ testsuite sprite_checks:
         assert eval heroine_face("jihyun") == "blush"
         advance until eval sprite_step == 12 and renpy.get_screen("say") timeout 10.0
         assert eval heroine_face("jihyun") == "smile"
+        # "같은 ~"으로 이어져도 자기 집은 생활복, 업무복 다음 주말 카페는 외출복
+        advance until eval sprite_step == 13 and renpy.get_screen("say") timeout 10.0
+        assert eval heroine_outfit("jihyun") == "home"
+        screenshot "sprite-13-jihyun-home-after-office.png"
+        advance until eval sprite_step == 14 and renpy.get_screen("say") timeout 10.0
+        assert eval heroine_outfit("jihyun") == "office"
+        advance until eval sprite_step == 15 and renpy.get_screen("say") timeout 10.0
+        assert eval heroine_outfit("jihyun") == "casual"
+        screenshot "sprite-15-jihyun-weekend-casual.png"
         advance until screen "main_menu" timeout 20.0
 
     teardown:

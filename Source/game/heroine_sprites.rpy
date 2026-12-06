@@ -113,14 +113,40 @@ init -4 python:
             return "special"
         # 같은 장면이 이어지면(예: "회사 앞" 다음 "둘이 앉은 자리", "같은 날 저녁 · 카페 밖 골목") 입던 옷을 그대로 둔다.
         memory = getattr(renpy.store, "heroine_outfit_memory", {}).get(who)
-        if memory and (memory[1] == place or heroine_scene_continues(place)):
+        if heroine_memory_applies(who, place, memory):
             return memory[0]
         return heroine_outfit_rule(who, place)
+
+    def heroine_off_hours_place(who, place):
+        # 자기 집·작업실이거나 주말이면 퇴근 뒤 사적인 자리로 본다.
+        if any(word in place and (word + " 앞") not in place for word in HEROINE_HOME.get(who, ())):
+            return True
+        if any(word in place for word in HEROINE_HOME_MORNING.get(who, ())):
+            return True
+        return any(word in place for word in WEEKEND_WORDS)
+
+    def heroine_memory_applies(who, place, memory):
+        # "같은 ~"으로 이어지는 장면이라도 장소가 옷을 분명히 정하면 이어받지 않고 그 장소의 옷을 쓴다.
+        # - 자기 집이면 생활복("같은 일요일 저녁 · 유진의 집")
+        # - 업무복 다음 장소가 작업실·주말 사적인 자리면 그 옷("같은 주 토요일 오후 · 동네 카페")
+        # - 다른 옷 다음 장소가 사무실·회의실 같은 실내 업무 공간이면 업무복("같은 주 수요일 오후 · 대회의실")
+        if not memory or not (memory[1] == place or heroine_scene_continues(place)):
+            return False
+        if memory[1] != place:
+            rule = heroine_outfit_rule(who, place)
+            if rule != memory[0]:
+                if rule == "home":
+                    return False
+                if memory[0] == "office" and heroine_off_hours_place(who, place):
+                    return False
+                if rule == "office" and (any(word in place for word in INDOOR_WORK_WORDS) or "회사 회의실" in place):
+                    return False
+        return True
 
     def heroine_scene_anchor(who, place):
         # 장면이 시작된 장소 문구. 포즈는 이것으로 골라 같은 장면 안에서 자세가 바뀌지 않게 한다.
         memory = getattr(renpy.store, "heroine_outfit_memory", {}).get(who)
-        if memory and len(memory) > 2 and (memory[1] == place or heroine_scene_continues(place)):
+        if memory and len(memory) > 2 and heroine_memory_applies(who, place, memory):
             return memory[2]
         return place
 
