@@ -24,7 +24,8 @@ for node in ast.walk(tree):
             pass
 for k in ("HEROINES", "HEROINE_HOME", "HEROINE_HOME_MORNING", "SPRITE_FALLBACK", "WEEKEND_WORDS", "WINTER_WORDS",
           "WORKPLACE_WORDS", "INDOOR_WORK_WORDS", "HIDDEN_PLACE_WORDS", "STRONG_SAD_WORDS", "FACE_RULES",
-          "TENSE_CHAPTER_MARKERS", "TENSE_IGNORED_MARKS"):
+          "TENSE_CHAPTER_MARKERS", "TENSE_IGNORED_MARKS", "FACE_FALSE_HITS",
+          "SMILE_OVER_SERIOUS_WORDS", "PRIVATE_PLACE_WORDS", "PRIVATE_OFFICE_POSES"):
     assert k in C, k
 TIME_MARKERS = re.compile(r"(다음 |요일|아침|오전|오후|점심|저녁|밤|새벽|다음 날|다음날|주말|당일|전날|평일|휴일|[0-9]+월|[0-9]+일)")
 
@@ -65,12 +66,15 @@ def anchor(who, place):
     if mem and (mem[1] == place or continues(place)): return mem[2]
     return place
 def poses(who, o): return sorted(p for (w, oo, p) in SPRITE_SET if w == who and oo == o) or ["pose01"]
-def pose(who, o, place, face=None):
+def pose(who, o, place, face=None, here=None):
     ps = poses(who, o)
     if face:
         wf = [p for p in ps if face in SPRITE_SET.get((who, o, p), ())]
         if wf: return wf[0]
     roll = zlib.crc32((who + "|" + place).encode("utf-8"))
+    if o == "office" and who in C["PRIVATE_OFFICE_POSES"] and any(w in (here if here is not None else place) for w in C["PRIVATE_PLACE_WORDS"]):
+        pv = [p for p in ps if p in C["PRIVATE_OFFICE_POSES"][who]]
+        if pv: return pv[roll % len(pv)]
     if o == "office" and len(ps) >= 3: return ("pose01", "pose01", ps[1], ps[2])[roll % 4]
     return ps[roll % len(ps)]
 def tense(): return any(m in (st["chapter"] or "") for m in C["TENSE_CHAPTER_MARKERS"])
@@ -79,9 +83,15 @@ def text_face(what):
     if any(w in t for w in C["STRONG_SAD_WORDS"]) and not t.rstrip().endswith("~"): return "sad", "강한슬픔"
     for face, words in C["FACE_RULES"]:
         if tn and face == "smile": words = tuple(w for w in words if w not in C["TENSE_IGNORED_MARKS"])
-        hit = [w for w in words if w in t]
+        tc = t
+        for pat in C["FACE_FALSE_HITS"].get(face, ()): tc = re.sub(pat, " ", tc)
+        hit = [w for w in words if w in tc]
         if hit:
             if tn and face in ("laugh", "pout"): return "neutral", "긴장장면:" + hit[0]
+            if face == "serious" and not tn and ("~" in t or "!" in t):
+                b = t
+                for pat in C["FACE_FALSE_HITS"].get("smile", ()): b = re.sub(pat, " ", b)
+                if any(w in b for w in C["SMILE_OVER_SERIOUS_WORDS"]): return "smile", "밝은말끝:" + hit[0]
             return face, hit[0]
     return "neutral", ""
 def resolve(face, o, p, who):
@@ -134,7 +144,7 @@ for f in files:
         st["memory"][who] = (o, place, anc)
         lock = st["lock"].get(who) if st["lockloc"].get(who) == place else None
         wanted = lock or af
-        p = pose(who, o, anc, wanted if lock else None)
+        p = pose(who, o, anc, wanted if lock else None, place)
         e = resolve(wanted, o, p, who)
         hidden = any(w in place for w in C["HIDDEN_PLACE_WORDS"]) or bool(st["scene_cg"])
         rows.append((os.path.basename(f), i, label, st["chapter"], place, who, o, p, wanted, e, why if not lock else "직접지정", "가림" if hidden else "", m.group(1), what))

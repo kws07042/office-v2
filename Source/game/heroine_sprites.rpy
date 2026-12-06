@@ -64,9 +64,24 @@ init -4 python:
         ("surprise", ("어?", "에?", "뭐?", "네?", "헉", "엇", "앗", "?!", "!?", "깜짝", "진짜?", "정말?")),
         ("sad", ("미안", "죄송", "서운", "슬프", "힘들", "무서", "외로", "걱정")),
         ("pout", ("흥", "치사", "몰라", "됐거든", "너무해", "삐졌", "반칙")),
-        ("serious", ("확인", "일정", "마감", "자료", "보고", "검토", "결정", "문제", "위험", "설명", "이유", "솔직히", "진지", "결론")),
+        ("serious", ("확인", "일정", "마감", "자료", "보고서", "보고할", "보고하", "보고 드", "보고드", "보고회", "보고 때", "보고를", "결과 보고", "외부 보고", "검토", "결정", "문제", "위험", "설명", "이유", "솔직히", "진지", "결론")),
         ("smile", ("고마", "다행", "좋아", "좋네", "좋았", "재밌", "재미있", "ㅎㅎ", "후후", "맛있", "합격", "최고", "~", "♪", "!")),
     )
+    # 낱말이 겹쳐 잘못 걸리는 자리: 그 표정을 찾기 전에 이 부분만 지우고 본다.
+    # - "어?"·"네?"가 "왔어?"·"있네?"처럼 말끝에 붙은 것(감탄사가 아님)
+    # - "해 보고 싶다"·"가 보고 싶다"·"물어보고 싶다"처럼 '시도'의 뜻("네가 보고 싶"은 그대로 둠)
+    # - "조립 설명서", "안 좋네", "엇갈리다"
+    FACE_FALSE_HITS = {
+        "surprise": (r"(?<=[가-힣])[어네]\?", r"엇갈"),
+        "blush": (r"(?:(?<=[가-힣])|(?<=[해가와봐써타어아여워꿔려러쳐져] )(?<!네가 )(?<!내가 )(?<!제가 )(?<!니가 ))보고 싶",),
+        "serious": (r"설명서",),
+        "smile": (r"안 좋",),
+    }
+    # 일 낱말이 있어도 "좋아!"·"~"처럼 밝게 끝나는 말은 진지한 얼굴 대신 웃는 얼굴로 둔다.
+    SMILE_OVER_SERIOUS_WORDS = ("고마", "다행", "좋아", "좋네", "재밌", "재미있", "최고")
+    # 사적인 자리(데이트·식사)에서는 업무 소품·팔짱 포즈를 쓰지 않는다. 지현: 서류철(pose02)·팔짱(pose03) 제외.
+    PRIVATE_PLACE_WORDS = ("카페", "식당", "벤치", "가게", "국밥집", "강변", "조립품", "공원")
+    PRIVATE_OFFICE_POSES = {"jihyun": ("pose01",)}
     # 갈등·이별 장면(장 제목으로 판별)에서는 "!"·"~"만으로 웃지 않고, 크게 웃음·삐짐도 쓰지 않는다.
     TENSE_CHAPTER_MARKERS = ("R13 ·", "R14 ·", "재미없는 날의 대답", "결론부터 말할게", "제 말로 할게요", "농담 없이 하는 말")
     TENSE_IGNORED_MARKS = ("~", "♪", "!")
@@ -133,8 +148,10 @@ init -4 python:
     def heroine_poses(who, outfit):
         return sorted(pose for (w, o, pose) in SPRITE_SET if w == who and o == outfit) or ["pose01"]
 
-    def heroine_pose(who, outfit, place=None, face=None):
+    def heroine_pose(who, outfit, place=None, face=None, scene_place=None):
         place = _hs_place() if place is None else place
+        # scene_place: 지금 장소 문구("같은 ~ · 식당"처럼 앞 장면을 이어받아도 사적인 자리인지 보려고 따로 받음)
+        scene_place = place if scene_place is None else scene_place
         poses = heroine_poses(who, outfit)
         # 직접 정한 표정(예: 울먹)이 이 의상의 어느 포즈에만 있으면 그 포즈를 쓴다.
         if face:
@@ -143,6 +160,10 @@ init -4 python:
                 return with_face[0]
         # 같은 장면 안에서는 몸이 바뀌지 않게 장소 문구로 포즈를 하나 고른다(업무복은 절반이 기본 포즈).
         roll = _hs_zlib.crc32((who + "|" + place).encode("utf-8"))
+        if outfit == "office" and who in PRIVATE_OFFICE_POSES and any(word in scene_place for word in PRIVATE_PLACE_WORDS):
+            private = [p for p in poses if p in PRIVATE_OFFICE_POSES[who]]
+            if private:
+                return private[roll % len(private)]
         if outfit == "office" and len(poses) >= 3:
             return ("pose01", "pose01", poses[1], poses[2])[roll % 4]
         return poses[roll % len(poses)]
@@ -159,9 +180,18 @@ init -4 python:
         for face, words in FACE_RULES:
             if tense and face == "smile":
                 words = tuple(word for word in words if word not in TENSE_IGNORED_MARKS)
-            if any(word in text for word in words):
+            checked = text
+            for pattern in FACE_FALSE_HITS.get(face, ()):
+                checked = _hs_re.sub(pattern, " ", checked)
+            if any(word in checked for word in words):
                 if tense and face in ("laugh", "pout"):
                     return "neutral"
+                if face == "serious" and not tense and ("~" in text or "!" in text):
+                    bright = text
+                    for pattern in FACE_FALSE_HITS.get("smile", ()):
+                        bright = _hs_re.sub(pattern, " ", bright)
+                    if any(word in bright for word in SMILE_OVER_SERIOUS_WORDS):
+                        return "smile"
                 return face
         return "neutral"
 
@@ -194,7 +224,8 @@ init -4 python:
         outfit = heroine_outfit(who, place)
         wanted = heroine_face(who)
         locked = renpy.store.heroine_face_lock.get(who) == wanted
-        pose = heroine_pose(who, outfit, heroine_scene_anchor(who, _hs_place() if place is None else place), wanted if locked else None)
+        here = _hs_place() if place is None else place
+        pose = heroine_pose(who, outfit, heroine_scene_anchor(who, here), wanted if locked else None, here)
         expression = heroine_resolve_face(wanted, outfit, pose, who)
         return "images/characters/%s/%s_%s_%s_%s.png" % (who, who, outfit, pose, expression)
 
