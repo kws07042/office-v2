@@ -1,0 +1,62 @@
+{
+ "jihyun_winter_pose01_blush.png": {
+  "top": 37,
+  "bottom": 1493,
+  "sha256": "9b0de1e166894c453e6e2b65e298b16131661722dab837a300d3a72cdff178e4"
+ },
+ "jihyun_winter_pose01_neutral.png": {
+  "top": 37,
+  "bottom": 1493,
+  "sha256": "9ed8ce6e542c77ed65f3527a43a13ee21e1aefe9a3a91c1a7d3956def4ed0c54"
+ },
+ "jihyun_winter_pose01_smile.png": {
+  "top": 37,
+  "bottom": 1493,
+  "sha256": "61a51ab2ddc4b9d9849f40ddb971d89f83a8bce1cfdde1feb9c5eee7367d95ba"
+ },
+ "ria_winter_pose01_blush.png": {
+  "top": 54,
+  "bottom": 1482,
+  "sha256": "dfccb508da75cc8b4d471374eedf12f5886ce29f38117952284b6d301c7c36d8"
+ },
+ "ria_winter_pose01_neutral.png": {
+  "top": 54,
+  "bottom": 1482,
+  "sha256": "e3b3d09611cca4132a60b8a2f57895f585c7504d3ecd605c7d500d5b6d3aa6ea"
+ },
+ "ria_winter_pose01_smile.png": {
+  "top": 54,
+  "bottom": 1482,
+  "sha256": "d0bb15ca97062ed89080ba89afa1de806aa3dee816727ef31b797abd735eee58"
+ },
+ "seoyun_winter_pose01_blush.png": {
+  "top": 43,
+  "bottom": 1493,
+  "sha256": "ce0d45c6d50584ad0816b8bc3d68eb3533dfab8406e1101fe28e729868a679f3"
+ },
+ "seoyun_winter_pose01_neutral.png": {
+  "top": 43,
+  "bottom": 1493,
+  "sha256": "3368ac80debd9fdb771558545aafa56041c71a813f0c30cf43ba99162a6a04ec"
+ },
+ "seoyun_winter_pose01_smile.png": {
+  "top": 43,
+  "bottom": 1493,
+  "sha256": "dcfaa62737243d7d7bf68f2391b33608dd450b0e92f0cca01efe13671ba86602"
+ },
+ "yujin_winter_pose01_blush.png": {
+  "top": 43,
+  "bottom": 1488,
+  "sha256": "369b1c4083e883ddb37c14b47e597738c910223488d4e8e75b2308dd3b1749bf"
+ },
+ "yujin_winter_pose01_neutral.png": {
+  "top": 43,
+  "bottom": 1488,
+  "sha256": "c5b3473476ad2dc010c5d155682f75c282f8b1077fad9b8c1f65ea90f6985f75"
+ },
+ "yujin_winter_pose01_smile.png": {
+  "top": 43,
+  "bottom": 1488,
+  "sha256": "d01666937f04f40616683c7c049cb93fbec3afa7fd4a407fba952d03fcd2aa59"
+ }
+}
