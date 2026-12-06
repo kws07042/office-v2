@@ -1,6 +1,6 @@
 """사원증 다시 그리기(생성 모델 없음): 옛 그림을 사각형째 붙인 자국·반투명 홀더 테두리를 통째로 덮는
 깨끗한 불투명 카드를 새로 그리고, 원래 카드의 안쪽(파란 띠·이름)만 그대로 옮겨 붙인다.
-사용: python badge_redraw.py <in_2048.png> <out.png> x0,y0,x1,y1(덮을 사각형=옛 붙임 자국) [--radius=12] [--line=4]
+사용: python badge_redraw.py <in_2048.png> <out.png> x0,y0,x1,y1(덮을 사각형=옛 붙임 자국) [--radius=12] [--line=4] [--erase=x0,y0,x1,y1;...]
 """
 import sys
 from pathlib import Path
@@ -13,6 +13,13 @@ X0, Y0, X1, Y1 = [int(v) for v in pos[2].split(",")]
 rad = int(next((a[9:] for a in sys.argv if a.startswith("--radius=")), 12))
 lw = int(next((a[7:] for a in sys.argv if a.startswith("--line=")), 4))
 im = Image.open(src).convert("RGBA"); a = np.asarray(im).copy(); H, W = a.shape[:2]
+# --erase=x0,y0,x1,y1[;...]: 새 카드 밖으로 비어져 나온 옛 판 조각을 먼저 주변으로 메움(Telea)
+er = next((a_[8:] for a_ in sys.argv if a_.startswith("--erase=")), "")
+if er:
+    em = np.zeros((H, W), np.uint8)
+    for r_ in er.split(";"):
+        e0, e1, e2, e3 = [int(v) for v in r_.split(",")]; em[e1:e3, e0:e2] = 1
+    a[..., :3] = cv2.inpaint(np.ascontiguousarray(a[..., :3]), em, 6, cv2.INPAINT_TELEA)
 rgb = a[..., :3].astype(np.int16)
 
 # 1) 원래 카드 안쪽: 아주 밝은 무채색 덩어리(홀더의 반투명 회색은 제외), 구멍 메운 뒤 안쪽만

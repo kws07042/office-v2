@@ -1,6 +1,6 @@
 {
   "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v001 (지현·리아·유진 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v002 (네 히로인 업무복 무광 그림체 v2) + ria-v2-outfits-v001 (리아 사복·집·특별·겨울 v2 그림체 통일) + seoyun-v2-outfits-v001 (서윤 사복·집·특별·겨울 v2 그림체 통일, 분홍 안쪽 머리 없음) + jihyun-v2-outfits-v001 + yujin-v2-outfits-v001 (지현·유진 사복·집·특별·겨울 v2 통일) + heroine-office-v3-v001 (네 히로인 업무복 v3, 사복과 같은 방식·얼굴)",
-  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시), 2026-12-01 (서윤 pose02·03 턱 길이 수정 지시), 2026-12-01 (지현 얼굴형 순하게 F1 s404), 2026-12-03 (리아 사복·집·특별·겨울 30장 v2 그림체 통일·연결 지시), 2026-12-03 (서윤 사복·집·특별·겨울 30장 v2 통일·연결 지시, 업무복은 그대로), 2026-12-03 (리아·서윤 사복류 얼굴형까지 업무복과 맞춤 지시), 2026-12-03 (서윤 입가 점 제거 지시), 2026-12-04 (서윤 슬픔 표정 왼쪽 눈 아래 여분의 점 제거 지시), 2026-12-04 (지현·유진 사복류 72장 게임 연결 지시, 업무복은 다음에 네 히로인 함께 다시), 2026-12-05 (업무복 다시 만들기 지시, 목선 레이스·서윤 머리색 수정·전수 확대 검수), 2026-12-06 (유진·서윤 pose03 레이스·유진 컵 손가락 수정 후 업무복 v3 96장 게임 연결 지시), 2026-12-06 (업무복 사원증 합성 티 정리·지현 pose02 사원증 서류철 뒤로·지현 업무복 블라우스 비침 수정 지시)",
+  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시), 2026-12-01 (서윤 pose02·03 턱 길이 수정 지시), 2026-12-01 (지현 얼굴형 순하게 F1 s404), 2026-12-03 (리아 사복·집·특별·겨울 30장 v2 그림체 통일·연결 지시), 2026-12-03 (서윤 사복·집·특별·겨울 30장 v2 통일·연결 지시, 업무복은 그대로), 2026-12-03 (리아·서윤 사복류 얼굴형까지 업무복과 맞춤 지시), 2026-12-03 (서윤 입가 점 제거 지시), 2026-12-04 (서윤 슬픔 표정 왼쪽 눈 아래 여분의 점 제거 지시), 2026-12-04 (지현·유진 사복류 72장 게임 연결 지시, 업무복은 다음에 네 히로인 함께 다시), 2026-12-05 (업무복 다시 만들기 지시, 목선 레이스·서윤 머리색 수정·전수 확대 검수), 2026-12-06 (유진·서윤 pose03 레이스·유진 컵 손가락 수정 후 업무복 v3 96장 게임 연결 지시), 2026-12-06 (업무복 사원증 합성 티 정리·지현 pose02 사원증 서류철 뒤로·지현 업무복 블라우스 비침 수정 지시), 2026-12-06 (리아 pose01 사원증도 새 카드로 맞추라는 지시)",
   "files": {
     "images/characters/jihyun/jihyun_casual_pose01_blush.png": {
       "from": "jihyun-v2-outfits-v001/final_1024/jihyun_casual_pose01_blush.png",
@@ -179,58 +179,58 @@
     },
     "images/characters/jihyun/jihyun_office_pose01_blush.png": {
       "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_blush.png",
-      "sha256": "ac83300a2638a26933efab0b473cd2a4283150446d51d75c0020ef045bcee11e",
-      "source_sha256": "ac83300a2638a26933efab0b473cd2a4283150446d51d75c0020ef045bcee11e",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "d83debb430f7e303e99ce9fdb405afe217836c2ef3c53a20ffe98f7771f3b649",
+      "source_sha256": "d83debb430f7e303e99ce9fdb405afe217836c2ef3c53a20ffe98f7771f3b649",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_laugh.png": {
       "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_laugh.png",
-      "sha256": "57b7a1ab800c641cb29820668e62ff067700bdff91b197b7101e9bf56178f3c9",
-      "source_sha256": "57b7a1ab800c641cb29820668e62ff067700bdff91b197b7101e9bf56178f3c9",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "316137bdfe1024ce309e75ef736d337e66d054fcf3719051cd3fbbc13951b78d",
+      "source_sha256": "316137bdfe1024ce309e75ef736d337e66d054fcf3719051cd3fbbc13951b78d",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_neutral.png": {
       "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_neutral.png",
-      "sha256": "7dfd470a94673b627f1c02bbd47681c98e767a1f9077b1646e63675a13fd1b98",
-      "source_sha256": "7dfd470a94673b627f1c02bbd47681c98e767a1f9077b1646e63675a13fd1b98",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "f62b77137f7beb327a2d23fcb98230fbd335ffcd7200c0e7dbbd7650ee11b053",
+      "source_sha256": "f62b77137f7beb327a2d23fcb98230fbd335ffcd7200c0e7dbbd7650ee11b053",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_pout.png": {
       "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_pout.png",
-      "sha256": "14cf3e20f97d958c5acc090a55f5c3c9f5f3df8604f753c7f26b1b731c95ba2f",
-      "source_sha256": "14cf3e20f97d958c5acc090a55f5c3c9f5f3df8604f753c7f26b1b731c95ba2f",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "a00f953e27057b3edb86e89060dc38895e75b538a39f376e1bfb106fa05f0a06",
+      "source_sha256": "a00f953e27057b3edb86e89060dc38895e75b538a39f376e1bfb106fa05f0a06",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_sad.png": {
       "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_sad.png",
-      "sha256": "383ec3bd8420f12e06c30a0b92e6d26f4a70d20137bd7085f45449272c188192",
-      "source_sha256": "383ec3bd8420f12e06c30a0b92e6d26f4a70d20137bd7085f45449272c188192",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "b07748e3fee469773b03be9b3e9d57e8f47451feee89e4eff063ac985f5716ea",
+      "source_sha256": "b07748e3fee469773b03be9b3e9d57e8f47451feee89e4eff063ac985f5716ea",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_serious.png": {
       "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_serious.png",
-      "sha256": "c9b24fb80eb9fe43e4f08d9250a5c9409d3f9731f6e836ffe3eb6c1c8da95600",
-      "source_sha256": "c9b24fb80eb9fe43e4f08d9250a5c9409d3f9731f6e836ffe3eb6c1c8da95600",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "d6f955a62806b00d5df5e0e478b0f14499a0c80fc2cd5e538341ec588886fc27",
+      "source_sha256": "d6f955a62806b00d5df5e0e478b0f14499a0c80fc2cd5e538341ec588886fc27",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_smile.png": {
       "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_smile.png",
-      "sha256": "f4c2261148c638826d4945626358367697cff660e58ad0c3455847a65a9649b3",
-      "source_sha256": "f4c2261148c638826d4945626358367697cff660e58ad0c3455847a65a9649b3",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "82d9c2b6ad4c04c83a6356a130dc76adf68934537be12110b56fa2604d4dd050",
+      "source_sha256": "82d9c2b6ad4c04c83a6356a130dc76adf68934537be12110b56fa2604d4dd050",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_surprise.png": {
       "from": "heroine-office-v3-v001/final_1024/jihyun_office_pose01_surprise.png",
-      "sha256": "16959961698ffa411b0e31021d23ac4f9761c8dd9be308924a6c04d3e370b599",
-      "source_sha256": "16959961698ffa411b0e31021d23ac4f9761c8dd9be308924a6c04d3e370b599",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "48678d0bffc809c6c55c7089cc4cfcf36c69b2e69c51459dcf38f8d28a76a7ee",
+      "source_sha256": "48678d0bffc809c6c55c7089cc4cfcf36c69b2e69c51459dcf38f8d28a76a7ee",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose02_blush.png": {
@@ -557,170 +557,170 @@
     },
     "images/characters/ria/ria_office_pose01_blush.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_blush.png",
-      "sha256": "6a895e97a1580ce6e7fa6b84e77f8b03064a916a9af9f9423ba549fc4a77775c",
-      "source_sha256": "6a895e97a1580ce6e7fa6b84e77f8b03064a916a9af9f9423ba549fc4a77775c",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "41491670d1ba3f9b62bb857ce5d7de2326e122a3ad0b54c8665c0d484499e12f",
+      "source_sha256": "41491670d1ba3f9b62bb857ce5d7de2326e122a3ad0b54c8665c0d484499e12f",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose01_laugh.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_laugh.png",
-      "sha256": "cd9fe0b48c11715161bdfe70a781b13fd4e77495220af04c06100d853f698f52",
-      "source_sha256": "cd9fe0b48c11715161bdfe70a781b13fd4e77495220af04c06100d853f698f52",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "cd494bcea7d0ed97997257ac600297c505c197505691f60b9df803cb056799b7",
+      "source_sha256": "cd494bcea7d0ed97997257ac600297c505c197505691f60b9df803cb056799b7",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose01_neutral.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_neutral.png",
-      "sha256": "8f71c097e354a9f32a09da251a505eb7423a47c7bc28c4b327e13c22d6432c92",
-      "source_sha256": "8f71c097e354a9f32a09da251a505eb7423a47c7bc28c4b327e13c22d6432c92",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "99bf997e6139834a32088c812c00572875ca73777d92b596f21183ba0f4c87c2",
+      "source_sha256": "99bf997e6139834a32088c812c00572875ca73777d92b596f21183ba0f4c87c2",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose01_pout.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_pout.png",
-      "sha256": "5cc3cdaf682a7c3afd001ee950b688fbebd78c1efdec25d7b6dfdfdec67bcfd0",
-      "source_sha256": "5cc3cdaf682a7c3afd001ee950b688fbebd78c1efdec25d7b6dfdfdec67bcfd0",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "a872cfb5e59c37320ccb4ba4daeade71558f8432b0f68fe7660c26e0c059da07",
+      "source_sha256": "a872cfb5e59c37320ccb4ba4daeade71558f8432b0f68fe7660c26e0c059da07",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose01_sad.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_sad.png",
-      "sha256": "588c6dc0e9934cb04ee283f1748e9cae5ebc030557e8da3e82d9717e257934fc",
-      "source_sha256": "588c6dc0e9934cb04ee283f1748e9cae5ebc030557e8da3e82d9717e257934fc",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "8a85ed5f4368d644923aa1ef92362c6dc698cec47b684bfc71768816b32d4500",
+      "source_sha256": "8a85ed5f4368d644923aa1ef92362c6dc698cec47b684bfc71768816b32d4500",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose01_serious.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_serious.png",
-      "sha256": "cb2440af3d3497cafb3ee3765b5ff36bdc480a4044af9b6531464823bc4f2ce7",
-      "source_sha256": "cb2440af3d3497cafb3ee3765b5ff36bdc480a4044af9b6531464823bc4f2ce7",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "bce04d3c3fa5271540438fc5ed0c629e1c4b2185285275d6d03b65fe82910130",
+      "source_sha256": "bce04d3c3fa5271540438fc5ed0c629e1c4b2185285275d6d03b65fe82910130",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose01_smile.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_smile.png",
-      "sha256": "fd71bf9e0d004e9c33192a1c60115a28e2b4fcc005a480b70b385ef2159bbc76",
-      "source_sha256": "fd71bf9e0d004e9c33192a1c60115a28e2b4fcc005a480b70b385ef2159bbc76",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "5a6965338475e61a7146d92df17e501350a31ec631e54ed000c8c1a0b39f96f9",
+      "source_sha256": "5a6965338475e61a7146d92df17e501350a31ec631e54ed000c8c1a0b39f96f9",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose01_surprise.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose01_surprise.png",
-      "sha256": "dc5d1d40ecc79c3958b8d7d59451504056bc0afafc08a59810f34883816fef70",
-      "source_sha256": "dc5d1d40ecc79c3958b8d7d59451504056bc0afafc08a59810f34883816fef70",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "5974555137801507823df0f3b766bc4f74427a524d4033dd945e5ddaf714da90",
+      "source_sha256": "5974555137801507823df0f3b766bc4f74427a524d4033dd945e5ddaf714da90",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose02_blush.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_blush.png",
-      "sha256": "ec1a0a6d7bb69d1115006c3a6cb6d2f025f8bf1d0c2fc057a1de52cecb89a98e",
-      "source_sha256": "ec1a0a6d7bb69d1115006c3a6cb6d2f025f8bf1d0c2fc057a1de52cecb89a98e",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "c35c426816593e1820750201f11096c1087c61b7f3d3989d5244c37c4797cad3",
+      "source_sha256": "c35c426816593e1820750201f11096c1087c61b7f3d3989d5244c37c4797cad3",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose02_laugh.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_laugh.png",
-      "sha256": "b5484e9787f4180e5c7bd6b6730a5a63a064facd9c9fef11ac1a5b53d07f7ced",
-      "source_sha256": "b5484e9787f4180e5c7bd6b6730a5a63a064facd9c9fef11ac1a5b53d07f7ced",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "a021e2c351995fe2e50116bf81128ff912a4d78f8d5f7adaf05fefb234312862",
+      "source_sha256": "a021e2c351995fe2e50116bf81128ff912a4d78f8d5f7adaf05fefb234312862",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose02_neutral.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_neutral.png",
-      "sha256": "919cfabc5bbfbc3db9995b8c180d050aba6a7217d3b69a9ecad7c87166e833fe",
-      "source_sha256": "919cfabc5bbfbc3db9995b8c180d050aba6a7217d3b69a9ecad7c87166e833fe",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "3c4b95c9ad16578ee45c0abaf0553366df4986e0b2c27244f91ed68033696ced",
+      "source_sha256": "3c4b95c9ad16578ee45c0abaf0553366df4986e0b2c27244f91ed68033696ced",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose02_pout.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_pout.png",
-      "sha256": "99c137467e9773165937dc1801e5cb38a531d541e5964f9e4514bdcec1f6c217",
-      "source_sha256": "99c137467e9773165937dc1801e5cb38a531d541e5964f9e4514bdcec1f6c217",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "ec1c7681c8b574b605c56e82dbd3e8ca6265a4f0ffbee01ee401b994bdf99ded",
+      "source_sha256": "ec1c7681c8b574b605c56e82dbd3e8ca6265a4f0ffbee01ee401b994bdf99ded",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose02_sad.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_sad.png",
-      "sha256": "96ca46700dce20b64547a28e2ea662df29351fb2d507a6dfedd646a94c703045",
-      "source_sha256": "96ca46700dce20b64547a28e2ea662df29351fb2d507a6dfedd646a94c703045",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "1fc22c0fc44c0b5f525f8a75f4460414435b1bfe76030869a8d2c0f2e2e9fd56",
+      "source_sha256": "1fc22c0fc44c0b5f525f8a75f4460414435b1bfe76030869a8d2c0f2e2e9fd56",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose02_serious.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_serious.png",
-      "sha256": "2d84ed99d57ec55e631404644684e88c71f58437a1c0d79dd6deb88769577232",
-      "source_sha256": "2d84ed99d57ec55e631404644684e88c71f58437a1c0d79dd6deb88769577232",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "f18f3c3d71a2939f960b1840d98ac8bf08f8e0a34a9d8acb68fb380a7ea8e709",
+      "source_sha256": "f18f3c3d71a2939f960b1840d98ac8bf08f8e0a34a9d8acb68fb380a7ea8e709",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose02_smile.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_smile.png",
-      "sha256": "0c7057c94cdcec841c131482fcb142f1ffe384385caf962722dd3f98b98d80aa",
-      "source_sha256": "0c7057c94cdcec841c131482fcb142f1ffe384385caf962722dd3f98b98d80aa",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "0bd875f2477f6ef89017b4725496d335614f5f0cfaca6aacadbf204c188643d2",
+      "source_sha256": "0bd875f2477f6ef89017b4725496d335614f5f0cfaca6aacadbf204c188643d2",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose02_surprise.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose02_surprise.png",
-      "sha256": "71b6bb5bf1a74e5b10b0d08ce2bfb3ae9e44519204478ab190251c5f40e24838",
-      "source_sha256": "71b6bb5bf1a74e5b10b0d08ce2bfb3ae9e44519204478ab190251c5f40e24838",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "552a54333c4bc27fc8ee4ceac3c30b00d8403be77a20cbdc078ef77818aff0e5",
+      "source_sha256": "552a54333c4bc27fc8ee4ceac3c30b00d8403be77a20cbdc078ef77818aff0e5",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose03_blush.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_blush.png",
-      "sha256": "5df2bce8141f90afcf223c6f72e626ccc40928c7b5df535225fa1d1a7ff31cdd",
-      "source_sha256": "5df2bce8141f90afcf223c6f72e626ccc40928c7b5df535225fa1d1a7ff31cdd",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "2d7f401045cb2134389498a9c2e943260da1ca6efc3c1d8ad1b5a8084e5030f6",
+      "source_sha256": "2d7f401045cb2134389498a9c2e943260da1ca6efc3c1d8ad1b5a8084e5030f6",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose03_laugh.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_laugh.png",
-      "sha256": "922f853d3f736e58612406565e46ff75c82a80f6b1b926649d4eae6f3b88f6b7",
-      "source_sha256": "922f853d3f736e58612406565e46ff75c82a80f6b1b926649d4eae6f3b88f6b7",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "4033eb3b3a026cbc6e67c07aa3f022bf2b72be0f3fd7a1f952aa40d5bfad20aa",
+      "source_sha256": "4033eb3b3a026cbc6e67c07aa3f022bf2b72be0f3fd7a1f952aa40d5bfad20aa",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose03_neutral.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_neutral.png",
-      "sha256": "d3d02cf2fccee4cec6b655c3d05985e4cedcbc4fc5a6ef52d416fbb85c835a6b",
-      "source_sha256": "d3d02cf2fccee4cec6b655c3d05985e4cedcbc4fc5a6ef52d416fbb85c835a6b",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "249ba7d90216007b132c9b7c48df212ca8ae4d0d7e478b2da4d11f9a30b51ce6",
+      "source_sha256": "249ba7d90216007b132c9b7c48df212ca8ae4d0d7e478b2da4d11f9a30b51ce6",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose03_pout.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_pout.png",
-      "sha256": "68ae7b7e9d1d5637293f100ea9f1caa28c4db64820283d5484d8d29bb3a89683",
-      "source_sha256": "68ae7b7e9d1d5637293f100ea9f1caa28c4db64820283d5484d8d29bb3a89683",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "d83e178dd76c4ba4c1096558d228cbc925695ee42114361b6a7fd778f60085f9",
+      "source_sha256": "d83e178dd76c4ba4c1096558d228cbc925695ee42114361b6a7fd778f60085f9",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose03_sad.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_sad.png",
-      "sha256": "f748640fc838a1f756f2332e662be38725b3a9b857045d8a6a63d9e6b9b4c174",
-      "source_sha256": "f748640fc838a1f756f2332e662be38725b3a9b857045d8a6a63d9e6b9b4c174",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "57508fd68a128a34df0af4ca1500470353570b027e217fc6086118df6b7cb072",
+      "source_sha256": "57508fd68a128a34df0af4ca1500470353570b027e217fc6086118df6b7cb072",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose03_serious.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_serious.png",
-      "sha256": "35ad76438e58ef578da96398c84b6b423d3a515bfe677ce0dda83e79f08f35c8",
-      "source_sha256": "35ad76438e58ef578da96398c84b6b423d3a515bfe677ce0dda83e79f08f35c8",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "7a4e0372ef2c674f8ddd5991386010e9e057f061e4322d5e3622ed50b0efe6e4",
+      "source_sha256": "7a4e0372ef2c674f8ddd5991386010e9e057f061e4322d5e3622ed50b0efe6e4",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose03_smile.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_smile.png",
-      "sha256": "ea7074563a7bb402bf5fe697c7ac07bd0b49e148c90ea71186bb4130976fdc01",
-      "source_sha256": "ea7074563a7bb402bf5fe697c7ac07bd0b49e148c90ea71186bb4130976fdc01",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "90f35fb922a8dcccf4466c3b0c66ec88217744a5708a235a13fd0f301fb4cfcd",
+      "source_sha256": "90f35fb922a8dcccf4466c3b0c66ec88217744a5708a235a13fd0f301fb4cfcd",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_office_pose03_surprise.png": {
       "from": "heroine-office-v3-v001/final_1024/ria_office_pose03_surprise.png",
-      "sha256": "024cec4ee275a0d5896455e9a66ed4f26acc89d4333d35ac695799dd31f4fe5b",
-      "source_sha256": "024cec4ee275a0d5896455e9a66ed4f26acc89d4333d35ac695799dd31f4fe5b",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06",
+      "sha256": "0800aebeebe45a0f918d7a82e9142ca7b2992a4c0cb2b8282aae23cd9cab1f1b",
+      "source_sha256": "0800aebeebe45a0f918d7a82e9142ca7b2992a4c0cb2b8282aae23cd9cab1f1b",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거",
       "locked": true
     },
     "images/characters/ria/ria_special_pose01_blush.png": {
