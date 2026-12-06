@@ -1,6 +1,10 @@
 default sprite_step = 0
+default sprite_prev_motion = None
 
 label sprite_preview:
+    # 입상 대기 움직임(silk_bust_idle, 위아래 0~5px)이 찍는 순간마다 위치를 바꿔 화면 비교가 흔들린다. 시험 동안만 끄고 끝에 되돌린다.
+    $ sprite_prev_motion = persistent.silk_motion
+    $ persistent.silk_motion = False
     $ cream_preview_active = False
     $ cream_preview_mode = None
     $ chapter = "입상 확인"
@@ -53,6 +57,7 @@ label sprite_preview:
     $ location = "금요일 저녁 · 카페"
     r "오늘은 장난 없이 말할게."
     $ sprite_step = 17
+    $ persistent.silk_motion = sprite_prev_motion
     return
 
 testsuite sprite_checks:
@@ -60,29 +65,37 @@ testsuite sprite_checks:
         if not screen "main_menu":
             run MainMenu(confirm=False)
 
+    # 화면은 장면 전환(흐려짐)이 끝난 뒤 찍는다(pause 1.0). 전환 중에 찍으면 실행마다 픽셀이 달라진다.
+    # 허용치 500px는 깜빡이는 다음 화살표(▼)용. 입상 하나가 바뀌면 수십만 px가 달라진다.
     testcase stage_sprites:
         run Start("sprite_preview")
         advance until eval sprite_step == 1 and renpy.get_screen("say") timeout 20.0
         assert eval heroine_sprite_path("ria").endswith("ria_office_pose01_serious.png") or "_office_pose0" in heroine_sprite_path("ria")
         assert eval heroine_sprite_visible()
-        screenshot "sprite-1-ria-office.png"
+        pause 1.0
+        screenshot "sprite-1-ria-office.png" max_pixel_difference 500
         advance until eval sprite_step == 2 timeout 10.0
         assert eval heroine_outfit("jihyun") == "casual" and heroine_face("jihyun") == "laugh"
-        screenshot "sprite-2-jihyun-casual.png"
+        pause 1.0
+        screenshot "sprite-2-jihyun-casual.png" max_pixel_difference 500
         advance until eval sprite_step == 3 timeout 10.0
         assert eval heroine_outfit("yujin") == "home" and heroine_sprite_path("yujin").startswith("images/characters/yujin/yujin_home_pose0") and heroine_sprite_path("yujin").endswith("_blush.png")
-        screenshot "sprite-3-yujin-home.png"
+        pause 1.0
+        screenshot "sprite-3-yujin-home.png" max_pixel_difference 500
         advance until eval sprite_step == 4 timeout 10.0
         assert eval heroine_sprite_path("seoyun").endswith("seoyun_winter_pose01_smile.png")
-        screenshot "sprite-4-seoyun-winter.png"
+        pause 1.0
+        screenshot "sprite-4-seoyun-winter.png" max_pixel_difference 500
         advance until eval sprite_step == 5 timeout 10.0
         assert eval heroine_face("ria") == "sad"
-        screenshot "sprite-5-ria-sad.png"
+        pause 1.0
+        screenshot "sprite-5-ria-sad.png" max_pixel_difference 500
         advance until eval sprite_step == 6 timeout 10.0
         assert eval not heroine_sprite_visible()
         advance until eval sprite_step == 7 timeout 10.0
         assert eval heroine_sprite_path("jihyun").endswith("_pout.png") or heroine_sprite_path("jihyun").endswith("_serious.png")
-        screenshot "sprite-7-jihyun-face-lock.png"
+        pause 1.0
+        screenshot "sprite-7-jihyun-face-lock.png" max_pixel_difference 500
         advance until eval sprite_step == 8 and renpy.get_screen("say") timeout 10.0
         assert eval heroine_tense_scene() and heroine_face("ria") == "neutral"
         advance until eval sprite_step == 9 and renpy.get_screen("say") timeout 10.0
@@ -90,7 +103,8 @@ testsuite sprite_checks:
         # 말끝 "어?"·"해 보고 싶"은 놀람·붉힘이 아니고, 사적인 자리의 지현은 업무 소품 없는 pose01
         advance until eval sprite_step == 10 and renpy.get_screen("say") timeout 10.0
         assert eval heroine_face("jihyun") == "neutral" and heroine_outfit("jihyun") == "office" and "_office_pose01_" in heroine_sprite_path("jihyun")
-        screenshot "sprite-10-jihyun-private-pose01.png"
+        pause 1.0
+        screenshot "sprite-10-jihyun-private-pose01.png" max_pixel_difference 500
         advance until eval sprite_step == 11 and renpy.get_screen("say") timeout 10.0
         assert eval heroine_face("jihyun") == "blush"
         advance until eval sprite_step == 12 and renpy.get_screen("say") timeout 10.0
@@ -98,16 +112,19 @@ testsuite sprite_checks:
         # "같은 ~"으로 이어져도 자기 집은 생활복, 업무복 다음 주말 카페는 외출복
         advance until eval sprite_step == 13 and renpy.get_screen("say") timeout 10.0
         assert eval heroine_outfit("jihyun") == "home"
-        screenshot "sprite-13-jihyun-home-after-office.png"
+        pause 1.0
+        screenshot "sprite-13-jihyun-home-after-office.png" max_pixel_difference 500
         advance until eval sprite_step == 14 and renpy.get_screen("say") timeout 10.0
         assert eval heroine_outfit("jihyun") == "office"
         advance until eval sprite_step == 15 and renpy.get_screen("say") timeout 10.0
         assert eval heroine_outfit("jihyun") == "casual"
-        screenshot "sprite-15-jihyun-weekend-casual.png"
+        pause 1.0
+        screenshot "sprite-15-jihyun-weekend-casual.png" max_pixel_difference 500
         # 진지한 장(리아 R04)에서는 손 흔드는 포즈 대신 두 손 모은 pose03
         advance until eval sprite_step == 16 and renpy.get_screen("say") timeout 10.0
         assert eval heroine_outfit("ria") == "office" and "_office_pose03_" in heroine_sprite_path("ria")
-        screenshot "sprite-16-ria-calm-pose03.png"
+        pause 1.0
+        screenshot "sprite-16-ria-calm-pose03.png" max_pixel_difference 500
         advance until screen "main_menu" timeout 20.0
 
     teardown:
