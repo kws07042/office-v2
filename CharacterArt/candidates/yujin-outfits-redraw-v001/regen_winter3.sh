@@ -1,0 +1,5 @@
+# 3차 겨울옷: 아이보리 코트는 업무복 크림 가디건 쪽(IP-Adapter)으로 끌려 가디건이 됨 -> 차콜 코트, IP-Adapter 0.3.
+cd /c/Users/rhgks/Documents/Codex/office-v2; PY=/c/Users/rhgks/Documents/Codex/VNCCS33/python/python.exe; T=Source/tools/heroine_master_sprites; W=../office-v2-1080p/CharacterArt/candidates/yujin-outfits-redraw-v001
+WO="long charcoal grey wool chester coat with notched lapels worn open, knee length, cream turtleneck knit sweater, camel brown pleated midi skirt, dark brown opaque tights, brown leather ankle boots, light grey knit scarf around her neck"
+P="facing the viewer, front view, head straight, standing straight, both arms relaxed slightly away from her body, open hands with five fingers each, calm gentle expression, wearing a long winter coat"
+for s in 7 11 23; do HEROINE_CFG=$T/configs/yujin_v2.json PYTHONUTF8=1 timeout 900 $PY -s $T/regen_pose.py $W/guide_2048/yujin_winter_pose01.png $W/regen_2048/yujin_winter_pose01_c_s$s.png "$P" 0.82 $s --res=1344 --line=0.35 --ipa=0.3 --outfit="$WO" 2>&1 | tail -1; done
