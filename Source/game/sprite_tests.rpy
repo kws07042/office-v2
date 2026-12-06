@@ -49,6 +49,10 @@ label sprite_preview:
     $ location = "같은 주 토요일 오후 · 동네 카페"
     j "주말엔 일 얘기 금지."
     $ sprite_step = 16
+    $ chapter = "리아 R04 · 장난은 여기까지"
+    $ location = "금요일 저녁 · 카페"
+    r "오늘은 장난 없이 말할게."
+    $ sprite_step = 17
     return
 
 testsuite sprite_checks:
@@ -100,6 +104,10 @@ testsuite sprite_checks:
         advance until eval sprite_step == 15 and renpy.get_screen("say") timeout 10.0
         assert eval heroine_outfit("jihyun") == "casual"
         screenshot "sprite-15-jihyun-weekend-casual.png"
+        # 진지한 장(리아 R04)에서는 손 흔드는 포즈 대신 두 손 모은 pose03
+        advance until eval sprite_step == 16 and renpy.get_screen("say") timeout 10.0
+        assert eval heroine_outfit("ria") == "office" and "_office_pose03_" in heroine_sprite_path("ria")
+        screenshot "sprite-16-ria-calm-pose03.png"
         advance until screen "main_menu" timeout 20.0
 
     teardown:

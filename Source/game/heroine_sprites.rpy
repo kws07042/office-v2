@@ -82,6 +82,11 @@ init -4 python:
     # 사적인 자리(데이트·식사)에서는 업무 소품·팔짱 포즈를 쓰지 않는다. 지현: 서류철(pose02)·팔짱(pose03) 제외.
     PRIVATE_PLACE_WORDS = ("카페", "식당", "벤치", "가게", "국밥집", "강변", "조립품", "공원")
     PRIVATE_OFFICE_POSES = {"jihyun": ("pose01",)}
+    # 진지한 이야기를 하는 장(장 제목으로 판별)에서는 손 흔드는 포즈 대신 차분한 포즈를 쓴다.
+    # 리아: 고백(R04)·"재밌어야만 하는 걸까"(R06)·"분위기 담당"(R09)과 갈등 장(R13·R14)은 두 손 모은 pose03.
+    CALM_CHAPTER_POSES = {
+        "ria": (("장난은 여기까지", "재밌어야만 하는 걸까", "분위기 담당이라는 말", "R13 ·", "R14 ·"), "pose03"),
+    }
     # 갈등·이별 장면(장 제목으로 판별)에서는 "!"·"~"만으로 웃지 않고, 크게 웃음·삐짐도 쓰지 않는다.
     TENSE_CHAPTER_MARKERS = ("R13 ·", "R14 ·", "재미없는 날의 대답", "결론부터 말할게", "제 말로 할게요", "농담 없이 하는 말")
     TENSE_IGNORED_MARKS = ("~", "♪", "!")
@@ -186,6 +191,9 @@ init -4 python:
                 return with_face[0]
         # 같은 장면 안에서는 몸이 바뀌지 않게 장소 문구로 포즈를 하나 고른다(업무복은 절반이 기본 포즈).
         roll = _hs_zlib.crc32((who + "|" + place).encode("utf-8"))
+        calm = CALM_CHAPTER_POSES.get(who)
+        if outfit == "office" and calm and calm[1] in poses and any(m in (getattr(renpy.store, "chapter", "") or "") for m in calm[0]):
+            return calm[1]
         if outfit == "office" and who in PRIVATE_OFFICE_POSES and any(word in scene_place for word in PRIVATE_PLACE_WORDS):
             private = [p for p in poses if p in PRIVATE_OFFICE_POSES[who]]
             if private:

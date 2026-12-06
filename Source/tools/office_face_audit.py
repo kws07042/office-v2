@@ -25,7 +25,7 @@ for node in ast.walk(tree):
 for k in ("HEROINES", "HEROINE_HOME", "HEROINE_HOME_MORNING", "SPRITE_FALLBACK", "WEEKEND_WORDS", "WINTER_WORDS",
           "WORKPLACE_WORDS", "INDOOR_WORK_WORDS", "HIDDEN_PLACE_WORDS", "STRONG_SAD_WORDS", "FACE_RULES",
           "TENSE_CHAPTER_MARKERS", "TENSE_IGNORED_MARKS", "FACE_FALSE_HITS",
-          "SMILE_OVER_SERIOUS_WORDS", "PRIVATE_PLACE_WORDS", "PRIVATE_OFFICE_POSES"):
+          "SMILE_OVER_SERIOUS_WORDS", "PRIVATE_PLACE_WORDS", "PRIVATE_OFFICE_POSES", "CALM_CHAPTER_POSES"):
     assert k in C, k
 TIME_MARKERS = re.compile(r"(다음 |요일|아침|오전|오후|점심|저녁|밤|새벽|다음 날|다음날|주말|당일|전날|평일|휴일|[0-9]+월|[0-9]+일)")
 
@@ -85,6 +85,8 @@ def pose(who, o, place, face=None, here=None):
         wf = [p for p in ps if face in SPRITE_SET.get((who, o, p), ())]
         if wf: return wf[0]
     roll = zlib.crc32((who + "|" + place).encode("utf-8"))
+    calm = C["CALM_CHAPTER_POSES"].get(who)
+    if o == "office" and calm and calm[1] in ps and any(m in (st["chapter"] or "") for m in calm[0]): return calm[1]
     if o == "office" and who in C["PRIVATE_OFFICE_POSES"] and any(w in (here if here is not None else place) for w in C["PRIVATE_PLACE_WORDS"]):
         pv = [p for p in ps if p in C["PRIVATE_OFFICE_POSES"][who]]
         if pv: return pv[roll % len(pv)]
