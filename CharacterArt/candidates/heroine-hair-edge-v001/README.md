@@ -53,3 +53,10 @@
 - 겨울 pose01 표정 3장(blush·neutral·smile), 몸 픽셀 표정끼리 동일. 남은 점: 엄지 옆 손 보호 영역 안의 작은 살구색 조각 몇 개는 그대로.
 - 확인: 해시 228/228 일치, `check_image_assets.py` 오류 0, 공식 SDK 8.5.3 `sprite_checks`·`sprite_hd_checks`·`art_checks`·`date_outfit_checks` 통과.
 - 되돌림(2026-12-06): 사용자가 원래 머리 질감을 선호("오른쪽은 점 찍힌 것 같음")해 겨울 pose01 3장을 ef7d7b1 상태로 되돌림. `jihyun_winter_strand_fix.py`는 기록용으로만 남김.
+
+## 지현 겨울 pose01 오른손 손가락 (2026-12-06, 사용자 "원본 유지하는데 손가락만 어색하지 않게")
+- 문제: 엄지·검지가 머리 쪽으로 갈고리처럼 꺾이고 손가락에 빨간 선. 그대로 약하게 다시 그리면 꺾인 손가락이 계속 남아,
+  먼저 갈고리 손가락만 지우고(상자 355,580-392,625 피부를 cv2 Telea 인페인트) `region_fix.py` 타원 340,528,452,678, denoise 0.4, seed 13, line 0.6으로 다듬음.
+- 다른 안(손가락 새로 그리기 d0.6~0.8, 코트 주머니에 손 넣기)은 사용자 선택에 따라 쓰지 않음. 후보는 `work/winter_hand/`.
+- 반영: 타원(+6px) 안 변경만 표정 3장에 똑같이 넣음(region_fix가 타원 밖에 남긴 미세 차이는 버림). 머리 질감은 원래대로.
+- 확인: 해시 228/228 일치, `check_image_assets.py` 오류 0, 공식 SDK 8.5.3 `sprite_checks`·`sprite_hd_checks`·`art_checks`·`date_outfit_checks` 통과.
