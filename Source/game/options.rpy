@@ -5,7 +5,7 @@ init -100 python:
 
 init -2 python:
     gui.init(1920, 1080)
-define config.name = "퇴근 후, 우리 — 대본 시험판"
+define config.name = "퇴근 후, 우리"
 define config.version = "0.44.0-test11"
 define config.save_directory = "afterwork-us-script-prototype-v1"
 define config.window = "auto"

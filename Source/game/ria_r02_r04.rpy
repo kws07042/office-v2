@@ -309,7 +309,7 @@ label ria_r04:
     $ chapter = "리아 R04 · 장난은 여기까지"
     $ location = "금요일 저녁 · 카페"
     if not memory.get("ria_core_understanding"):
-        "이 시험판은 R03의 실제 만남을 거친 뒤 고백 장면으로 이어집니다."
+        "아직 서로의 마음을 확인하기 전이다. 먼저 한 번 더 만나 얘기를 나눠 보자."
         $ progression_note_ending()
         return
     "도현이 약속 시각에 카페에 도착했다. 리아가 먼저 와 있다."

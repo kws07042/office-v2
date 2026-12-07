@@ -451,5 +451,6 @@ label seoyun_e01:
     $ remember("seoyun_epilogue_completed")
     dn "집에 도착하기 전에 서윤 씨가 책 사진을 보냈다. 첫 장에 오늘 날짜가 또 적혀 있었다."
     $ award_once("seoyun_E01", "seoyun", 8)
+    "서윤 후일담 · 같이 고른 자리"
     $ progression_note_ending()
     return

@@ -458,5 +458,6 @@ label jihyun_e01:
     $ remember("jihyun_epilogue_completed")
     dn "내가 뽑은 카드가 빵이었다. 내일 아침에 진짜 먹고 싶은 빵부터 물어봤다."
     $ award_once("jihyun_E01", "jihyun", 8)
+    "지현 후일담 · 쉬는 날의 부탁"
     $ progression_note_ending()
     return
