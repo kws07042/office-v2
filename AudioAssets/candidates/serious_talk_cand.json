@@ -1,0 +1,11 @@
+{
+  "bgm_id": "serious_talk",
+  "source": "AudioAssets/originals/serious_talk_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/serious_talk_01.m4a (44100 Hz, 2 ch)",
+    "trim 0.56s",
+    "loop 13.154-107.148 xfade 1.50s"
+  ],
+  "loop_start_s": 13.15414739229025,
+  "output": "AudioAssets/candidates/serious_talk_cand.wav"
+}

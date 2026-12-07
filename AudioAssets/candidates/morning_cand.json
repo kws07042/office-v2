@@ -1,0 +1,11 @@
+{
+  "bgm_id": "morning",
+  "source": "AudioAssets/originals/morning_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/morning_01.m4a (44100 Hz, 2 ch)",
+    "trim 1.40s",
+    "loop 35.900-102.124 xfade 1.50s"
+  ],
+  "loop_start_s": 35.89987301587302,
+  "output": "AudioAssets/candidates/morning_cand.wav"
+}

@@ -1,0 +1,11 @@
+{
+  "bgm_id": "lunch_cafe",
+  "source": "AudioAssets/originals/lunch_cafe_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/lunch_cafe_01.m4a (44100 Hz, 2 ch)",
+    "trim 1.24s",
+    "loop 32.961-96.956 xfade 1.50s"
+  ],
+  "loop_start_s": 32.9610022675737,
+  "output": "AudioAssets/candidates/lunch_cafe_cand.wav"
+}

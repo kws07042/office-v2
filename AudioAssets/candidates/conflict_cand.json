@@ -1,0 +1,11 @@
+{
+  "bgm_id": "conflict",
+  "source": "AudioAssets/originals/conflict_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/conflict_01.m4a (44100 Hz, 2 ch)",
+    "trim 2.35s",
+    "loop 5.575-110.622 xfade 1.50s"
+  ],
+  "loop_start_s": 5.575242630385487,
+  "output": "AudioAssets/candidates/conflict_cand.wav"
+}

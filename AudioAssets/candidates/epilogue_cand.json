@@ -1,0 +1,11 @@
+{
+  "bgm_id": "epilogue",
+  "source": "AudioAssets/originals/epilogue_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/epilogue_01.m4a (44100 Hz, 2 ch)",
+    "trim 1.10s",
+    "loop 3.766-145.687 xfade 1.50s"
+  ],
+  "loop_start_s": 3.7655510204081635,
+  "output": "AudioAssets/candidates/epilogue_cand.wav"
+}

@@ -1,0 +1,11 @@
+{
+  "bgm_id": "pitch_tension",
+  "source": "AudioAssets/originals/pitch_tension_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/pitch_tension_01.m4a (44100 Hz, 2 ch)",
+    "trim 1.82s",
+    "loop 36.502-116.471 xfade 1.50s"
+  ],
+  "loop_start_s": 36.502,
+  "output": "AudioAssets/candidates/pitch_tension_cand.wav"
+}

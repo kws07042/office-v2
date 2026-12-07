@@ -1,0 +1,33 @@
+After Work, With You — Original Soundtrack (27 files: 23 tracks + 4 previous versions)
+Format: M4A (AAC 44.1kHz stereo, lossless stream copy from generated audio)
+
+=== Main Soundtrack (23 Tracks) ===
+01_Main_Title_Theme_v2_Waiting_After_Five.m4a  |  01. Main Title Theme (v2, revised) — Waiting After Five | 84 BPM, D major, City-Pop Ballad
+02_Character_Ria_Midday_Window_Seat.m4a  |  02. Character Theme: Ria — Midday Window Seat | 112 BPM, G major, Acoustic City Pop
+03_Character_Jihyun_v2_The_Desk_at_Twilight.m4a  |  03. Character Theme: Jihyun (v2, revised) — The Desk at Twilight | 88 BPM, Bb major (Dorian), Smooth Jazz / Neo-Soul
+04_Character_Yujin_v2_Afternoon_at_the_Desk.m4a  |  04. Character Theme: Yujin (v2, revised) — Afternoon at the Desk | 96 BPM, 3/4, E major, Chamber Pop Waltz
+05_Character_Seoyun_A_Shared_Joke_at_Midnight.m4a  |  05. Character Theme: Seoyun — A Shared Joke at Midnight | 78 BPM, Db major, Late-Night Jazz / Slow Bossa
+06_Morning_Commute_Desk_by_the_Window.m4a  |  06. Morning Commute — Desk by the Window | 116 BPM, A major, Light City Pop
+07_Everyday_Office_The_Open_Concept.m4a  |  07. Everyday Office Work — The Open Concept | 92 BPM, F major, Clean Lo-Fi Jazz Pop
+08_Cafe_Lunchtime_Espresso_and_Paperbacks.m4a  |  08. Café & Lunchtime — Espresso and Paperbacks | 120 BPM, C major, Bossa Nova
+09_After_Work_Evening_Five_OClock_Light.m4a  |  09. After-Work Evening — Five O'Clock Light | 90 BPM, Eb major, Acoustic Pop Ballad
+10_Team_Dinner_Street_Tent_Rendezvous.m4a  |  10. Team Dinner & Street Tent Bar — Street Tent Rendezvous | 104 BPM, E minor, Light Funky City Pop
+11_Late_Night_v2_Streetlights_at_Midnight.m4a  |  11. Late Night (v2, revised) — Streetlights at Midnight | Chill Night Jazz Ballad, A minor
+12_Private_Home_Sofa_for_Two.m4a  |  12. Private Home Scenes — Sofa for Two | 70 BPM, F major, Soft Piano Ambient Pop
+13_Comedic_Flustered_at_Five.m4a  |  13. Comedic / Playful Teasing — Flustered at Five | 132 BPM, Bb major, Playful Staccato Jazz
+14_Saturday_Date_Saturday_in_the_Gallery.m4a  |  14. Saturday Afternoon Date — Saturday in the Gallery | 108 BPM, D major, Bossa-Tinged Acoustic City Pop
+15_Before_Confession_Before_the_First_Word.m4a  |  15. Before a Confession — Before the First Word | 76 BPM, G major, Minimal Piano & Strings
+16_Emotional_Climax_Stairwell_at_Dusk.m4a  |  16. Emotional Climax — Stairwell at Dusk | 68 BPM, D major, Piano & Strings Ballad
+17_Serious_Conversation_Two_Chairs_at_Dusk.m4a  |  17. Serious Conversation — Two Chairs at Dusk | 72 BPM, C minor -> Eb major, Piano & Cello Chamber
+18_Conflict_Sadness_The_Unsent_Reply.m4a  |  18. Conflict & Sadness — The Unsent Reply | 64 BPM, B minor, Solo Piano & Distant Strings
+19_Client_Pitch_Tension_View_from_Floor_Nine.m4a  |  19. High-Stakes Client Pitch — View from Floor Nine | 124 BPM, D minor, Modern Pop & Light Orchestral
+20_Christmas_Eve_December_Candlelight.m4a  |  20. Christmas Eve — December Candlelight | 100 BPM, 3/4, F major, Jazz Waltz
+21_Epilogue_After_the_Longest_Winter.m4a  |  21. Epilogue — After the Longest Winter | 96 BPM, D major, Warm Acoustic Pop
+22_Bittersweet_Ending_The_Quiet_Platform.m4a  |  22. Bittersweet Ending — The Quiet Platform | 66 BPM, G major, Solo Piano & Light String Pad
+23_End_Credits_The_View_After_Five.m4a  |  23. End Credits — The View After Five | 84->92 BPM, D->E major, Full-Band City-Pop Ballad (Non-looping)
+
+=== Previous Versions (4 Tracks) ===
+previous_versions/01_Main_Title_Theme_v1_After_Work_With_You.m4a  |  01 (v1). Main Title Theme — After Work, With You
+previous_versions/03_Character_Jihyun_v1_Afternoon_Resolve.m4a  |  03 (v1). Character Theme: Jihyun — Afternoon Resolve
+previous_versions/04_Character_Yujin_v1_Sunbeams_on_the_Floorboards.m4a  |  04 (v1). Character Theme: Yujin — Sunbeams on the Floorboards
+previous_versions/11_Late_Night_v1_Cold_Tea_on_the_Desk.m4a  |  11 (v1). Late Night — Cold Tea on the Desk
