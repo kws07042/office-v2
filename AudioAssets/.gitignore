@@ -1,2 +1,8 @@
 # 후처리 중간본은 다시 만들 수 있으므로 저장소에 넣지 않는다(처리 기록 JSON은 남긴다).
 candidates/*.wav
+
+# 원본 음원은 GitHub 비공개 초안 릴리스(bgm-raw-01)에 보관하고 저장소에는 넣지 않는다. 해시는 licenses/generation_log.csv에 기록.
+originals/*.m4a
+originals/*.mp3
+originals/*.wav
+originals/*.flac
