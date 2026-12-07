@@ -357,6 +357,7 @@ label yujin_r08:
     else:
         call phone_deliver("yujin_r08_confirm", "yujin", "일곱 시 반도 괜찮아요\n먼저 도착하면 자리 잡고 연락드릴게요", contact="yujin", important=True)
     $ remember("yujin_r08_proposer", "yujin")
+    call yujin_r08_interactive_phone
     $ location = "같은 일요일 오후 · 유진의 집 — 유진 시점"
     "유진은 정한 약속을 달력에 적었다. ‘그때까지 보고 싶으면 또 연락해도 되죠?’라고 쓰다가 보내지 않고 지웠다."
     yn "다음 약속까지만 기다리자고 했는데 벌써 먼저 보내고 싶다."

@@ -405,3 +405,68 @@ label ria_disclosure_phone:
     call phone_deliver("ria_disclosure_4", "dohyun", "감사합니다 서윤 씨 ㅎㅎ 오늘은 저녁만 같이 만들려고요", contact="seoyun")
     $ phone_active_contact = "ria"
     return
+label jihyun_r08_interactive_phone:
+    $ phone_active_contact = "jihyun"
+    call phone_deliver("jh_r08_extra_q", "jihyun", "잠깐, 하나만 더. 내일 회사에서 마주치면 표정 어떡할 거야?", contact="jihyun", important=True)
+    if renpy.is_in_test():
+        $ _jh_reply = "tease"
+    else:
+        call screen office_phone(replies=[("tease", "팀장님 말고 지현 씨라고 실수할지도요."), ("secret", "쿨한 척 지나가고 몰래 톡 보낼게요."), ("honest", "솔직히 웃음 참기 힘들 것 같아요.")])
+        $ _jh_reply = _return
+    if _jh_reply == "tease":
+        $ award_once("jh_r08_phone_bonus", "jihyun", 2)
+        call phone_deliver("jh_r08_extra_a1", "dohyun", "팀장님 말고 '지현 씨'라고 실수할지도 몰라요.", contact="jihyun")
+        call phone_deliver("jh_r08_extra_b1", "jihyun", "야, 진짜 그러면 커피 심부름 한 달이야.\n…근데 살짝 궁금하긴 하네. 내일 봐.", contact="jihyun", important=True)
+    elif _jh_reply == "secret":
+        $ award_once("jh_r08_phone_bonus", "jihyun", 1)
+        call phone_deliver("jh_r08_extra_a2", "dohyun", "최대한 쿨한 척 지나갈게요. 대신 GY톡은 몰래 보낼 거고요.", contact="jihyun")
+        call phone_deliver("jh_r08_extra_b2", "jihyun", "좋아. 대신 업무 톡인 척 위장 제대로 해. 나도 답장 빨리할게.", contact="jihyun", important=True)
+    else:
+        $ award_once("jh_r08_phone_bonus", "jihyun", 2)
+        call phone_deliver("jh_r08_extra_a3", "dohyun", "솔직히 눈 마주치면 웃음 참기 힘들 것 같아요.", contact="jihyun")
+        call phone_deliver("jh_r08_extra_b3", "jihyun", "…나도 사실 아까부터 그 걱정 했어. 일단 눈 마주치면 바로 피해. 잘 자.", contact="jihyun", important=True)
+    return
+
+label yujin_r08_interactive_phone:
+    $ phone_active_contact = "yujin"
+    call phone_deliver("yj_r08_extra_q", "yujin", "저… 약속 정하고 나서도 계속 휴대폰만 보게 되네요. 도현 씨도 그러세요?", contact="yujin", important=True)
+    if renpy.is_in_test():
+        $ _yj_reply = "direct"
+    else:
+        call screen office_phone(replies=[("direct", "유진 씨 답장 기다리느라 아무것도 못 했어요."), ("bold", "약속까지 너무 먼데, 내일 점심에 5분만 볼래요?"), ("sweet", "저도 달력에 벌써 별표 쳐 뒀어요.")])
+        $ _yj_reply = _return
+    if _yj_reply == "direct":
+        $ award_once("yj_r08_phone_bonus", "yujin", 2)
+        call phone_deliver("yj_r08_extra_a1", "dohyun", "지금 유진 씨 답장 기다리느라 아무것도 못 했어요.", contact="yujin")
+        call phone_deliver("yj_r08_extra_b1", "yujin", "헉… 그런 말 갑자기 하시면 얼굴 빨개져서 답장 못 쳐요…\n그래도 진짜 좋아요 :)", contact="yujin", important=True)
+    elif _yj_reply == "bold":
+        $ award_once("yj_r08_phone_bonus", "yujin", 2)
+        call phone_deliver("yj_r08_extra_a2", "dohyun", "약속까지 너무 먼데요. 내일 점심때 잠깐 얼굴만 볼래요?", contact="yujin")
+        call phone_deliver("yj_r08_extra_b2", "yujin", "내일 점심이요?! 좋아요… 대신 다들 모르게 계단참에서 5분만요!", contact="yujin", important=True)
+    else:
+        $ award_once("yj_r08_phone_bonus", "yujin", 1)
+        call phone_deliver("yj_r08_extra_a3", "dohyun", "저도 달력에 벌써 별표 크게 쳐 뒀어요.", contact="yujin")
+        call phone_deliver("yj_r08_extra_b3", "yujin", "제 별표랑 똑같네요 :) 그럼 그날까지 별표 보면서 버틸게요.", contact="yujin", important=True)
+    return
+
+label seoyun_r08_interactive_phone:
+    $ phone_active_contact = "seoyun"
+    call phone_deliver("sy_r08_extra_q", "seoyun", "근데 도현 씨, 오늘 내가 너무 얼버무렸나? 혹시 삐진 건 아니지?", contact="seoyun", important=True)
+    if renpy.is_in_test():
+        $ _sy_reply = "tease"
+    else:
+        call screen office_phone(replies=[("tease", "조금 삐졌어요. 수요일에 제대로 풀어 주세요."), ("pierce", "숨기는 게 있을 때 웃는 거, 이제 좀 보여요."), ("call", "안 삐졌어요. 그냥 목소리 듣고 싶어서요.")])
+        $ _sy_reply = _return
+    if _sy_reply == "tease":
+        $ award_once("sy_r08_phone_bonus", "seoyun", 2)
+        call phone_deliver("sy_r08_extra_a1", "dohyun", "조금 삐졌어요. 수요일에 제대로 풀어 주세요.", contact="seoyun")
+        call phone_deliver("sy_r08_extra_b1", "seoyun", "어머, 이도현이 삐졌다고 직접 말하네?\n좋아, 수요일에 아주 톡톡히 풀어 줄게~", contact="seoyun", important=True)
+    elif _sy_reply == "pierce":
+        $ award_once("sy_r08_phone_bonus", "seoyun", 2)
+        call phone_deliver("sy_r08_extra_a2", "dohyun", "서윤 씨가 숨기는 게 있을 때 웃는 거, 이제 좀 보여요.", contact="seoyun")
+        call phone_deliver("sy_r08_extra_b2", "seoyun", "…너 진짜 눈치 너무 빨라졌다. 밤에 그런 직구 던지는 거 반칙이야.", contact="seoyun", important=True)
+    else:
+        $ award_once("sy_r08_phone_bonus", "seoyun", 1)
+        call phone_deliver("sy_r08_extra_a3", "dohyun", "안 삐졌어요. 그냥 잠들기 전에 목소리 듣고 싶어서요.", contact="seoyun")
+        call phone_deliver("sy_r08_extra_b3", "seoyun", "그래? 그럼 딱 5분만 전화할래? 지금 걸게, 받아~", contact="seoyun", important=True)
+    return

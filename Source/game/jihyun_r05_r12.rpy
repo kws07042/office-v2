@@ -427,6 +427,7 @@ label jihyun_r08:
         call phone_deliver("jihyun_r08_reply", "dohyun", "저도 보고 싶었어요. 일곱 시에 봬요\n이번엔 제가 먼저 손 내밀게요", contact="jihyun")
         call phone_deliver("jihyun_r08_confirm", "jihyun", "응\n그 말 읽으니까 수요일이 좀 멀다. 일곱 시에 기다릴게", contact="jihyun", important=True)
     $ remember("jihyun_r09_appointment", "수요일 저녁 일곱 시 식사")
+    call jihyun_r08_interactive_phone
     dn "수요일에 먼저 가서 자리 잡아야겠다. 회의는 최대한 제때 끝내고."
     $ award_once("jihyun_R08", "jihyun", 4)
     $ progression_note_ending()
@@ -487,6 +488,7 @@ label jihyun_r09:
     j "네 앞에 있잖아."
     r "아, 그러네요. 제 앞에 있네요~"
     "리아는 웃으며 물수건을 집었지만, 그 뒤로도 몇 번이나 도현 쪽을 힐끔거렸다. 그 눈빛이 장난만은 아니라는 걸, 도현은 조금 늦게 알아챘다."
+    "잠시 뒤 지현이 아무렇지 않은 얼굴로 물병을 내려놓으며, 테이블 아래로 도현의 손등을 짧게 꾹 눌렀다. 심장이 쿵 내려앉았다."
     call phone_deliver("jihyun_r09_dinner", "jihyun", "물수건은 내 실수. 리아 눈치 빠른 거 깜빡했어\n...근데 옆에 앉아 줘서 좋았어", contact="jihyun")
     $ cream_focus = "jihyun"
     $ location = "수요일 오후 · 검토 회의 직전"
