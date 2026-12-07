@@ -1,0 +1,11 @@
+{
+  "bgm_id": "christmas",
+  "source": "AudioAssets/originals/christmas_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/christmas_01.m4a (44100 Hz, 2 ch)",
+    "trim 1.04s",
+    "loop 28.609-115.637 xfade 1.50s"
+  ],
+  "loop_start_s": 28.609092970521544,
+  "output": "AudioAssets/candidates/christmas_cand.wav"
+}

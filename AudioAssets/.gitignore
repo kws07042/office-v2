@@ -6,3 +6,5 @@ originals/*.m4a
 originals/*.mp3
 originals/*.wav
 originals/*.flac
+# 승인 마스터 WAV는 originals + candidates/*_cand.json 처리 기록으로 다시 만들 수 있다.
+approved/*.wav

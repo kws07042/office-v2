@@ -143,3 +143,30 @@ python3 -I Source/tools/audio_pipeline.py report
 - `AudioAssets/`는 `Source/` 밖이라 Ren'Py 빌드에 들어가지 않는다. `Source/tools/**`, `*_tests.rpyc`도 기존 `options.rpy` 규칙으로 제외된다.
 - 기존 임시곡 8개는 계속 배포물에 들어간다. 정식 곡이 모두 들어오면 대체 경로(`SILK_BGM`)와 함께 삭제를 검토한다.
 - 새 Windows 빌드는 만들지 않았다.
+
+## 추가 기록 — 1차 생성본 임시 연결 (2026-12-07)
+
+**입수:** 사용자가 Gemini 앱으로 생성한 23곡 + 이전 버전 4개(AAC m4a). 원본은 GitHub 비공개 초안 릴리스 `bgm-raw-01`에 보관하고 저장소에는 넣지 않는다(`AudioAssets/.gitignore`). 파일별 sha256·처리 내용은 `AudioAssets/licenses/generation_log.csv`.
+- 버전이 둘인 곡(main_title, theme_jihyun, theme_yujin, late_night)은 사용자 지시대로 개선판(`_02`)을 썼다.
+- `intimate`는 생성본이 없다. 그 장면에서는 이전 곡이 이어진다.
+
+**처리:** `audio_pipeline.py prepare --trim --loop START END --xfade 1.5` → `approved/` → `encode`(곡별 목표 LUFS, vorbis q5). credits는 반복 없이 앞 무음만 잘랐다.
+- 원본이 모두 약 −11~−13 LUFS·피크 0 dBTP 근처로 크게 마스터링돼 있어 −5.8~−11.0 dB 낮췄다. 결과는 목표치(−18~−22 LUFS)와 같고 트루피크는 −4 dBTP 이하.
+- 반복 구간은 자동 후보 가운데 점수 차 0.06 이내에서 가장 긴 것을 골랐다. **귀로 확인하지 않았다.** 짧게 잡힌 곡(night_out 37초, theme_jihyun 34초 등)은 원곡 뒷부분이 반복에서 빠진다.
+- 원본이 이미 손실 압축(AAC)이라 OGG 변환은 두 번째 손실 압축이다.
+- `BGM_TRACKS`의 반복 시작 값과 매니페스트 `loop_start_s`를 처리 결과로 채웠고, 매니페스트 상태는 `provisional`이다. 라이선스는 여전히 `unverified`라 출시 승인 상태가 아니다.
+
+**발견·수정한 버그:** 불러오기 직후 메인 메뉴 곡이 장면 곡을 덮는 문제. 메뉴로 나갈 때 장면 곡이 페이드아웃되는 동안 메인 메뉴 곡이 대기열에 들어가는데, 불러오기 직후 `get_playing()`이 아직 페이드아웃 중인 장면 곡을 돌려줘 "이미 재생 중"으로 판단했다. `silk_audio_check()`가 `renpy.music.get_loop()`(대기 중인 반복 곡)도 확인해, 대기열이 다른 곡이면 다시 재생하도록 고쳤다. 예전에는 메인 메뉴 곡과 검사용 곡이 같은 파일(title.ogg)이어서 드러나지 않았다.
+
+**검사 변경:** `audio_tests.rpy`
+- 임시곡 대체 검사는 `BgmProbe.files = {}`로 "정식 곡 없음"을 흉내 낸다.
+- 반복 지점이 붙은 곡은 접두어를 뗀 경로(`audio_file()`)로 비교한다.
+- 불러오기 뒤 대기를 2.5초로 늘렸다.
+- `after testcase`에서 흉내 표·반복 지점 표를 원래대로 돌린다.
+- 실제 파일 검사 2건을 추가했다: `real_files_present`, `real_files_scene_flow`.
+
+**실행 결과(공식 SDK 8.5.3, Linux, xvfb, SDL_AUDIODRIVER=dummy):**
+- lint: 종료 코드 0.
+- `audio_checks`: 6건·단언 37개 통과. 수정 전에는 불러오기 검사가 실패했다.
+- `silk_ui_checks`: 스크린샷 6건 불일치. 곡 파일을 치운 상태에서도 같은 6건이 불일치했으므로 이번 변경과는 무관하다. 기준 이미지는 저장소에 없는 로컬 파일로, 같은 날 앞선 실행이 시각 표시까지 포함해 만든 것이다. 이 검사의 화면 회귀 여부는 확인하지 못했다.
+- 실행하지 않은 것: 실제 청취, 루프 이음매 청취, Windows 실행, 배포 빌드.

@@ -1,0 +1,11 @@
+{
+  "bgm_id": "night_out",
+  "source": "AudioAssets/originals/night_out_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/night_out_01.m4a (44100 Hz, 2 ch)",
+    "trim 1.35s",
+    "loop 32.285-68.880 xfade 1.50s"
+  ],
+  "loop_start_s": 32.284569160997734,
+  "output": "AudioAssets/candidates/night_out_cand.wav"
+}

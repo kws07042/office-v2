@@ -1,0 +1,11 @@
+{
+  "bgm_id": "date",
+  "source": "AudioAssets/originals/date_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/date_01.m4a (44100 Hz, 2 ch)",
+    "trim 2.95s",
+    "loop 33.043-85.613 xfade 1.50s"
+  ],
+  "loop_start_s": 33.04312925170068,
+  "output": "AudioAssets/candidates/date_cand.wav"
+}

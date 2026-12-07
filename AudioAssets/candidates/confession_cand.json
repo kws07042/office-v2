@@ -1,0 +1,11 @@
+{
+  "bgm_id": "confession",
+  "source": "AudioAssets/originals/confession_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/confession_01.m4a (44100 Hz, 2 ch)",
+    "trim 1.26s",
+    "loop 5.765-154.094 xfade 1.50s"
+  ],
+  "loop_start_s": 5.765492063492063,
+  "output": "AudioAssets/candidates/confession_cand.wav"
+}

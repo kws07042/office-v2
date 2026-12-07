@@ -1,9 +1,17 @@
 # 배경음 체계 검사(silk_audio.rpy). 배포 패키지에 넣지 않는다(options.rpy의 *_tests.rpyc 제외 규칙).
-# 정식 곡 파일이 아직 없으므로, 정식 곡이 있는 상황은 BgmProbe.files에 임시곡 경로를 넣어 흉내 낸다.
+# 임시곡만 있는 상황과 장면 지정 규칙은 BgmProbe.files로 파일 표를 바꿔 흉내 낸다({}는 정식 곡이 하나도 없는 상태).
+# real_files_* 검사는 실제로 들어간 정식 곡 파일로 확인한다.
 
 init python:
     def audio_playing():
         return renpy.music.get_playing("music")
+
+    def audio_file():
+        # 반복 지점 접두어(<loop N>)를 뗀 파일 경로.
+        p = renpy.music.get_playing("music")
+        if p and p.startswith("<"):
+            p = p[p.index(">") + 1:]
+        return p
 
 label test_audio_entry:
     scene bg plain
@@ -41,6 +49,12 @@ testsuite audio_checks:
         if not screen "main_menu":
             run MainMenu(confirm=False)
 
+    after testcase:
+        # 검사가 중간에 실패해도 다음 검사에 흉내 파일 표가 남지 않게 한다.
+        $ BgmProbe.files = None
+        $ BGM_SCENE_CUES.pop("ria_r13_audio_probe", None)
+        $ BGM_BY_ID.update((t[0], t) for t in BGM_TRACKS)
+
     testcase mood_rules:
         assert eval silk_bgm_mood("월요일 오후 · 사무실", "") == "office"
         assert eval silk_bgm_mood("토요일 오후 · 동네 카페", "") == "cafe"
@@ -57,9 +71,10 @@ testsuite audio_checks:
         assert eval all(v in BGM_BY_ID for v in BGM_SCENE_CUES.values()) and all(v in BGM_BY_ID for v in BGM_LOCATION_CUES.values())
         assert eval all(v in BGM_BY_ID for v in SILK_MOOD_TO_BGM.values()) and set(SILK_MOOD_TO_BGM) == set(SILK_BGM)
         assert eval bgm_file("theme_ria") == "audio/bgm/heroines/bgm_theme_ria.ogg"
-        assert eval config.main_menu_music == "audio/bgm/title.ogg"
+        assert eval config.main_menu_music == bgm_resolve("main_title", SILK_BGM["title"])
 
     testcase legacy_fallback_without_new_files:
+        $ BgmProbe.files = {}
         run Start("test_audio_entry")
         advance until eval location == "월요일 오후 · 사무실" timeout 20.0
         pause 2.0
@@ -76,6 +91,7 @@ testsuite audio_checks:
         advance
         pause 2.0
         assert eval audio_playing() == "audio/bgm/night.ogg"
+        $ BgmProbe.files = None
 
     testcase new_files_cues_and_loop_points:
         $ BgmProbe.files = ({"office_work": "audio/bgm/home.ogg", "morning": "audio/bgm/pitch.ogg", "night_out": "audio/bgm/ending.ogg", "conflict": "audio/bgm/title.ogg"})
@@ -84,14 +100,14 @@ testsuite audio_checks:
         run Start("test_audio_entry")
         advance until eval location == "월요일 오후 · 사무실" timeout 20.0
         pause 2.0
-        assert eval audio_playing() == "audio/bgm/home.ogg"
+        assert eval audio_file() == "audio/bgm/home.ogg"
         advance
         pause 2.0
         assert eval audio_playing() == "audio/bgm/cafe.ogg"
         advance
         advance
         pause 2.0
-        assert eval audio_playing() == "audio/bgm/pitch.ogg"
+        assert eval audio_file() == "audio/bgm/pitch.ogg"
         advance
         pause 2.0
         assert eval audio_playing() == "<loop 4.250>audio/bgm/ending.ogg"
@@ -99,7 +115,7 @@ testsuite audio_checks:
         run Start("test_audio_cue_entry")
         advance until eval location == "일요일 오후 다섯 시 십 분 · 역 근처 카페" timeout 20.0
         pause 2.0
-        assert eval bgm_cue == "conflict" and audio_playing() == "audio/bgm/title.ogg"
+        assert eval bgm_cue == "conflict" and audio_file() == "audio/bgm/title.ogg"
         advance
         pause 2.5
         assert eval audio_playing() is None
@@ -107,7 +123,6 @@ testsuite audio_checks:
         pause 2.0
         assert eval bgm_cue is None and audio_playing() == "audio/bgm/cafe.ogg"
         $ del BGM_SCENE_CUES["ria_r13_audio_probe"]
-        $ BGM_BY_ID["night_out"] = BGM_BY_ID["night_out"][:5] + (None,)
         $ BgmProbe.files = None
 
     testcase save_load_resync:
@@ -121,7 +136,30 @@ testsuite audio_checks:
         run MainMenu(confirm=False)
         pause 0.5
         run FileLoad(1, confirm=False)
-        pause 1.0
-        assert eval bgm_cue == "conflict" and audio_playing() == "audio/bgm/title.ogg"
+        pause 2.5
+        assert eval bgm_cue == "conflict" and audio_file() == "audio/bgm/title.ogg"
         $ del BGM_SCENE_CUES["ria_r13_audio_probe"]
         $ BgmProbe.files = None
+
+    testcase real_files_present:
+        assert eval [i for i in BGM_BY_ID if not renpy.loadable(bgm_file(i))] == ["intimate"]
+        assert eval all(BGM_BY_ID[i][5] for i in BGM_BY_ID if i not in ("intimate", "credits"))
+        assert eval bgm_resolve("theme_ria").startswith("<loop ") and bgm_resolve("credits") == "audio/bgm/ending/bgm_credits.ogg"
+
+    testcase real_files_scene_flow:
+        run Start("test_audio_entry")
+        advance until eval location == "월요일 오후 · 사무실" timeout 20.0
+        pause 2.0
+        assert eval audio_file() == "audio/bgm/daily/bgm_office_work.ogg" and audio_playing().startswith("<loop ")
+        advance
+        pause 2.0
+        assert eval audio_file() == "audio/bgm/daily/bgm_lunch_cafe.ogg"
+        advance
+        pause 2.0
+        assert eval audio_file() == "audio/bgm/daily/bgm_lunch_cafe.ogg"
+        advance
+        pause 2.0
+        assert eval audio_file() == "audio/bgm/daily/bgm_morning.ogg"
+        advance
+        pause 2.0
+        assert eval audio_file() == "audio/bgm/daily/bgm_night_out.ogg"

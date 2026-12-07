@@ -36,29 +36,29 @@ init -6 python:
     # id, 분류 폴더, 한글 곡명, 영문 곡명, 반복 여부, 반복 시작 지점(초, 정식 파일 검수 뒤 기록).
     # 목록 순서가 OST 감상 순서다. 상세 기획: AudioAssets/bgm_manifest.csv
     BGM_TRACKS = [
-        ("main_title", "main", "퇴근 후, 우리", "After Work, With You", True, None),
-        ("theme_ria", "heroines", "지도에 없는 저녁", "An Evening Not on the Map", True, None),
-        ("theme_jihyun", "heroines", "결론은 보류", "Conclusion Pending", True, None),
-        ("theme_yujin", "heroines", "창가의 스케치", "Sketch by the Window", True, None),
-        ("theme_seoyun", "heroines", "시럽은 빼고", "No Syrup, Please", True, None),
-        ("morning", "daily", "편한 신발을 신고 오세요", "Wear Comfortable Shoes", True, None),
-        ("office_work", "daily", "GY브랜딩 3층", "GY Branding, Third Floor", True, None),
-        ("lunch_cafe", "daily", "두부 반쪽", "Half a Block of Tofu", True, None),
-        ("after_work", "daily", "퇴근길 신호등", "Crosswalk After Work", True, None),
-        ("night_out", "daily", "2차는 포차", "Second Round at the Tent Bar", True, None),
-        ("late_night", "daily", "읽음 표시", "Read at Midnight", True, None),
-        ("home", "daily", "각자의 집", "Two Separate Rooms", True, None),
-        ("comedy", "daily", "들킬 뻔했다", "Almost Caught", True, None),
-        ("date", "romance", "토요일 오후 두 시", "Saturday, 2 p.m.", True, None),
-        ("heartbeat", "romance", "반 걸음", "Half a Step Closer", True, None),
-        ("confession", "romance", "농담 아니야", "I'm Not Joking", True, None),
+        ("main_title", "main", "퇴근 후, 우리", "After Work, With You", True, 39.226),
+        ("theme_ria", "heroines", "지도에 없는 저녁", "An Evening Not on the Map", True, 6.479),
+        ("theme_jihyun", "heroines", "결론은 보류", "Conclusion Pending", True, 33.621),
+        ("theme_yujin", "heroines", "창가의 스케치", "Sketch by the Window", True, 20.379),
+        ("theme_seoyun", "heroines", "시럽은 빼고", "No Syrup, Please", True, 4.011),
+        ("morning", "daily", "편한 신발을 신고 오세요", "Wear Comfortable Shoes", True, 35.900),
+        ("office_work", "daily", "GY브랜딩 3층", "GY Branding, Third Floor", True, 34.516),
+        ("lunch_cafe", "daily", "두부 반쪽", "Half a Block of Tofu", True, 32.961),
+        ("after_work", "daily", "퇴근길 신호등", "Crosswalk After Work", True, 14.428),
+        ("night_out", "daily", "2차는 포차", "Second Round at the Tent Bar", True, 32.285),
+        ("late_night", "daily", "읽음 표시", "Read at Midnight", True, 16.604),
+        ("home", "daily", "각자의 집", "Two Separate Rooms", True, 13.862),
+        ("comedy", "daily", "들킬 뻔했다", "Almost Caught", True, 32.622),
+        ("date", "romance", "토요일 오후 두 시", "Saturday, 2 p.m.", True, 33.043),
+        ("heartbeat", "romance", "반 걸음", "Half a Step Closer", True, 5.851),
+        ("confession", "romance", "농담 아니야", "I'm Not Joking", True, 5.765),
         ("intimate", "romance", "불을 끄지 않은 방", "The Lamp Stays On", True, None),
-        ("serious_talk", "drama", "할 말이 있어", "There's Something I Need to Say", True, None),
-        ("conflict", "drama", "답장 없는 밤", "A Night Without Reply", True, None),
-        ("pitch_tension", "drama", "피칭 D-1", "Pitch, D-1", True, None),
-        ("christmas", "ending", "철수한 트리 아래", "Under the Taken-Down Tree", True, None),
-        ("epilogue", "ending", "초여름, 우리", "Early Summer, Us", True, None),
-        ("ending_closed", "ending", "서로의 자리로", "Back to Our Own Places", True, None),
+        ("serious_talk", "drama", "할 말이 있어", "There's Something I Need to Say", True, 13.154),
+        ("conflict", "drama", "답장 없는 밤", "A Night Without Reply", True, 5.575),
+        ("pitch_tension", "drama", "피칭 D-1", "Pitch, D-1", True, 36.502),
+        ("christmas", "ending", "철수한 트리 아래", "Under the Taken-Down Tree", True, 28.609),
+        ("epilogue", "ending", "초여름, 우리", "Early Summer, Us", True, 3.766),
+        ("ending_closed", "ending", "서로의 자리로", "Back to Our Own Places", True, 14.806),
         ("credits", "ending", "퇴근 후, 우리 (엔딩 편곡)", "After Work, With You (Credits)", False, None),
     ]
     BGM_BY_ID = {t[0]: t for t in BGM_TRACKS}
@@ -266,8 +266,15 @@ init 8 python:
         if target == "":
             if renpy.music.get_playing("music"):
                 renpy.music.stop("music", fadeout=2.0)
-        elif target and renpy.music.get_playing("music") != target:
-            renpy.music.play(target, channel="music", loop=True, fadeout=1.5, fadein=2.0, if_changed=True)
+        elif target:
+            playing = renpy.music.get_playing("music")
+            looping = renpy.music.get_loop("music") or []
+            if playing != target:
+                renpy.music.play(target, channel="music", loop=True, fadeout=1.5, fadein=2.0, if_changed=True)
+            elif looping and target not in looping:
+                # 페이드아웃 중인 같은 곡 뒤에 다른 곡(예: 메인 메뉴 곡)이 대기 중이면
+                # get_playing만으로는 같아 보인다. 대기열까지 보고 다시 맞춘다(불러오기 직후).
+                renpy.music.play(target, channel="music", loop=True, fadeout=1.5, fadein=2.0)
         bgm_ambience_check()
 
     config.start_interact_callbacks.append(silk_audio_check)

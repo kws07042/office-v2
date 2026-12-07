@@ -1,0 +1,11 @@
+{
+  "bgm_id": "after_work",
+  "source": "AudioAssets/originals/after_work_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/after_work_01.m4a (44100 Hz, 2 ch)",
+    "trim 1.41s",
+    "loop 14.428-140.373 xfade 1.50s"
+  ],
+  "loop_start_s": 14.428362811791384,
+  "output": "AudioAssets/candidates/after_work_cand.wav"
+}
