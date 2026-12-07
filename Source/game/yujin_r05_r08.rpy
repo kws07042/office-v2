@@ -209,7 +209,7 @@ label yujin_r06:
             if memory.get("yujin_r06_expression") == "think_first":
                 d "전 아까 대답 기다려 주신 게 좋았어요."
             else:
-                d "전 점심부터 기다리셨다는 말이요. 저보다 빨랐다니 좀 졌네요~"
+                d "전 점심부터 기다리셨다는 말이요. 저보다 빨랐다니 좀 졌네요."
             y "전 오후부터 시계 보셨다는 말이요. 이제 저만 기다린 건 아닌 거 알아서요."
             "유진이 버스에 오르기 전에 작게 손을 흔들었다."
             $ remember("yujin_r06_affection", "words")

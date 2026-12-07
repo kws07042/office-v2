@@ -433,7 +433,7 @@ label seoyun_e01:
             $ remember("seoyun_publicity_status", "서로 의향만 확인, 팀에 알릴 구체적 일정은 확인 전")
         "조금 더 비밀로 하자고 한다.":
             d "전 조금만 더 둘만 알고 싶어요. 회사에서 여러 사람한테 한꺼번에 얘기할 준비는 아직 안 됐어요."
-            s "응. 비밀 연애도 나쁘지 않네. 회식 때는 테이블 밑으로만 손잡자~"
+            s "응. 비밀 연애도 나쁘지 않네. 회식 때는 테이블 밑으로만 손 잡자~"
             $ remember("seoyun_epilogue_choice", "couple_time")
             $ remember("seoyun_publicity_status", "공개 보류, 둘만의 교제 지속")
         "공개보다 칫솔 얘기가 먼저라고 한다.":
