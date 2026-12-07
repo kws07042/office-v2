@@ -826,33 +826,43 @@ label minigame_reaction(game):
         return
     if game == "sign":
         if mg_result >= 7:
-            $ award_once("mg_sign", "ria", 1)
-            r "[ri('와, 제대로 찾았네! 다음 표지도 같이 봐 줄래?', '와, 첫날부터 안내 감각 장난 아닌데요? 합격 도장 꾹!')]"
+            $ award_once("mg_sign", "ria", 2)
+            r "[ri('와, 이 감각 뭐야? 다음 현장도 무조건 내 파트너 예약이야. 거절 못 해~', '와, 첫날부터 감각 장난 아닌데요? 다음 현장도 무조건 제 파트너 예약이에요!')]"
         else:
-            r "[ri('괜찮아, 나도 첫날엔 화살표 거꾸로 붙였어. 진짜로!', '괜찮아요, 저도 첫날엔 화살표 거꾸로 붙였어요. 진짜로요!')]"
+            r "[ri('괜찮아, 나도 첫날엔 화살표 거꾸로 붙였어. 진짜로! 이따 커피 한 잔 마시면서 복습하자~', '괜찮아요, 저도 첫날엔 화살표 거꾸로 붙였어요. 진짜로요!')]"
     elif game == "cards":
         $ me, rival = mg_result
         if me > rival:
-            $ award_once("mg_cards", "jihyun", 1)
-            j "...졌네. 한 판 더. 이번 건 연습이었어."
+            $ award_once("mg_cards", "jihyun", 2)
+            j "...졌네. 방금 그 웃음 뭐야, 이겼다고 여유 부리지 마. 다음 판엔 커피 내기 걸고 다시 해."
         elif me == rival:
-            j "동점이네. 다음 판엔 그 차 카드부터 내가 집을 거야."
+            j "동점이네. 봐준 거 아니야. 다음 판엔 그 차 카드부터 내가 집을 거야."
         else:
-            j "내가 이겼네. 한 점 차이도 아니고. ...봐주진 않았어."
+            j "내가 이겼네. 한 점 차이도 아니고. ...뭐, 다음에 한 번 더 기회는 줄게."
     elif game == "photo":
         if mg_result == 3:
-            $ award_once("mg_photo_" + (chapter or ""), cream_focus if cream_focus in ("ria", "jihyun", "yujin", "seoyun") else "ria", 1)
-        dn "이건 기록집 후보에 넣자. 다음에 같은 자리에서 한 장 더 찍어 보고."
+            $ _who = cream_focus if cream_focus in ("ria", "jihyun", "yujin", "seoyun") else "ria"
+            $ award_once("mg_photo_" + (chapter or ""), _who, 2)
+            if _who == "ria":
+                r "[ri('헐, 이거 진짜 잘 나왔다! 나 프사 해도 돼? 오늘 저녁 내가 쏠게!', '우와, 진짜 잘 찍으셨어요! 저 이거 프사 해도 돼요?')]"
+            elif _who == "jihyun":
+                j "...내 표정이 원래 저랬어? 의외로 잘 나왔네. 이따 내 휴대폰으로 보내 줘."
+            elif _who == "yujin":
+                y "와... 제가 좋아하는 빛 그대로 찍혔어요. 저도 한 장만 보내 주실 수 있어요?"
+            elif _who == "seoyun":
+                s "어머, 모델이 좋은 건지 찍은 사람이 좋은 건지~ 내 폰에도 보내 줘, 배경화면 후보야."
+        else:
+            dn "이건 기록집 후보에 넣자. 다음에 같은 자리에서 한 장 더 찍어 보고."
     elif game == "trim":
         if mg_result >= 3:
-            $ award_once("mg_trim", "seoyun", 1)
-            s "오, 첫날에 이걸 한 번에? 나 오늘 일찍 퇴근해도 되겠다~"
+            $ award_once("mg_trim", "seoyun", 2)
+            s "오, 이걸 한 번에? 이러다 나 일자리 뺏기겠네~ 오늘 커피는 내가 살게, 도현 씨."
         else:
-            s "줄이는 게 쓰는 것보다 어렵지. 그래서 내가 월급 받는 거야~"
+            s "줄이는 게 쓰는 것보다 어렵지. 그래서 내가 월급 받는 거야~ 다음엔 같이 줄여 보자."
     elif game == "spot":
         if mg_result >= (5 if spot_art_ready() else 3):
-            $ award_once("mg_spot", "yujin", 1)
-            y "다 찾으셨어요? 전 마지막 하나에서 막혔는데, 어디부터 보셨어요?"
+            $ award_once("mg_spot", "yujin", 2)
+            y "다 찾으셨어요? 저도 마지막 하나에서 막혔는데… 도현 씨랑 같이 보면 놓칠 게 없겠어요."
         else:
             y "괜찮아요. 저도 어제 찾는 데 한참 걸렸어요. 다른 데를 먼저 보셨네요."
     return
