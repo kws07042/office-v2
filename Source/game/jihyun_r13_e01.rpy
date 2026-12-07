@@ -352,7 +352,7 @@ label jihyun_r16:
     $ cg("jihyun_r16b")
     "카페를 나와 잠깐 나란히 섰다. 지현이 먼저 손을 내밀다가 도현 눈을 봤다."
     if memory.get("jihyun_affection_scope") == "private_place":
-        j "조용한 길로 돌아갈래? 거기서 손잡고 싶어."
+        j "조용한 길로 돌아갈래? 거기서 손 잡고 싶어."
         d "네. 거기선 제가 잡을게요."
     else:
         j "...잡을 거면 지금 잡아. 사람 없을 때."

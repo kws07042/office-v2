@@ -50,7 +50,7 @@ label yujin_r01:
     else:
         call phone_deliver("yujin_r01_reply", "dohyun", "가고 싶어요. 근데 왜 이 전시예요?", contact="yujin")
         if c06_person == "yujin" and c06_topic == "weekend":
-            call phone_deliver("yujin_r01_answer", "yujin", "지난번에 제목 보고 서로 다른 쪽 고르셨잖아요\n같은 그림 앞에서는 얼마나 다를지... 궁금해서요", contact="yujin")
+            call phone_deliver("yujin_r01_answer", "yujin", "지난번에 제목 보고 서로 다른 쪽 골랐잖아요\n같은 그림 앞에서는 얼마나 다를지... 궁금해서요", contact="yujin")
         else:
             call phone_deliver("yujin_r01_answer", "yujin", "같은 그림인데 도현 씨는 어디쯤에서 멈추실까요\n그걸 옆에서 보고 싶어서요", contact="yujin")
     if memory["yujin_r01_reply"] != "time":
@@ -146,7 +146,7 @@ label yujin_r02:
             y "그러네요. ...이제 이 그림에서 나가기가 더 싫어졌어요."
             "그림을 한 번 더 보고서야 문 쪽으로 몸을 돌렸다."
     "다음 공간으로 가려던 유진이 손을 가방 끈에서 놓았다."
-    y "다음 방까지 같이 손잡고 갈래요? 방금부터 묻고 싶었어요."
+    y "다음 방까지 같이 손 잡고 갈래요? 방금부터 묻고 싶었어요."
     $ progression_enter("yujin_r02.choice02")
     $ progression_checkpoint("yujin_r02.choice02")
     menu:
@@ -209,7 +209,7 @@ label yujin_r03:
         d "문구는 읽히고 제품도 너무 작아지지 않았네요."
         y "네. 뭘 포기할지 말고, 둘 다 살릴 방법부터 찾았어요."
     else:
-        y "이번엔 제가 설명하기 전에 질문부터 받아 볼래요. 어디에 눈이 제일 먼저 가세요?"
+        y "이번엔 제가 설명하기 전에 질문부터 드려 볼래요. 어디에 눈이 제일 먼저 가세요?"
         d "안내 문구, 그다음에 입구 방향이 보여요. 읽는 순서를 잡으신 거예요?"
         y "네, 그 순서예요. 문구 읽고 옆으로 눈을 옮기면 바로 입구가 보이게 했어요."
     $ progression_enter("yujin_r03.choice01")
@@ -240,7 +240,7 @@ label yujin_r03:
     if not memory.get("booklet_known_yujin"):
         d "동네 사진이랑 짧은 글을 작은 기록집으로 묶어 보려고요. 아직 제목도 자주 바뀌어요."
         $ remember("booklet_known_yujin")
-    y "제목부터 여쭤보면 오래 계실 거예요?"
+    y "제목부터 여쭤보면 오래 걸릴 거예요?"
     d "‘한 번 더 돌아본 골목’이요. 실제로 돌아갔거든요."
     "유진이 사진을 보다가 고개를 들어 도현을 봤다."
     y "두 사진이 거의 같은데요. 다시 찍으신 거예요?"
@@ -324,7 +324,7 @@ label yujin_r04:
         "다음 데이트는 내가 정한다.":
             $ remember("yujin_next_date_plan", "dohyun_suggests")
             d "다음 토요일엔 제가 가 보고 싶은 데로 모실게요."
-            y "좋아요. 그날은 제가 처음 보는 사람으로 갈게요."
+            y "좋아요. 그날은 제가 처음 가 보는 사람처럼 갈게요."
         "가고 싶은 곳을 하나씩 가져오자고 한다.":
             $ remember("yujin_next_date_plan", "both_suggest")
             d "장소 하나씩 가져와 볼까요? 같이 보고 끌리는 쪽으로요."

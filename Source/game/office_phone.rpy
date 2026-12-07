@@ -345,14 +345,14 @@ label ria_r08_phone_conversation:
     $ progression_checkpoint("ria_r08_phone_conversation")
     $ phone_context = "r08_start"
     if memory.get("ria_r07_intimacy") != "shared":
-        call phone_deliver("r08_morning_1", "ria", ri("일어났어? 나는 빵 먹는 중~ 오늘 추천 코스는 식탁!", "일어나셨어요? 저는 빵 먹는 중이에요~ 오늘 추천 코스는 식탁!"))
+        call phone_deliver("r08_morning_1", "ria", ri("일어났어? 난 빵 먹는 중~ 아직 이불 속이지?", "일어나셨어요? 저는 빵 먹는 중이에요~ 아직 쉬고 계시죠?"))
         call phone_deliver("r08_morning_2", "dohyun", ri("나도 이제 아침 먹으려고. 어제 차 잘 마셨어.", "저도 이제 아침 먹으려고요. 어제 차 잘 마셨어요."))
-        call phone_deliver("r08_morning_3", "ria", ri("응! 아침 먹다 네 생각 나서. 오늘도 별일은 없어~", "네! 별일은 없는데 그냥 도현 씨 생각 나서요. 오늘은 제가 선빵~"))
+        call phone_deliver("r08_morning_3", "ria", ri("응! 아침 먹다가 네 생각 나서 먼저 보냈어~", "네! 아침 먹다가 도현 씨 생각 나서 먼저 연락했어요~"))
     if memory.get("ria_r07_intimacy") == "shared":
         call phone_deliver("r08_photo", "ria", ri("아침 사진 이제야 보내네~ 잘 구운 쪽 줬으니까 다음엔 네가 골라 줘!", "아침 사진 이제야 보내네요~ 잘 구운 쪽 드렸으니까 다음엔 도현 씨가 골라 주세요!"), media="ria_r08_breakfast")
     else:
         call phone_deliver("r08_photo", "ria", ri("오늘의 추천 코스 인증~ 빵은 내가 골랐어!", "오늘의 추천 코스 인증~ 빵은 제가 골랐어요!"), media="ria_r08_breakfast")
-    call phone_deliver("r08_laundry_route", "ria", ri("지도에 그 세탁소 저장했어. 다음엔 길 아는데도 같이 돌자고 할게~", "지도에 그 세탁소 저장했어요. 다음엔 길 아는데도 같이 돌자고 할게요~"))
+    call phone_deliver("r08_laundry_route", "ria", ri("지도에 그 세탁소 저장했어. 다음엔 길 알면서도 같이 걷자고 할게~", "지도에 그 세탁소 저장했어요. 다음엔 길 알면서도 같이 걷자고 할게요~"))
     call phone_deliver("r08_question", "ria", ri("오늘 뭐 해? 나는 빨래 돌리고 나면 특별한 일 없어.", "오늘 뭐 하세요? 저는 빨래 돌리고 나면 특별한 일 없어요."))
     $ phone_context = "r08_reply"
     $ progression_enter("ria_r08_phone_conversation.choice01")
@@ -367,7 +367,7 @@ label ria_r08_phone_conversation:
         call phone_deliver("r08_answer_2", "ria", ri("응. 나도 보고 싶어. 이건 지금 답할래 :)", "네. 저도 보고 싶어요. 이건 지금 답할래요 :)"), important=True)
     elif memory["ria_r08_reply"] == "evening":
         call phone_deliver("r08_reply", "dohyun", ri("기록 좀 정리하려고. 저녁에 끝나면 얘기할래?", "기록 좀 정리하려고요. 저녁에 끝나면 얘기하실래요?"))
-        call phone_deliver("r08_answer", "ria", ri("좋아. 나는 빨래 산부터 넘을게. 이쪽도 꽤 큰 작업이야~", "좋아요. 저는 빨래 산부터 넘을게요. 이쪽도 꽤 큰 작업이에요~"))
+        call phone_deliver("r08_answer", "ria", ri("좋아. 난 밀린 빨래부터 치울게. 이것도 꽤 큰일이거든~", "좋아요. 저는 밀린 빨래부터 치울게요. 이것도 꽤 큰일이거든요~"))
         call phone_deliver("r08_followup", "dohyun", ri("빨리 끝난 사람이 전화하기. 빨래 다 개야 끝난 거다?", "빨리 끝난 사람이 전화해요. 빨래 다 개셔야 끝난 거예요."))
         call phone_deliver("r08_answer_2", "ria", ri("치사해. 그럼 넌 책상까지 치워야 끝이야~ 이따 전화해!", "치사해요. 그럼 도현 씨도 책상까지 치우셔야 돼요~ 이따 전화해요!"), important=True)
     else:
@@ -375,10 +375,10 @@ label ria_r08_phone_conversation:
         call phone_deliver("r08_reply", "dohyun", ri("어제 나란히 앉아 있던 거 생각났어. 별말 안 해도 좋더라.", "어제 나란히 앉아 있던 거 생각났어요. 별말 안 해도 좋더라고요."))
         call phone_deliver("r08_answer", "ria", ri("나도! 사실 조용해질 때 무슨 얘기할지 찾고 있었는데~", "저도요! 사실 조용해질 때 무슨 얘기할지 찾고 있었는데요~"))
         call phone_deliver("r08_followup", "dohyun", ri("나도 컵만 봤어. 눈 마주치면 무슨 말 할지 까먹을 것 같아서.", "저도 컵만 봤어요. 눈 마주치면 무슨 말 할지 까먹을 것 같아서요."))
-        call phone_deliver("r08_answer_2", "ria", ri("좋아 :) 다음엔 조용해졌다고 말 찾느라 컵만 돌리지는 않을게~", "좋아요 :) 다음엔 조용해졌다고 말 찾느라 컵만 돌리지는 않을게요~"), important=True)
+        call phone_deliver("r08_answer_2", "ria", ri("좋아 :) 다음엔 조용해져도 할 말 찾느라 컵만 만지작거리진 않을게~", "좋아요 :) 다음엔 조용해져도 할 말 찾느라 컵만 만지작거리진 않을게요~"), important=True)
     if memory.get("ria_o01_status") == "completed":
         call phone_deliver("r08_lunch", "ria", ri("참, 오늘 점심은 나도 국수! 지난번 네 거 보고 생각났어.", "참, 오늘 점심은 저도 국수요! 지난번 드시는 거 보고 생각났어요."))
-        call phone_deliver("r08_lunch_reply", "dohyun", ri("오늘 메뉴 맞히기였으면 틀릴 뻔했네.", "오늘 메뉴 맞히기였으면 틀릴 뻔했네요."))
+        call phone_deliver("r08_lunch_reply", "dohyun", ri("국수 먹을 줄은 몰랐네. 맛있게 먹어.", "국수 드실 줄은 몰랐네요. 맛있게 드세요."))
     else:
         call phone_deliver("r08_lunch", "ria", ri("점심은 국수 먹으려고. 너도 끼니는 챙겨!", "점심은 국수 먹으려고요. 도현 씨도 끼니는 챙기세요!"))
     $ phone_context = None

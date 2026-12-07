@@ -70,8 +70,8 @@ label jihyun_r05:
             $ remember("jihyun_first_kiss", "R05")
             $ remember("jihyun_first_kiss_plan", "R05에서 실제 입맞춤")
             $ remember("jihyun_r05_affection", "kiss")
-        "손잡고 더 걷자고 한다.":
-            d "오늘은 손잡고 더 걸을래요. ...팀장님이 그걸 물어보실 줄은 몰랐네요."
+        "손 잡고 더 걷자고 한다.":
+            d "오늘은 손 잡고 더 걸을래요. ...팀장님이 그걸 물어보실 줄은 몰랐네요."
             j "응. 그럼 이쪽. 손은 내가 내밀게."
             "지현이 내민 손을 잡고 강변을 걸었다."
             $ remember("jihyun_r05_affection", "hand")
@@ -338,7 +338,7 @@ label jihyun_private_evening(slot, outfit):
                 "지현이 소매에서 손을 놓고 웃었다. 도현은 돌아가기 전에 그 얼굴을 한 번 더 봤다."
             else:
                 j "다음 산책길 후보는 두 군데야. 아직 정한 건 아니고."
-                d "둘 다 보여 주세요. 오늘 하나 고르고 다음 산책 때 나머지 데로 가요."
+                d "둘 다 보여 주세요. 오늘 하나 고르고 다음 산책 때 나머지 곳으로 가요."
                 j "좋아. 두 번 만날 핑계가 생겼네."
             "도현은 늦지 않게 귀가했다."
             $ remember("jihyun_" + slot + "_pace", "talk")
@@ -417,7 +417,7 @@ label jihyun_r08:
     $ phone_context = None
     if memory["jihyun_r08_reply"] == "restaurant":
         call phone_deliver("jihyun_r08_reply", "dohyun", "좋아요! 조용한 식당 제가 찾아볼게요. 일곱 시에 봬요", contact="jihyun")
-        call phone_deliver("jihyun_r08_confirm", "jihyun", "좋아. 이번엔 간판 큰 데로 부탁해\n네 냅킨 카페만큼 클 필요는 없고~ 수요일 일곱 시", contact="jihyun")
+        call phone_deliver("jihyun_r08_confirm", "jihyun", "좋아. 이번엔 간판 큰 데로 부탁해\n네 냅킨 카페처럼 작지만 않으면 돼~ 수요일 일곱 시", contact="jihyun")
     elif memory["jihyun_r08_reply"] == "menu":
         call phone_deliver("jihyun_r08_reply", "dohyun", "일곱 시 돼요. 오늘은 지현 씨가 고르실래요? 뭐 당기세요?", contact="jihyun")
         call phone_deliver("jihyun_r08_confirm", "jihyun", "국수. 뜨거운 국물 있는 걸로\n수요일에 봐", contact="jihyun")
@@ -583,7 +583,7 @@ label jihyun_r10:
     "도현이 핀셋으로 집은 부품이 두 번 미끄러졌다. 세 번째에 지현이 손바닥을 아래에 받쳤다."
     d "지금 제 실력 못 믿으시는 거죠?"
     j "응. 바닥에서 찾는 실력은 내 것도 못 믿고."
-    "부품이 다시 떨어져 지현의 손바닥에 앉았다. 도현은 핀셋을 내려놓고 두 손을 들었다."
+    "부품이 다시 떨어져 지현의 손바닥 위로 굴렀다. 도현은 핀셋을 내려놓고 두 손을 들었다."
     d "정확한 판단이셨네요."
     j "이번엔 내가 집을게. 집은 네가 잡아 줘."
     "도현이 작은 집을 잡았다. 지현이 손잡이를 붙이고 한 발 물러나자 도현은 손을 뗐다."
@@ -680,7 +680,7 @@ label jihyun_r11:
     if memory.get("jihyun_publicity") == "agreed_ria":
         d "어제 정한 대로, 같이 있는 지금 보낼까요?"
         j "응. 보내기 전에 나도 한 번 읽어 볼게."
-        call phone_deliver("jihyun_r11_disclose", "dohyun", "리아 씨, 저 지현 씨랑 사귀어요. 지금 둘이 같이 보내는 거예요. 다른 분들한텐 저희가 직접 말할게요.", contact="ria")
+        call phone_deliver("jihyun_r11_disclose", "dohyun", ri("리아야, 나 지현 씨랑 사귀어. 지금 둘이 같이 보내는 거야. 다른 분들한텐 우리가 직접 말할게.", "리아 씨, 저 지현 씨랑 사귀어요. 지금 둘이 같이 보내는 거예요. 다른 분들한텐 저희가 직접 말할게요."), contact="ria")
         call phone_deliver("jihyun_r11_congrats", "ria", ri("와... 진짜? 축하해!! 팀장님이 메시지에 웃는 표시 붙이는 날이 오다니. 다른 데 말 안 할게. 근데 도현아, 나중에 커피 한 잔 사. 나 좀 서운하거든~", "와... 진짜요? 축하해요!! 팀장님이 메시지에 웃는 표시 붙이는 날이 오다니. 다른 데 말 안 할게요. 근데 도현 씨, 나중에 커피 한 잔 사요. 저 좀 서운하거든요~"), contact="ria")
         $ remember("jihyun_publicity", "told_ria")
         $ remember("jihyun_disclosure_delivered")
@@ -826,7 +826,7 @@ label jihyun_r12:
     d "예쁘다는 말이요?"
     j "...응. 알아들었으면 그렇게 웃지만 말고."
     d "예뻐요. 들어오실 때부터 말씀드리고 싶었어요."
-    "지현이 소매를 놓고 웃었다. 도현을 마주 보는 쪽이 평소보다 조금 늦었다."
+    "지현이 소매를 놓고 웃었다. 고개를 들어 도현을 마주 보는 게 평소보다 조금 늦었다."
     j "그럼 좀 일찍 해 주지. 나 아까부터 소매만 만지고 있었잖아."
     d "다음엔 눈 마주치면 바로 말할게요. 지금도 예뻐요."
     j "...응. 오늘도 같이 있고 싶어."
