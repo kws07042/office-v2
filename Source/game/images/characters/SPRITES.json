@@ -1,6 +1,6 @@
 {
-  "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v001 (지현·리아·유진 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v002 (네 히로인 업무복 무광 그림체 v2) + ria-v2-outfits-v001 (리아 사복·집·특별·겨울 v2 그림체 통일) + seoyun-v2-outfits-v001 (서윤 사복·집·특별·겨울 v2 그림체 통일, 분홍 안쪽 머리 없음) + jihyun-v2-outfits-v001 + yujin-v2-outfits-v001 (지현·유진 사복·집·특별·겨울 v2 통일) + heroine-office-v3-v001 (네 히로인 업무복 v3, 사복과 같은 방식·얼굴) + heroine-hair-edge-v001 (228장 머리카락 누끼 정리: 밝은 테두리·떠 있는 조각, 업무복은 머리 사이 초록 배경 구멍까지) + winter-v3-v001 (네 히로인 겨울 외투 v3 다시 그림, 업무복 v3 얼굴) + yujin-home2-chin-v001 (유진 집옷 pose02 이중 턱 정리) + jihyun-casual-pose02-redraw-v001 (지현 생활복 pose02 전체 다시 그림, seed 7) + jihyun-casual-hair-v001 (지현 생활복 pose01 머리끝 정리)",
-  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시), 2026-12-01 (서윤 pose02·03 턱 길이 수정 지시), 2026-12-01 (지현 얼굴형 순하게 F1 s404), 2026-12-03 (리아 사복·집·특별·겨울 30장 v2 그림체 통일·연결 지시), 2026-12-03 (서윤 사복·집·특별·겨울 30장 v2 통일·연결 지시, 업무복은 그대로), 2026-12-03 (리아·서윤 사복류 얼굴형까지 업무복과 맞춤 지시), 2026-12-03 (서윤 입가 점 제거 지시), 2026-12-04 (서윤 슬픔 표정 왼쪽 눈 아래 여분의 점 제거 지시), 2026-12-04 (지현·유진 사복류 72장 게임 연결 지시, 업무복은 다음에 네 히로인 함께 다시), 2026-12-05 (업무복 다시 만들기 지시, 목선 레이스·서윤 머리색 수정·전수 확대 검수), 2026-12-06 (유진·서윤 pose03 레이스·유진 컵 손가락 수정 후 업무복 v3 96장 게임 연결 지시), 2026-12-06 (업무복 사원증 합성 티 정리·지현 pose02 사원증 서류철 뒤로·지현 업무복 블라우스 비침 수정 지시), 2026-12-06 (리아 pose01 사원증도 새 카드로 맞추라는 지시), 2026-12-06 (사원증 12포즈 같은 세로형 카드·같은 글씨 크기로 통일 지시), 2026-12-06 (머리카락 누끼 정리 지시), 2026-12-06 (머리 사이 구멍 경계 다듬기 지시), 2026-12-06 (셔츠 안 레이스 어색한 곳 바로 수정 지시), 2026-12-06 (지현 업무복 셔츠 어색함 수정·업무복 목선 pose01·02처럼 살짝 풀림으로 통일 지시), 2026-12-06 (머리카락 가장자리 자글자글한 밝은 띠 정리 지시), 2026-12-06 (지현 겨울 pose01 연어색 가닥 수정 지시), 2026-12-06 (지현 겨울 pose01 연어색 가닥 수정 되돌림: 원래 머리 질감 선호), 2026-12-06 (지현 겨울 pose01 손가락 어색함 수정 지시: 원래 손 모양 유지), 2026-12-06 (지현 겨울 pose01 손 원본 그림체 유지 지시), 2026-12-06 (지현 겨울 pose01 손 수정본 그림체 어긋남: 원본 손으로 되돌리고 2048에서 다시 그리기로 결정), 2026-12-06 (겨울옷 v3 12장 게임 연결 승인: 유진 푼 더플코트 포함), 2026-12-06 (유진 집옷 pose02 턱이 두 개처럼 보이는 것 수정 지시), 2026-12-06 (지현 생활복 pose02 시드 7 다시 그림 7장 + pose01 머리끝 정리 6장 게임 연결 승인)",
+  "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v001 (지현·리아·유진 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v002 (네 히로인 업무복 무광 그림체 v2) + ria-v2-outfits-v001 (리아 사복·집·특별·겨울 v2 그림체 통일) + seoyun-v2-outfits-v001 (서윤 사복·집·특별·겨울 v2 그림체 통일, 분홍 안쪽 머리 없음) + jihyun-v2-outfits-v001 + yujin-v2-outfits-v001 (지현·유진 사복·집·특별·겨울 v2 통일) + heroine-office-v3-v001 (네 히로인 업무복 v3, 사복과 같은 방식·얼굴) + heroine-hair-edge-v001 (228장 머리카락 누끼 정리: 밝은 테두리·떠 있는 조각, 업무복은 머리 사이 초록 배경 구멍까지) + winter-v3-v001 (네 히로인 겨울 외투 v3 다시 그림, 업무복 v3 얼굴) + yujin-home2-chin-v001 (유진 집옷 pose02 이중 턱 정리) + jihyun-casual-pose02-redraw-v001 (지현 생활복 pose02 전체 다시 그림, seed 7) + jihyun-casual-hair-v001 (지현 생활복 pose01 머리끝 정리) + yujin-outfits-redraw-v002 (유진 생활복·집옷·겨울옷 새 디자인, 전신 다시 그림·손 정리)",
+  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시), 2026-12-01 (서윤 pose02·03 턱 길이 수정 지시), 2026-12-01 (지현 얼굴형 순하게 F1 s404), 2026-12-03 (리아 사복·집·특별·겨울 30장 v2 그림체 통일·연결 지시), 2026-12-03 (서윤 사복·집·특별·겨울 30장 v2 통일·연결 지시, 업무복은 그대로), 2026-12-03 (리아·서윤 사복류 얼굴형까지 업무복과 맞춤 지시), 2026-12-03 (서윤 입가 점 제거 지시), 2026-12-04 (서윤 슬픔 표정 왼쪽 눈 아래 여분의 점 제거 지시), 2026-12-04 (지현·유진 사복류 72장 게임 연결 지시, 업무복은 다음에 네 히로인 함께 다시), 2026-12-05 (업무복 다시 만들기 지시, 목선 레이스·서윤 머리색 수정·전수 확대 검수), 2026-12-06 (유진·서윤 pose03 레이스·유진 컵 손가락 수정 후 업무복 v3 96장 게임 연결 지시), 2026-12-06 (업무복 사원증 합성 티 정리·지현 pose02 사원증 서류철 뒤로·지현 업무복 블라우스 비침 수정 지시), 2026-12-06 (리아 pose01 사원증도 새 카드로 맞추라는 지시), 2026-12-06 (사원증 12포즈 같은 세로형 카드·같은 글씨 크기로 통일 지시), 2026-12-06 (머리카락 누끼 정리 지시), 2026-12-06 (머리 사이 구멍 경계 다듬기 지시), 2026-12-06 (셔츠 안 레이스 어색한 곳 바로 수정 지시), 2026-12-06 (지현 업무복 셔츠 어색함 수정·업무복 목선 pose01·02처럼 살짝 풀림으로 통일 지시), 2026-12-06 (머리카락 가장자리 자글자글한 밝은 띠 정리 지시), 2026-12-06 (지현 겨울 pose01 연어색 가닥 수정 지시), 2026-12-06 (지현 겨울 pose01 연어색 가닥 수정 되돌림: 원래 머리 질감 선호), 2026-12-06 (지현 겨울 pose01 손가락 어색함 수정 지시: 원래 손 모양 유지), 2026-12-06 (지현 겨울 pose01 손 원본 그림체 유지 지시), 2026-12-06 (지현 겨울 pose01 손 수정본 그림체 어긋남: 원본 손으로 되돌리고 2048에서 다시 그리기로 결정), 2026-12-06 (겨울옷 v3 12장 게임 연결 승인: 유진 푼 더플코트 포함), 2026-12-06 (유진 집옷 pose02 턱이 두 개처럼 보이는 것 수정 지시), 2026-12-06 (지현 생활복 pose02 시드 7 다시 그림 7장 + pose01 머리끝 정리 6장 게임 연결 승인), 2026-12-07 (유진 생활복·집옷·겨울옷 v002 전신 다시 그린 판 28장 게임 연결 승인)",
   "files": {
     "images/characters/jihyun/jihyun_casual_pose01_blush.png": {
       "from": "jihyun-casual-hair-v001/final_1024/jihyun_casual_pose01_blush.png",
@@ -1179,178 +1179,178 @@
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_blush.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_casual_pose01_blush.png",
-      "sha256": "33a8ef9370951f91bb1039f6478eaaf2ec3521176c3453752a12f5d70ee9d97c",
-      "source_sha256": "33a8ef9370951f91bb1039f6478eaaf2ec3521176c3453752a12f5d70ee9d97c",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_blush.png",
+      "sha256": "80d360dc53a197d1c87fa1ce96de47f3a64c10768e0926d49de5d1a284214e91",
+      "source_sha256": "80d360dc53a197d1c87fa1ce96de47f3a64c10768e0926d49de5d1a284214e91",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_neutral.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_casual_pose01_neutral.png",
-      "sha256": "46dcb68bcfe941f29e9f31d8a28882b1b6aaf272390de7e8b75792b1c60aca25",
-      "source_sha256": "46dcb68bcfe941f29e9f31d8a28882b1b6aaf272390de7e8b75792b1c60aca25",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_neutral.png",
+      "sha256": "5dad710641c255db911462e59848548396d6cf38ad3020a5e402d5de1b1b900f",
+      "source_sha256": "5dad710641c255db911462e59848548396d6cf38ad3020a5e402d5de1b1b900f",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_sad.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_casual_pose01_sad.png",
-      "sha256": "af9d08a004fc82c7065ceb4e1aaba491124321f8ac996b9d7e4a03dc9011d713",
-      "source_sha256": "af9d08a004fc82c7065ceb4e1aaba491124321f8ac996b9d7e4a03dc9011d713",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_sad.png",
+      "sha256": "db62fad4e0a695a22c2f6da312c4ae6cf04a9bf3e0f60ae6cc036728765df690",
+      "source_sha256": "db62fad4e0a695a22c2f6da312c4ae6cf04a9bf3e0f60ae6cc036728765df690",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_serious.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_casual_pose01_serious.png",
-      "sha256": "5b6d68265a8fa151278dab6dc43c665ff7b6d5cd6f6c45b5225e05feb8160d06",
-      "source_sha256": "5b6d68265a8fa151278dab6dc43c665ff7b6d5cd6f6c45b5225e05feb8160d06",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_serious.png",
+      "sha256": "16750e4b37c582cfbae393f8a075403f1a670ebbd296c4be45dedb1d89e601c6",
+      "source_sha256": "16750e4b37c582cfbae393f8a075403f1a670ebbd296c4be45dedb1d89e601c6",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_smile.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_casual_pose01_smile.png",
-      "sha256": "15c571cc00ff49d9ce21b5ac88d313d5a14d7779fe48994fac51a07440966140",
-      "source_sha256": "15c571cc00ff49d9ce21b5ac88d313d5a14d7779fe48994fac51a07440966140",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_smile.png",
+      "sha256": "5ebe716ae5bb46ec8fc3ad2fc8480547928d6c7c0ca0d53c82f5c76b2063d249",
+      "source_sha256": "5ebe716ae5bb46ec8fc3ad2fc8480547928d6c7c0ca0d53c82f5c76b2063d249",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_surprise.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_casual_pose01_surprise.png",
-      "sha256": "afcf56fe953988c8a1cc7987ddb88e2c3bf3276a2411ea63063ee731beb8ad1e",
-      "source_sha256": "afcf56fe953988c8a1cc7987ddb88e2c3bf3276a2411ea63063ee731beb8ad1e",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_surprise.png",
+      "sha256": "3f120ae67e18c148997637093ea8c268546dc45a388a4d76ed9fe6c42c7b2822",
+      "source_sha256": "3f120ae67e18c148997637093ea8c268546dc45a388a4d76ed9fe6c42c7b2822",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose01_teary.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_casual_pose01_teary.png",
-      "sha256": "cba1a70e53cebda02425edc07e6c0f3ada3bd3880aca0339113a35948b065e43",
-      "source_sha256": "cba1a70e53cebda02425edc07e6c0f3ada3bd3880aca0339113a35948b065e43",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_teary.png",
+      "sha256": "db62fad4e0a695a22c2f6da312c4ae6cf04a9bf3e0f60ae6cc036728765df690",
+      "source_sha256": "db62fad4e0a695a22c2f6da312c4ae6cf04a9bf3e0f60ae6cc036728765df690",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose02_blush.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_casual_pose02_blush.png",
-      "sha256": "0c97dfec5716774cdfe3eb4a89d567ec8470ab4d3f55b18bf8c1a58ebda44249",
-      "source_sha256": "0c97dfec5716774cdfe3eb4a89d567ec8470ab4d3f55b18bf8c1a58ebda44249",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose02_blush.png",
+      "sha256": "10f26d1c165ebfe3865d8a26a3edf1ab2e641ad463fa67257d6928fe9785683a",
+      "source_sha256": "10f26d1c165ebfe3865d8a26a3edf1ab2e641ad463fa67257d6928fe9785683a",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose02_neutral.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_casual_pose02_neutral.png",
-      "sha256": "6a3ba308ce72875b2783d0e8a8c01cae8742e24544d87ea8e7d5170930ab3717",
-      "source_sha256": "6a3ba308ce72875b2783d0e8a8c01cae8742e24544d87ea8e7d5170930ab3717",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose02_neutral.png",
+      "sha256": "8f8ceb2f2788bfb98a65c32f59e9e5cadcb4a11c1716be407b02cb4c93f3704e",
+      "source_sha256": "8f8ceb2f2788bfb98a65c32f59e9e5cadcb4a11c1716be407b02cb4c93f3704e",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose02_sad.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_casual_pose02_sad.png",
-      "sha256": "895da529f880f09137a3f03d7584329b6a393ffbc516e47bdbadcf275d846be2",
-      "source_sha256": "895da529f880f09137a3f03d7584329b6a393ffbc516e47bdbadcf275d846be2",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose02_sad.png",
+      "sha256": "86fe8dd124cf320d764c92f26ee1c4abf71ae9636791375801811e45ae8d0592",
+      "source_sha256": "86fe8dd124cf320d764c92f26ee1c4abf71ae9636791375801811e45ae8d0592",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose02_serious.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_casual_pose02_serious.png",
-      "sha256": "11485e6fc490f91ca7dbedc2e35204815abb3aed6429cb0e9ebca65c2039ccc9",
-      "source_sha256": "11485e6fc490f91ca7dbedc2e35204815abb3aed6429cb0e9ebca65c2039ccc9",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose02_serious.png",
+      "sha256": "d60e64e649cc13051932f515ce50dfd9c5aaa3c6bc7032e058f7bf44f27a40d7",
+      "source_sha256": "d60e64e649cc13051932f515ce50dfd9c5aaa3c6bc7032e058f7bf44f27a40d7",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose02_smile.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_casual_pose02_smile.png",
-      "sha256": "5c2f71459165127541fb204411b64abba258285d5dd0af77acf4897e859b58b1",
-      "source_sha256": "5c2f71459165127541fb204411b64abba258285d5dd0af77acf4897e859b58b1",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose02_smile.png",
+      "sha256": "6aa7017e4f23c69ea2b732f97645c844eb7fc83046f4f2491069d6136d4cead3",
+      "source_sha256": "6aa7017e4f23c69ea2b732f97645c844eb7fc83046f4f2491069d6136d4cead3",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_casual_pose02_surprise.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_casual_pose02_surprise.png",
-      "sha256": "6e2b5c3cb9071c3a239689631d64ddea87d5297f971fb1759f2f76c4b89823bd",
-      "source_sha256": "6e2b5c3cb9071c3a239689631d64ddea87d5297f971fb1759f2f76c4b89823bd",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose02_surprise.png",
+      "sha256": "fc6c0df8f80f12ae417a6146c18205b0c44538d3f8c019b0b6001d3d27a82662",
+      "source_sha256": "fc6c0df8f80f12ae417a6146c18205b0c44538d3f8c019b0b6001d3d27a82662",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_home_pose01_blush.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_home_pose01_blush.png",
-      "sha256": "fe557af5977fe18dcebd8e18f19405f46661b066982d1c8e3b79dd35676695b2",
-      "source_sha256": "fe557af5977fe18dcebd8e18f19405f46661b066982d1c8e3b79dd35676695b2",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose01_blush.png",
+      "sha256": "8bdc456d9b3ebdd4c6b6d9ab894886da85e68a47ed8a2263aff89f6eb35c9f67",
+      "source_sha256": "8bdc456d9b3ebdd4c6b6d9ab894886da85e68a47ed8a2263aff89f6eb35c9f67",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_home_pose01_neutral.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_home_pose01_neutral.png",
-      "sha256": "fbad2d27791ef6183f28c13f955caffd2e5c1d9a0011ac3ffeadab1fb2f7c4a6",
-      "source_sha256": "fbad2d27791ef6183f28c13f955caffd2e5c1d9a0011ac3ffeadab1fb2f7c4a6",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose01_neutral.png",
+      "sha256": "1eb751bc69502705b77aded2e93fdcca565edbcd4dff26617d20cd66d576f597",
+      "source_sha256": "1eb751bc69502705b77aded2e93fdcca565edbcd4dff26617d20cd66d576f597",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_home_pose01_sad.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_home_pose01_sad.png",
-      "sha256": "eedeb9a404a7a565c08ca1a064ffc5644a1c35ff3a93d749692cbec0353e2a11",
-      "source_sha256": "eedeb9a404a7a565c08ca1a064ffc5644a1c35ff3a93d749692cbec0353e2a11",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose01_sad.png",
+      "sha256": "719b246752fb39d486430e93b01ebc89cb96ee462fdec11818e20b67441a97e3",
+      "source_sha256": "719b246752fb39d486430e93b01ebc89cb96ee462fdec11818e20b67441a97e3",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_home_pose01_serious.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_home_pose01_serious.png",
-      "sha256": "0ed78a1c10cf53437b33a230020dac96e0b483325bebb6b207f9be7facd72d5f",
-      "source_sha256": "0ed78a1c10cf53437b33a230020dac96e0b483325bebb6b207f9be7facd72d5f",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose01_serious.png",
+      "sha256": "66046435cec24c8fd61058bf66d3ec63a9f0ac0ae3270b87e90d9878fa3456c2",
+      "source_sha256": "66046435cec24c8fd61058bf66d3ec63a9f0ac0ae3270b87e90d9878fa3456c2",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_home_pose01_smile.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_home_pose01_smile.png",
-      "sha256": "a19c0ce79df66d66414c729221fef7ccebdd57c06138907f6fbae26e35c9b373",
-      "source_sha256": "a19c0ce79df66d66414c729221fef7ccebdd57c06138907f6fbae26e35c9b373",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose01_smile.png",
+      "sha256": "3c8346a47ae225f36453e61cdeede4a30d2289c3113549892c4d708478bc931f",
+      "source_sha256": "3c8346a47ae225f36453e61cdeede4a30d2289c3113549892c4d708478bc931f",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_home_pose01_surprise.png": {
-      "from": "heroine-hair-edge-v001/final_1024/yujin_home_pose01_surprise.png",
-      "sha256": "ce7e1cbca12f2324f06e37bac6e6f76132db93a6077d160588276c69c2a164eb",
-      "source_sha256": "ce7e1cbca12f2324f06e37bac6e6f76132db93a6077d160588276c69c2a164eb",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose01_surprise.png",
+      "sha256": "cf78d28ee9f4d2fb0303b99fbfb6a7a53a93023fbbc199339cf7060313c9b9fd",
+      "source_sha256": "cf78d28ee9f4d2fb0303b99fbfb6a7a53a93023fbbc199339cf7060313c9b9fd",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_home_pose02_blush.png": {
-      "from": "yujin-home2-chin-v001/final_1024/yujin_home_pose02_blush.png",
-      "sha256": "61eb1a6cce61df8f4d77ebda9e78e69118b485d8556fe73a2eb0c706581489e7",
-      "source_sha256": "61eb1a6cce61df8f4d77ebda9e78e69118b485d8556fe73a2eb0c706581489e7",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose02_blush.png",
+      "sha256": "67b0fad334460e8b3518078fdc3dbf9ef7af418064104aa593345f8bbeb9f673",
+      "source_sha256": "67b0fad334460e8b3518078fdc3dbf9ef7af418064104aa593345f8bbeb9f673",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_home_pose02_neutral.png": {
-      "from": "yujin-home2-chin-v001/final_1024/yujin_home_pose02_neutral.png",
-      "sha256": "83e81f3f3c8555c3647154a5ad9342a616db9acd4e8e2e9c57875c5745687f2f",
-      "source_sha256": "83e81f3f3c8555c3647154a5ad9342a616db9acd4e8e2e9c57875c5745687f2f",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose02_neutral.png",
+      "sha256": "56f0ef17b5826ea276a0f1368c60dcda344edfdac13503769a321840d92a00c7",
+      "source_sha256": "56f0ef17b5826ea276a0f1368c60dcda344edfdac13503769a321840d92a00c7",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_home_pose02_sad.png": {
-      "from": "yujin-home2-chin-v001/final_1024/yujin_home_pose02_sad.png",
-      "sha256": "31c181e7792c8d75cad7b86bbd1c1bb01fdc734053a9ccc3156c29796b19c1f6",
-      "source_sha256": "31c181e7792c8d75cad7b86bbd1c1bb01fdc734053a9ccc3156c29796b19c1f6",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose02_sad.png",
+      "sha256": "ec596bed41a095d06aaf673da996209a931f289a233d7ff5139f25fa02b464e8",
+      "source_sha256": "ec596bed41a095d06aaf673da996209a931f289a233d7ff5139f25fa02b464e8",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_home_pose02_serious.png": {
-      "from": "yujin-home2-chin-v001/final_1024/yujin_home_pose02_serious.png",
-      "sha256": "f6cf2855ed1fd36da2297e1c4b169c0298f03fc7645540d985ff3cf1fe5bbd5e",
-      "source_sha256": "f6cf2855ed1fd36da2297e1c4b169c0298f03fc7645540d985ff3cf1fe5bbd5e",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose02_serious.png",
+      "sha256": "bc94b0993090667f092c44076f10bce913ca32594e85427cafbe5af9e23436fd",
+      "source_sha256": "bc94b0993090667f092c44076f10bce913ca32594e85427cafbe5af9e23436fd",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_home_pose02_smile.png": {
-      "from": "yujin-home2-chin-v001/final_1024/yujin_home_pose02_smile.png",
-      "sha256": "826249ff36d54932dc9ff11c8da85c3884a5cbc71cb6c63bc15e09bd2c4227a3",
-      "source_sha256": "826249ff36d54932dc9ff11c8da85c3884a5cbc71cb6c63bc15e09bd2c4227a3",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose02_smile.png",
+      "sha256": "2a6ef20ac22e1f2214ffb770b054f080978946ceb379ddf78ec34a7bbb6948b3",
+      "source_sha256": "2a6ef20ac22e1f2214ffb770b054f080978946ceb379ddf78ec34a7bbb6948b3",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_home_pose02_surprise.png": {
-      "from": "yujin-home2-chin-v001/final_1024/yujin_home_pose02_surprise.png",
-      "sha256": "f8830f4c0cd90aa563c69e01a50e3206b9116ca150b9977a97cbea648003e4f5",
-      "source_sha256": "f8830f4c0cd90aa563c69e01a50e3206b9116ca150b9977a97cbea648003e4f5",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose02_surprise.png",
+      "sha256": "6f14f3a92fcd7a54b75b5218832ff3874c2bd0fc4cf972b678539a91492b7841",
+      "source_sha256": "6f14f3a92fcd7a54b75b5218832ff3874c2bd0fc4cf972b678539a91492b7841",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_office_pose01_blush.png": {
@@ -1578,24 +1578,24 @@
       "locked": true
     },
     "images/characters/yujin/yujin_winter_pose01_blush.png": {
-      "from": "winter-v3-v001/final_1024/yujin_winter_pose01_blush.png",
-      "sha256": "369b1c4083e883ddb37c14b47e597738c910223488d4e8e75b2308dd3b1749bf",
-      "source_sha256": "369b1c4083e883ddb37c14b47e597738c910223488d4e8e75b2308dd3b1749bf",
-      "note": "겨울 v3: 사용자 사진의 머스터드 더플코트를 푼 모양으로 새로 그림(나무 막대 토글·크림 밧줄 고리), 키를 기존 43/1488에 맞춤, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_winter_pose01_blush.png",
+      "sha256": "f52cd9f6f094d639d96e5278d14d40b91495a418aa5f84e571f8af75171179be",
+      "source_sha256": "f52cd9f6f094d639d96e5278d14d40b91495a418aa5f84e571f8af75171179be",
+      "note": "겨울 v3: 사용자 사진의 머스터드 더플코트를 푼 모양으로 새로 그림(나무 막대 토글·크림 밧줄 고리), 키를 기존 43/1488에 맞춤, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_winter_pose01_neutral.png": {
-      "from": "winter-v3-v001/final_1024/yujin_winter_pose01_neutral.png",
-      "sha256": "c5b3473476ad2dc010c5d155682f75c282f8b1077fad9b8c1f65ea90f6985f75",
-      "source_sha256": "c5b3473476ad2dc010c5d155682f75c282f8b1077fad9b8c1f65ea90f6985f75",
-      "note": "겨울 v3: 사용자 사진의 머스터드 더플코트를 푼 모양으로 새로 그림(나무 막대 토글·크림 밧줄 고리), 키를 기존 43/1488에 맞춤, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_winter_pose01_neutral.png",
+      "sha256": "70a36be4bca4470498eb5ab613cb8fd8b2f626469e135ef405ef68f9ae15490e",
+      "source_sha256": "70a36be4bca4470498eb5ab613cb8fd8b2f626469e135ef405ef68f9ae15490e",
+      "note": "겨울 v3: 사용자 사진의 머스터드 더플코트를 푼 모양으로 새로 그림(나무 막대 토글·크림 밧줄 고리), 키를 기존 43/1488에 맞춤, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     },
     "images/characters/yujin/yujin_winter_pose01_smile.png": {
-      "from": "winter-v3-v001/final_1024/yujin_winter_pose01_smile.png",
-      "sha256": "d01666937f04f40616683c7c049cb93fbec3afa7fd4a407fba952d03fcd2aa59",
-      "source_sha256": "d01666937f04f40616683c7c049cb93fbec3afa7fd4a407fba952d03fcd2aa59",
-      "note": "겨울 v3: 사용자 사진의 머스터드 더플코트를 푼 모양으로 새로 그림(나무 막대 토글·크림 밧줄 고리), 키를 기존 43/1488에 맞춤, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06",
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_winter_pose01_smile.png",
+      "sha256": "b98beec1389ff67d184a6ef7232db1bd953581c939972a6bd55e91f5ca2287cb",
+      "source_sha256": "b98beec1389ff67d184a6ef7232db1bd953581c939972a6bd55e91f5ca2287cb",
+      "note": "겨울 v3: 사용자 사진의 머스터드 더플코트를 푼 모양으로 새로 그림(나무 막대 토글·크림 밧줄 고리), 키를 기존 43/1488에 맞춤, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
       "locked": true
     }
   },

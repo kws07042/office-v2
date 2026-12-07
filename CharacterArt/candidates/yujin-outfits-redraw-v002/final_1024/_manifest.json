@@ -1,0 +1,142 @@
+{
+  "yujin_casual_pose01_blush.png": {
+    "sha256": "80d360dc53a197d1c87fa1ce96de47f3a64c10768e0926d49de5d1a284214e91",
+    "top": 38,
+    "bottom": 1510
+  },
+  "yujin_casual_pose01_neutral.png": {
+    "sha256": "5dad710641c255db911462e59848548396d6cf38ad3020a5e402d5de1b1b900f",
+    "top": 38,
+    "bottom": 1510
+  },
+  "yujin_casual_pose01_sad.png": {
+    "sha256": "db62fad4e0a695a22c2f6da312c4ae6cf04a9bf3e0f60ae6cc036728765df690",
+    "top": 38,
+    "bottom": 1510
+  },
+  "yujin_casual_pose01_serious.png": {
+    "sha256": "16750e4b37c582cfbae393f8a075403f1a670ebbd296c4be45dedb1d89e601c6",
+    "top": 38,
+    "bottom": 1510
+  },
+  "yujin_casual_pose01_smile.png": {
+    "sha256": "5ebe716ae5bb46ec8fc3ad2fc8480547928d6c7c0ca0d53c82f5c76b2063d249",
+    "top": 38,
+    "bottom": 1510
+  },
+  "yujin_casual_pose01_surprise.png": {
+    "sha256": "3f120ae67e18c148997637093ea8c268546dc45a388a4d76ed9fe6c42c7b2822",
+    "top": 38,
+    "bottom": 1510
+  },
+  "yujin_casual_pose01_teary.png": {
+    "sha256": "db62fad4e0a695a22c2f6da312c4ae6cf04a9bf3e0f60ae6cc036728765df690",
+    "top": 38,
+    "bottom": 1510
+  },
+  "yujin_casual_pose02_blush.png": {
+    "sha256": "10f26d1c165ebfe3865d8a26a3edf1ab2e641ad463fa67257d6928fe9785683a",
+    "top": 46,
+    "bottom": 1510
+  },
+  "yujin_casual_pose02_neutral.png": {
+    "sha256": "8f8ceb2f2788bfb98a65c32f59e9e5cadcb4a11c1716be407b02cb4c93f3704e",
+    "top": 46,
+    "bottom": 1510
+  },
+  "yujin_casual_pose02_sad.png": {
+    "sha256": "86fe8dd124cf320d764c92f26ee1c4abf71ae9636791375801811e45ae8d0592",
+    "top": 46,
+    "bottom": 1510
+  },
+  "yujin_casual_pose02_serious.png": {
+    "sha256": "d60e64e649cc13051932f515ce50dfd9c5aaa3c6bc7032e058f7bf44f27a40d7",
+    "top": 46,
+    "bottom": 1510
+  },
+  "yujin_casual_pose02_smile.png": {
+    "sha256": "6aa7017e4f23c69ea2b732f97645c844eb7fc83046f4f2491069d6136d4cead3",
+    "top": 46,
+    "bottom": 1510
+  },
+  "yujin_casual_pose02_surprise.png": {
+    "sha256": "fc6c0df8f80f12ae417a6146c18205b0c44538d3f8c019b0b6001d3d27a82662",
+    "top": 46,
+    "bottom": 1510
+  },
+  "yujin_home_pose01_blush.png": {
+    "sha256": "8bdc456d9b3ebdd4c6b6d9ab894886da85e68a47ed8a2263aff89f6eb35c9f67",
+    "top": 50,
+    "bottom": 1492
+  },
+  "yujin_home_pose01_neutral.png": {
+    "sha256": "1eb751bc69502705b77aded2e93fdcca565edbcd4dff26617d20cd66d576f597",
+    "top": 50,
+    "bottom": 1492
+  },
+  "yujin_home_pose01_sad.png": {
+    "sha256": "719b246752fb39d486430e93b01ebc89cb96ee462fdec11818e20b67441a97e3",
+    "top": 50,
+    "bottom": 1492
+  },
+  "yujin_home_pose01_serious.png": {
+    "sha256": "66046435cec24c8fd61058bf66d3ec63a9f0ac0ae3270b87e90d9878fa3456c2",
+    "top": 50,
+    "bottom": 1492
+  },
+  "yujin_home_pose01_smile.png": {
+    "sha256": "3c8346a47ae225f36453e61cdeede4a30d2289c3113549892c4d708478bc931f",
+    "top": 50,
+    "bottom": 1492
+  },
+  "yujin_home_pose01_surprise.png": {
+    "sha256": "cf78d28ee9f4d2fb0303b99fbfb6a7a53a93023fbbc199339cf7060313c9b9fd",
+    "top": 50,
+    "bottom": 1492
+  },
+  "yujin_home_pose02_blush.png": {
+    "sha256": "67b0fad334460e8b3518078fdc3dbf9ef7af418064104aa593345f8bbeb9f673",
+    "top": 45,
+    "bottom": 1515
+  },
+  "yujin_home_pose02_neutral.png": {
+    "sha256": "56f0ef17b5826ea276a0f1368c60dcda344edfdac13503769a321840d92a00c7",
+    "top": 45,
+    "bottom": 1515
+  },
+  "yujin_home_pose02_sad.png": {
+    "sha256": "ec596bed41a095d06aaf673da996209a931f289a233d7ff5139f25fa02b464e8",
+    "top": 45,
+    "bottom": 1515
+  },
+  "yujin_home_pose02_serious.png": {
+    "sha256": "bc94b0993090667f092c44076f10bce913ca32594e85427cafbe5af9e23436fd",
+    "top": 45,
+    "bottom": 1515
+  },
+  "yujin_home_pose02_smile.png": {
+    "sha256": "2a6ef20ac22e1f2214ffb770b054f080978946ceb379ddf78ec34a7bbb6948b3",
+    "top": 45,
+    "bottom": 1515
+  },
+  "yujin_home_pose02_surprise.png": {
+    "sha256": "6f14f3a92fcd7a54b75b5218832ff3874c2bd0fc4cf972b678539a91492b7841",
+    "top": 45,
+    "bottom": 1515
+  },
+  "yujin_winter_pose01_blush.png": {
+    "sha256": "f52cd9f6f094d639d96e5278d14d40b91495a418aa5f84e571f8af75171179be",
+    "top": 44,
+    "bottom": 1505
+  },
+  "yujin_winter_pose01_neutral.png": {
+    "sha256": "70a36be4bca4470498eb5ab613cb8fd8b2f626469e135ef405ef68f9ae15490e",
+    "top": 44,
+    "bottom": 1505
+  },
+  "yujin_winter_pose01_smile.png": {
+    "sha256": "b98beec1389ff67d184a6ef7232db1bd953581c939972a6bd55e91f5ca2287cb",
+    "top": 44,
+    "bottom": 1505
+  }
+}

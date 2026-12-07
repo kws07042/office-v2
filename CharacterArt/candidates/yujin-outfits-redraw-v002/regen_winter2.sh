@@ -1,0 +1,5 @@
+# 겨울옷 2차: 1차는 코트 없이 업무복 가디건만 나옴 -> denoise 0.82, IP-Adapter 0.35, 코트 문구를 앞에.
+cd /c/Users/rhgks/Documents/Codex/office-v2; PY=/c/Users/rhgks/Documents/Codex/VNCCS33/python/python.exe; T=Source/tools/heroine_master_sprites; W=../office-v2-1080p/CharacterArt/candidates/yujin-outfits-redraw-v002
+WO="long knee-length charcoal grey wool overcoat with wide notched lapels and long sleeves, worn open, the coat hem reaching below her knees and covering the sides of her skirt, underneath her office clothes: cream cable-knit cardigan over a white blouse, dark lanyard with white ID card, charcoal pencil skirt, sheer black pantyhose, black heels, light grey knit scarf"
+P="facing the viewer, front view, head straight, standing, both hands lightly clasped in front of her, wearing a long dark winter overcoat over her office clothes, calm gentle expression"
+for s in 7 11 23 31; do HEROINE_CFG=$T/configs/yujin_v2.json PYTHONUTF8=1 timeout 900 $PY -s $T/regen_pose.py $W/guide_2048/yujin_office_pose03.png $W/regen_2048/yujin_winter_pose01_b_s$s.png "$P" 0.82 $s --res=1344 --line=0.3 --ipa=0.35 --outfit="$WO" 2>&1 | tail -1; done

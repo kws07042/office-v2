@@ -1,0 +1,86 @@
+{
+ "who": "yujin",
+ "char": "Cha Yujin, adult woman, silver-white bob hair, gold hairpin on one side, thin round metal-rimmed glasses, amber brown eyes, calm gentle face",
+ "outfit": "cream cable-knit cardigan over a white blouse unbuttoned at the top showing a glimpse of black lace bra, dark lanyard with white name card, charcoal pencil skirt",
+ "ref": "yujin_casual_v2_ref_gray.png",
+ "master": "CharacterArt/candidates/heroine-masters-v002/final_2048x3072/yujin_office_pose01_neutral_v002.png",
+ "eyes": [
+  [
+   930,
+   330,
+   1030,
+   400
+  ],
+  [
+   1070,
+   330,
+   1170,
+   400
+  ]
+ ],
+ "mouth": [
+  [
+   1000,
+   430,
+   1090,
+   455
+  ]
+ ],
+ "cheeks": [
+  [
+   935,
+   385,
+   1010,
+   430
+  ],
+  [
+   1085,
+   380,
+   1160,
+   425
+  ]
+ ],
+ "mole": null,
+ "face_box": [
+  930,
+  320,
+  1170,
+  460
+ ],
+ "keep_rings": [
+  [
+   928,
+   345,
+   1040,
+   415,
+   9
+  ],
+  [
+   1068,
+   342,
+   1172,
+   412,
+   9
+  ]
+ ],
+ "keep_rects": [
+  [
+   1028,
+   356,
+   1074,
+   374
+  ],
+  [
+   910,
+   355,
+   935,
+   378
+  ],
+  [
+   1165,
+   350,
+   1190,
+   375
+  ]
+ ]
+}

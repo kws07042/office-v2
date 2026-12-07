@@ -1,0 +1,5 @@
+# 겨울옷 3차: 소매를 코트색으로 칠한 안내(winter_sleeves.py)로 낮은 denoise 다시 그리기.
+cd /c/Users/rhgks/Documents/Codex/office-v2; PY=/c/Users/rhgks/Documents/Codex/VNCCS33/python/python.exe; T=Source/tools/heroine_master_sprites; W=../office-v2-1080p/CharacterArt/candidates/yujin-outfits-redraw-v002
+WO="long knee-length charcoal grey wool overcoat with wide notched lapels and long charcoal sleeves covering her arms, worn open, underneath her office clothes: cream cable-knit cardigan over a white blouse, dark lanyard with white ID card, charcoal pencil skirt, sheer black pantyhose, black heels, beige knit scarf"
+P="facing the viewer, front view, head straight, standing, both hands lightly clasped in front of her, calm gentle expression"
+for p in "0.5 7" "0.5 11" "0.58 7" "0.58 11"; do set -- $p; HEROINE_CFG=$T/configs/yujin_v2.json PYTHONUTF8=1 timeout 900 $PY -s $T/regen_pose.py $W/guide_2048/yujin_winter_sleeves.png $W/regen_2048/yujin_winter_pose01_c_d$1_s$2.png "$P" $1 $2 --res=1344 --line=0.5 --ipa=0.35 --outfit="$WO" 2>&1 | tail -1; done

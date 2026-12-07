@@ -1,0 +1,4 @@
+{"base":"C:/Users/rhgks/Documents/Codex/office-v2-1080p/CharacterArt/candidates/yujin-outfits-redraw-v002/base_2048/yujin_casual_pose02.png","out":"C:/Users/rhgks/Documents/Codex/office-v2-1080p/CharacterArt/candidates/yujin-outfits-redraw-v002/hands2/c2_a.png","overwrite":true,"ops":[
+{"erase_poly":[[1318,1500,1440,1492,1620,1492,1620,1720,1318,1720]],
+ "src":"C:/Users/rhgks/Documents/Codex/office-v2-1080p/CharacterArt/candidates/yujin-outfits-redraw-v002/guide_2048/yujin_office_pose02.png","src_poly":[[1335,1494,1440,1486,1480,1520,1485,1700,1340,1700]],"dx":-5,"dy":10,
+ "keep_poly":[[1280,1430,1600,1430,1600,1488,1440,1490,1420,1497,1380,1508,1350,1514,1280,1514],[1280,1430,1316,1430,1316,1720,1280,1720]]}]}
