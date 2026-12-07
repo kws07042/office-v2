@@ -442,14 +442,14 @@ label seoyun_e01:
             $ remember("seoyun_epilogue_choice", "discuss_life")
             $ remember("seoyun_publicity_status", "공개·동거 결정 전 생활 방식부터 논의")
     "서윤이 책갈피를 끼워 기록집을 넣었다. 나란히 골목으로 걸어 나왔다."
-    s "오늘 내가 갖고 싶은 게 하나 더 있는데."
+    s "근데 오늘 내가 갖고 싶은 게 하나 더 있는데."
     d "어떤 거요?"
-    s "네 손. 길 끝까지만. ...더 걷고 싶어지면 내가 안 놓을 거고."
-    "도현은 손을 내밀었다. 돌아갈 시간이 되자 인사를 나누고 각자의 집으로 향했다."
+    s "네 손. 일단 이 길 끝까지만. …물론 더 걷고 싶어지면 내가 안 놓아 줄 거고."
+    "도현이 웃으며 먼저 손을 내밀었다. 맞잡은 손은 골목이 끝날 때까지도 쉽게 떨어지지 않았다."
     $ remember("seoyun_relationship_status", "이혼 후 혼자 사는 서윤과 전남편 문제를 정리하고 교제 지속")
     $ remember("seoyun_cohabitation_status", "결혼·동거 확약 없음, 주변 공개는 둘이 정한 때에")
     $ remember("seoyun_epilogue_completed")
-    dn "집에 도착하기 전에 서윤 씨가 책 사진을 보냈다. 첫 장에 오늘 날짜가 또 적혀 있었다."
+    dn "집에 도착하기도 전에 서윤 씨가 책 사진을 보내왔다. 첫 장 구석에 오늘 날짜와 함께 작은 글씨가 하나 더 늘어나 있었다."
     $ award_once("seoyun_E01", "seoyun", 8)
     "서윤 후일담 · 같이 고른 자리"
     $ progression_note_ending()
