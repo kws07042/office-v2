@@ -502,13 +502,13 @@ screen silk_menu_backdrop():
         add Transform(FileCurrentScreenshot(), xysize=(1920, 1080), fit="cover", blur=15)
         add Solid("#3B0B2259")
 
-# 설정 슬라이더: gui/custom/pref_slider.png의 트랙·손잡이(채운 쪽은 분홍).
+# 설정 슬라이더: C 묶음 gui_slider_track·gui_slider_knob(채운 쪽은 분홍).
 style silk_pref_bar is bar:
     ysize 39
-    left_bar Fixed(Transform(gx_slider_fill, ysize=10, yalign=0.5))
-    right_bar Fixed(Transform(gx_slider_track, ysize=10, yalign=0.5))
-    thumb Transform(gx_slider_thumb, zoom=1.45)
-    thumb_offset 22
+    left_bar Fixed(Transform(gx_slider_fill, ysize=24, yalign=0.5))
+    right_bar Fixed(Transform(gx_slider_track, ysize=24, yalign=0.5))
+    thumb gx_slider_thumb
+    thumb_offset 23
     left_gutter 20
     right_gutter 20
 style silk_tab_button is button:
@@ -523,11 +523,11 @@ style silk_tab_button_text is default:
     selected_color "#FFFDFB"
     yalign 0.5
     outlines []
-# 켜기·끄기 스위치: gui/custom/toggle_switch.png(켜면 손잡이가 오른쪽, 분홍빛).
+# 켜기·끄기 스위치: C 묶음 gui_toggle_on·gui_toggle_off(켜면 손잡이가 오른쪽, 분홍).
 style silk_switch_button is button:
-    background Transform(gx_toggle_off, zoom=1.2)
-    selected_background Transform(gx_toggle_on, zoom=1.2)
-    xysize (89, 56) padding (0, 0)
+    background Transform(gx_toggle_off, zoom=GX_TOGGLE_ZOOM)
+    selected_background Transform(gx_toggle_on, zoom=GX_TOGGLE_ZOOM)
+    xysize (90, 53) padding (0, 0)
 
 screen silk_pref_slider(label, value, speaker=False):
     vbox:
@@ -635,7 +635,7 @@ transform silk_slot_in(i=0):
         pause (0.04 * i)
         easein 0.24 alpha 1.0 yoffset 0
 
-# 저장 칸: gui/custom/save_slot_card.png 디자인을 SVG로 그림(450×286). 화면 칸에 썸네일, 오른쪽에 번호·쪽·시간·장소, 아래에 저장 이름.
+# 저장 칸: C 묶음 gui_save_card + 화면 칸 SVG(450×286). 화면 칸에 썸네일, 오른쪽에 번호·쪽·시간·장소, 아래에 저장 이름.
 style silk_slot_button is button:
     background gx_save_card
     hover_background gx_save_card_hover
@@ -738,7 +738,7 @@ screen history():
                         text entry.what size 36 substitute False language "korean-with-spaces"
             textbutton "돌아가기" action Return()
 
-# 확인 팝업: gui/custom/confirm_modal.png 틀과 버튼(예: 어두운 판, 아니요: 외곽선).
+# 확인 팝업: C 묶음 gui_confirm_modal 틀과 버튼(예: 어두운 판, 아니요: 외곽선).
 style gx_modal_yes_button is button:
     background gx_modal_yes
     hover_background gx_modal_yes_hover

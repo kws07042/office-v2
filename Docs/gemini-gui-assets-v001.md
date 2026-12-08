@@ -178,6 +178,8 @@ IMAGE 13 — icon_phone_read.png: exactly IMAGE 12 without the notification dot.
 | 14 | PC 메신저 창(빈 틀, 제목 줄 점 3개) | gui_pc_window.png | 16:9 | 1592×922 |
 | 15 | 미니게임 결과 카드(빈 틀) | gui_result_card.png | 3:4 | 412×558 |
 
+> **완료(2026-12-08):** 사용자가 직접 만든 17장을 받아 `gui/custom/v2/`에 연결했어요. 기록은 `Docs/gui-assets-v2-provenance.md`에 있어요.
+>
 > **복사용 완성 프롬프트(2026-12-08):** API 크레딧이 소진돼 직접 생성용으로 `Docs/gemini-gui-assets-c-prompts.md`에 17장 블록을 정리했어요.
 
 C 묶음은 A 묶음 블록의 STYLE LOCK·FORMAT을 그대로 쓰고, IMAGES 부분만 바꿔서 시키면 돼요. 예:

@@ -13,6 +13,14 @@ define GX_A_SIZES = {
     "gui_choice_intimate": (260, 90), "gui_affinity_toast": (183, 64), "gui_cg_minibar": (156, 76),
     "approval_stamp": (200, 200),
 }
+# C 묶음(v2, 사용자 제공 PNG 17장): 받은 크기 그대로 넣고 코드에서 줄이거나 9조각으로 늘린다.
+define GX_C_SIZES = {
+    "gui_panel": (900, 500), "gui_tab_off": (240, 80), "gui_tab_on": (240, 80), "gui_close": (128, 128),
+    "gui_row": (640, 160), "gui_confirm_modal": (810, 300), "gui_modal_yes": (320, 80), "gui_modal_no": (320, 80),
+    "gui_slider_track": (600, 60), "gui_slider_knob": (128, 128), "gui_toggle_on": (170, 100), "gui_toggle_off": (170, 100),
+    "gui_save_card": (640, 400), "gui_id_card": (480, 900), "gui_phone_frame": (520, 960), "gui_pc_window": (960, 640),
+    "gui_result_card": (500, 675),
+}
 
 label test_gx_cg_mode:
     $ chapter = "리아 R07 · 오늘의 속도"
@@ -50,6 +58,7 @@ testsuite custom_gui_checks:
         assert eval renpy.image_size(GX_CLEAN_DIR + "save_slot_card.png") == renpy.image_size(GX_DIR + "save_slot_card.png")
         assert eval all(renpy.image_size(GX_V2_DIR + n + ".png") == GX_A_SIZES[n] for n in GX_A_SIZES)
         assert eval gx_is_v2("approval_stamp") and gx("gui_cg_minibar") == GX_V2_DIR + "gui_cg_minibar.png"
+        assert eval all(renpy.image_size(GX_V2_DIR + n + ".png") == GX_C_SIZES[n] for n in GX_C_SIZES)
         assert eval "hide" in SILK_ICONS and all(c[2] in SILK_ICONS for c in GX_DLG_CONTROLS)
 
     testcase dialogue_speakers_and_narration:

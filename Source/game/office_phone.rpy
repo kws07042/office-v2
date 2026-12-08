@@ -149,9 +149,9 @@ screen office_phone_contents(replies, waiting, archive):
 
     frame:
         at (silk_phone_rise if (silk_motion_on() and silk_phone_fresh_now and not archive and not renpy.is_in_test()) else silk_still)
-        # 휴대폰 테두리: gui/custom/phone_frame.png 디자인의 얇은 차콜 베젤을 SVG로 그림(silk_b_gxphone).
+        # 휴대폰 테두리: C 묶음 gui_phone_frame(custom_gui.rpy의 gx_phone_frame).
         xalign 0.5 yalign 0.5 xsize 623 ysize 1043 padding (22, 22)
-        background silk("gxphone")
+        background gx_phone_frame
         frame:
             xsize 579 ysize 999 padding (0, 0)
             background silk("flat", "#FFFDFB", 30)

@@ -162,3 +162,61 @@ STYLE REFERENCE: The attached image is element #1 of the same UI kit. Match it E
 - 실제 Windows 빌드에서의 표시.
 - 화면 배율을 키웠을 때의 선명도. 화면 크기 그대로 줄여 넣었기 때문에 1920×1080보다 크게 키우면 흐려질 수 있어요.
 - 생성 모델 출력물의 상업적 이용 조건(사용자 계정의 Gemini 약관을 따름).
+
+## C 묶음 · 패널·시스템·특수 화면 17종 (2026-12-08)
+
+- **출처:** 사용자가 대화에 올린 `office-v2-gui-c01-c17-pack.zip`(SHA-256 `c65a83dd87ae5d123adff43e9dde6ac940a592193d3f394a3c57cbb6a3632763`).
+  - API 선불 크레딧이 소진돼서, 사용자가 `Docs/gemini-gui-assets-c-prompts.md` 프롬프트로 직접 만들었어요. 어떤 도구로 만들었는지, 뒤에 손을 봤는지는 저장소에서 확인하지 않았어요.
+  - 파일은 이미 투명 배경(RGBA)에 크기가 정리돼 있어서 누끼 도구를 거치지 않고 그대로 넣었어요.
+  - 압축은 빈 임시 폴더에 PNG만 풀었어요. 다른 종류 파일은 없었어요.
+- **게임 연결:** `custom_gui.rpy`의 C 묶음 부분이에요. 원본 `gui/custom/*.png`는 그대로 두었어요.
+  - 패널·탭·목록 줄·확인 팝업·팝업 버튼: 9조각 `Frame`. 탭은 0.85배로 줄여서 써요.
+  - 슬라이더: 홈은 0.4배 9조각으로 쓰고, 채운 쪽은 분홍으로 물들여요. 손잡이는 46px, 토글은 0.53배예요.
+  - 닫기 버튼: 37px.
+  - 저장 칸·결과 카드: 그림을 칸 크기로 줄이고, 그림에 없는 화면 칸·사진 틀·막대 홈·버튼 칸은 SVG로 얹어요.
+  - 사원증: 1.5배로 키우면 카드 띠 위치가 기존 글자 좌표와 맞아요(짙은 윗면 경계 492 대 490, 아래 띠 959 대 960). 사진 칸·바코드·분홍 띠는 SVG로 얹어요.
+  - 휴대폰: 베젤이 22px이 되게 1.294배로 키운 뒤 9조각으로 623×1043에 맞춰요.
+  - PC 창: 제목 줄이 59px이 되게 1.34배로 키우고, 둘레 투명 여백을 붙여 9조각으로 써요. 1592×922와 1232×814 두 크기 모두 맞아요.
+- **대신 빠진 것:** 이 화면들의 이전 SVG 그림 함수(`silk_b_gxphone`·`gxpcwin`·`gxresult`·`gxidcard`·`gxsavecard`)는 지웠어요. 원본 `full_menu_panel`·`confirm_modal`·`toggle_switch`·`pref_slider`(스피커 아이콘 빼고)의 잘라 쓰기도 지웠어요.
+
+### 파일별 기록
+
+| 파일 (`gui/custom/v2/`) | 크기 | 기술 검사 | SHA-256 |
+|---|---|---|---|
+| gui_panel.png | 900×500 | PASS_TECHNICAL | b1d0048052d26bb24cd3b47296ed0211b38d06a43b036c14f6d4746b8eb5fa5f |
+| gui_tab_off.png | 240×80 | PASS_TECHNICAL | a2db39e625f1ff31f101afa4e1b45987d281a127394080c153cdf83d4cd4bf97 |
+| gui_tab_on.png | 240×80 | PASS_TECHNICAL | 22c83196c4f35bb895d444b89a1eb0a9cf716e244ea90ba6fb490327a92a7c43 |
+| gui_close.png | 128×128 | PASS_TECHNICAL | 899fb10c292bb94441d6839c8af40090e11ac15357ee4cab690f26c8fc0570c6 |
+| gui_row.png | 640×160 | PASS_TECHNICAL | 67597c4ab4a70cb669736b8e10409a3a59fea5e450588aeee959f9d3d4fea396 |
+| gui_confirm_modal.png | 810×300 | PASS_TECHNICAL | e4dcadd50957c6357e27e81b8b71dca5ff2b6bb102653ffd5f19e732730375e6 |
+| gui_modal_yes.png | 320×80 | PASS_TECHNICAL | a0b7d397587f18cf2f0f791de7e308aa14b6be7161fab940ad387685b0efca52 |
+| gui_modal_no.png | 320×80 | PASS_TECHNICAL | d09ee3530ac527bbb1fd650b5f9faaa930c322cd898400dddc881a1bc4beb226 |
+| gui_slider_track.png | 600×60 | PASS_TECHNICAL | 25dd93705b57f713f8988f013dc48f3ab4e1f95966286a4670f968ef1fb9d3ae |
+| gui_slider_knob.png | 128×128 | PASS_TECHNICAL | 4db43fa8994706c1492b844c22923f4c3c092da31b65d31c9604784562414095 |
+| gui_toggle_on.png | 170×100 | PASS_TECHNICAL | 04ae00e6c227282cd2cec2ced2281a0fcecb74387270a826bfe5ebd2c942886c |
+| gui_toggle_off.png | 170×100 | PASS_TECHNICAL | dc44f5d13d0b90b0698a7f4933ce3993524766c472b938a2121653231cb65fc1 |
+| gui_save_card.png | 640×400 | PASS_TECHNICAL | 9bfe8d39ca7846ca06a6ca431c8ad335730a2023ef124c1090de30ae169793d2 |
+| gui_id_card.png | 480×900 | PASS_TECHNICAL | 5c25414f4963b4059967daa4a15bcee1be669ca96997018d0f919558ba968df5 |
+| gui_phone_frame.png | 520×960 | PASS_TECHNICAL | f71041290ede46a18599d93ad36fdd336d2b2db991e665e376a0af12193ee2de |
+| gui_pc_window.png | 960×640 | PASS_TECHNICAL | 1c2c7f6a078e5e4743f047e197db7114c9841e05210f88c4845de61b9bfc5b78 |
+| gui_result_card.png | 500×675 | PASS_TECHNICAL | 3a039403e2264dce6f6756b58d6868736930299532dc22df72be539ffa37addb |
+
+### 검수
+
+**기술 검사**
+- `python3 -I Source/tools/check_image_assets.py Source/game/gui/custom/v2`: 17개 모두 `PASS_TECHNICAL`, 오류 0이에요.
+
+**시각 검수(실제 화면)**
+- Ren'Py 8.5.3 UI 스위트 9개가 모두 통과했어요. custom_gui 23, silk_ui 12, cream_ui 35, minigame 6, office_phone 210, pc_messenger 11, player_name 13, gallery 8, desktop_title 4개 단언이에요.
+- 캡처로 본 화면은 설정(슬라이더·토글), 저장 칸, 덮어쓰기 확인, 우리의 기록(탭), 미니게임 허브(목록 줄·닫기), 결과 카드, 사원증, 휴대폰, PC 메신저(두 크기), 갤러리예요.
+- 테두리가 고르고 모서리가 찌그러지지 않아요. 글자 자리와 겹침이나 어긋남이 없어요.
+
+**알려진 약점**
+- 사원증(1.5배)과 휴대폰(약 1.3배)은 받은 크기보다 키워 써서 가장자리가 약간 부드러워요. 더 선명하게 하려면 사원증 720×1350 이상, 휴대폰 680×1250 이상으로 받으면 돼요.
+
+**결과:** 17종 모두 **Pass(기술·화면 검수)**, 사용자 최종 승인 대기예요.
+
+**확인하지 않은 것**
+- 실제 Windows 빌드에서의 표시.
+- 전체 46개 회귀 스위트(UI 스위트 9개만 돌렸어요).
+- 이미지 생성 경위와 이용 조건.

@@ -351,12 +351,12 @@ screen mg_frame(title, subtitle="", game=None, msg="", face="neutral", host=True
     add Solid("#2A1420") alpha 0.94 xysize (1920, 135)
     add Solid("#E9C98E") xysize (1920, 3) ypos 135
     if panel:
-        # 공용 대형 메뉴판: gui/custom/full_menu_panel.png(9조각). 오른쪽 위 X는 돌아가기와 같다.
+        # 공용 대형 메뉴판: C 묶음 gui_panel(9조각). 오른쪽 위 X(gui_close)는 돌아가기와 같다.
         add gx_panel_frame xpos 24 ypos 147 xysize (1872, 918)
         if close is not None:
             imagebutton:
-                idle Transform(gx_panel_close, zoom=1.6)
-                hover Transform(gx_panel_close, zoom=1.6, matrixcolor=TintMatrix("#C2416A"))
+                idle gx_panel_close
+                hover Transform(gx_panel_close, matrixcolor=TintMatrix("#C2416A"))
                 xanchor 1.0 xpos 1884 ypos 156
                 action close
                 alt "닫기"
@@ -411,7 +411,7 @@ screen mg_offer(game):
                     textbutton "건너뛰기" id "mg_skip" style "mg_button" action Return(False)
                     textbutton "해 보기" id "mg_go" style "mg_accent_button" action Return(True)
 
-# 결과 카드: gui/custom/schedule_result_card.png 디자인을 SVG로 그림(silk_b_gxresult). 사진 칸에 하트, 두 줄에 결과, 막대에 점수 비율,
+# 결과 카드: C 묶음 gui_result_card + 사진 틀·막대 홈·버튼 SVG(custom_gui.rpy의 gx_result_card). 사진 칸에 하트, 두 줄에 결과, 막대에 점수 비율,
 # 버튼 두 칸에 최고 기록과 '계속'. 하트 셋이면 결재 도장(approval_stamp.png)을 찍는다.
 screen mg_result_card(game, score, top=None, verdict="", face="smile", detail="", line=""):
     $ stars = (3 if verdict == "win" else (2 if verdict == "draw" else 1)) if top is None else mg_stars(score, top)
@@ -422,7 +422,7 @@ screen mg_result_card(game, score, top=None, verdict="", face="smile", detail=""
         fixed:
             at mg_pop
             xpos 469 ypos 214 xysize (412, 558)
-            add silk("gxresult", size=(412, 558))
+            add gx_result_card
             hbox:
                 xalign 0.5 ypos 190 yanchor 0.5 spacing 6
                 for k in range(3):
