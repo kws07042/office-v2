@@ -150,9 +150,19 @@ testsuite common_romance:
         advance until screen "choice"
         click "농담을 받아치고 본론으로 간다." until not screen "choice"
         advance until screen "choice"
+        assert eval chapter.startswith("C04 · 점심")
+        click "강리아와 점심 — 현장 벤치에서 김밥" until not screen "choice"
+        advance until screen "office_phone"
+        click id "phone_next" until not screen "office_phone"
+        advance until screen "choice"
         assert eval chapter.startswith("C05")
         assert eval memory.get("jihyun_followup_delivered") is True
         click "오늘은 쉬는 쪽이 좋아요." until not screen "choice"
+        advance until screen "choice"
+        assert eval chapter.startswith("C05 · 야근")
+        click "강리아의 야근 — 현장 지도 다시 그리기" until not screen "choice"
+        advance until screen "office_phone"
+        click id "phone_next" until not screen "office_phone"
         advance until screen "choice"
         assert eval chapter.startswith("C06")
         assert eval memory.get("c05_shared_table") is True
@@ -161,6 +171,12 @@ testsuite common_romance:
         advance until screen "choice"
         click "퇴근 후 들르는 장소를 묻는다." until not screen "choice"
         advance until screen "choice"
+        assert eval chapter.startswith("C06 · 퇴근길")
+        click "강리아와 퇴근 — 빵집 앞에서 느려지는 걸음" until not screen "choice"
+        advance until screen "office_phone"
+        click id "phone_next" until not screen "office_phone"
+        advance until screen "choice"
+        assert eval sched_count("ria") == 3
         click "리아와 확인한다." until not screen "choice"
         advance until screen "choice"
         click "나눠 보고 결과를 맞춘다." until not screen "choice"
