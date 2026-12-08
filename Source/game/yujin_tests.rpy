@@ -6,7 +6,8 @@ init python:
 
     def yujin_test_menu_end():
         view = renpy.get_screen("choice")
-        return bool(view and any("수록 구간을 마쳤습니다" in x.caption for x in view.scope["items"]))
+        # 루트 끝: 예전 확인 구간 문구 또는 core.rpy의 마지막 메뉴("이야기를 마쳤습니다. 처음 화면으로 돌아가기.")
+        return bool(view and any(("수록 구간을 마쳤습니다" in x.caption or "이야기를 마쳤습니다" in x.caption) for x in view.scope["items"]))
 
     def yujin_test_common_choice():
         captions = [renpy.substitute(x.caption) for x in renpy.get_screen("choice").scope["items"]]
