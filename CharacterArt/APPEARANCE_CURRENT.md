@@ -45,6 +45,6 @@
 ## 이전 기준
 
 - [타이틀 v002](assets/title/title_escalator_jihyun_arm_lowered_v002.png)(2026-11-04 지정, [타이틀 기록](TITLE_CURRENT.md))은 이전 외형 기준으로 보존한다. 타이틀 화면 자체를 다시 만들 때는 위 마스터 외형에 맞춘다.
-- 2026-11-06 삭제한 이전 개별 마스터·CG·후보 원화는 [삭제 명세](../Docs/production-review-v001/art-reset.json)와 Git 이력으로 추적한다. 과거 의상에서 신발·머리 장식 등을 자동 수입하지 않는다.
+- 2026-11-06 삭제한 이전 개별 마스터·CG·후보 원화는 [삭제 명세](../Docs/그림/제작검토-v001/art-reset.json)와 Git 이력으로 추적한다. 과거 의상에서 신발·머리 장식 등을 자동 수입하지 않는다.
 
 후속 제작은 위 마스터를 직접 참조한다. 입상은 [레이어 규격](character_art_08_LAYERS.md), 생성은 [참조 기록](character_art_06_PROMPT.md), 검수는 [QA 양식](character_art_07_QA.md)을 따른다.

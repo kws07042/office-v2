@@ -61,11 +61,11 @@
 
 코스프레 장면(R15)은 의상이 몸을 다 가려서 속옷이 보이지 않는다.
 
-프롬프트: [Docs/intimate-intro-cg-prompts-v003.md](../Docs/intimate-intro-cg-prompts-v003.md)
+프롬프트: [Docs/옛기록/그림프롬프트/intimate-intro-cg-prompts-v003.md](../Docs/옛기록/그림프롬프트/intimate-intro-cg-prompts-v003.md)
 
 ## 속옷 디자인 시트 (성격을 담은 세트별 상세)
 
-[속옷 시트 프롬프트](../Docs/lingerie-sheet-prompts-v001.md)로 인물마다 평소·특별한 날·집 세 벌을 전신으로 뽑아, 도입 CG와 본 장면 CG의 기준으로 쓴다.
+[속옷 시트 프롬프트](../Docs/옛기록/그림프롬프트/lingerie-sheet-prompts-v001.md)로 인물마다 평소·특별한 날·집 세 벌을 전신으로 뽑아, 도입 CG와 본 장면 CG의 기준으로 쓴다.
 
 | 인물 | 평소 | 특별한 날 | 집 | 서 있는 모습(성격) |
 |---|---|---|---|---|

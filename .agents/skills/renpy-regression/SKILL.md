@@ -6,7 +6,7 @@ description: Run or design safe Ren'Py source validation for this project, inclu
 # Ren'Py regression validation
 
 ## Safety and setup
-Read `AGENTS.md`, `SECURITY.md`, and `Docs/progression-runtime-checklist-v001.md`. Treat Ren'Py scripts, compiled `.rpyc`/`.pyc`, EXE/DLL, saves, and persistent data as executable or sensitive. Never load untrusted saves/persistent, execute Windows artifacts for inspection, or run `Source/tools` before statically reviewing its code, targets, inputs, and writes. Do not read or copy signing keys or personal saves.
+Read `AGENTS.md`, `SECURITY.md`, and `Docs/시스템/progression-runtime-checklist-v001.md`. Treat Ren'Py scripts, compiled `.rpyc`/`.pyc`, EXE/DLL, saves, and persistent data as executable or sensitive. Never load untrusted saves/persistent, execute Windows artifacts for inspection, or run `Source/tools` before statically reviewing its code, targets, inputs, and writes. Do not read or copy signing keys or personal saves.
 
 Use a clean task-local save directory and the checkout at `Source/`; do not mix `Windows/game` with current source. Obtain the official Ren'Py SDK from the documented official source and verify the repository-pinned SHA-256 (currently 8.5.3, `eb0a9be7f0fb13632fe25ceade9a8bed5a1b4d6b6e83bd19eeeb29e1a1bb4a45`) before extraction/use. Preserve proxy, TLS, and checksum verification. If blocked, report it and run independent static checks; never fetch an unverified substitute.
 

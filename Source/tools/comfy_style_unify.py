@@ -19,7 +19,7 @@
 
   # 최근 ChatGPT 그림 전부(목록 파일 사용, 결과는 별도 폴더)
   python Source/tools/comfy_style_unify.py --workflow my_master_style_api.json \
-      --list Docs/unify-list-v001.txt --out-dir CharacterArt/candidates/unified-v001 --out-version v101
+      --list Docs/옛기록/그림프롬프트/unify-list-v001.txt --out-dir CharacterArt/candidates/unified-v001 --out-version v101
 
   # 장면 CG·타이틀
   python Source/tools/comfy_style_unify.py --workflow my_master_style_api.json \

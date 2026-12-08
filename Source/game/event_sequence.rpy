@@ -15,7 +15,7 @@ init python:
         event_assets = json.load(event_manifest_file)
     with renpy.file("event_story.json") as event_story_file:
         event_story = json.load(event_story_file)
-    # 본장면(CG1~3) 대사: Docs/adult/grok-adult-scenes-v003b.json을 그대로 복사한 파일.
+    # 본장면(CG1~3) 대사: Docs/그림/성인이벤트/grok-adult-scenes-v003b.json을 그대로 복사한 파일.
     # 리아 장면은 [반말, 존댓말] 두 벌, '도현'은 화면에 나갈 때 플레이어 이름으로 바뀐다.
     with renpy.file("event_main_text.json") as event_main_file:
         event_main_text = {s["id"]: s for s in json.load(event_main_file)}

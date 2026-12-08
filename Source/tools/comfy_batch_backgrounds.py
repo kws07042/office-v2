@@ -2,7 +2,7 @@
 """ComfyUI로 배경 23장을 한 번에 그림체 통일(img2img)한다. 사용자 PC에서 실행한다.
 
 준비 (ComfyUI 화면에서 한 번만)
-  1. 마스터 워크플로에 Docs/backgrounds-title-plan-v001.md 4절대로 img2img·ControlNet·IP-Adapter를 붙인다.
+  1. 마스터 워크플로에 Docs/그림/기준/backgrounds-title-plan-v001.md 4절대로 img2img·ControlNet·IP-Adapter를 붙인다.
   2. 아래 노드의 제목(Title)을 바꾼다. 우클릭 → Title.
        BG_INPUT     배경을 읽는 Load Image 노드
        BG_POSITIVE  긍정 프롬프트 CLIP Text Encode 노드

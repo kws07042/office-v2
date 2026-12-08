@@ -1,7 +1,7 @@
 # 서윤 성인 이벤트 전후 CG · Grok 후보 v001 (2026-11-24)
 
 - 출처: 사용자가 Grok Imagine 에이전트로 생성해 업로드한 zip(SHA-256 앞자리 0c1d15f4feeef1dc), 1792×1008 JPEG 18장.
-- 프롬프트: Docs/grok-imagine-agent-seoyun-v001.md. zip 안의 순서는 작업 역순이었다(image.jpg = TASK 18).
+- 프롬프트: Docs/옛기록/그림프롬프트/grok-imagine-agent-seoyun-v001.md. zip 안의 순서는 작업 역순이었다(image.jpg = TASK 18).
 - 상태: 후보. 게임에는 아직 연결하지 않았다.
 
 ## 검수

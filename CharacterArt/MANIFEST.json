@@ -61,6 +61,6 @@
   },
   "appearance_reference": "assets/title/title_escalator_jihyun_arm_lowered_v002.png",
   "appearance_document": "APPEARANCE_CURRENT.md",
-  "note": "Only extant indexed files. Previous art removed by user request; title v002 retained as reference. See ../Docs/production-review-v001/art-reset.json.",
-  "removed_art_record": "../Docs/production-review-v001/art-reset.json"
+  "note": "Only extant indexed files. Previous art removed by user request; title v002 retained as reference. See ../Docs/그림/제작검토-v001/art-reset.json.",
+  "removed_art_record": "../Docs/그림/제작검토-v001/art-reset.json"
 }

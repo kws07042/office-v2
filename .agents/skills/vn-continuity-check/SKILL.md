@@ -6,7 +6,7 @@ description: Review this visual novel's current story text and proposed scene/ar
 # Story and art continuity
 
 ## Canon and source order
-Read `AGENTS.md`, `SECURITY.md`, `README.md`, and the relevant current character and validation docs. Use approved current docs plus executable `Source/game/*.rpy` as evidence. Older reports are historical unless explicitly reaffirmed. For appearance, use `CharacterArt/APPEARANCE_CURRENT.md` and the title v002 reference; previous CG manifests and individual masters may be archived. For Seoyun, follow `Docs/story-bible-v003.md` (divorced, no children, lives alone; ex-husband Jung Minjae is the client-side pitch contact) and current scripts. `Docs/seoyun-divorced-parent-v002.md` and the married/cohabiting setting are archived; do not revive them.
+Read `AGENTS.md`, `SECURITY.md`, `README.md`, and the relevant current character and validation docs. Use approved current docs plus executable `Source/game/*.rpy` as evidence. Older reports are historical unless explicitly reaffirmed. For appearance, use `CharacterArt/APPEARANCE_CURRENT.md` and the title v002 reference; previous CG manifests and individual masters may be archived. For Seoyun, follow `Docs/기획/story-bible-v003.md` (divorced, no children, lives alone; ex-husband Jung Minjae is the client-side pitch contact) and current scripts. `Docs/옛기록/seoyun-divorced-parent-v002.md` and the married/cohabiting setting are archived; do not revive them.
 
 ## Review procedure
 1. Define scope: changed scene/event IDs, scripts, branches, candidate CGs, and the canonical revision/date. Read only relevant surrounding events and decisions, then trace calls/jumps/menus and state writes to downstream scenes.

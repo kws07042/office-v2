@@ -128,7 +128,7 @@ class SeoyunRevisionTests(unittest.TestCase):
 
     def test_production_list_has_34_real_script_references(self):
         root = GAME.parents[1]
-        with (root / "Docs/scene-cg-production-v001.csv").open(encoding="utf-8-sig", newline="") as handle:
+        with (root / "Docs/그림/기준/scene-cg-production-v001.csv").open(encoding="utf-8-sig", newline="") as handle:
             rows = list(csv.DictReader(handle))
         self.assertEqual(len(rows), 34)
         self.assertEqual(len({r["제안파일명"] for r in rows}), 34)
