@@ -10,6 +10,14 @@ init python:
         screen = renpy.get_screen("choice")
         return screen and any(renpy.substitute(i.caption) == choice_case["new_option"][1:-2] for i in screen.scope["items"])
 
+    def choice_phone_waiting():
+        # 답장을 골라야 하는 휴대폰 화면(R12 약속 확인 등)
+        screen = renpy.get_screen("office_phone")
+        return bool(screen and screen.scope.get("replies"))
+
+    def choice_phone_reply_id():
+        return "phone_reply_" + renpy.get_screen("office_phone").scope["replies"][0][0]
+
     def choice_first_caption():
         return renpy.substitute(renpy.get_screen("choice").scope["items"][0].caption)
 
@@ -60,92 +68,128 @@ testsuite three_choice_checks:
         advance until screen "choice"
         if not eval choice_target_visible():
             click expression choice_first_caption() until not screen "choice"
-            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
+            if eval choice_phone_waiting():
+                click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
         if not eval choice_target_visible():
             click expression choice_first_caption() until not screen "choice"
-            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
+            if eval choice_phone_waiting():
+                click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
         if not eval choice_target_visible():
             click expression choice_first_caption() until not screen "choice"
-            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
+            if eval choice_phone_waiting():
+                click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
         if not eval choice_target_visible():
             click expression choice_first_caption() until not screen "choice"
-            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
+            if eval choice_phone_waiting():
+                click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
         assert eval choice_target_visible()
         assert eval len(renpy.get_screen("choice").scope["items"]) == 3
         if eval case in (0, 16, 46):
             pause 0.1
             screenshot ("three-choice-" + str(case) + ".png")
         click expression choice_case["new_option"][1:-2] until not screen "choice"
-        advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
+        advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
         assert eval memory.get("choice_third_" + choice_case["key"]) is True
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
-            if not eval memory.get("choice_test_returned"):
+            if eval choice_phone_waiting():
+                click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
+            if eval not memory.get("choice_test_returned") and renpy.get_screen("choice") is not None:
                 click expression choice_first_caption() until not screen "choice"
-                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
-            if not eval memory.get("choice_test_returned"):
+            if eval choice_phone_waiting():
+                click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
+            if eval not memory.get("choice_test_returned") and renpy.get_screen("choice") is not None:
                 click expression choice_first_caption() until not screen "choice"
-                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
-            if not eval memory.get("choice_test_returned"):
+            if eval choice_phone_waiting():
+                click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
+            if eval not memory.get("choice_test_returned") and renpy.get_screen("choice") is not None:
                 click expression choice_first_caption() until not screen "choice"
-                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
-            if not eval memory.get("choice_test_returned"):
+            if eval choice_phone_waiting():
+                click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
+            if eval not memory.get("choice_test_returned") and renpy.get_screen("choice") is not None:
                 click expression choice_first_caption() until not screen "choice"
-                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
-            if not eval memory.get("choice_test_returned"):
+            if eval choice_phone_waiting():
+                click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
+            if eval not memory.get("choice_test_returned") and renpy.get_screen("choice") is not None:
                 click expression choice_first_caption() until not screen "choice"
-                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
-            if not eval memory.get("choice_test_returned"):
+            if eval choice_phone_waiting():
+                click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
+            if eval not memory.get("choice_test_returned") and renpy.get_screen("choice") is not None:
                 click expression choice_first_caption() until not screen "choice"
-                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
-            if not eval memory.get("choice_test_returned"):
+            if eval choice_phone_waiting():
+                click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
+            if eval not memory.get("choice_test_returned") and renpy.get_screen("choice") is not None:
                 click expression choice_first_caption() until not screen "choice"
-                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
-            if not eval memory.get("choice_test_returned"):
+            if eval choice_phone_waiting():
+                click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
+            if eval not memory.get("choice_test_returned") and renpy.get_screen("choice") is not None:
                 click expression choice_first_caption() until not screen "choice"
-                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or choice_phone_waiting()
         assert eval memory.get("choice_test_returned") is True
         assert eval choice_added_dialogue_was_read()
         assert eval dating is True
