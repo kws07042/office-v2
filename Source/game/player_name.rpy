@@ -130,9 +130,10 @@ screen employee_card():
     text "첫 출근" font "fonts/Jua-Regular.ttf" size 45 color "#F4ECEF" xpos 96 ypos 84
     text "오늘부터 쓸 사원증에 이름을 적어 주세요." style "mc_card_text" size 26 color "#CDBFC6" xpos 96 ypos 150
 
-    # 사원증: gui/custom/employee_id_card.png(4.2배). 목걸이 줄 위쪽은 화면 밖으로 나간다.
-    # 좌표: 원본 (x, y) → 화면 (630 + 4.2x, -304 + 4.2y). 사진 칸·바코드·분홍 띠는 그림 그대로 쓴다.
-    add Transform(gx_id_card, zoom=4.2) xpos 630 ypos -304
+    # 사원증: gui/custom/employee_id_card.png 디자인을 SVG로 다시 그림(custom_gui.rpy의 silk_b_gxidcard).
+    # 원본을 4.2배로 키우면 흐려서 벡터로 그린다. 좌표: 원본 (x, y) → 화면 (630 + 4.2x, -304 + 4.2y).
+    # 목걸이 줄 위쪽은 화면 밖으로 나간다.
+    add silk("gxidcard", size=GX_ID_CARD_SIZE) xpos 630 ypos -304
     text "GY브랜딩" font "fonts/Jua-Regular.ttf" size 42 color "#FFFFFF" xpos 735 ypos 232
     text "G Y   B R A N D I N G" style "mc_card_text" size 16 color "#C9CCD4" xpos 737 ypos 284
     # 이름

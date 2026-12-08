@@ -428,24 +428,25 @@ screen quick_menu():
     zorder 100
     if not main_menu and not cream_menu_open() and not pc_choice_open() and not renpy.get_screen("office_phone") and not renpy.get_screen("office_phone_archive"):
         if not event_cut_active and not dialogue_cg_mode:
+            # 아이콘이 작고 흐려 알아보기 어려워서 44px → 52px로 키우고 바탕을 더 짙게 깐다.
             frame:
-                xanchor 1.0 xpos 1764 ypos 1026
-                padding (12, 2, 12, 2)
-                background silk("flat", "#2A2F3AB3", 26)
+                xanchor 1.0 xpos 1764 ypos 1020
+                padding (14, 1, 14, 1)
+                background silk("flat", "#22262FD9", 30)
                 hbox:
-                    spacing 4
-                    use silk_quick_item("되돌리기", "rollback", Rollback())
-                    use silk_quick_item("기록", "history", ShowMenu("history"))
-                    use silk_quick_item("자동", "auto", Preference("auto-forward", "toggle"))
-                    use silk_quick_item("스킵", "skip", Skip())
-                    use silk_quick_item("저장", "save", ShowMenu("save"))
-                    use silk_quick_item("불러오기", "load", ShowMenu("load"))
-                    use silk_quick_item("퀵저장", "qsave", QuickSave())
-                    use silk_quick_item("퀵로드", "qload", QuickLoad(confirm=True))
-                    use silk_quick_item("기록함", "album", ShowMenu("progression_hub"))
-                    use silk_quick_item("설정", "prefs", ShowMenu("preferences"))
-                    use silk_quick_item("메뉴", "menu", MainMenu(confirm=True))
-            use silk_quick_tip(1764, 984)
+                    spacing 6
+                    use silk_quick_item("되돌리기", "rollback", Rollback(), size=52)
+                    use silk_quick_item("기록", "history", ShowMenu("history"), size=52)
+                    use silk_quick_item("자동", "auto", Preference("auto-forward", "toggle"), size=52)
+                    use silk_quick_item("스킵", "skip", Skip(), size=52)
+                    use silk_quick_item("저장", "save", ShowMenu("save"), size=52)
+                    use silk_quick_item("불러오기", "load", ShowMenu("load"), size=52)
+                    use silk_quick_item("퀵저장", "qsave", QuickSave(), size=52)
+                    use silk_quick_item("퀵로드", "qload", QuickLoad(confirm=True), size=52)
+                    use silk_quick_item("기록함", "album", ShowMenu("progression_hub"), size=52)
+                    use silk_quick_item("설정", "prefs", ShowMenu("preferences"), size=52)
+                    use silk_quick_item("메뉴", "menu", MainMenu(confirm=True), size=52)
+            use silk_quick_tip(1764, 974)
             # 휴대폰(메신저): icon_phone_unread. 읽지 않은 메시지가 없으면 빨간 점을 감춘 판을 쓴다.
             button:
                 id "phone_open_button"
@@ -631,11 +632,11 @@ transform silk_slot_in(i=0):
         pause (0.04 * i)
         easein 0.24 alpha 1.0 yoffset 0
 
-# 저장 칸: gui/custom/save_slot_card.png(0.89배). 화면 칸에 썸네일, 오른쪽에 번호·쪽·시간·장소, 아래에 저장 이름.
+# 저장 칸: gui/custom/save_slot_card.png 디자인을 SVG로 그림(450×286). 화면 칸에 썸네일, 오른쪽에 번호·쪽·시간·장소, 아래에 저장 이름.
 style silk_slot_button is button:
-    background Transform(gx_save_card, zoom=0.89)
-    hover_background Transform(gx_save_card_hover, zoom=0.89)
-    insensitive_background Transform(gx_save_card, zoom=0.89, alpha=0.6)
+    background gx_save_card
+    hover_background gx_save_card_hover
+    insensitive_background Transform(gx_save_card, alpha=0.6)
     padding (0, 0, 0, 0)
     xysize (450, 286)
 style silk_page_button is silk_small_button:

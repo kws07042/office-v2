@@ -85,13 +85,13 @@ screen pc_messenger_choice(items):
     # 창
     frame:
         id "pc_messenger"
-        # 창 틀: gui/custom/pc_messenger_window.png(9조각, 2.5배). 바깥 투명 여백과 테두리 선만큼 안쪽 여백을 둔다.
+        # 창 틀: gui/custom/pc_messenger_window.png 디자인을 SVG로 그림(silk_b_gxpcwin). 그림자·테두리만큼 안쪽 여백을 둔다.
         xalign 0.5 ypos 40 xysize (1592, 922) padding (46, 20, 46, 44)
-        background gx_pc_window
+        background silk("gxpcwin")
         at ((silk_menu_in(0),) if silk_motion_on() else (silk_still,))
         # 제목 줄
         frame:
-            # 제목 줄은 창 틀 그림의 어두운 띠(왼쪽 점 세 개 포함)를 그대로 쓴다.
+            # 제목 줄은 창 틀 그림의 어두운 띠(왼쪽 점 세 개 포함) 위에 얹는다.
             xysize (1500, 57) padding (118, 0, 24, 0) background None
             text "GY톡" style "pc_text" size 21 color "#F2F3F6" yalign 0.5
             hbox:
@@ -234,10 +234,10 @@ screen pc_chat_screen(contact, rows, when="오후"):
     frame:
         id "pc_chat_window"
         xalign 0.5 ypos 85 xysize (1232, 814) padding (46, 20, 46, 44)
-        background gx_pc_window
+        background silk("gxpcwin")
         at ((silk_menu_in(0),) if silk_motion_on() else (silk_still,))
         frame:
-            # 제목 줄은 창 틀 그림의 어두운 띠(왼쪽 점 세 개 포함)를 그대로 쓴다.
+            # 제목 줄은 창 틀 그림의 어두운 띠(왼쪽 점 세 개 포함) 위에 얹는다.
             xysize (1140, 57) padding (118, 0, 24, 0) background None
             text "GY톡" style "pc_text" size 21 color "#F2F3F6" yalign 0.5
             hbox:

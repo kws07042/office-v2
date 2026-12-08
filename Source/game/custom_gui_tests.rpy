@@ -34,6 +34,9 @@ testsuite custom_gui_checks:
         assert eval len(GX_PACK_FILES) == 31
         assert eval all(renpy.loadable(gx(n)) for n in GX_PACK_FILES)
         assert eval renpy.image_size(gx("dialogue_box")) == (895, 240)
+        # 누끼 정리본(gui/custom/clean/)을 쓰고, 크기는 원본과 같다.
+        assert eval all(gx(n).startswith(GX_CLEAN_DIR) for n in GX_PACK_FILES)
+        assert eval renpy.image_size(GX_CLEAN_DIR + "save_slot_card.png") == renpy.image_size(GX_DIR + "save_slot_card.png")
 
     testcase dialogue_speakers_and_narration:
         run Start("test_silk_speakers")

@@ -6,8 +6,13 @@
 
 init -8 python:
     GX_DIR = "gui/custom/"
+    # 누끼 정리본(Source/tools/gui_defringe.py로 만든 같은 크기 사본). 원본은 gui/custom/에 그대로 둔다.
+    GX_CLEAN_DIR = "gui/custom/clean/"
 
     def gx(name):
+        clean = GX_CLEAN_DIR + name + ".png"
+        if renpy.loadable(clean):
+            return clean
         return GX_DIR + name + ".png"
 
     def _gx_src(src):
@@ -147,14 +152,22 @@ init -8 python:
     gx_toast = gx_patch("affinity_toast", (476, 57), patches=((48, 17, 196, 14, 48, 31),))
 
     # ── 시스템 화면 ──────────────────────────────────────────
-    # 저장 칸 카드: 화면 칸·구분선은 살리고 자리표시 줄·작은 아이콘 줄·쪽 점을 지운다.
-    # (아이콘 줄 간격이 21px라 글자를 넣으면 겹쳐서, 정보 줄은 화면에서 넓게 다시 놓는다.)
-    gx_save_card = gx_patch("save_slot_card", (506, 321), patches=(
-        (262, 80, 206, 54, (420, 140, 40, 60)),
-        (262, 140, 150, 68, (420, 140, 40, 60)),
-        (122, 206, 48, 16, (60, 210, 40, 14)),
-        (44, 238, 428, 44, (60, 214, 40, 14)),
-    ))
+    # 저장 칸 카드(450×286): save_slot_card.png 디자인(회색 겉판 + 머리 줄 + 흰 속판 + 어두운 화면 칸 + 구분선)을
+    # SVG로 그린다. 원본은 겉판의 옅은 그림자가 배경과 함께 잘려 위 가장자리가 들쭉날쭉해서 정리로는 고칠 수 없다.
+    def silk_b_gxsavecard(w, h):
+        def body(W, H):
+            out = '<rect x="10" y="9" width="%.1f" height="%.1f" rx="17" fill="#000000" fill-opacity="0.06"/>' % (W - 20, H - 14)
+            out += '<rect x="12" y="6" width="%.1f" height="%.1f" rx="16" fill="#E8EAEE" stroke="#D2D5DB" stroke-width="1.5"/>' % (W - 24, H - 18)
+            out += '<rect x="39" y="32" width="90" height="3" rx="1.5" fill="#8A8F99"/>'
+            out += '<rect x="24" y="52" width="%.1f" height="%.1f" rx="10" fill="#FAFBFC" stroke="#DADDE3" stroke-width="1.5"/>' % (W - 48, H - 86)
+            out += '<rect x="40" y="71" width="179" height="106" rx="8" fill="#2E323B" stroke="#3B3F48" stroke-width="1.5"/>'
+            out += '<path d="M46 92 V79 A2 2 0 0 1 48 77 H61 M213 156 V169 A2 2 0 0 1 211 171 H198" fill="none" stroke="%s" stroke-width="2.2" stroke-linecap="round"/>' % GX_ACCENT
+            out += '<rect x="39" y="205" width="%.1f" height="1.5" fill="#DADDE3"/>' % (W - 79)
+            return out
+        return _gx_real(w, h, body)
+
+    # (그림 함수 안의 색 상수·_gx_real은 아래 "SVG로 다시 그린다" 묶음에 있고, 그릴 때 찾는다.)
+    gx_save_card = silk("gxsavecard")
     gx_save_card_hover = Transform(gx_save_card, matrixcolor=TintMatrix("#FFE4EC"))
 
     # 확인 팝업: 빈 틀 + 어두운 버튼(예)·외곽선 버튼(아니요).
@@ -187,27 +200,133 @@ init -8 python:
     gx_row_frame_hover = Transform(gx_row_frame, matrixcolor=TintMatrix("#FFE4EC"))
     gx_tab_hover = Transform(gx_tab_off, matrixcolor=TintMatrix("#FFE4EC"))
 
-    # 결과 카드: 사진 틀·두 줄·진행 막대·버튼 두 개. 글줄과 막대 손잡이를 지우고 결과 값으로 다시 그린다.
-    gx_result_card = gx_patch("schedule_result_card", (206, 279), patches=(
-        (52, 148, 104, 36, (60, 176, 80, 8)),
-        (28, 186, 152, 22, (140, 186, 30, 22)),
-    ))
-    gx_result_fill = Frame(gx_crop("schedule_result_card", (30, 186, 80, 22)), 11, 0, 4, 0)
-    gx_result_thumb = gx_crop("schedule_result_card", (112, 185, 28, 25))
+    # ── 크게 키워 쓰던 4종은 SVG로 다시 그린다 ─────────────────────
+    # 원본(사원증 156px, 휴대폰 171px, 결과 카드 206px, PC 창 508px)은 시안 시트에서 잘라 낸 작은 조각이라
+    # 2~4배로 키우면 흐리고 톱니가 보인다. 같은 디자인(짙은 차콜 + 흰 면 + 분홍 포인트)을 벡터로 그려
+    # 어떤 크기에서도 선명하게 한다. 그림 함수는 SilkSVG 규칙대로 720p 단위(w, h)를 받는다.
+    GX_INK = "#2B2F38"      # 짙은 차콜(원본 시안의 어두운 면)
+    GX_LINE = "#3B3F48"     # 외곽선
+    GX_MUTE = "#C9CCD4"     # 연한 회색 선
+    GX_FACE = "#F6F7F9"     # 흰 면
+    GX_ACCENT = "#E46A7B"   # 분홍 포인트
 
-    # 휴대폰 테두리(베젤)와 PC 메신저 창 틀.
-    gx_phone_skin = gx_skin("phone_frame", (171, 320), (24, 24, 24, 24), (125, 140), (200, 260))
-    gx_phone_bezel = gx_frame(gx_phone_skin, (24, 24, 24, 24), 1.4)
-    gx_pc_skin = gx_skin("pc_messenger_window", (508, 405), (70, 34, 30, 24), (360, 440), (220, 300))
-    gx_pc_window = gx_frame(gx_pc_skin, (70, 34, 30, 24), 2.5)
-    GX_PC_RIM = (40, 20, 40, 38)
+    def _gx_real(lw, lh, body):
+        """실제 픽셀 크기로 그린 SVG 조각을 720p 단위 viewBox에 맞춘다."""
+        return '<g transform="scale(%.6f)">%s</g>' % (1.0 / LAYOUT_SCALE, body(lw * LAYOUT_SCALE, lh * LAYOUT_SCALE))
 
-    # 사원증: 머리 줄·사진 칸·바코드는 살리고 회사명 줄과 이름 줄 두 개를 지운다.
-    gx_id_card = gx_patch("employee_id_card", (156, 327), patches=(
-        (24, 134, 64, 12, 24, 127),
-        (22, 228, 72, 12, 22, 253),
-        (22, 240, 72, 12, 22, 253),
-    ))
+    def _gx_soft_shadow(x, y, w, h, r, dy=8, steps=4, alpha=0.07):
+        # 흐림 필터 대신 조금씩 커지는 반투명 사각형을 겹쳐 부드러운 그림자를 만든다.
+        out = ""
+        for i in range(steps, 0, -1):
+            g = i * 3
+            out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="#000000" fill-opacity="%.3f"/>' % (
+                x - g, y + dy - g, w + 2 * g, h + 2 * g, r + g, alpha)
+        return out
+
+    def silk_b_gxphone(w, h):
+        # 휴대폰 베젤: 얇은 차콜 테 + 안쪽 테두리 + 옆 버튼. 화면(흰 면)은 office_phone.rpy가 안쪽에 그린다.
+        def body(W, H):
+            out = _gx_soft_shadow(6, 4, W - 12, H - 8, 64, dy=10)
+            out += '<rect x="0" y="230" width="6" height="64" rx="2" fill="#3A3E47"/>'
+            out += '<rect x="0" y="312" width="6" height="64" rx="2" fill="#3A3E47"/>'
+            out += '<rect x="%.1f" y="290" width="6" height="104" rx="2" fill="#3A3E47"/>' % (W - 6)
+            out += '<rect x="3" y="1" width="%.1f" height="%.1f" rx="66" fill="#23262D" stroke="#5A5F6A" stroke-width="2"/>' % (W - 6, H - 2)
+            out += '<rect x="10" y="8" width="%.1f" height="%.1f" rx="59" fill="none" stroke="#3A3E47" stroke-width="2"/>' % (W - 20, H - 16)
+            return out
+        return _gx_real(w, h, body)
+
+    def silk_b_gxpcwin(w, h):
+        # PC 메신저 창: 차콜 제목 줄(점 세 개) + 흰 본문 + 외곽선, 아래로 떨어지는 부드러운 그림자.
+        # pc_messenger.rpy의 안쪽 여백(46, 20, 46, 44)에 맞춰 창 가장자리는 좌우 26px, 위 18px, 아래 24px 안쪽.
+        def body(W, H):
+            x0, y0, x1, y1, r = 26.0, 18.0, W - 26.0, H - 24.0, 16.0
+            out = _gx_soft_shadow(x0, y0, x1 - x0, y1 - y0, r, dy=10)
+            out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/>' % (x0, y0, x1 - x0, y1 - y0, r, GX_FACE)
+            out += ('<path d="M%.1f 77 V%.1f A%.1f %.1f 0 0 1 %.1f %.1f H%.1f A%.1f %.1f 0 0 1 %.1f %.1f V77 Z" fill="%s"/>' %
+                    (x0, y0 + r, r, r, x0 + r, y0, x1 - r, r, r, x1, y0 + r, GX_INK))
+            for i, c in enumerate(("#E46A7B", "#E8B86A", "#8DBF96")):
+                out += '<circle cx="%.1f" cy="47.5" r="7" fill="%s"/>' % (x0 + 34 + 26 * i, c)
+            out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="none" stroke="%s" stroke-width="2"/>' % (
+                x0, y0, x1 - x0, y1 - y0, r, GX_LINE)
+            return out
+        return _gx_real(w, h, body)
+
+    def silk_b_gxresult(w, h):
+        # 결과 카드(412×558 기준): 흰 카드 + 안쪽 가는 테 + 회로 같은 장식선 + 오른쪽 위 분홍 접힌 모서리,
+        # 가운데 사진 틀(꺾쇠 네 개), 점수 막대 홈, 아래 버튼 두 칸. 글자·하트·채움은 minigames.rpy가 얹는다.
+        def body(W, H):
+            out = _gx_soft_shadow(8, 6, W - 16, H - 16, 22, dy=8, alpha=0.06)
+            out += '<rect x="8" y="6" width="%.1f" height="%.1f" rx="22" fill="#FFFFFF" stroke="%s" stroke-width="2.5"/>' % (W - 16, H - 16, GX_LINE)
+            out += '<rect x="22" y="20" width="%.1f" height="%.1f" rx="14" fill="none" stroke="#DADDE3" stroke-width="1.5"/>' % (W - 44, H - 44)
+            # 장식선(원본의 회로 같은 꺾인 선)
+            out += '<path d="M22 112 H48 L64 96 V60 L84 40 H150 M%.1f 112 H%.1f L%.1f 96 V70" fill="none" stroke="#E3E5EA" stroke-width="2"/>' % (W - 22, W - 48, W - 64)
+            out += '<path d="M22 300 H52 L70 318 V420 M%.1f 300 H%.1f L%.1f 318 V420" fill="none" stroke="#E3E5EA" stroke-width="2"/>' % (W - 22, W - 52, W - 70)
+            # 분홍 접힌 모서리
+            out += '<path d="M%.1f 6 H%.1f A22 22 0 0 1 %.1f 28 V74 Z" fill="%s"/>' % (W - 82, W - 30, W - 8, GX_ACCENT)
+            # 사진 틀 + 꺾쇠
+            out += '<rect x="111" y="95" width="190" height="190" rx="18" fill="#EEF0F3"/>'
+            k = 30
+            for cx, cy, sx, sy in ((99, 83, 1, 1), (313, 83, -1, 1), (99, 297, 1, -1), (313, 297, -1, -1)):
+                out += '<path d="M%d %d L%d %d L%d %d" fill="none" stroke="%s" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' % (
+                    cx, cy + sy * k, cx, cy, cx + sx * k, cy, GX_LINE)
+            # 점수 막대 홈
+            out += '<rect x="60" y="383" width="296" height="22" rx="11" fill="#E9EBEF" stroke="#D3D6DC" stroke-width="1.5"/>'
+            # 버튼 두 칸(왼쪽: 최고 기록, 오른쪽: 계속)
+            out += '<rect x="60" y="450" width="134" height="50" rx="10" fill="#FFFFFF" stroke="%s" stroke-width="2"/>' % GX_LINE
+            out += '<rect x="216" y="450" width="136" height="50" rx="10" fill="#FFFFFF" stroke="%s" stroke-width="2.5"/>' % GX_LINE
+            return out
+        return _gx_real(w, h, body)
+
+    def silk_b_gxbarfill(w, h):
+        return '<rect x="0" y="0" width="%.1f" height="%.1f" rx="%.1f" fill="#4A4F59"/>' % (w, h, h / 2.0)
+
+    def silk_b_gxthumb(w, h):
+        r = min(w, h) / 2.0
+        return ('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#FFFFFF" stroke="%s" stroke-width="1.6"/>'
+                '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (w / 2.0, h / 2.0, r - 1, GX_LINE, w / 2.0, h / 2.0, r * 0.45, GX_ACCENT))
+
+    def silk_b_gxidcard(w, h):
+        # 사원증(원본 156×327 좌표로 그리고 크기에 맞춰 늘린다). 목걸이 줄·금속 고리·카드·짙은 윗면·
+        # 사진 칸·분홍 띠·바코드·아래 짙은 띠. 회사명·이름·사번 글자는 player_name.rpy가 얹는다.
+        f = w / 156.0
+        o = '<g transform="scale(%.6f)">' % f
+        # 그림자
+        for i in range(3, 0, -1):
+            g = i * 1.2
+            o += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="#000000" fill-opacity="0.10"/>' % (9 - g, 112 - g, 137 + 2 * g, 208 + 2 * g, 8 + g)
+        # 목걸이 줄(화면에는 아래쪽만 보인다) + 금속 조임쇠 + 집게
+        o += '<rect x="71" y="0" width="14" height="92" fill="%s"/>' % GX_INK
+        o += '<rect x="73" y="0" width="1.2" height="92" fill="#4A4F59"/>'
+        o += '<rect x="69" y="86" width="18" height="12" rx="2" fill="#C9CCD4" stroke="#6B7180" stroke-width="0.8"/>'
+        o += '<rect x="70" y="91" width="16" height="1" fill="#9EA3AC"/>'
+        o += '<rect x="72.5" y="97" width="11" height="24" rx="4" fill="none" stroke="#8A8F99" stroke-width="2.2"/>'
+        o += '<rect x="75.5" y="101" width="5" height="10" rx="2" fill="none" stroke="#B4B8C0" stroke-width="1.2"/>'
+        # 카드
+        o += '<rect x="9" y="110" width="137" height="208" rx="8" fill="%s" stroke="%s" stroke-width="0.9"/>' % (GX_FACE, GX_LINE)
+        o += '<path d="M9 189 V118 A8 8 0 0 1 17 110 H138 A8 8 0 0 1 146 118 V189 Z" fill="%s"/>' % GX_INK
+        o += '<path d="M9 301 H146 V310 A8 8 0 0 1 138 318 H17 A8 8 0 0 1 9 310 Z" fill="%s"/>' % GX_INK
+        # 장식선: 짙은 면 위는 어두운 회색, 흰 면 위는 연한 회색
+        o += '<path d="M116 110 V150 L128 162 V189 M132 110 V140" fill="none" stroke="#454A55" stroke-width="0.9"/>'
+        o += '<path d="M128 189 V236 L121 243 V301 M140 189 V250" fill="none" stroke="#DCDFE4" stroke-width="0.9"/>'
+        # 분홍 띠
+        o += '<rect x="98" y="187" width="48" height="3" fill="%s"/>' % GX_ACCENT
+        o += '<rect x="9" y="298" width="72" height="3" fill="%s"/>' % GX_ACCENT
+        # 고리 끼우는 홈
+        o += '<rect x="64" y="117" width="28" height="6" rx="3" fill="#C9CCD4"/>'
+        # 사진 칸
+        o += '<rect x="25" y="161" width="47" height="57" rx="3.5" fill="#EEF0F3" stroke="%s" stroke-width="0.9"/>' % GX_LINE
+        o += '<circle cx="48.5" cy="182" r="8" fill="none" stroke="%s" stroke-width="1.1"/>' % GX_LINE
+        o += '<path d="M33 211 C33 198, 64 198, 64 211" fill="none" stroke="%s" stroke-width="1.1"/>' % GX_LINE
+        # 바코드
+        x = 24.0
+        for i, bw in enumerate(MC_BARCODE):
+            if i % 2 == 0:
+                o += '<rect x="%.2f" y="272" width="%.2f" height="18" fill="%s"/>' % (x, bw * 0.62, GX_INK)
+            x += bw * 0.62 + 0.35
+        return o + '</g>'
+
+    # 사원증 SVG를 원래 그림(156×327을 4.2배)과 같은 크기·좌표로 쓴다.
+    GX_ID_CARD_SIZE = (655, 1373)
 
     # 이름표 왼쪽 세로 막대: 말하는 히로인의 시그니처 색(silk_ui.rpy의 SILK_TAG_STRIPE).
     # 지현 버건디, 유진 올리브, 리아 피치, 서윤 슬레이트블루. 그 밖의 화자는 원본 막대의 분홍.

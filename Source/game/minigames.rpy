@@ -411,7 +411,7 @@ screen mg_offer(game):
                     textbutton "건너뛰기" id "mg_skip" style "mg_button" action Return(False)
                     textbutton "해 보기" id "mg_go" style "mg_accent_button" action Return(True)
 
-# 결과 카드: gui/custom/schedule_result_card.png(2배). 사진 칸에 하트, 두 줄에 결과, 막대에 점수 비율,
+# 결과 카드: gui/custom/schedule_result_card.png 디자인을 SVG로 그림(silk_b_gxresult). 사진 칸에 하트, 두 줄에 결과, 막대에 점수 비율,
 # 버튼 두 칸에 최고 기록과 '계속'. 하트 셋이면 결재 도장(approval_stamp.png)을 찍는다.
 screen mg_result_card(game, score, top=None, verdict="", face="smile", detail="", line=""):
     $ stars = (3 if verdict == "win" else (2 if verdict == "draw" else 1)) if top is None else mg_stars(score, top)
@@ -422,15 +422,15 @@ screen mg_result_card(game, score, top=None, verdict="", face="smile", detail=""
         fixed:
             at mg_pop
             xpos 469 ypos 214 xysize (412, 558)
-            add Transform(gx_result_card, zoom=2.0)
+            add silk("gxresult", size=(412, 558))
             hbox:
                 xalign 0.5 ypos 190 yanchor 0.5 spacing 6
                 for k in range(3):
                     add silk("heart", k < stars, size=(46, 46))
             text lines[stars] font "fonts/Jua-Regular.ttf" size (32 if stars > 1 else 25) color "#2B2F38" xalign 0.5 ypos 314 yanchor 0.5
             text (detail or ("점수 %d / %d" % (score, top))) style "mg_text" size 21 color "#5A606C" xalign 0.5 ypos 350 yanchor 0.5
-            add Transform(Transform(gx_result_fill, xysize=(fill_w, 22)), zoom=2.0) xpos 60 ypos 372
-            add Transform(gx_result_thumb, zoom=2.0) xpos (60 + 2 * fill_w - 28) ypos 370
+            add silk("gxbarfill", size=(2 * fill_w, 22)) xpos 60 ypos 383
+            add silk("gxthumb", size=(40, 40)) xpos (60 + 2 * fill_w - 20) ypos 374
             text ("최고 %s" % persistent.minigame_best.get(game, "-")) style "mg_small" size 19 color "#5A606C" xpos 127 xanchor 0.5 ypos 475 yanchor 0.5
             button:
                 id "mg_result_ok"
