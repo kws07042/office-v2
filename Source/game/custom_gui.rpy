@@ -8,12 +8,19 @@ init -8 python:
     GX_DIR = "gui/custom/"
     # 누끼 정리본(Source/tools/gui_defringe.py로 만든 같은 크기 사본). 원본은 gui/custom/에 그대로 둔다.
     GX_CLEAN_DIR = "gui/custom/clean/"
+    # 다시 그려 받은 고해상도 판(제미나이 생성 → Source/tools/gui_chroma_key.py로 누끼). 있으면 가장 먼저 쓴다.
+    # 출처·프롬프트·해시: Docs/gui-assets-v2-provenance.md
+    GX_V2_DIR = "gui/custom/v2/"
 
     def gx(name):
-        clean = GX_CLEAN_DIR + name + ".png"
-        if renpy.loadable(clean):
-            return clean
+        for d in (GX_V2_DIR, GX_CLEAN_DIR):
+            path = d + name + ".png"
+            if renpy.loadable(path):
+                return path
         return GX_DIR + name + ".png"
+
+    def gx_is_v2(name):
+        return gx(name).startswith(GX_V2_DIR)
 
     def _gx_src(src):
         if isinstance(src, str) and "/" not in src:
@@ -112,19 +119,22 @@ init -8 python:
 
     def gx_icon(name, size):
         src = gx(name)
-        if name in GX_ICON_CROP:
+        if name in GX_ICON_CROP and not gx_is_v2(name):
             src = Crop(GX_ICON_CROP[name], src)
         return Transform(src, xysize=(size, size), fit="contain")
 
-    # 휴대폰 아이콘: 안 읽은 메시지가 없을 때는 빨간 점(107~131, 13~37)을 비워 두고
-    # 그 자리를 반대편 테두리를 뒤집어 채운다. 덧대기만 하면 투명한 부분으로 점이 비쳐서 구멍부터 낸다.
-    _gx_phone_src = _gx_src("icon_phone_unread")
-    gx_phone_icon_read = Composite((149, 151),
-        (0, 0), Crop((0, 0, 149, 13), _gx_phone_src),
-        (0, 13), Crop((0, 13, 107, 25), _gx_phone_src),
-        (132, 13), Crop((132, 13, 17, 25), _gx_phone_src),
-        (0, 38), Crop((0, 38, 149, 113), _gx_phone_src),
-        (107, 13), Transform(Crop((17, 13, 25, 25), _gx_phone_src), xzoom=-1))
+    # 휴대폰 아이콘 읽음 상태: 새 판(v2)은 읽음 그림이 따로 있다. 없으면 원본에서 빨간 점(107~131, 13~37)을
+    # 비워 두고 그 자리를 반대편 테두리를 뒤집어 채운다(덧대기만 하면 투명한 부분으로 점이 비쳐서 구멍부터 낸다).
+    if renpy.loadable(GX_V2_DIR + "icon_phone_read.png"):
+        gx_phone_icon_read = GX_V2_DIR + "icon_phone_read.png"
+    else:
+        _gx_phone_src = _gx_src("icon_phone_unread")
+        gx_phone_icon_read = Composite((149, 151),
+            (0, 0), Crop((0, 0, 149, 13), _gx_phone_src),
+            (0, 13), Crop((0, 13, 107, 25), _gx_phone_src),
+            (132, 13), Crop((132, 13, 17, 25), _gx_phone_src),
+            (0, 38), Crop((0, 38, 149, 113), _gx_phone_src),
+            (107, 13), Transform(Crop((17, 13, 25, 25), _gx_phone_src), xzoom=-1))
 
     # ── 호감도 막대 ──────────────────────────────────────────
     # 원본의 분홍 채움(70% 정도)을 빈 홈으로 덮고, 값만큼 다시 채운다.

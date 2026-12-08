@@ -103,6 +103,8 @@ Round pink rubber stamp seal (1:1 element on the canvas): double circle border, 
 
 ## B 묶음 · 아이콘 (정사각 1:1, 13장)
 
+> **완료(2026-12-08):** Claude가 Gemini API로 생성해 `gui/custom/v2/`에 연결했어요. 출처·해시·검수는 `Docs/gui-assets-v2-provenance.md`에 있어요.
+
 게임에서는 52px로 보여요. 작아도 알아보게 **기호 하나만 굵고 단순하게**, 그리고 13장 모두 같은 틀(흰 원 + 얇은 회색 테 + 분홍 기호)로 그려 달라고 해요. 지금 원본 일부는 영어 라벨이 잘려 있고 스타일이 섞여 있어요.
 
 | # | 기능 | 파일 이름 |
