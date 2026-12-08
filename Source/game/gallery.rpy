@@ -97,18 +97,15 @@ init -1 python:
 screen gallery():
     tag menu
     default tab = "ria"
-    use mg_frame("회상 갤러리", "본 장면은 다시 볼 수 있어요 · 전체 %d / %d" % gallery_total()):
+    use mg_frame("회상 갤러리", "본 장면은 다시 볼 수 있어요 · 전체 %d / %d" % gallery_total(), panel=True, close=Return()):
         hbox:
             xpos 60 ypos 156 spacing 12
             for key, name in GALLERY_TABS:
                 $ seen, total = gallery_count(key)
                 textbutton (name + ("  %d/%d" % (seen, total) if total is not None else "  %d장" % seen)):
                     id "gallery_tab_" + key
-                    style "mg_button"
+                    style "gx_tab_button"
                     selected (tab == key)
-                    selected_background Solid("#B3123F")
-                    selected_foreground None
-                    text_selected_color "#FFFDFB"
                     action SetScreenVariable("tab", key)
         if tab == "album":
             $ photos = list(reversed(persistent.album or []))
@@ -130,8 +127,8 @@ screen gallery():
                                                     button:
                                                         id "gallery_photo_%d" % i
                                                         xysize (426, 273) padding (9, 9)
-                                                        background Solid("#FFFDFB")
-                                                        hover_background Solid("#F6D9DF")
+                                                        background gx_row_frame
+                                                        hover_background gx_row_frame_hover
                                                         action Show("gallery_view", kind="photo", items=photos, index=i)
                                                         vbox:
                                                             add Transform(photo_crop(ph["spot"], tuple(ph["cell"])), xysize=(408, 230))
@@ -153,9 +150,9 @@ screen gallery():
                                             button:
                                                 id "gallery_cg_" + name
                                                 xysize (426, 285) padding (9, 9)
-                                                background Solid("#FFFDFB")
-                                                hover_background Solid("#F6D9DF")
-                                                insensitive_background Solid("#EDE6E1")
+                                                background gx_row_frame
+                                                hover_background gx_row_frame_hover
+                                                insensitive_background Transform(gx_row_frame, alpha=0.6)
                                                 sensitive seen
                                                 action Show("gallery_view", kind="cg", items=[n for n in items if gallery_seen(n)], index=[n for n in items if gallery_seen(n)].index(name) if seen else 0)
                                                 vbox:

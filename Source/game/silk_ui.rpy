@@ -219,11 +219,12 @@ init -9 python:
         return SILK["ink"]
 
     # 대화창 종이 이름표 왼쪽 띠 색: 리아 금갈색, 지현 와인, 유진 은회색(머리색), 서윤 보라, 도현·그 밖의 인물 검정.
+    # 이름표 세로 막대의 히로인 시그니처 색: 지현 버건디, 유진 올리브, 리아 피치, 서윤 슬레이트블루.
     SILK_TAG_STRIPE = {
-        "강리아": "#765019", "리아": "#765019",
-        "백지현": "#923F44", "지현": "#923F44",
-        "차유진": "#A39FAD", "유진": "#A39FAD",
-        "한서윤": "#654B85", "서윤": "#654B85",
+        "강리아": "#F3A27F", "리아": "#F3A27F",
+        "백지현": "#8C2341", "지현": "#8C2341",
+        "차유진": "#7C8235", "유진": "#7C8235",
+        "한서윤": "#5B6E96", "서윤": "#5B6E96",
     }
 
     def silk_name_tag_color(who):
@@ -270,39 +271,49 @@ transform silk_tilt:
 
 image silk ground = SilkSVG(silk_b_ground, size=(1920, 1080))
 
+# 선택지 줄: gui/custom/choice_idle·choice_hover(9조각). 친밀한 장면으로 이어지는 줄은 choice_intimate.
 style silk_choice_button is button:
-    background silk("flat", "#FFF8F2EE", 14)
-    hover_background silk("flat", "#9A2144", 14)
-    selected_background silk("flat", "#9A2144", 14)
-    padding (42, 24, 45, 27)
-    yminimum 99
+    background gx_choice_idle
+    hover_background gx_choice_hover
+    selected_background gx_choice_hover
+    padding (66, 22, 66, 26)
+    yminimum 86
     xfill True
     keyboard_focus True
 style silk_choice_num is default:
     font "fonts/Pretendard-Regular.otf"
     size 30
     kerning 2.25
-    color "#8E1C3D"
-    hover_color "#E9C98E"
-    selected_color "#E9C98E"
+    color "#C2416A"
+    hover_color "#8E1C3D"
+    selected_color "#8E1C3D"
     outlines []
 style silk_choice_sub is default:
     font "fonts/Pretendard-Regular.otf"
     size 23
     color "#6E4553"
-    hover_color "#F3E7EA"
-    selected_color "#F3E7EA"
+    hover_color "#5A2A3A"
+    selected_color "#5A2A3A"
     outlines []
 
 style silk_choice_text is default:
     font "fonts/Pretendard-Regular.otf"
     size 30
     color "#2A1420"
-    hover_color "#FFFDFB"
-    selected_color "#FFFDFB"
+    hover_color "#3B0B22"
+    selected_color "#3B0B22"
     outlines []
     line_spacing 8
     yalign 0.5
+
+style silk_choice_num_on_pink is silk_choice_num:
+    color "#FFE3EA"
+    hover_color "#FFFFFF"
+    selected_color "#FFFFFF"
+style silk_choice_text_on_pink is silk_choice_text:
+    color "#FFFFFF"
+    hover_color "#FFFFFF"
+    selected_color "#FFFFFF"
 
 style silk_quick_button is button:
     background None

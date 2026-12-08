@@ -147,17 +147,10 @@ screen main_menu():
                 text "· 피칭 자료 3장까지" font "fonts/GowunDodum-Regular.ttf" size 23 color "#4A3A10"
                 text "· 6시 정시 퇴근!!" font "fonts/GowunDodum-Regular.ttf" size 23 color "#4A3A10"
 
-        # 로고
-        vbox:
+        # 로고: gui/custom/title_logo.png (1054×479, 0.6배)
+        add Transform(gx("title_logo"), zoom=0.6):
             at ((silk_logo_in,) if silk_motion_on() else (silk_still,))
-            xpos 54 yanchor 1.0 ypos 972 spacing -6
-            text "After Work, With You" font "fonts/PlayfairDisplay-Italic.ttf" size 32 color "#FFE3E9" outlines [(3, "#3B0B2288", 0, 2)] xpos 6
-            text "퇴근 후{color=#F2C14E},{/color} 우리":
-                font "fonts/Jua-Regular.ttf"
-                size 108
-                kerning -1.5
-                color "#FFFFFF"
-                outlines [(5, "#3B0B22AA", 0, 5)]
+            xpos 30 yanchor 1.0 ypos 990
 
         # 시작 메뉴
         if start_open:

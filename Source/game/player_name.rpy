@@ -130,61 +130,35 @@ screen employee_card():
     text "첫 출근" font "fonts/Jua-Regular.ttf" size 45 color "#F4ECEF" xpos 96 ypos 84
     text "오늘부터 쓸 사원증에 이름을 적어 주세요." style "mc_card_text" size 26 color "#CDBFC6" xpos 96 ypos 150
 
-    # 목걸이 줄과 금속 클립
-    add Solid("#22325F") xysize (39, 96) xalign 0.5 ypos 0
-    add silk("glass", "#C9CED8", 1.0, 5, "#8A909C") xysize (60, 36) xalign 0.5 ypos 87
-
-    fixed:
-        xalign 0.5 ypos 138 xysize (576, 888)
-        # 그림자와 카드 몸체
-        add silk("glass", "#000000", 0.35, 20) xysize (576, 888) xpos 9 ypos 15
-        add silk("glass", "#FBFAF7", 1.0, 20) xysize (576, 888)
-        add silk("cardtop", size=(576, 225))
-        add silk("flat", "#17111C", 6) xysize (96, 18) xalign 0.5 ypos 24
-        vbox:
-            xalign 0.5 ypos 60 spacing 0
-            text "GY브랜딩" font "fonts/Jua-Regular.ttf" size 45 color "#FFFFFF" xalign 0.5
-            text "G Y   B R A N D I N G" style "mc_card_text" size 17 color "#F6D9E1" xalign 0.5
-        # 사진: 가운데, 띠 위에 걸쳐 놓는다
-        frame:
-            xalign 0.5 ypos 156 xysize (294, 360) padding (11, 11)
-            background silk("glass", "#FFFFFF", 1.0, 10, "#D9D2D6")
-            fixed:
-                add Solid("#DCE2EC")
-                add silk("flat", "#AEB8C8", 50) xysize (138, 138) xalign 0.5 ypos 57
-                add silk("bust", "#AEB8C8") xysize (225, 135) xalign 0.5 ypos 204
-        # 이름
-        text "NAME" style "mc_card_text" size 17 color "#A0969C" xalign 0.5 ypos 543
-        frame:
-            id "mc_name_field"
-            xalign 0.5 ypos 570 xysize (450, 87) padding (18, 6)
-            background None
-            input:
-                id "mc_name_input_box"
-                value VariableInputValue("mc_name_input")
-                length MC_MAX_LEN
-                font "fonts/GowunDodum-Regular.ttf" size 57 color "#1E1820"
-                xalign 0.5 yalign 0.5
-                # 기본 커서는 글꼴의 줄 높이 맨 위에서 시작해 글자보다 높게 보인다. 글자 높이에 맞춘 커서를 쓴다.
-                caret Transform(Solid("#B3123F"), xysize=(3, 48), yoffset=15)
-            if not mc_name_input:
-                text "이름 입력" font "fonts/GowunDodum-Regular.ttf" size 45 color "#CFC7CC" xalign 0.5 yalign 0.5
-        add Solid(("#B3123F" if ready else "#D9D2D6")) xysize (360, 3) xalign 0.5 ypos 660
-        text "기획팀  ·  연말 피칭 TF" style "mc_card_text" size 23 color "#6E6470" xalign 0.5 ypos 684
-        # 아래 띠: 사번, 홀로그램, 바코드
-        add silk("glass", "#F0ECEE", 1.0, 20) xysize (576, 144) ypos 744
-        add Solid("#F0ECEE") xysize (576, 60) ypos 744
-        add silk("flat", "#B3123F", 0) xysize (576, 6) ypos 744
-        vbox:
-            xpos 39 ypos 774 spacing 3
-            text "EMPLOYEE NO." style "mc_card_text" size 15 color "#A0969C"
-            text mc_card_number() style "mc_card_text" size 23 color "#3A3036"
-            text ("발급 " + mc_card_today()) style "mc_card_text" size 17 color "#8A8086"
-        add silk("glass", "#E2C46A", 1.0, 4, "#B8963A") xysize (51, 39) xpos 279 ypos 786
-        hbox:
-            xpos 357 ypos 780 spacing 3
-            for wbar in MC_BARCODE:
-                add Solid("#2B2226") xysize (max(1, int(round(wbar * LAYOUT_SCALE))), 66)
+    # 사원증: gui/custom/employee_id_card.png(4.2배). 목걸이 줄 위쪽은 화면 밖으로 나간다.
+    # 좌표: 원본 (x, y) → 화면 (630 + 4.2x, -304 + 4.2y). 사진 칸·바코드·분홍 띠는 그림 그대로 쓴다.
+    add Transform(gx_id_card, zoom=4.2) xpos 630 ypos -304
+    text "GY브랜딩" font "fonts/Jua-Regular.ttf" size 42 color "#FFFFFF" xpos 735 ypos 232
+    text "G Y   B R A N D I N G" style "mc_card_text" size 16 color "#C9CCD4" xpos 737 ypos 284
+    # 이름
+    text "NAME" style "mc_card_text" size 16 color "#A0969C" xpos 737 ypos 618
+    frame:
+        id "mc_name_field"
+        xpos 727 ypos 640 xysize (470, 84) padding (8, 4)
+        background None
+        input:
+            id "mc_name_input_box"
+            value VariableInputValue("mc_name_input")
+            length MC_MAX_LEN
+            font "fonts/GowunDodum-Regular.ttf" size 54 color "#1E1820"
+            xalign 0.0 yalign 0.5
+            # 기본 커서는 글꼴의 줄 높이 맨 위에서 시작해 글자보다 높게 보인다. 글자 높이에 맞춘 커서를 쓴다.
+            caret Transform(Solid("#B3123F"), xysize=(3, 46), yoffset=14)
+        if not mc_name_input:
+            text "이름 입력" font "fonts/GowunDodum-Regular.ttf" size 44 color "#CFC7CC" xalign 0.0 yalign 0.5
+    add Solid(("#B3123F" if ready else "#D9D2D6")) xysize (380, 3) xpos 735 ypos 728
+    text "기획팀  ·  연말 피칭 TF" style "mc_card_text" size 22 color "#6E6470" xpos 737 ypos 748
+    # 바코드 오른쪽: 사번·발급일
+    vbox:
+        xpos 987 ypos 824 spacing 2
+        text "EMPLOYEE NO." style "mc_card_text" size 14 color "#A0969C"
+        text mc_card_number() style "mc_card_text" size 21 color "#3A3036"
+        text ("발급 " + mc_card_today()) style "mc_card_text" size 16 color "#8A8086"
 
     text mc_card_message style "mc_card_text" size 24 color "#FF8FA8" xpos 1824 xanchor 1.0 ypos 834 text_align 1.0 xmaximum 495
     textbutton "사원증 받기":

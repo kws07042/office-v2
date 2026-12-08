@@ -112,12 +112,13 @@ testsuite cream_ui_checks:
     testcase transparent_text:
         run Start("test_cream_long")
         pause 0.2
-        # Silk UI: the paper panel is drawn separately, so the say window itself stays transparent.
+        # 대화 판(gui/custom/dialogue_box.png)은 따로 그리므로 say 창 자체는 투명하다.
+        # 흰 판 위 짙은 글자(외곽선 없음), 어두운 이름표 위 흰 이름(2026-12 GUI 에셋 팩).
         assert eval renpy.get_widget("say", "window").style.background is None
         assert eval renpy.get_widget("say", "window").style.foreground is None
-        assert eval renpy.get_widget("say", "what").style.color == Color("#FFF8F2")
-        assert eval len(renpy.get_widget("say", "what").style.outlines) == 1
-        assert eval renpy.get_widget("say", "who").style.color == Color("#2A1420")
+        assert eval renpy.get_widget("say", "what").style.color == Color("#2B2F38")
+        assert eval len(renpy.get_widget("say", "what").style.outlines) == 0
+        assert eval renpy.get_widget("say", "who").style.color == Color("#FFFFFF")
         screenshot "clear-long-outlined-dialogue.png"
 
     testcase scaled_r14_choices:

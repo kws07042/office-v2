@@ -85,18 +85,20 @@ screen pc_messenger_choice(items):
     # 창
     frame:
         id "pc_messenger"
-        xalign 0.5 ypos 60 xysize (1500, 858) padding (0, 0)
-        background pc_glass("#FFFFFF", 1.0, 8)
+        # 창 틀: gui/custom/pc_messenger_window.png(9조각, 2.5배). 바깥 투명 여백과 테두리 선만큼 안쪽 여백을 둔다.
+        xalign 0.5 ypos 40 xysize (1592, 922) padding (46, 20, 46, 44)
+        background gx_pc_window
         at ((silk_menu_in(0),) if silk_motion_on() else (silk_still,))
         # 제목 줄
         frame:
-            xysize (1500, 57) padding (24, 0) background pc_glass("#F3F3F5", 1.0, 8)
-            text "GY톡" style "pc_text" size 21 color "#55555E" yalign 0.5
+            # 제목 줄은 창 틀 그림의 어두운 띠(왼쪽 점 세 개 포함)를 그대로 쓴다.
+            xysize (1500, 57) padding (118, 0, 24, 0) background None
+            text "GY톡" style "pc_text" size 21 color "#F2F3F6" yalign 0.5
             hbox:
                 xalign 1.0 yalign 0.5 spacing 33
-                add Solid("#77777F") xysize (17, 2) yalign 0.5
-                add silk("glass", "#FFFFFF", 0.0, 1, "#55555E") xysize (17, 17) yalign 0.5
-                text "×" style "pc_text" size 27 color "#55555E" yalign 0.5
+                add Solid("#C9CCD4") xysize (17, 2) yalign 0.5
+                add silk("glass", "#FFFFFF", 0.0, 1, "#C9CCD4") xysize (17, 17) yalign 0.5
+                text "×" style "pc_text" size 27 color "#F2F3F6" yalign 0.5
         add Solid("#E2E2E6") ypos 57 xysize (1500, 2)
 
         # 친구 목록
@@ -231,17 +233,18 @@ screen pc_chat_screen(contact, rows, when="오후"):
         xysize (1920, 1080) background None action step
     frame:
         id "pc_chat_window"
-        xalign 0.5 ypos 105 xysize (1140, 750) padding (0, 0)
-        background silk("glass", "#FFFFFF", 1.0, 8)
+        xalign 0.5 ypos 85 xysize (1232, 814) padding (46, 20, 46, 44)
+        background gx_pc_window
         at ((silk_menu_in(0),) if silk_motion_on() else (silk_still,))
         frame:
-            xysize (1140, 57) padding (24, 0) background silk("glass", "#F3F3F5", 1.0, 8)
-            text "GY톡" style "pc_text" size 21 color "#55555E" yalign 0.5
+            # 제목 줄은 창 틀 그림의 어두운 띠(왼쪽 점 세 개 포함)를 그대로 쓴다.
+            xysize (1140, 57) padding (118, 0, 24, 0) background None
+            text "GY톡" style "pc_text" size 21 color "#F2F3F6" yalign 0.5
             hbox:
                 xalign 1.0 yalign 0.5 spacing 33
-                add Solid("#77777F") xysize (17, 2) yalign 0.5
-                add silk("glass", "#FFFFFF", 0.0, 1, "#55555E") xysize (17, 17) yalign 0.5
-                text "×" style "pc_text" size 27 color "#55555E" yalign 0.5
+                add Solid("#C9CCD4") xysize (17, 2) yalign 0.5
+                add silk("glass", "#FFFFFF", 0.0, 1, "#C9CCD4") xysize (17, 17) yalign 0.5
+                text "×" style "pc_text" size 27 color "#F2F3F6" yalign 0.5
         frame:
             ypos 57 xysize (1140, 93) padding (27, 0) background Solid("#FFFFFF")
             hbox:

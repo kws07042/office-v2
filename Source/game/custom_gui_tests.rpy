@@ -1,0 +1,118 @@
+# GUI 에셋 팩(gui/custom) 연결 확인과 주요 화면 캡처. 배포 패키지에 넣지 않는다(*_tests.rpyc 제외).
+define GX_PACK_FILES = (
+    "title_logo", "dialogue_box", "hud_bar_blank", "affinity_bar", "choice_idle", "choice_hover", "choice_intimate",
+    "cg_mode_minibar", "affinity_toast", "icon_save", "icon_load", "icon_log", "icon_auto", "icon_skip", "icon_config",
+    "icon_rollback", "icon_qsave", "icon_qload", "icon_album", "icon_main_menu", "icon_phone_unread",
+    "save_slot_card", "confirm_modal", "pref_slider", "toggle_switch", "employee_id_card", "phone_frame",
+    "pc_messenger_window", "full_menu_panel", "schedule_result_card", "approval_stamp",
+)
+
+label test_gx_cg_mode:
+    $ chapter = "리아 R07 · 오늘의 속도"
+    $ location = "토요일 밤 · 리아의 집"
+    $ active_route = "ria"
+    $ dialogue_cg_begin()
+    r "불 끄지 말고, 조금만 이대로 있자."
+    return
+
+# 휴대폰 아이콘 두 상태(읽지 않음/읽음)를 나란히 띄워 빨간 점이 읽음 상태에서 지워졌는지 본다.
+screen test_gx_phone_states():
+    zorder 300
+    add Solid("#C9AA96")
+    hbox:
+        align (0.5, 0.5) spacing 120
+        add Transform(gx("icon_phone_unread"), zoom=3.0)
+        add Transform(gx_phone_icon_read, zoom=3.0)
+
+testsuite custom_gui_checks:
+    before testcase:
+        if not screen "main_menu":
+            run MainMenu(confirm=False)
+        assert screen "main_menu" timeout 10.0
+
+    testcase pack_files_load:
+        assert eval len(GX_PACK_FILES) == 31
+        assert eval all(renpy.loadable(gx(n)) for n in GX_PACK_FILES)
+        assert eval renpy.image_size(gx("dialogue_box")) == (895, 240)
+
+    testcase dialogue_speakers_and_narration:
+        run Start("test_silk_speakers")
+        pause 0.9
+        assert eval gx_speaker_bar("강리아") == "#F3A27F" and gx_speaker_bar("지현") == "#8C2341"
+        assert eval gx_speaker_bar("유진") == "#7C8235" and gx_speaker_bar("한서윤") == "#5B6E96"
+        advance
+        pause 0.3
+        screenshot "gx-dialogue-jihyun.png"
+        advance
+        advance
+        advance
+        advance
+        pause 0.3
+        screenshot "gx-dialogue-narration.png"
+
+    testcase save_slots_and_confirm:
+        run Start("test_cream_long")
+        pause 0.9
+        click "저장" until screen "save"
+        pause 0.3
+        click id "file_slot_1_1"
+        pause 0.3
+        click id "file_slot_1_1"
+        assert screen "confirm" timeout 3.0
+        pause 0.3
+        screenshot "gx-confirm.png"
+        click "아니요" until not screen "confirm"
+        pause 0.5
+        screenshot "gx-save-filled.png"
+        click "돌아가기" until not screen "save"
+
+    testcase preferences_controls:
+        run Start("test_cream_long")
+        pause 0.9
+        click "설정" until screen "preferences"
+        click id "pref_tab_text"
+        pause 0.3
+        screenshot "gx-preferences-text.png"
+        click id "pref_tab_sound"
+        pause 0.3
+        screenshot "gx-preferences-sound.png"
+
+    testcase progression_panel:
+        run Start("test_cream_long")
+        pause 0.9
+        run ShowMenu("progression_hub")
+        pause 0.6
+        screenshot "gx-progression.png"
+
+    testcase result_card_stamp_toast:
+        run Start("test_cream_long")
+        pause 0.9
+        run Show("bond_flash", kind="rise")
+        pause 0.4
+        screenshot "gx-toast.png"
+        run Show("mg_result_card", game="sign", score=9, top=9, line="첫날부터 안내 감각 최고! 합격 도장 꾹!", face="laugh")
+        pause 0.8
+        screenshot "gx-result-card.png"
+        run Hide("mg_result_card")
+        run Show("mg_result_card", game="trim", score=1, top=4, line="줄이는 게 쓰는 것보다 어렵지?")
+        pause 0.8
+        screenshot "gx-result-card-low.png"
+        run Hide("mg_result_card")
+        run Show("mg_stamp", stamp="good", cx=960, cy=540)
+        pause 0.35
+        screenshot "gx-stamp.png"
+
+    testcase phone_icon_read_state:
+        run Show("test_gx_phone_states")
+        pause 0.3
+        screenshot "gx-phone-icon-states.png"
+        run Hide("test_gx_phone_states")
+
+    testcase cg_mode_minibar:
+        run Start("test_gx_cg_mode")
+        pause 0.9
+        assert eval dialogue_cg_mode
+        screenshot "gx-cg-mode.png"
+
+    teardown:
+        exit

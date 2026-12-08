@@ -320,12 +320,19 @@ transform mg_stamp_anim:
         linear 0.3 alpha 0.0
 
 screen mg_stamp(stamp, cx, cy):
-    if stamp:
-        text ("정답!" if stamp == "good" else "다시!"):
+    if stamp == "good":
+        # 맞히면 결재 도장(approval_stamp.png)을 찍는다.
+        fixed:
+            at mg_stamp_anim
+            xpos cx ypos cy xanchor 0.5 yanchor 0.5 xysize (240, 240)
+            add Transform(gx("approval_stamp"), zoom=1.15) align (0.5, 0.5)
+            text "정답!" font "fonts/Jua-Regular.ttf" size 44 color "#FFFFFF" outlines [(5, "#C2416A", 0, 0)] align (0.5, 0.92)
+    elif stamp:
+        text "다시!":
             at mg_stamp_anim
             font "fonts/Jua-Regular.ttf" size 117
-            color ("#F2C14E" if stamp == "good" else "#FFF8F2")
-            outlines [(8, ("#9A2144" if stamp == "good" else "#3B0B22"), 0, 0), (3, "#00000040", 0, 6)]
+            color "#FFF8F2"
+            outlines [(8, "#3B0B22", 0, 0), (3, "#00000040", 0, 6)]
             xpos cx ypos cy xanchor 0.5 yanchor 0.5
 
 transform mg_pop:
@@ -333,7 +340,7 @@ transform mg_pop:
         alpha 0.0 zoom 0.85
         easein_back 0.3 alpha 1.0 zoom 1.0
 
-screen mg_frame(title, subtitle="", game=None, msg="", face="neutral", host=True):
+screen mg_frame(title, subtitle="", game=None, msg="", face="neutral", host=True, panel=False, close=None):
     modal True
     zorder 150
     $ host_who, host_bg = MG_HOST.get(game, (None, None))
@@ -343,6 +350,16 @@ screen mg_frame(title, subtitle="", game=None, msg="", face="neutral", host=True
         add Solid("#F6EFE9") alpha 0.78
     add Solid("#2A1420") alpha 0.94 xysize (1920, 135)
     add Solid("#E9C98E") xysize (1920, 3) ypos 135
+    if panel:
+        # 공용 대형 메뉴판: gui/custom/full_menu_panel.png(9조각). 오른쪽 위 X는 돌아가기와 같다.
+        add gx_panel_frame xpos 24 ypos 147 xysize (1872, 918)
+        if close is not None:
+            imagebutton:
+                idle Transform(gx_panel_close, zoom=1.6)
+                hover Transform(gx_panel_close, zoom=1.6, matrixcolor=TintMatrix("#C2416A"))
+                xanchor 1.0 xpos 1884 ypos 156
+                action close
+                alt "닫기"
     if host_who and host:
         add mg_portrait(host_who, face) zoom 0.58 xanchor 0.5 xpos 1650 ypos 321
         frame:
@@ -394,25 +411,37 @@ screen mg_offer(game):
                     textbutton "건너뛰기" id "mg_skip" style "mg_button" action Return(False)
                     textbutton "해 보기" id "mg_go" style "mg_accent_button" action Return(True)
 
+# 결과 카드: gui/custom/schedule_result_card.png(2배). 사진 칸에 하트, 두 줄에 결과, 막대에 점수 비율,
+# 버튼 두 칸에 최고 기록과 '계속'. 하트 셋이면 결재 도장(approval_stamp.png)을 찍는다.
 screen mg_result_card(game, score, top=None, verdict="", face="smile", detail="", line=""):
     $ stars = (3 if verdict == "win" else (2 if verdict == "draw" else 1)) if top is None else mg_stars(score, top)
     $ lines = {3: "완벽해요!", 2: "잘했어요!", 1: "다음엔 더 잘할 수 있어요."}
+    $ ratio = (max(0.0, min(1.0, float(score) / top)) if top else stars / 3.0)
+    $ fill_w = max(22, int(round(148 * ratio)))
     use mg_frame(MG_INFO[game][0], "결과", game, line, face):
-        frame:
+        fixed:
             at mg_pop
-            xpos 60 ypos 195 xsize 1230 padding (66, 54)
-            background silk_surface("panel")
-            vbox:
-                spacing 27
-                hbox:
-                    spacing 21
-                    for k in range(3):
-                        add silk("heart", k < stars, size=(87, 87))
-                text lines[stars] font "fonts/Jua-Regular.ttf" size 60 color "#3B0B22"
-                text (detail or ("점수 %d / %d" % (score, top))) style "mg_text" size 36
-                text "최고 기록 %s" % persistent.minigame_best.get(game, "-") style "mg_small" size 27
-                null height 9
-                textbutton "계속" id "mg_result_ok" style "mg_accent_button" text_size 36 action Return(True)
+            xpos 469 ypos 214 xysize (412, 558)
+            add Transform(gx_result_card, zoom=2.0)
+            hbox:
+                xalign 0.5 ypos 190 yanchor 0.5 spacing 6
+                for k in range(3):
+                    add silk("heart", k < stars, size=(46, 46))
+            text lines[stars] font "fonts/Jua-Regular.ttf" size (32 if stars > 1 else 25) color "#2B2F38" xalign 0.5 ypos 314 yanchor 0.5
+            text (detail or ("점수 %d / %d" % (score, top))) style "mg_text" size 21 color "#5A606C" xalign 0.5 ypos 350 yanchor 0.5
+            add Transform(Transform(gx_result_fill, xysize=(fill_w, 22)), zoom=2.0) xpos 60 ypos 372
+            add Transform(gx_result_thumb, zoom=2.0) xpos (60 + 2 * fill_w - 28) ypos 370
+            text ("최고 %s" % persistent.minigame_best.get(game, "-")) style "mg_small" size 19 color "#5A606C" xpos 127 xanchor 0.5 ypos 475 yanchor 0.5
+            button:
+                id "mg_result_ok"
+                xpos 216 ypos 450 xysize (136, 50) padding (0, 0)
+                background None
+                hover_background Transform(silk("flat", "#C2416A", 10), alpha=0.18)
+                action Return(True)
+                alt "계속"
+                text "계속" font "fonts/Jua-Regular.ttf" size 26 color "#2B2F38" hover_color "#8E1C3D" align (0.5, 0.5)
+            if stars == 3:
+                add Transform(gx("approval_stamp"), zoom=0.72, rotate=-12) xpos 290 ypos -64 at mg_pop
     key "dismiss" action Return(True)
 
 # ---------------- 1. 안내판 ----------------
@@ -871,7 +900,7 @@ label minigame_reaction(game):
 
 screen minigame_hub():
     tag menu
-    use mg_frame("미니게임", "이야기 속 장면을 다시 해 볼 수 있습니다.", "hub"):
+    use mg_frame("미니게임", "이야기 속 장면을 다시 해 볼 수 있습니다.", "hub", panel=True, close=Return()):
         grid 3 2:
             xpos 60 ypos 174 spacing 27
             for key in ("sign", "cards", "photo", "trim", "spot"):
@@ -881,7 +910,7 @@ screen minigame_hub():
                 button:
                     id ("hub_" + key)
                     xysize (576, 294) padding (30, 27)
-                    background silk_surface("panel")
+                    background gx_row_frame
                     hover_background silk_surface("hover")
                     action [SetField(persistent, "mg_pending", key), Start("minigame_free")]
                     at mg_card_hover

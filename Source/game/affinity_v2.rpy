@@ -105,7 +105,10 @@ init -1 python:
 default bond_last_trust = {}
 
 screen bond_flash(kind):
-    timer 0.9 action Hide("bond_flash")
+    zorder 40
+    timer 1.6 action Hide("bond_flash")
+    if not main_menu and not event_cut_active:
+        use gx_toast_note(gx_bond_message(kind))
 
 transform bond_shake:
     xoffset 0

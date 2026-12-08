@@ -32,8 +32,13 @@ style badge_primary_button is badge_button:
 style badge_primary_button_text is badge_button_text:
     color "#ffffff"
     hover_color "#ffffff"
+# 기록함 탭: 공용 대형 메뉴판의 탭 알약(gui/custom/full_menu_panel.png).
 style badge_tab_button is badge_button:
-    padding (18, 12)
+    background gx_tab_off
+    hover_background gx_tab_hover
+    selected_background gx_tab_on
+    selected_hover_background gx_tab_on
+    padding (27, 12, 27, 15)
     yminimum 63
 style badge_tab_button_text is badge_button_text
 style badge_segment_button is badge_button:
@@ -79,6 +84,8 @@ screen badge_shell(active, heading):
             action ShowMenu("load" if main_menu else "save")
             selected active in ("save", "load")
             style "afterwork_page_tab"
+    # 공용 대형 메뉴판(full_menu_panel.png 9조각)
+    add gx_panel_frame xpos 54 ypos 166 xysize (1812, 892)
     text heading xpos 107 ypos 251 size 75 font silk_title_font(heading) color "#3B0B22" at (silk_header_in(-60) if silk_motion_on() else silk_still)
     add Solid(badge_rule) xpos 110 ypos 377 xysize (327, 2)
     add Solid(badge_rule) xpos 534 ypos 203 xysize (2, 758)
