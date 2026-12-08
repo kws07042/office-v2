@@ -46,8 +46,10 @@
   - windows_smoke: 리아와는 C01 세 선택지 모두 반말로 고정된 지금 설계에 맞춤.
   - yujin_early·jihyun04: 루트 끝이 core.rpy의 "이야기를 마쳤습니다" 메뉴로 바뀐 것을 끝 판정에 넣음,
     휴대폰 화면이 잠깐 잡힌 뒤 선택지를 누르기 전에 선택지를 기다림.
-  - yujin_final: 긴 후일담 진행 대기 시간 15초 → 40초.
+  - yujin_final: 긴 후일담 진행 대기 시간 15초 → 40초, 결말·후일담 선택 뒤 메뉴가 닫힐 때까지 기다림(방금 누른 메뉴를 다음 메뉴로 착각하던 문제).
 - 3개씩 동시에 돌릴 때(4코어, 부하 12) 시간 초과로 실패한 jihyun04·jihyun_final·yujin08은 하나씩 다시 돌려 통과했다.
+- 고친 묶음은 모두 하나씩 다시 돌려 통과: common_romance, editorial, script_polish, three_choice, five_asset_fixture,
+  ria_expression, windows_smoke, yujin_early, yujin_final, yujin12, yujin08, jihyun04, jihyun_final.
 - 환경 문제로 남은 것
   - audio_checks: 이 컨테이너에 소리 장치가 없어 실패. 가상 오디오(SDL_AUDIODRIVER=dummy)로는 6건 모두 통과했으나
     끝난 뒤 프로세스가 종료되지 않아 1500초 제한에 걸렸다. 실제 PC에서 확인 필요.
