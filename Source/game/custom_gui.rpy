@@ -72,38 +72,138 @@ init -8 python:
         child = Transform(disp, zoom=zoom) if zoom != 1.0 else disp
         return Frame(child, l, t, r, b)
 
+    # ── 목업 스타일 공용 면(코드로 그림) ─────────────────────
+    # 따뜻한 아이보리 판 + 웜그레이 가는 선 + 겹친 반투명 사각형으로 만든 부드러운 그림자.
+    # 그림자는 판 밖으로 번지므로, 판 크기만큼 자리를 잡고 그림만 바깥으로 넓혀 그린다(GxSoftPad).
+    GX_IVORY = "#FBF7F2"
+    GX_WARM_LINE = "#DCD2C9"
+    GX_ROSE = "#E46A7B"
+    GX_SOFT_PAD = (20, 14, 20, 28)
+
+    def _gx_soft_rect(x, y, w, h, r, fill, opacity=1.0, stroke=None, sw=1.5, shadow=True, highlight=True):
+        # 반지름이 짧은 변의 절반을 넘으면 SVG가 타원으로 그리므로 알약 모양에서 멈춘다.
+        r = min(r, w / 2.0, h / 2.0)
+        out = ""
+        if shadow:
+            for spread, dy, op in ((18, 12, 0.022), (13, 10, 0.03), (9, 7, 0.04), (5, 5, 0.05), (2.5, 3, 0.06)):
+                out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="#3A2B2E" fill-opacity="%.3f"/>' % (
+                    x - spread, y - spread + dy, w + 2 * spread, h + 2 * spread, r + spread, op)
+        out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s" fill-opacity="%.3f"/>' % (x, y, w, h, r, fill, opacity)
+        if highlight:
+            out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="none" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="1.5"/>' % (
+                x + sw + 0.75, y + sw + 0.75, w - 2 * sw - 1.5, h - 2 * sw - 1.5, max(0, r - sw - 0.75))
+        if stroke:
+            out += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="none" stroke="%s" stroke-width="%.1f"/>' % (
+                x + sw / 2.0, y + sw / 2.0, w - sw, h - sw, max(0, r - sw / 2.0), stroke, sw)
+        return out
+
+    def silk_b_gxsoft(lw, lh, pad, r, fill, opacity, stroke, sw, shadow, heart):
+        l, t, rr, b = pad
+        def body(W, H):
+            out = _gx_soft_rect(l, t, W - l - rr, H - t - b, r, fill, opacity, stroke, sw, shadow, highlight=(fill == GX_IVORY or fill == "#FFFFFF"))
+            if heart:
+                # 친밀 선택지: 왼쪽 끝 흰 하트(지름 26px).
+                cy = t + (H - t - b) / 2.0
+                out += '<path transform="translate(%.1f %.1f) scale(0.82)" fill="#FFFFFF" d="%s"/>' % (l + 28, cy - 12, SILK_HEART)
+            return out
+        return _gx_real(lw, lh, body)
+
+    class GxSoftPad(renpy.Displayable):
+        """자리는 받은 크기 그대로, 그림은 pad만큼 바깥으로 넓혀 그린다(그림자 자리)."""
+        def __init__(self, child, pad, **kwargs):
+            super(GxSoftPad, self).__init__(**kwargs)
+            self.child = child
+            self.pad = pad
+
+        def render(self, width, height, st, at):
+            l, t, r, b = self.pad
+            cr = renpy.render(self.child, width + l + r, height + t + b, st, at)
+            rv = renpy.Render(width, height)
+            rv.blit(cr, (-l, -t))
+            return rv
+
+        def visit(self):
+            return [self.child]
+
+    _gx_soft_cache = {}
+    def gx_soft(fill=GX_IVORY, opacity=1.0, stroke=GX_WARM_LINE, sw=1.5, r=22, shadow=True, heart=False, pad=GX_SOFT_PAD):
+        """목업 스타일 면. 그림자가 있으면 pad만큼 밖으로 번진다."""
+        if not shadow:
+            pad = (0, 0, 0, 0)
+        key = (fill, opacity, stroke, sw, r, shadow, heart, pad)
+        if key not in _gx_soft_cache:
+            _gx_soft_cache[key] = GxSoftPad(silk("gxsoft", pad, r, fill, opacity, stroke, sw, shadow, heart), pad)
+        return _gx_soft_cache[key]
+
+    # 저장·불러오기·기록 화면(목업 04·05)의 카드·알약·탭 면.
+    GX_SLOT_SIZE = (520, 214)
+    gx_slot_card = gx_soft("#FFFFFF", 0.97, "#E3DAD2", 1.5, r=18, pad=(10, 6, 10, 16))
+    gx_slot_card_hover = gx_soft("#FFF1F3", 0.98, GX_ROSE, 2.5, r=18, pad=(10, 6, 10, 16))
+    gx_gallery_locked = gx_soft("#F4EFEA", 0.96, "#E3DAD2", 1.5, r=18, pad=(10, 6, 10, 16))
+
+    def silk_b_gxdashed(lw, lh, stroke, fill):
+        def body(W, H):
+            return '<rect x="1.5" y="1.5" width="%.1f" height="%.1f" rx="18" fill="%s" fill-opacity="0.55" stroke="%s" stroke-width="2" stroke-dasharray="7 6"/>' % (W - 3, H - 3, fill, stroke)
+        return _gx_real(lw, lh, body)
+
+    gx_slot_empty = silk("gxdashed", "#CFC4BB", "#FBF7F2")
+    gx_slot_empty_hover = silk("gxdashed", GX_ROSE, "#FFF1F3")
+    gx_menu_panel = gx_soft(GX_IVORY, 0.95, "#E3DAD2", 1.5, r=30, pad=(28, 18, 28, 40))
+    gx_pill = gx_soft("#FFFFFF", 0.95, "#DCD2C9", 1.5, r=40, shadow=False)
+    gx_pill_hover = gx_soft("#FFF1F3", 1.0, GX_ROSE, 2.0, r=40, shadow=False)
+    gx_pill_on = gx_soft("#9C2449", 1.0, None, 1.5, r=40, shadow=False)
+    gx_menutab_on = gx_soft("#FCE4E8", 1.0, GX_ROSE, 1.5, r=40, shadow=False)
+    gx_filter_on = gx_soft("#DC5C72", 1.0, None, 1.5, r=40, shadow=False)
+    gx_tabbar = gx_soft("#F2ECE6", 0.92, "#E3DAD2", 1.5, r=40, shadow=False)
+
     # ── 대화창 ───────────────────────────────────────────────
-    # A 묶음(v2) gui_dialogue_box: 흰 판 + 짙은 3px 테두리 + 안쪽 가는 회색 선, 모서리 반지름 16px.
-    # 판 안이 고른 흰색이라 네 모서리(24px)만 두고 가운데를 늘린다. 이름표(어두운 알약)는 코드가 그린다.
+    # 목업(02_dialogue_choices): 반투명 아이보리 판 + 웜그레이 가는 선 + 부드러운 그림자, 모서리 반지름 24px.
+    # 이름표(짙은 차콜 + 히로인 색 막대)와 조작 줄(아이콘 + 작은 영문 이름)은 화면에서 코드로 얹는다.
+    # A 묶음(v2) gui_dialogue_box.png는 지우지 않고 남겨 둔다(되돌릴 때 GX_DLG_LEGACY를 True로).
+    GX_DLG_LEGACY = False
     GX_DLG_BORDERS = (24, 24, 24, 24)
-    gx_dialogue_frame = Frame(GX_V2_DIR + "gui_dialogue_box.png", *GX_DLG_BORDERS)
-    # 이름표가 없는 지문도 같은 판을 쓴다(새 판은 윗변에 홈이 없다).
+    if GX_DLG_LEGACY:
+        gx_dialogue_frame = Frame(GX_V2_DIR + "gui_dialogue_box.png", *GX_DLG_BORDERS)
+    else:
+        gx_dialogue_frame = gx_soft(GX_IVORY, 0.96, GX_WARM_LINE, 1.5, r=24)
+    # 이름표가 없는 지문도 같은 판을 쓴다.
     gx_dialogue_frame_plain = gx_dialogue_frame
-    # 판 오른쪽 아래 조작 버튼 다섯 개(가운데 x는 판 오른쪽 끝 기준). 아이콘은 SILK_ICONS를 코드로 그린다.
+    # 이름표 판: 차콜, 모서리 14px.
+    gx_name_plate = gx_soft("#2B2F38", 0.97, None, 1.5, r=14, pad=(10, 6, 10, 16))
+    # 판 오른쪽 아래 조작 버튼 다섯 개(가운데 x는 판 오른쪽 끝 기준). 아이콘은 SILK_ICONS를 코드로 그리고,
+    # 아래에 작은 영문 이름을 단다.
     GX_DLG_CONTROLS = (
-        ("자동 진행", -216, "auto"),
-        ("빨리 넘기기", -172, "skip"),
-        ("지난 대사", -128, "history"),
-        ("메뉴", -84, "menu"),
-        ("대화창 숨기기", -40, "hide"),
+        ("자동 진행", -262, "auto"),
+        ("빨리 넘기기", -206, "skip"),
+        ("지난 대사", -150, "log"),
+        ("메뉴", -94, "burger"),
+        ("대화창 숨기기", -38, "hide"),
     )
-    GX_DLG_CONTROL_DY = -34
+    GX_DLG_CONTROL_LABEL = {"auto": "AUTO", "skip": "SKIP", "log": "LOG", "burger": "MENU", "hide": "HIDE"}
+    GX_DLG_CONTROL_DY = -42
+    GX_DLG_CONTROL_SIZE = (54, 58)
 
     def gx_dialogue_control_icon(kind, color):
-        return Fixed(Transform(silk("icon", kind, color, size=(26, 26)), align=(0.5, 0.5)), xysize=(44, 42))
+        w, h = GX_DLG_CONTROL_SIZE
+        return Fixed(
+            Transform(silk("icon", kind, color, size=(26, 26)), xalign=0.5, ypos=6),
+            Text(GX_DLG_CONTROL_LABEL.get(kind, ""), font="fonts/Pretendard-Regular.otf", size=13, color=color,
+                 kerning=0.6, outlines=[], xalign=0.5, ypos=37),
+            xysize=(w, h))
 
     # ── 선택지 ───────────────────────────────────────────────
-    # A 묶음(v2) gui_choice_*: 높이 86px 알약(투명 여백 2px 포함 90px). 양 끝 반원(45px)만 두고 가운데를 늘린다.
-    # 친밀 선택지는 하트가 왼쪽 끝(x 26~45)에 있어 왼쪽 조각을 넉넉히 잡는다.
+    # 목업: 아이보리 알약 + 웜그레이 가는 선. 고르면(hover) 연분홍 면 + 장미색 테두리.
+    # 친밀한 장면으로 이어지는 줄은 장미색 면 + 왼쪽 흰 하트.
     GX_CHOICE_CAP = 45
+    GX_CHOICE_PAD = (8, 6, 8, 12)
 
     def _gx_choice(name, left=GX_CHOICE_CAP):
         return Frame(GX_V2_DIR + name + ".png", left, 0, GX_CHOICE_CAP, 0)
 
-    gx_choice_idle = _gx_choice("gui_choice_idle")
-    gx_choice_hover = _gx_choice("gui_choice_hover")
-    gx_choice_intimate = _gx_choice("gui_choice_intimate", 52)
-    gx_choice_intimate_hover = Transform(gx_choice_intimate, matrixcolor=BrightnessMatrix(0.08))
+    gx_choice_idle = gx_soft(GX_IVORY, 0.96, "#D9CFC7", 1.5, r=36, pad=GX_CHOICE_PAD)
+    gx_choice_hover = gx_soft("#FDECEF", 0.98, GX_ROSE, 2.5, r=36, pad=GX_CHOICE_PAD)
+    gx_choice_intimate = gx_soft(GX_ROSE, 0.97, None, 1.5, r=36, heart=True, pad=GX_CHOICE_PAD)
+    gx_choice_intimate_hover = gx_soft("#EC7E8E", 1.0, "#FFFFFF", 2.5, r=36, heart=True, pad=GX_CHOICE_PAD)
 
     # ── 빠른 메뉴 아이콘 ─────────────────────────────────────
     # 작은 아이콘 셋은 원본 아래쪽에 잘린 영문 글자가 붙어 있어 원 모양까지만 쓴다.
@@ -302,7 +402,9 @@ init -8 python:
             "auto": Preference("auto-forward", "toggle"),
             "skip": Skip(),
             "history": ShowMenu("history"),
+            "log": ShowMenu("history"),
             "menu": ShowMenu(),
+            "burger": ShowMenu(),
             "hide": HideInterface(),
         }[kind]
 
@@ -340,22 +442,23 @@ screen gx_toast_note(message):
         text message xpos 42 yalign 0.5 size 22 color "#2B2F38" outlines [] xmaximum 380
 
 # C 묶음 탭 알약(gui_tab_on·gui_tab_off): 고른 탭은 분홍 테두리.
+# 거르개 알약(목업 05): 흰 알약 + 웜그레이 가는 선, 고른 것은 장미색 면 + 흰 글자.
 style gx_tab_button is button:
-    background gx_tab_off
-    hover_background gx_tab_hover
-    selected_background gx_tab_on
-    selected_hover_background gx_tab_on
-    insensitive_background gx_tab_off
+    background gx_pill
+    hover_background gx_pill_hover
+    selected_background gx_filter_on
+    selected_hover_background gx_filter_on
+    insensitive_background gx_pill
     padding (30, 12, 30, 15)
     yminimum 63
     keyboard_focus True
 style gx_tab_button_text is default:
-    font "fonts/GowunDodum-Regular.ttf"
-    size 27
-    color "#5A606C"
-    hover_color "#8E1C3D"
-    selected_color "#1E222B"
-    selected_hover_color "#1E222B"
+    font "fonts/Pretendard-Regular.otf"
+    size 25
+    color "#3B3F48"
+    hover_color "#C2416A"
+    selected_color "#FFFFFF"
+    selected_hover_color "#FFFFFF"
     insensitive_color "#A9AEB8"
 
 # 알림 토스트를 띄우는 마음 변화(affinity_v2.rpy의 bond_flash).

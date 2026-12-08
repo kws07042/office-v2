@@ -27,6 +27,10 @@ init -9 python:
         "qload": '<path d="M4.5 10a4.5 4.5 0 1 0 1.3-4.2M4 3v3.5h3.5"/>',
         "album": '<rect x="3" y="4" width="12" height="10" rx="1.5"/><path d="M3 12l4-3.5 3 2.5 2-1.5 3 2.5"/>',
         "hide": '<path d="M2 9s2.6-4.8 7-4.8 7 4.8 7 4.8-2.6 4.8-7 4.8S2 9 2 9z"/><circle cx="9" cy="9" r="2.1"/><path d="M3.5 15L14.5 3"/>',
+        # 대화창 조작 줄(목업 스타일): 기록은 문서, 메뉴는 세 줄.
+        "log": '<rect x="4" y="2.5" width="10" height="13" rx="1.5"/><path d="M6.5 6.5h5M6.5 9.5h5M6.5 12.5h3"/>',
+        "burger": '<path d="M3 5h12M3 9h12M3 13h12"/>',
+        "padlock": '<rect x="4" y="8" width="10" height="7.5" rx="1.5"/><path d="M6.2 8V6a2.8 2.8 0 0 1 5.6 0v2"/>',
     }
     SILK_ENGLISH = {"강리아": "Kang Ria", "백지현": "Baek Jihyun", "차유진": "Cha Yujin", "한서윤": "Han Seoyun"}
 
@@ -186,6 +190,21 @@ init -9 python:
             "card_empty": (paper, SILK["silk_c"], None, 4),
             "night": (SILK["night"], SILK["night"], wine, None),
         }
+        # 목업 스타일(UI 리디자인): 아이보리·흰 면 + 웜그레이 가는 선 + 부드러운 그림자, 고른 상태만 장미색.
+        # gx_soft는 custom_gui.rpy(init -8)에 있다. 밤 면(night)은 예전 그림 그대로.
+        soft = {
+            "panel": lambda: gx_soft(GX_IVORY, 0.97, "#E3DAD2", 1.5, r=30),
+            "button": lambda: gx_pill,
+            "hover": lambda: gx_pill_hover,
+            "selected": lambda: gx_filter_on,
+            "soft": lambda: gx_soft("#EFE9E3", 1.0, "#DCD2C9", 1.5, r=40, shadow=False),
+            "quiet": lambda: gx_soft("#FFFFFF", 0.92, "#E3DAD2", 1.5, r=40, shadow=False),
+            "card": lambda: gx_slot_card,
+            "card_on": lambda: gx_slot_card_hover,
+            "card_empty": lambda: gx_gallery_locked,
+        }
+        if kind in soft and "gx_soft" in globals():
+            return soft[kind]()
         fill, edge, shadow, radius = table[kind]
         return silk("pill", fill, edge, shadow, radius)
 
@@ -277,17 +296,17 @@ style silk_choice_button is button:
     background gx_choice_idle
     hover_background gx_choice_hover
     selected_background gx_choice_hover
-    padding (66, 22, 66, 26)
-    yminimum 86
+    padding (66, 20, 50, 22)
+    yminimum 80
     xfill True
     keyboard_focus True
 style silk_choice_num is default:
     font "fonts/Pretendard-Regular.otf"
     size 30
     kerning 2.25
-    color "#C2416A"
-    hover_color "#8E1C3D"
-    selected_color "#8E1C3D"
+    color "#A3A7B0"
+    hover_color "#C2416A"
+    selected_color "#C2416A"
     outlines []
 style silk_choice_sub is default:
     font "fonts/Pretendard-Regular.otf"
@@ -300,9 +319,9 @@ style silk_choice_sub is default:
 style silk_choice_text is default:
     font "fonts/Pretendard-Regular.otf"
     size 30
-    color "#2A1420"
-    hover_color "#3B0B22"
-    selected_color "#3B0B22"
+    color "#2B2F38"
+    hover_color "#2B2F38"
+    selected_color "#2B2F38"
     outlines []
     line_spacing 8
     yalign 0.5

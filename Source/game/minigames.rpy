@@ -348,11 +348,12 @@ screen mg_frame(title, subtitle="", game=None, msg="", face="neutral", host=True
     if host_bg and renpy.loadable(host_bg):
         add Transform(host_bg, blur=24, xysize=(1920, 1080))
         add Solid("#F6EFE9") alpha 0.78
-    add Solid("#2A1420") alpha 0.94 xysize (1920, 135)
-    add Solid("#E9C98E") xysize (1920, 3) ypos 135
+    # 목업 스타일: 밝은 아이보리 머리 띠 + 아래 가는 선.
+    add Solid("#FBF7F2") alpha 0.97 xysize (1920, 135)
+    add Solid("#E3DAD2") xysize (1920, 2) ypos 134
     if panel:
-        # 공용 대형 메뉴판: C 묶음 gui_panel(9조각). 오른쪽 위 X(gui_close)는 돌아가기와 같다.
-        add gx_panel_frame xpos 24 ypos 147 xysize (1872, 918)
+        # 공용 대형 메뉴판: 흰 판 + 가는 선 + 부드러운 그림자. 오른쪽 위 X(gui_close)는 돌아가기와 같다.
+        add gx_soft("#FFFFFF", 0.96, "#E3DAD2", 1.5, r=28) xpos 24 ypos 150 xysize (1872, 912)
         if close is not None:
             imagebutton:
                 idle gx_panel_close
@@ -371,9 +372,9 @@ screen mg_frame(title, subtitle="", game=None, msg="", face="neutral", host=True
                 text (msg or MG_HELLO.get(game, "")) style "mg_text" size 27 line_spacing 6
     vbox:
         xpos 60 ypos 21 spacing 3
-        text title font silk_title_font(title) size 48 color "#FFF8F2"
+        text title font silk_title_font(title) size 48 color "#2B2F38"
         if subtitle:
-            text subtitle style "mg_small" color "#E9C98E" xmaximum 1770
+            text subtitle style "mg_small" color "#8A8F9A" xmaximum 1770
     transclude
 
 screen mg_bubble(who, msg, px=60, py=960):
