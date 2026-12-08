@@ -133,31 +133,26 @@ init -8 python:
             (107, 13), Transform(Crop((17, 13, 25, 25), _gx_phone_src), xzoom=-1))
 
     # ── 호감도 막대 ──────────────────────────────────────────
-    # A 묶음(v2) gui_affinity_bar(170×50): 왼쪽 하트 + 빈 홈. 홈 안쪽은 x 53~165, y 14~35.
-    # 하트 뒤(60px)와 오른쪽 끝(24px)을 두고 홈만 늘려 GX_AFF_W 폭으로 쓴다.
-    # 채움 gui_affinity_fill(95×26, 투명 여백 2px)은 홈 안쪽 왼쪽 끝부터 값만큼 늘린다.
-    GX_AFF_W = 226
-    GX_AFF_H = 50
-    GX_AFF_FILL_X = 53
-    GX_AFF_FILL_Y = 14
-    _gx_aff_base = Frame(GX_V2_DIR + "gui_affinity_bar.png", 60, 0, 24, 0)
-    _gx_aff_fill = Frame(GX_V2_DIR + "gui_affinity_fill.png", 14, 0, 14, 0)
+    # 원본의 분홍 채움(70% 정도)을 빈 홈으로 덮고, 값만큼 다시 채운다.
+    _gx_aff_base = gx_patch("affinity_bar", (242, 67), patches=((58, 23, 112, 16, (172, 23, 26, 16)),))
+    _gx_aff_fill = Frame(Crop((58, 23, 112, 16), gx("affinity_bar")), 8, 0, 8, 0)
 
     def gx_affinity(value):
         value = max(0, min(100, int(value)))
-        full = GX_AFF_W - 4 - GX_AFF_FILL_X
-        w = int(round(full * value / 100.0))
-        layers = [(0, 0), Transform(_gx_aff_base, xysize=(GX_AFF_W, GX_AFF_H))]
-        if w > 0:
-            layers += [(GX_AFF_FILL_X - 2, GX_AFF_FILL_Y - 2), Transform(_gx_aff_fill, xysize=(w + 4, 26))]
-        return Composite((GX_AFF_W, GX_AFF_H), *layers)
+        w = int(round(112 * value / 100.0))
+        layers = [(0, 0), _gx_aff_base]
+        if w >= 16:
+            layers += [(58, 23), Transform(_gx_aff_fill, xysize=(w, 16))]
+        elif w > 0:
+            layers += [(58, 23), Crop((58, 23, w, 16), gx("affinity_bar"))]
+        return Composite((242, 67), *layers)
 
     # ── 상단 HUD 막대 ────────────────────────────────────────
-    # A 묶음(v2) gui_hud_bar(327×58): 짙은 알약 + 왼쪽 분홍 알약(x 11~88, y 13~46)에 장 번호.
-    # 분홍 알약까지(96px)와 오른쪽 끝(30px)을 두고 가운데만 늘린다. 달력·핀 아이콘은 코드가 그린다.
-    GX_HUD_H = 58
-    GX_HUD_PILL_CENTER = (50, 29)
-    gx_hud_bar = Frame(GX_V2_DIR + "gui_hud_bar.png", 96, 0, 30, 0)
+    # 날짜·장소 글자 길이에 맞춰 두 군데가 늘어나도록 다섯 조각으로 나눈다(하트 막대는 오른쪽 호감도 위젯이 맡는다).
+    gx_hud_left = gx_crop("hud_bar_blank", (0, 0, 172, 75))
+    gx_hud_stretch = Frame(gx_crop("hud_bar_blank", (180, 0, 8, 75)), 0, 0, 0, 0)
+    gx_hud_pin = gx_crop("hud_bar_blank", (300, 0, 52, 75))
+    gx_hud_right = gx_crop("hud_bar_blank", (721, 0, 24, 75))
 
     # ── 알림 토스트 ──────────────────────────────────────────
     # A 묶음(v2) gui_affinity_toast(183×64): 흰 알약 + 왼쪽 하트(x 12~22). 하트 쪽 34px과 오른쪽 끝 32px을 둔다.

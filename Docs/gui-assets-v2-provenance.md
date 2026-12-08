@@ -87,8 +87,8 @@ STYLE REFERENCE: The attached image is icon #1 of the same set. Match it EXACTLY
   - 요소에 딱 맞게 자르고, 화면에서 쓸 높이로 미리 곱한 알파 축소를 한 뒤 둘레에 투명 2px을 둬요.
   - 도장은 정사각 모드(200px)를 쓰고 `approval_stamp.png`라는 이름으로 넣어서 `gx()`가 바로 찾아요.
 - **게임 연결:**
-  - `custom_gui.rpy`: 대화창·선택지·호감도·HUD·토스트는 9조각 `Frame`이에요. 미니바는 버튼 위치를 새 그림의 아이콘 중심(36·78·119)에 맞췄어요.
-  - 대화창 조작 버튼 5개와 HUD의 달력·핀은 `silk_ui.rpy` `SILK_ICONS`의 SVG로 그려요. `hide`·`calendar`·`pin`을 추가했어요.
+  - `custom_gui.rpy`: 대화창·선택지·토스트는 9조각 `Frame`이에요. 미니바는 버튼 위치를 새 그림의 아이콘 중심(36·78·119)에 맞췄어요.
+  - 대화창 조작 버튼 5개는 `silk_ui.rpy` `SILK_ICONS`의 SVG로 그려요. `hide`(눈 가림)를 추가했어요.
   - 원본 `gui/custom/*.png`는 그대로 두었어요.
 
 ### 프롬프트(공통 부분, ELEMENT만 바꿈)
@@ -154,7 +154,9 @@ STYLE REFERENCE: The attached image is element #1 of the same UI kit. Match it E
 - 대화창 조작 아이콘 5개와 미니바 버튼 칸이 그림의 아이콘 위치와 맞아요.
 - 알려진 약점: 토스트 하트가 10px로 작아요. HUD 알약의 왼쪽 위 가장자리가 생성본에서 조금 흐려요(58px 높이에서는 거의 안 보여요).
 
-**결과:** 10종 모두 **Pass(기술·화면 검수)**, 사용자 최종 승인 대기예요.
+**결과:** 10종 모두 **Pass(기술·화면 검수)**였어요. 사용자 최종 승인은 아직이에요.
+
+**사용자 의견 반영(2026-12-08):** 사용자가 "하트 게이지나 이름표(왼쪽 위 HUD)는 전 게 더 어울린다"고 해서 `gui_hud_bar`·`gui_affinity_bar`·`gui_affinity_fill`은 게임에서 빼고 이전 그림(정리본)으로 되돌렸어요. 세 파일은 저장소에서 지웠고, 위 표의 해시는 기록용으로 남겨 둬요. 지금 게임에서 쓰는 A 묶음은 7종이에요.
 
 **확인하지 않은 것**
 - 실제 Windows 빌드에서의 표시.

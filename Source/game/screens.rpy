@@ -103,29 +103,31 @@ screen story_header():
     if not main_menu and not event_cut_active and not cream_menu_open():
         $ chapter_code, chapter_title = silk_chapter_parts(chapter)
         $ hud_when, hud_place = gx_hud_parts(location)
-        # 왼쪽 위 HUD(A 묶음 v2 gui_hud_bar): 분홍 알약에 장 번호, 달력 아이콘 옆에 때, 핀 옆에 장소. 글자 길이만큼 늘어난다.
+        # 왼쪽 위 HUD(hud_bar_blank.png): 분홍 알약에 장 번호, 달력 옆에 때, 핀 옆에 장소. 글자 길이만큼 늘어난다.
         vbox:
             at (silk_header_in(-60) if silk_motion_on() else silk_still)
-            xpos 24 ypos 24 spacing 6
+            xpos 24 ypos 24 spacing 0
             frame:
-                padding (0, 0, 30, 0)
-                ysize GX_HUD_H
-                background gx_hud_bar
+                padding (0, 0)
+                # 원본 HUD는 테두리만 있는 투명한 띠라, 글자가 그림 위에서도 읽히도록 반투명 판을 깐다.
+                background Transform(silk("flat", "#1E222BB3", 26), ysize=50, yoffset=12)
                 hbox:
                     spacing 0
                     fixed:
-                        xysize (96, GX_HUD_H)
-                        text (chapter_code or "TODAY") xpos GX_HUD_PILL_CENTER[0] xanchor 0.5 ypos GX_HUD_PILL_CENTER[1] yanchor 0.5 font "fonts/Jua-Regular.ttf" size (22 if len(chapter_code or "TODAY") <= 5 else 17) color "#FFFFFF" outlines []
+                        xysize (172, 75)
+                        add gx_hud_left
+                        text (chapter_code or "TODAY") xpos 67 xanchor 0.5 ypos 33 yanchor 0.5 font "fonts/Jua-Regular.ttf" size (26 if len(chapter_code or "TODAY") <= 5 else 20) color "#FFFFFF" outlines []
                     if hud_when:
-                        hbox:
-                            spacing 8 yalign 0.5
-                            add silk("icon", "calendar", "#C9CCD4", size=(24, 24)) yalign 0.5
-                            text hud_when yalign 0.5 size 23 color "#FFFFFF" outlines [] xmaximum 260
-                        null width 20
-                    hbox:
-                        spacing 8 yalign 0.5
-                        add silk("icon", "pin", "#E46A7B", size=(24, 24)) yalign 0.5
-                        text hud_place yalign 0.5 size 23 color "#FFFFFF" outlines [] xmaximum 520
+                        frame:
+                            ysize 75 padding (0, 0, 18, 0)
+                            background gx_hud_stretch
+                            text hud_when ypos 33 yanchor 0.5 size 23 color "#FFFFFF" outlines [] xmaximum 260
+                    add gx_hud_pin
+                    frame:
+                        ysize 75 padding (0, 0, 22, 0)
+                        background gx_hud_stretch
+                        text hud_place ypos 33 yanchor 0.5 size 23 color "#FFFFFF" outlines [] xmaximum 520
+                    add gx_hud_right
             if chapter_title:
                 text chapter_title xpos 26 font silk_title_font(chapter_title) size 26 color "#FFFFFF" outlines [(3, "#1E0C1688", 0, 2)] xmaximum 760
         # 오른쪽 위: 히로인 이름·관계 + 호감도 막대(affinity_bar.png).
@@ -147,7 +149,7 @@ screen story_header():
                 fixed:
                     xysize (278, 50)
                     at ((bond_shake if (flash and flash.scope.get("kind") == "drop") else (silk_heart_pulse if ((renpy.get_screen("silk_heart_burst") or flash) and silk_motion_on()) else silk_still)) if silk_motion_on() else silk_still)
-                    add gx_affinity(bond_mind(focus)) xpos -4 yalign 0.5
+                    add gx_affinity(bond_mind(focus)) zoom 0.9 xpos -6 ypos -6
                     text str(bond_mind(focus)) font "fonts/Jua-Regular.ttf" size 22 color "#FFFFFF" xanchor 1.0 xpos 278 yalign 0.5 outlines []
         if cream_preview_active:
             use cream_preview_controls
