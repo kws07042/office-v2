@@ -19,6 +19,16 @@ init python:
             if matched:
                 expected = renpy.substitute(ast.literal_eval(matched.group(1)))
                 return any(h.what == expected for h in renpy.store._history_list)
+            # 선택 뒤 첫 대사가 휴대폰 메시지면 그 메시지 번호가 대화방에 들어왔는지 본다.
+            matched = re.match(r'\s*call (phone_deliver|ria_r12_contact_line)\("([^"]+)", "\w+", (.*)\)\s*$', line)
+            if matched:
+                if any(row["id"] == matched.group(2) for rows in renpy.store.phone_threads.values() for row in rows):
+                    return True
+                # R12 연락 줄은 바로 만날 때 메시지 대신 대사로 나온다.
+                if matched.group(1) == "ria_r12_contact_line":
+                    expected = renpy.python.py_eval(matched.group(3))
+                    return any(h.what == expected for h in renpy.store._history_list)
+                return False
         return False
 
 label test_three_choice_entry:
