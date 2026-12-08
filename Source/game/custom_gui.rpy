@@ -193,7 +193,7 @@ init -8 python:
 
     # ── 선택지 ───────────────────────────────────────────────
     # 목업: 아이보리 알약 + 웜그레이 가는 선. 고르면(hover) 연분홍 면 + 장미색 테두리.
-    # 친밀한 장면으로 이어지는 줄은 장미색 면 + 왼쪽 흰 하트.
+    # 친밀한 장면으로 이어지는 줄은 장미색 면(목업처럼 하트 없이).
     GX_CHOICE_CAP = 45
     GX_CHOICE_PAD = (8, 6, 8, 12)
 
@@ -202,8 +202,8 @@ init -8 python:
 
     gx_choice_idle = gx_soft(GX_IVORY, 0.96, "#D9CFC7", 1.5, r=36, pad=GX_CHOICE_PAD)
     gx_choice_hover = gx_soft("#FDECEF", 0.98, GX_ROSE, 2.5, r=36, pad=GX_CHOICE_PAD)
-    gx_choice_intimate = gx_soft(GX_ROSE, 0.97, None, 1.5, r=36, heart=True, pad=GX_CHOICE_PAD)
-    gx_choice_intimate_hover = gx_soft("#EC7E8E", 1.0, "#FFFFFF", 2.5, r=36, heart=True, pad=GX_CHOICE_PAD)
+    gx_choice_intimate = gx_soft(GX_ROSE, 0.97, None, 1.5, r=36, pad=GX_CHOICE_PAD)
+    gx_choice_intimate_hover = gx_soft("#EC7E8E", 1.0, "#FFFFFF", 2.5, r=36, pad=GX_CHOICE_PAD)
 
     # ── 빠른 메뉴 아이콘 ─────────────────────────────────────
     # 작은 아이콘 셋은 원본 아래쪽에 잘린 영문 글자가 붙어 있어 원 모양까지만 쓴다.

@@ -296,15 +296,15 @@ style silk_choice_button is button:
     background gx_choice_idle
     hover_background gx_choice_hover
     selected_background gx_choice_hover
-    padding (66, 20, 50, 22)
-    yminimum 80
+    padding (30, 14, 24, 16)
+    yminimum 66
     xfill True
     keyboard_focus True
 style silk_choice_num is default:
     font "fonts/Pretendard-Regular.otf"
-    size 30
-    kerning 2.25
-    color "#A3A7B0"
+    size 26
+    kerning 1.0
+    color "#9A9EA8"
     hover_color "#C2416A"
     selected_color "#C2416A"
     outlines []
@@ -318,12 +318,12 @@ style silk_choice_sub is default:
 
 style silk_choice_text is default:
     font "fonts/Pretendard-Regular.otf"
-    size 30
+    size 27
     color "#2B2F38"
     hover_color "#2B2F38"
     selected_color "#2B2F38"
     outlines []
-    line_spacing 8
+    line_spacing 6
     yalign 0.5
 
 style silk_choice_num_on_pink is silk_choice_num:

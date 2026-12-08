@@ -47,43 +47,10 @@ style event_button_text is button_text:
     hover_color "#fff3d9"
     selected_color "#fff3d9"
 
-# 선택지(3개 이하, 짧은 줄)가 뜨는 동안 히로인이 오른쪽으로 비켜서고(0.3초), 선택지는 왼쪽 가운데에 선다.
-# 무대(cream_stage)는 오버레이라 선택지 화면보다 먼저 평가되므로, 그릴 때마다 선택지가 떠 있는지 본다.
+# 선택지(목업 02 왼쪽): 히로인은 가운데 그대로 두고, 얇은 알약 선택지를 화면 가운데에 세운다.
 init python:
-    import time as _gx_time
-    GX_STAGE_ASIDE_X = 460
-    GX_STAGE_ASIDE_SECS = 0.3
-    GX_CHOICE_CENTER_X = 740
-    GX_CHOICE_WIDTH = 900
-    _gx_aside = {"from": 0.0, "to": 0.0, "t0": 0.0}
-
-    def gx_choice_aside():
-        sc = renpy.get_screen("choice")
-        if not sc:
-            return False
-        items = sc.scope.get("items") or ()
-        if sc.scope.get("pc") or not (0 < len(items) <= 3):
-            return False
-        return not office_ui_long_choices(items)
-
-    def _gx_aside_now(now):
-        a = _gx_aside
-        span = GX_STAGE_ASIDE_SECS if silk_motion_on() else 0.0
-        k = 1.0 if span <= 0 else min(1.0, max(0.0, (now - a["t0"]) / span))
-        k = k * k * (3 - 2 * k)
-        return a["from"] + (a["to"] - a["from"]) * k, k >= 1.0
-
-    def gx_stage_aside_fn(trans, st, at):
-        now = _gx_time.time()
-        target = float(GX_STAGE_ASIDE_X if gx_choice_aside() else 0)
-        if target != _gx_aside["to"]:
-            x, _done = _gx_aside_now(now)
-            _gx_aside.update({"from": x, "to": target, "t0": now})
-        x, done = _gx_aside_now(now)
-        trans.xoffset = int(round(x))
-        return 0 if not done else 0.1
-
-    gx_stage_aside = Transform(function=gx_stage_aside_fn)
+    GX_CHOICE_CENTER_X = 960
+    GX_CHOICE_WIDTH = 700
 
 screen cream_stage():
     zorder -100
@@ -95,11 +62,11 @@ screen cream_stage():
         if art_cg_path():
             pass
         elif heroine_sprite_visible():
-            add "heroine stage sprite" xalign 0.5 ypos SPRITE_YPOS at [(silk_bust_idle if silk_motion_on() else silk_still), gx_stage_aside]
+            add "heroine stage sprite" xalign 0.5 ypos SPRITE_YPOS at (silk_bust_idle if silk_motion_on() else silk_still)
         elif cream_ria_visible():
-            add "ria ui bust" xalign 0.5 ypos 42 at [(silk_bust_idle if silk_motion_on() else silk_still), gx_stage_aside]
+            add "ria ui bust" xalign 0.5 ypos 42 at (silk_bust_idle if silk_motion_on() else silk_still)
         elif cream_yujin_visible():
-            add "yujin ui bust" xalign 0.5 ypos 75 at [(silk_bust_idle if silk_motion_on() else silk_still), gx_stage_aside]
+            add "yujin ui bust" xalign 0.5 ypos 75 at (silk_bust_idle if silk_motion_on() else silk_still)
 
 screen cream_heart(fraction):
     fixed:
@@ -312,29 +279,28 @@ screen silk_choice_item(item, i=0, n=0, intimate=False, wide=False):
     button:
         at ((silk_choice_in(i), silk_choice_hover) if silk_motion_on() else (silk_still,))
         style "silk_choice_button"
-        # 친밀한 장면으로 이어지는 줄은 하트가 그려진 진분홍 알약(choice_intimate). 하트 뒤에서 글을 시작한다.
+        # 친밀한 장면으로 이어지는 줄은 장미색 알약(choice_intimate) + 오른쪽 안쪽 연분홍 꼬리표.
         background (gx_choice_intimate if choice_chip else gx_choice_idle)
         hover_background (gx_choice_intimate_hover if choice_chip else gx_choice_hover)
         selected_background (gx_choice_intimate_hover if choice_chip else gx_choice_hover)
-        left_padding (100 if choice_chip else 66)
         action ([Function(silk_pick, i, n, intimate), item.action] if n else item.action)
         alt item.caption
-        # 번호(01·02·03) + 본문. 꼬리표는 줄 오른쪽 끝(글상자 폭 602 기준)에 맞춘다.
+        # 번호(01·02·03) + 본문을 붙여 쓰고, 꼬리표는 줄 오른쪽 끝에 맞춘다(알약 폭 700 기준).
         hbox:
-            spacing 18
-            text ("%02d" % (i + 1)) style ("silk_choice_num_on_pink" if choice_chip else "silk_choice_num") yalign 0.5 min_width 60
-            text choice_text style ("silk_choice_text_on_pink" if choice_chip else "silk_choice_text") language "korean-with-spaces" xmaximum (400 if choice_chip else (1420 if wide else 690)) min_width (400 if choice_chip else 0)
+            spacing 12
+            text ("%02d" % (i + 1)) style ("silk_choice_num_on_pink" if choice_chip else "silk_choice_num") yalign 0.5 min_width 34
+            text choice_text style ("silk_choice_text_on_pink" if choice_chip else "silk_choice_text") language "korean-with-spaces" xmaximum (400 if choice_chip else (1420 if wide else 590)) min_width (400 if choice_chip else 0)
             if choice_sub:
                 text choice_sub style "silk_choice_sub" yalign 0.5 xmaximum (1420 - 29 * len(choice_text))
             if choice_chip:
                 frame:
-                    background None padding (0, 0) xsize 230 yalign 0.5
+                    background None padding (0, 0) xsize 196 yalign 0.5
                     frame:
                         at (silk_chip_glow if silk_motion_on() else silk_still)
                         xalign 1.0
-                        padding (18, 7)
+                        padding (12, 5, 12, 6)
                         background silk("flat", "#FFE6EA", 14)
-                        text choice_chip font "fonts/Pretendard-Regular.otf" size 18 color "#C2416A" outlines []
+                        text choice_chip font "fonts/Pretendard-Regular.otf" size 16 color "#C2416A" outlines []
 
 screen office_choice_list(items):
     vbox:
@@ -345,9 +311,9 @@ screen office_choice_list(items):
 screen choice(items, pc=False):
     zorder 30
     # 선택지가 뜨면 무대를 살짝 어둡게 한다(PC 메신저는 자체 어둡게).
-    # 목업 스타일: 히로인이 오른쪽으로 비켜서므로(gx_choice_aside) 아주 옅게만 깐다.
+    # 목업 스타일: 선택지 판이 밝아 옅게만 깐다.
     if not pc:
-        add Solid("#180A12") alpha (0.2 if gx_choice_aside() else 0.42)
+        add Solid("#180A12") alpha 0.28
     if pc:
         use pc_messenger_choice(items)
     elif len(items) <= 3:
@@ -362,7 +328,7 @@ screen choice(items, pc=False):
                 use office_choice_list(items)
         else:
             vbox:
-                xanchor 0.5 xpos GX_CHOICE_CENTER_X yanchor 1.0 ypos (669 if silk_has_intimate(items) else 714) xsize GX_CHOICE_WIDTH spacing 16
+                xanchor 0.5 xpos GX_CHOICE_CENTER_X yanchor 1.0 ypos (669 if silk_has_intimate(items) else 714) xsize GX_CHOICE_WIDTH spacing 22
                 for i, item in enumerate(items):
                     use silk_choice_item(item, i, len(items), silk_has_intimate(items))
         if silk_has_intimate(items):
