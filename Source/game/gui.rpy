@@ -56,8 +56,8 @@ style badge_segment_button_text is badge_button_text:
     selected_hover_color "#ffffff"
 style badge_scroll is vscrollbar:
     xsize 8
-    base_bar Solid(badge_rail)
-    thumb Solid("#99817d")
+    base_bar Solid("#EFE8E2")
+    thumb Solid("#D98896")
     unscrollable "hide"
 style badge_slider is bar:
     xsize 323
@@ -70,12 +70,13 @@ style badge_slider is bar:
     thumb_offset 5
     bar_resizing True
 
-screen badge_shell(active, heading):
-    # 실크 UI와 같은 바탕·색으로 맞춘 기록·설정 공용 틀
-    # 목업 05: 아이보리 바탕 + 위쪽 밝은 띠(아래 가는 선) + 흰 판.
-    add Solid("#F4EFEA")
+screen badge_shell(active, heading, subtitle=""):
+    # 목업 05: 아이보리 바탕 + 위쪽 밝은 띠(아래 가는 선). 왼쪽 단(제목·목록)과 오른쪽 단을 세로 선으로 나눈다.
+    add Solid("#F6F1EC")
+    add Solid("#FBF7F2") xysize (600, 1080)
     add Solid("#FBF7F2") xysize (1920, 132)
     add Solid("#E3DAD2") ypos 130 xysize (1920, 2)
+    add Solid("#E3DAD2") xpos 598 ypos 132 xysize (2, 948)
     hbox:
         xpos 60 ypos 38
         use gx_back_button(Return())
@@ -89,11 +90,12 @@ screen badge_shell(active, heading):
             action ShowMenu("load" if main_menu else "save")
             selected active in ("save", "load")
             style "afterwork_page_tab"
-    # 공용 대형 메뉴판(C 묶음 gui_panel 9조각)
-    add gx_soft("#FFFFFF", 0.96, "#E3DAD2", 1.5, r=28) xpos 54 ypos 166 xysize (1812, 892)
-    text heading xpos 107 ypos 251 size 70 font silk_title_font(heading) color "#2B2F38" at (silk_header_in(-60) if silk_motion_on() else silk_still)
-    add Solid(badge_rule) xpos 110 ypos 377 xysize (327, 2)
-    add Solid(badge_rule) xpos 534 ypos 203 xysize (2, 758)
+    vbox:
+        xpos 60 ypos 180 spacing 6
+        at (silk_header_in(-60) if silk_motion_on() else silk_still)
+        text heading size 62 font silk_title_font(heading) color "#2B2F38"
+        if subtitle:
+            text subtitle font "fonts/Pretendard-Regular.otf" size 17 kerning 1.2 color "#8A8F9A"
 
 screen badge_setting_row(label):
     fixed:

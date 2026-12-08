@@ -158,130 +158,218 @@ label progression_replay_event:
     $ renpy.end_replay()
     return
 
+# 목업 05(우리의 기록): 왼쪽 단에 히로인 목록(동그란 얼굴 + 이름 + 관계 칩), 오른쪽 단에 거르개 알약과 내용,
+# 아래에 관계 현황 카드(마음 · 관계 수치 막대). 동작과 viewport id(window_story·window_gallery)는 그대로 둔다.
+init python:
+    def progression_face(who):
+        path = mg_portrait(who, "smile")
+        if not renpy.loadable(path):
+            return None
+        return AlphaMask(mg_face_thumb(who), silk("flat", "#FFFFFF", 72, size=(144, 144)))
+
+screen progression_person_row(who, person):
+    $ on = (who == person)
+    button:
+        xysize (520, 150) padding (0, 0)
+        background (gx_soft("#FCE6EA", 1.0, None, 1.5, r=10, shadow=False) if on else None)
+        hover_background gx_soft("#FDF0F2", 1.0, None, 1.5, r=10, shadow=False)
+        action SetScreenVariable("person", who)
+        selected on
+        alt phone_names(who)
+        if on:
+            add Solid(GX_ROSE) xysize (6, 150)
+        $ face = progression_face(who)
+        fixed:
+            xpos 26 yalign 0.5 xysize (112, 112)
+            add silk("flat", ("#E46A7B" if on else "#E3DAD2"), 56, size=(112, 112))
+            if face:
+                add Transform(face, xysize=(106, 106)) align (0.5, 0.5)
+            else:
+                add silk("flat", "#FBF7F2", 53, size=(106, 106)) align (0.5, 0.5)
+                text phone_names(who)[1:2] size 40 color "#8A8F9A" align (0.5, 0.5)
+        vbox:
+            xpos 166 yalign 0.5 spacing 10
+            text phone_names(who) font "fonts/Jua-Regular.ttf" size 36 color "#2B2F38"
+            if not main_menu:
+                frame:
+                    padding (14, 4, 14, 6)
+                    background silk("flat", ("#FFFFFF" if on else "#FCE4E8"), 14)
+                    text relation_stage(who) size 18 color "#C2416A"
+    add Solid("#E3DAD2") xsize 520 ysize 2
+
+screen progression_bar(value, color):
+    fixed:
+        xysize (300, 12)
+        add silk("flat", "#ECE5E0", 6) xysize (300, 12)
+        if value > 0:
+            add silk("flat", color, 6) xysize (max(12, int(300 * min(100, value) / 100.0)), 12)
+
+screen progression_status_card(person):
+    frame:
+        xpos 640 ypos 880 xysize (1222, 164) padding (36, 22, 36, 20)
+        background gx_soft("#FFF8F9", 0.98, "#F0D2D9", 1.5, r=22, pad=(14, 8, 14, 20))
+        if main_menu:
+            vbox:
+                spacing 10
+                text (phone_names(person) + " 관계 현황") size 28 color "#2B2F38"
+                text "관계 상태는 게임을 진행하거나 저장을 불러온 뒤 확인할 수 있어요." size 22 color "#8A8F9A"
+        else:
+            $ mind = bond_mind(person)
+            $ rel = progression_relation(person)
+            $ current_count, total_count, route_count = progression_route_progress(person)
+            $ col = progression_collection(person, "all")
+            text (phone_names(person) + " 관계 현황") size 28 color "#2B2F38"
+            add Solid("#F0D2D9") xpos 520 ypos 20 xysize (580, 2)
+            add silk("heart", True, size=(22, 22)) xpos 1120 ypos 8
+            hbox:
+                ypos 62 spacing 70
+                vbox:
+                    spacing 10
+                    hbox:
+                        spacing 10
+                        add silk("heart", True, size=(24, 24)) yalign 0.5
+                        text "마음" size 23 color "#2B2F38" yalign 0.5
+                        text (("%d / 100" % mind) if persistent.progression_show_numbers else relation_stage(person)) size 23 color "#6F7480" yalign 0.5
+                    use progression_bar(mind, "#E46A7B")
+                vbox:
+                    spacing 10
+                    hbox:
+                        spacing 10
+                        add silk("flat", "#A99BD0", 12, size=(22, 22)) yalign 0.5
+                        text pm.STAT_NAMES[person] size 23 color "#2B2F38" yalign 0.5
+                        text (("%d / 100" % rel) if persistent.progression_show_numbers else pm.relation_phase(rel)) size 23 color "#6F7480" yalign 0.5
+                    use progression_bar(rel, "#A99BD0")
+            text ("이 회차 %d / %d장면 · 회상 %d / %d" % (current_count, route_count, col["seen"], col["available"])) size 21 color "#6F7480" xalign 1.0 yalign 1.0
+
 screen progression_hub(initial_tab="relations"):
     tag menu
     default tab = initial_tab
     default person = "ria"
     default category = "all"
-    use badge_shell("progression_hub", "우리의 기록")
+    use badge_shell("progression_hub", "우리의 기록", "RELATIONSHIP & GALLERY RECORD")
+    # 왼쪽 단: 히로인 목록
+    vbox:
+        xpos 40 ypos 318 spacing 0
+        add Solid("#E3DAD2") xsize 520 ysize 2
+        for who in pm.HEROES:
+            use progression_person_row(who, person)
+    # 오른쪽 단: 거르개 알약
     hbox:
-        xpos 600 ypos 206 spacing 14
+        xpos 640 ypos 172 spacing 14
         textbutton "관계" action SetScreenVariable("tab", "relations") selected tab == "relations" style "badge_tab_button"
         textbutton "이야기" action SetScreenVariable("tab", "story") selected tab == "story" style "badge_tab_button"
         textbutton "CG · 회상" action SetScreenVariable("tab", "gallery") selected tab == "gallery" style "badge_tab_button"
         textbutton "결말" action SetScreenVariable("tab", "endings") selected tab == "endings" style "badge_tab_button"
-    add Solid(badge_rule) xpos 600 ypos 282 xysize (1179, 2)
     vbox:
-        xpos 600 ypos 296 xsize 1179 spacing 12
+        xpos 640 ypos 268 xsize 1222 spacing 12
         style_prefix "badge"
-        hbox:
-            spacing 12
-            for who in pm.HEROES:
-                textbutton phone_names(who) action SetScreenVariable("person", who) selected person == who style "badge_tab_button"
         if tab == "relations":
-            text (phone_names(person) + " · " + pm.STAT_NAMES[person]) size 41 color badge_ink
+            text (phone_names(person) + " · " + pm.STAT_NAMES[person]) size 34 color "#2B2F38"
             if main_menu:
-                text "관계 상태는 게임을 진행하거나 저장을 불러온 뒤 확인할 수 있어요." size 33
+                text "관계 상태는 게임을 진행하거나 저장을 불러온 뒤 확인할 수 있어요." size 26
             else:
                 if persistent.progression_show_numbers:
-                    text ("마음 " + str(bond_mind(person)) + " / 100  ·  신뢰 " + str(bond_trust(person))) size 38
-                    text (pm.STAT_NAMES[person] + " " + str(progression_relation(person)) + " / 100") size 38
+                    text ("마음 " + str(bond_mind(person)) + " / 100  ·  신뢰 " + str(bond_trust(person))) size 28
+                    text (pm.STAT_NAMES[person] + " " + str(progression_relation(person)) + " / 100") size 28
                 else:
-                    text relation_stage(person) size 38
-                    text (pm.STAT_NAMES[person] + " · " + pm.relation_phase(progression_relation(person))) size 33
+                    text relation_stage(person) size 28
+                    text (pm.STAT_NAMES[person] + " · " + pm.relation_phase(progression_relation(person))) size 26
                 $ current_count, total_count, route_count = progression_route_progress(person)
-                text ("이 회차 " + str(current_count) + " / " + str(route_count) + "장면 · 전체 방문 " + str(total_count)) size 27
-                text "함께 나눈 말과 실제 행동을 바탕으로 한 관계 기록이에요." size 27 color badge_muted
-                text "취향·의상·공개 여부·친밀한 장면을 미루는 선택에는 정답이 없어요." size 27 color badge_muted
+                text ("이 회차 " + str(current_count) + " / " + str(route_count) + "장면 · 전체 방문 " + str(total_count)) size 23
+                text "함께 나눈 말과 실제 행동을 바탕으로 한 관계 기록이에요." size 22 color "#8A8F9A"
+                text "취향·의상·공개 여부·친밀한 장면을 미루는 선택에는 정답이 없어요." size 22 color "#8A8F9A"
                 if person == "seoyun" and memory.get("seoyun_marriage_revealed"):
-                    text "알게 된 사실과 지금의 선택을 기록해요. 신뢰 회복이나 미래 약속을 뜻하지 않아요." size 29 xmaximum 1148
+                    text "알게 된 사실과 지금의 선택을 기록해요. 신뢰 회복이나 미래 약속을 뜻하지 않아요." size 23 xmaximum 1180
             for special_n in (1, 2):
-                text (("특별 장면 · " + SPECIAL_TITLES[person][special_n - 1]) if getattr(persistent, "special_%s_%d" % (person, special_n), False) else "특별 장면 · 잠김 — 마음이 더 가까워지면 열려요") size 27 color badge_muted
-            textbutton "정확한 관계 수치 표시" action ToggleField(persistent, "progression_show_numbers") selected persistent.progression_show_numbers
-            textbutton "이야기 재진입용 자동 기록" action ToggleField(persistent, "progression_checkpoint_enabled") selected persistent.progression_checkpoint_enabled
-            text "자동 기록은 노드마다 최근 한 개를 보관해요. 수동 저장 슬롯과 별개예요." size 26 color badge_muted
+                text (("특별 장면 · " + SPECIAL_TITLES[person][special_n - 1]) if getattr(persistent, "special_%s_%d" % (person, special_n), False) else "특별 장면 · 잠김 — 마음이 더 가까워지면 열려요") size 22 color "#8A8F9A"
+            hbox:
+                spacing 12
+                textbutton "정확한 관계 수치 표시" action ToggleField(persistent, "progression_show_numbers") selected persistent.progression_show_numbers text_size 22
+                textbutton "이야기 재진입용 자동 기록" action ToggleField(persistent, "progression_checkpoint_enabled") selected persistent.progression_checkpoint_enabled text_size 22
+            text "자동 기록은 노드마다 최근 한 개를 보관해요. 수동 저장 슬롯과 별개예요." size 20 color "#8A8F9A"
         elif tab == "story":
-            text "공통 이야기 → 개인 루트 · 선택 이전 기록으로 돌아가기" size 35 color badge_ink
-            text "미발견 제목은 숨겨져요. 돌아가면 그 시점의 상태 전체를 불러와요." size 26
+            text "공통 이야기 → 개인 루트 · 선택 이전 기록으로 돌아가기" size 28 color "#2B2F38"
+            text "미발견 제목은 숨겨져요. 돌아가면 그 시점의 상태 전체를 불러와요." size 21 color "#8A8F9A"
             fixed:
-                xsize 1179 ysize 506
+                xsize 1222 ysize 480
                 viewport:
                     id "window_story"
-                    xsize 1145 ysize 506
+                    xsize 1190 ysize 480
                     mousewheel True draggable True
                     vbox:
-                        spacing 9
+                        spacing 8
                         for node in PROGRESSION_NODES:
                             if node["heroine"] in ("common", person) and node["kind"] in ("event", "choice"):
                                 $ discovered = node["id"] in persistent.progression_seen_nodes
                                 $ restorable = discovered and progression_loadable(node["id"])
                                 textbutton (("    └ " if node["kind"] == "choice" else "→ ") + node["title"] if discovered else "잠김 · 아직 만나지 않은 이야기"):
-                                    xsize 1125 text_size 27
+                                    xsize 1170 text_size 24
                                     action FileLoad("flow-" + node["id"], confirm=True, slot=True)
                                     sensitive restorable
                                 if discovered and not restorable:
-                                    text "방문 기록만 있어요 · 이 버전의 재진입 저장 없음" size 21 color badge_muted
-                vbar value YScrollValue("window_story") style "badge_scroll" xpos 1169 ysize 506
+                                    text "방문 기록만 있어요 · 이 버전의 재진입 저장 없음" size 19 color "#8A8F9A"
+                vbar value YScrollValue("window_story") style "badge_scroll" xpos 1212 ysize 480
         elif tab == "gallery":
             hbox:
-                spacing 14
-                textbutton "전체" action SetScreenVariable("category", "all") selected category == "all"
-                textbutton "일반" action SetScreenVariable("category", "general") selected category == "general"
-                textbutton "연애" action SetScreenVariable("category", "romance") selected category == "romance"
-                textbutton "성인" action SetScreenVariable("category", "adult") selected category == "adult"
-                textbutton "특별" action SetScreenVariable("category", "special") selected category == "special"
-                textbutton "엔딩" action SetScreenVariable("category", "ending") selected category == "ending"
-            textbutton "장면 CG · 기록집 사진 회상 갤러리 열기" action ShowMenu("gallery") style "badge_primary_button"
+                spacing 10
+                for cat_key, cat_name in (("all", "전체"), ("general", "일반"), ("romance", "연애"), ("adult", "성인"), ("special", "특별"), ("ending", "엔딩")):
+                    textbutton cat_name action SetScreenVariable("category", cat_key) selected category == cat_key text_size 21 padding (18, 8, 18, 10) yminimum 0
+                null width 20
+                textbutton "회상 갤러리 열기" action ShowMenu("gallery") style "badge_primary_button" text_size 21 padding (22, 8, 22, 10) yminimum 0
             $ summary = progression_collection(person, category)
-            text ("감상 " + str(summary["seen"]) + " / 등록 " + str(summary["available"]) + " · 계획 " + str(summary["planned"])) size 30
+            text ("감상 " + str(summary["seen"]) + " / 등록 " + str(summary["available"]) + " · 계획 " + str(summary["planned"]) + ("  ·  수집률 " + str(summary["percent"]) + "%" if summary["available"] else "")) size 21 color "#8A8F9A"
             if not summary["available"]:
-                add Solid(badge_rule) xysize (1125, 2)
-                text "이 분류에 등록된 이미지가 아직 없어요." size 32 color badge_ink
-                text "등록된 장면을 감상하면 여기에서 다시 볼 수 있어요." size 26 color badge_muted
+                text "이 분류에 등록된 이미지가 아직 없어요." size 26 color "#2B2F38"
+                text "등록된 장면을 감상하면 여기에서 다시 볼 수 있어요." size 21 color "#8A8F9A"
             else:
-                text ("수집률 " + str(summary["percent"]) + "%") size 27 color badge_muted
                 fixed:
-                    xsize 1179 ysize 351
+                    xsize 1222 ysize 400
                     vpgrid:
                         id "window_gallery"
-                        xsize 1145 ysize 351
+                        xsize 1196 ysize 400
                         mousewheel True draggable True
-                        cols 4 spacing 15
+                        cols 4 spacing 18
                         for tile_index, row in enumerate(progression_gallery_rows(person, category)):
                             if progression_asset_ready(row):
+                                $ unlocked = progression_asset_unlocked(row)
                                 button:
                                     at (silk_tile_in(tile_index) if silk_motion_on() else silk_still)
-                                    xsize 267 ysize 149 padding (12, 9)
-                                    background Solid(badge_rail)
-                                    hover_background Solid(badge_focus)
+                                    xsize 283 ysize 186 padding (8, 8)
+                                    background gx_slot_card
+                                    hover_background gx_slot_card_hover
+                                    insensitive_background gx_gallery_locked
                                     action Show("progression_cg_view", asset_id=row["id"])
-                                    sensitive progression_asset_unlocked(row)
-                                    vbox:
-                                        spacing 8
-                                        if progression_asset_unlocked(row):
+                                    sensitive unlocked
+                                    if unlocked:
+                                        vbox:
+                                            spacing 6
                                             fixed:
-                                                xysize (240, 93)
-                                                add row["path"] xysize (240, 93) fit "contain"
+                                                xysize (267, 136)
+                                                add row["path"] xysize (267, 136) fit "cover"
                                                 if silk_motion_on():
                                                     add silk("heart", True, size=(21, 21)) xalign 1.0 yalign 0.0 at silk_tile_spark(tile_index)
-                                            text (row["event_id"].upper() + " · " + row["outfit"]) size 21
-                                        else:
-                                            text "아직 미감상" size 27
-                    vbar value YScrollValue("window_gallery") style "badge_scroll" xpos 1169 ysize 351
+                                            text (row["event_id"].upper() + " · " + row["outfit"]) size 18 color "#2B2F38"
+                                    else:
+                                        fixed:
+                                            xysize (267, 170)
+                                            add silk("icon", "padlock", "#B5ABA3", size=(40, 40)) xalign 0.5 ypos 40
+                                            text "아직 보지 않은 장면" size 19 color "#8A8F9A" xalign 0.5 ypos 96
+                    vbar value YScrollValue("window_gallery") style "badge_scroll" xpos 1212 ysize 400
             hbox:
                 spacing 12
                 for key in persistent.progression_replays:
                     if key.split(":")[0].startswith(person + "_"):
                         $ eid, outfit = key.split(":")
                         textbutton (eid.upper() + " · " + outfit):
-                            text_size 21
+                            text_size 19
                             action Replay("progression_replay_event", scope=progression_replay_scope(eid, outfit), locked=not progression_replay_ready(eid, outfit))
         else:
-            text "확인한 결말 · 기존 시나리오 기준" size 36 color badge_ink
-            text (str(len(progression_ending_ids())) + " / " + str(len(pm.ENDINGS))) size 30
+            text "확인한 결말 · 기존 시나리오 기준" size 30 color "#2B2F38"
+            text (str(len(progression_ending_ids())) + " / " + str(len(pm.ENDINGS))) size 24 color "#6F7480"
             for ending_id, info in pm.ENDINGS.items():
                 if info[0] in ("common", person):
-                    text (info[1] if ending_id in progression_ending_ids() else "잠김 · 아직 확인하지 않은 결말") size 35
+                    text (info[1] if ending_id in progression_ending_ids() else "잠김 · 아직 확인하지 않은 결말") size 26
+    use progression_status_card(person)
 
 screen progression_cg_view(asset_id):
     modal True

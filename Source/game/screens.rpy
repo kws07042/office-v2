@@ -108,33 +108,32 @@ screen story_header():
     if not main_menu and not event_cut_active and not cream_menu_open():
         $ chapter_code, chapter_title = silk_chapter_parts(chapter)
         $ hud_when, hud_place = gx_hud_parts(location)
-        # 왼쪽 위 HUD(hud_bar_blank.png): 분홍 알약에 장 번호, 달력 옆에 때, 핀 옆에 장소. 글자 길이만큼 늘어난다.
+        # 왼쪽 위 HUD(목업 02): 짙은 반투명 알약 안에 장미색 장 번호 칩 · 달력+때 · 가는 칸막이 · 핀+장소.
+        # 글자 길이만큼 늘어난다. (예전 hud_bar_blank 그림 조각 gx_hud_*는 custom_gui.rpy에 그대로 남아 있다.)
         vbox:
             at (silk_header_in(-60) if silk_motion_on() else silk_still)
-            xpos 24 ypos 24 spacing 0
+            xpos 30 ypos 30 spacing 8
             frame:
-                padding (0, 0)
-                # 원본 HUD는 테두리만 있는 투명한 띠라, 글자가 그림 위에서도 읽히도록 반투명 판을 깐다.
-                background Transform(silk("flat", "#1E222BB3", 26), ysize=50, yoffset=12)
+                padding (9, 8, 26, 8)
+                background gx_soft("#2B2F38", 0.88, None, 1.5, r=40, pad=(8, 5, 8, 14))
                 hbox:
-                    spacing 0
-                    fixed:
-                        xysize (172, 75)
-                        add gx_hud_left
-                        text (chapter_code or "TODAY") xpos 67 xanchor 0.5 ypos 33 yanchor 0.5 font "fonts/Jua-Regular.ttf" size (26 if len(chapter_code or "TODAY") <= 5 else 20) color "#FFFFFF" outlines []
-                    if hud_when:
-                        frame:
-                            ysize 75 padding (0, 0, 18, 0)
-                            background gx_hud_stretch
-                            text hud_when ypos 33 yanchor 0.5 size 23 color "#FFFFFF" outlines [] xmaximum 260
-                    add gx_hud_pin
+                    spacing 14
                     frame:
-                        ysize 75 padding (0, 0, 22, 0)
-                        background gx_hud_stretch
-                        text hud_place ypos 33 yanchor 0.5 size 23 color "#FFFFFF" outlines [] xmaximum 520
-                    add gx_hud_right
+                        yalign 0.5 padding (18, 4, 18, 6)
+                        background silk("flat", GX_ROSE, 40)
+                        text (chapter_code or "TODAY") font "fonts/Jua-Regular.ttf" size (26 if len(chapter_code or "TODAY") <= 5 else 20) color "#FFFFFF" outlines [] yalign 0.5
+                    if hud_when:
+                        hbox:
+                            spacing 8 yalign 0.5
+                            add silk("icon", "calendar", "#C9CCD4", size=(24, 24)) yalign 0.5
+                            text hud_when size 23 color "#FFFFFF" outlines [] yalign 0.5 xmaximum 260
+                        add Solid("#FFFFFF40") xysize (2, 26) yalign 0.5
+                    hbox:
+                        spacing 8 yalign 0.5
+                        add silk("icon", "pin", "#C9CCD4", size=(24, 24)) yalign 0.5
+                        text hud_place size 23 color "#FFFFFF" outlines [] yalign 0.5 xmaximum 520
             if chapter_title:
-                text chapter_title xpos 26 font silk_title_font(chapter_title) size 26 color "#FFFFFF" outlines [(3, "#1E0C1688", 0, 2)] xmaximum 760
+                text chapter_title xpos 12 font silk_title_font(chapter_title) size 23 color "#FFFFFF" outlines [(2, "#2B2F3899", 0, 1)] xmaximum 760
         # 오른쪽 위: 히로인 이름·관계 + 호감도 막대(affinity_bar.png).
         $ focus = active_route if active_route in affinity else (cream_focus if cream_focus in affinity else "ria")
         $ person_name = {"ria":"강리아", "jihyun":"백지현", "yujin":"차유진", "seoyun":"한서윤"}[focus]

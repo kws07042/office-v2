@@ -30,6 +30,8 @@ init -9 python:
         # 대화창 조작 줄(목업 스타일): 기록은 문서, 메뉴는 세 줄.
         "log": '<rect x="4" y="2.5" width="10" height="13" rx="1.5"/><path d="M6.5 6.5h5M6.5 9.5h5M6.5 12.5h3"/>',
         "burger": '<path d="M3 5h12M3 9h12M3 13h12"/>',
+        "calendar": '<rect x="3" y="4" width="12" height="11" rx="1.5"/><path d="M3 8h12M6.5 2.5v3M11.5 2.5v3"/>',
+        "pin": '<path d="M9 16s5-4.6 5-8.6A5 5 0 0 0 4 7.4C4 11.4 9 16 9 16z"/><circle cx="9" cy="7.5" r="1.8"/>',
         "padlock": '<rect x="4" y="8" width="10" height="7.5" rx="1.5"/><path d="M6.2 8V6a2.8 2.8 0 0 1 5.6 0v2"/>',
     }
     SILK_ENGLISH = {"강리아": "Kang Ria", "백지현": "Baek Jihyun", "차유진": "Cha Yujin", "한서윤": "Han Seoyun"}

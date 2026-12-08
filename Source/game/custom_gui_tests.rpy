@@ -109,6 +109,12 @@ testsuite custom_gui_checks:
         run ShowMenu("progression_hub")
         pause 0.6
         screenshot "gx-progression.png"
+        click "CG · 회상"
+        pause 0.6
+        screenshot "gx-progression-cg.png"
+        click "이야기"
+        pause 0.4
+        screenshot "gx-progression-story.png"
 
     testcase result_card_stamp_toast:
         run Start("test_cream_long")
