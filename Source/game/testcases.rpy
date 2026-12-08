@@ -12,7 +12,7 @@ testsuite windows_smoke:
         click "응, 놓자. 근데 나 진짜 어색하다?" until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C02")
-        assert eval speech_informal is False
+        assert eval speech_informal is True  # 리아와는 반말로 고정(C01 세 선택지 모두)
         assert eval affinity["ria"] == 10
         assert eval memory["c01_approach"] == "observe"
         assert eval "jihyun_intro" not in memory
