@@ -145,10 +145,10 @@ testsuite script_polish_checks:
         if eval active_route == "jihyun" and case % 2 == 0:
             assert eval ("그냥 보고 싶다고 하고 부를게" in polish_history()) == (polish_fixture["slot"] == "r07")
             assert eval ("칭찬 기다리셨다는 것도" in polish_history()) == (polish_fixture["slot"] == "r12")
-            assert eval ("말로는 조금 늦게 했네요" in polish_history()) == (polish_fixture["slot"] == "r15")
+            assert eval ("말로는 좀 늦게 했네요" in polish_history()) == (polish_fixture["slot"] == "r15")
         elif eval active_route == "jihyun":
-            assert eval ("수요일에 물 따라 달라고" in polish_history()) == (polish_fixture["slot"] == "r07")
-            assert eval ("옷 고르면서는 칭찬" in polish_history()) == (polish_fixture["slot"] == "r12")
+            assert eval ("월요일에 물 따라 달라고" in polish_history()) == (polish_fixture["slot"] == "r07")
+            assert eval ("옷 고를 땐 칭찬 한 번" in polish_history()) == (polish_fixture["slot"] == "r12")
             assert eval ("산책길 후보는 두 군데" in polish_history()) == (polish_fixture["slot"] == "r15")
         elif eval case % 2 == 0:
             assert eval ("너 붙잡으러 갔을 때" in polish_history()) == (polish_fixture["slot"] == "r07")
@@ -156,8 +156,8 @@ testsuite script_polish_checks:
             assert eval ("내 입으로 말하니까" in polish_history()) == (polish_fixture["slot"] == "r15")
         else:
             assert eval ("문자 썼다가 지웠어요" in polish_history()) == (polish_fixture["slot"] == "r07")
-            assert eval ("오늘 대답을 재촉하지는 않고요" in polish_history()) == (polish_fixture["slot"] == "r12")
-            assert eval ("아직 어려운 마음도" in polish_history()) == (polish_fixture["slot"] == "r15")
+            assert eval ("아까 그 얘기, 접으신 거 아니죠" in polish_history()) == (polish_fixture["slot"] == "r12")
+            assert eval ("아직 입에 잘 붙지 않는 얘기도" in polish_history()) == (polish_fixture["slot"] == "r15")
 
     testcase reconsidered_relationship_has_its_own_recovery:
         parameter decision = list(range(3))
@@ -173,10 +173,10 @@ testsuite script_polish_checks:
         assert eval dating and memory.get("yujin_support_alignment_verified")
         assert eval memory["yujin_r14_readiness"] == ["ready", "reassured", "talk_after"][decision]
         assert eval ("오늘 다 정리해서 말하려고 하진 말아요" in polish_history()) == (decision == 2)
-        assert eval ("그럼 다시 기다릴까요" in polish_history()) == (decision == 0)
+        assert eval ("그럼 다시 기다릴까" in polish_history()) == (decision == 0)
         click "다음 날의 만남까지" until not screen "choice"
         advance until screen "choice"
-        assert eval ("어제 얘기가 다 끝났다고 생각하진 않아요" in polish_history()) == (decision == 2)
+        assert eval ("지난번 얘기가 다 끝났다고 생각하진 않아요" in polish_history()) == (decision == 2)
         click expression yujin_test_choice(0)
         advance until screen "choice"
         click expression yujin_test_choice(1)
