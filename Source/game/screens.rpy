@@ -103,31 +103,29 @@ screen story_header():
     if not main_menu and not event_cut_active and not cream_menu_open():
         $ chapter_code, chapter_title = silk_chapter_parts(chapter)
         $ hud_when, hud_place = gx_hud_parts(location)
-        # 왼쪽 위 HUD(hud_bar_blank.png): 분홍 알약에 장 번호, 달력 옆에 때, 핀 옆에 장소. 글자 길이만큼 늘어난다.
+        # 왼쪽 위 HUD(A 묶음 v2 gui_hud_bar): 분홍 알약에 장 번호, 달력 아이콘 옆에 때, 핀 옆에 장소. 글자 길이만큼 늘어난다.
         vbox:
             at (silk_header_in(-60) if silk_motion_on() else silk_still)
-            xpos 24 ypos 24 spacing 0
+            xpos 24 ypos 24 spacing 6
             frame:
-                padding (0, 0)
-                # 원본 HUD는 테두리만 있는 투명한 띠라, 글자가 그림 위에서도 읽히도록 반투명 판을 깐다.
-                background Transform(silk("flat", "#1E222BB3", 26), ysize=50, yoffset=12)
+                padding (0, 0, 30, 0)
+                ysize GX_HUD_H
+                background gx_hud_bar
                 hbox:
                     spacing 0
                     fixed:
-                        xysize (172, 75)
-                        add gx_hud_left
-                        text (chapter_code or "TODAY") xpos 67 xanchor 0.5 ypos 33 yanchor 0.5 font "fonts/Jua-Regular.ttf" size (26 if len(chapter_code or "TODAY") <= 5 else 20) color "#FFFFFF" outlines []
+                        xysize (96, GX_HUD_H)
+                        text (chapter_code or "TODAY") xpos GX_HUD_PILL_CENTER[0] xanchor 0.5 ypos GX_HUD_PILL_CENTER[1] yanchor 0.5 font "fonts/Jua-Regular.ttf" size (22 if len(chapter_code or "TODAY") <= 5 else 17) color "#FFFFFF" outlines []
                     if hud_when:
-                        frame:
-                            ysize 75 padding (0, 0, 18, 0)
-                            background gx_hud_stretch
-                            text hud_when ypos 33 yanchor 0.5 size 23 color "#FFFFFF" outlines [] xmaximum 260
-                    add gx_hud_pin
-                    frame:
-                        ysize 75 padding (0, 0, 22, 0)
-                        background gx_hud_stretch
-                        text hud_place ypos 33 yanchor 0.5 size 23 color "#FFFFFF" outlines [] xmaximum 520
-                    add gx_hud_right
+                        hbox:
+                            spacing 8 yalign 0.5
+                            add silk("icon", "calendar", "#C9CCD4", size=(24, 24)) yalign 0.5
+                            text hud_when yalign 0.5 size 23 color "#FFFFFF" outlines [] xmaximum 260
+                        null width 20
+                    hbox:
+                        spacing 8 yalign 0.5
+                        add silk("icon", "pin", "#E46A7B", size=(24, 24)) yalign 0.5
+                        text hud_place yalign 0.5 size 23 color "#FFFFFF" outlines [] xmaximum 520
             if chapter_title:
                 text chapter_title xpos 26 font silk_title_font(chapter_title) size 26 color "#FFFFFF" outlines [(3, "#1E0C1688", 0, 2)] xmaximum 760
         # 오른쪽 위: 히로인 이름·관계 + 호감도 막대(affinity_bar.png).
@@ -149,7 +147,7 @@ screen story_header():
                 fixed:
                     xysize (278, 50)
                     at ((bond_shake if (flash and flash.scope.get("kind") == "drop") else (silk_heart_pulse if ((renpy.get_screen("silk_heart_burst") or flash) and silk_motion_on()) else silk_still)) if silk_motion_on() else silk_still)
-                    add gx_affinity(bond_mind(focus)) zoom 0.9 xpos -6 ypos -6
+                    add gx_affinity(bond_mind(focus)) xpos -4 yalign 0.5
                     text str(bond_mind(focus)) font "fonts/Jua-Regular.ttf" size 22 color "#FFFFFF" xanchor 1.0 xpos 278 yalign 0.5 outlines []
         if cream_preview_active:
             use cream_preview_controls
@@ -207,7 +205,7 @@ screen cream_dialogue_panel(who, what, use_substitution=True, advance=True):
         if advance:
             add silk("next", "#E8C99A", size=(21, 14)) xpos 1764 ypos 969 at (silk_next_bob if silk_motion_on() else silk_still)
     else:
-        # 대화창(gui/custom/dialogue_box.png 9조각): 흰 판 + 왼쪽 위 어두운 이름표 + 히로인 색 세로 막대.
+        # 대화창(A 묶음 v2 gui_dialogue_box 9조각): 흰 판 + 왼쪽 위 어두운 이름표 + 히로인 색 세로 막대.
         $ bx, by, bw, bh = GX_DLG_BOX
         add (gx_dialogue_frame if who else gx_dialogue_frame_plain) xpos bx ypos by xysize (bw, bh) at (silk_panel_in if silk_motion_on() else silk_still)
         if who:
@@ -244,15 +242,18 @@ screen cream_dialogue_panel(who, what, use_substitution=True, advance=True):
                 line_spacing 8
                 language "korean-with-spaces"
                 substitute use_substitution
-        # 판 오른쪽 아래에 그려진 조작 아이콘 다섯 개를 실제 버튼으로 쓴다.
+        # 판 오른쪽 아래 조작 버튼 다섯 개(아이콘은 코드로 그린다).
         for alt_label, dx, kind in GX_DLG_CONTROLS:
             button:
                 xanchor 0.5 yanchor 0.5
-                xpos int(bx + bw + dx * GX_DLG_ZOOM) ypos int(by + bh + GX_DLG_CONTROL_DY * GX_DLG_ZOOM)
+                xpos int(bx + bw + dx) ypos int(by + bh + GX_DLG_CONTROL_DY)
                 xysize (44, 42) padding (0, 0)
                 background None
                 hover_background Transform(silk("flat", "#D688A5", 12), alpha=0.28)
                 selected_background Transform(silk("flat", "#D688A5", 12), alpha=0.18)
+                idle_foreground gx_dialogue_control_icon(kind, "#8A8F9A")
+                hover_foreground gx_dialogue_control_icon(kind, "#C2416A")
+                selected_foreground gx_dialogue_control_icon(kind, "#C2416A")
                 action gx_dialogue_control(kind)
                 alt alt_label
         if advance:

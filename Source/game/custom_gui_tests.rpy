@@ -6,6 +6,13 @@ define GX_PACK_FILES = (
     "save_slot_card", "confirm_modal", "pref_slider", "toggle_switch", "employee_id_card", "phone_frame",
     "pc_messenger_window", "full_menu_panel", "schedule_result_card", "approval_stamp",
 )
+# A 묶음(v2, 제미나이 생성 → 누끼): 화면에 쓰는 크기로 줄인 조각들(투명 여백 2px 포함).
+define GX_A_SIZES = {
+    "gui_dialogue_box": (450, 154), "gui_choice_idle": (260, 90), "gui_choice_hover": (261, 90),
+    "gui_choice_intimate": (260, 90), "gui_hud_bar": (327, 58), "gui_affinity_bar": (170, 50),
+    "gui_affinity_fill": (95, 26), "gui_affinity_toast": (183, 64), "gui_cg_minibar": (156, 76),
+    "approval_stamp": (200, 200),
+}
 
 label test_gx_cg_mode:
     $ chapter = "리아 R07 · 오늘의 속도"
@@ -41,6 +48,9 @@ testsuite custom_gui_checks:
         assert eval gx_is_v2("icon_phone_unread") and gx_phone_icon_read == GX_V2_DIR + "icon_phone_read.png"
         assert eval all(renpy.image_size(gx(GX_QUICK_ICON[k])) == (256, 256) for k in GX_QUICK_ICON)
         assert eval renpy.image_size(GX_CLEAN_DIR + "save_slot_card.png") == renpy.image_size(GX_DIR + "save_slot_card.png")
+        assert eval all(renpy.image_size(GX_V2_DIR + n + ".png") == GX_A_SIZES[n] for n in GX_A_SIZES)
+        assert eval gx_is_v2("approval_stamp") and gx("gui_cg_minibar") == GX_V2_DIR + "gui_cg_minibar.png"
+        assert eval all(k in SILK_ICONS for k in ("hide", "calendar", "pin")) and all(c[2] in SILK_ICONS for c in GX_DLG_CONTROLS)
 
     testcase dialogue_speakers_and_narration:
         run Start("test_silk_speakers")

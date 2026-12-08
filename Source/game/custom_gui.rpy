@@ -73,40 +73,36 @@ init -8 python:
         return Frame(child, l, t, r, b)
 
     # ── 대화창 ───────────────────────────────────────────────
-    # 원본 895×240: 가이드선(세로 x110·446·782, 가로 y137)과 판 밖 십자 표시를 지운다.
-    # 이름표 자리는 원본에서 비어 있는 홈이라, 이름표(어두운 알약)는 코드가 그린다.
-    _gx_dlg_clean = gx_patch("dialogue_box", (851, 187), origin=(14, 40), patches=(
-        (0, 97, 851, 2, 14, 133),
-        (96, 4, 2, 183, 104, 44),
-        (432, 4, 2, 183, 440, 44),
-        (768, 4, 2, 183, 776, 44),
-    ))
-    # 이름표가 없는 지문: 윗변 홈을 깨끗한 윗변으로 메운다.
-    _gx_dlg_plain = Composite((851, 187), (0, 0), _gx_dlg_clean, (34, 0), Crop((334, 0, 214, 26), _gx_dlg_clean))
-    GX_DLG_ZOOM = 1.3
-    GX_DLG_BORDERS = (252, 30, 201, 60)
-    gx_dialogue_frame = gx_frame(_gx_dlg_clean, GX_DLG_BORDERS, GX_DLG_ZOOM)
-    gx_dialogue_frame_plain = gx_frame(_gx_dlg_plain, GX_DLG_BORDERS, GX_DLG_ZOOM)
-    # 대화창 오른쪽 아래에 그려진 조작 아이콘 다섯 개(가운데 좌표, 잘라낸 판의 오른쪽·아래 끝 기준).
+    # A 묶음(v2) gui_dialogue_box: 흰 판 + 짙은 3px 테두리 + 안쪽 가는 회색 선, 모서리 반지름 16px.
+    # 판 안이 고른 흰색이라 네 모서리(24px)만 두고 가운데를 늘린다. 이름표(어두운 알약)는 코드가 그린다.
+    GX_DLG_BORDERS = (24, 24, 24, 24)
+    gx_dialogue_frame = Frame(GX_V2_DIR + "gui_dialogue_box.png", *GX_DLG_BORDERS)
+    # 이름표가 없는 지문도 같은 판을 쓴다(새 판은 윗변에 홈이 없다).
+    gx_dialogue_frame_plain = gx_dialogue_frame
+    # 판 오른쪽 아래 조작 버튼 다섯 개(가운데 x는 판 오른쪽 끝 기준). 아이콘은 SILK_ICONS를 코드로 그린다.
     GX_DLG_CONTROLS = (
-        ("자동 진행", -177, "auto"),
-        ("빨리 넘기기", -140, "skip"),
-        ("지난 대사", -103, "history"),
-        ("메뉴", -67, "menu"),
-        ("대화창 숨기기", -30, "hide"),
+        ("자동 진행", -216, "auto"),
+        ("빨리 넘기기", -172, "skip"),
+        ("지난 대사", -128, "history"),
+        ("메뉴", -84, "menu"),
+        ("대화창 숨기기", -40, "hide"),
     )
-    GX_DLG_CONTROL_DY = -36
+    GX_DLG_CONTROL_DY = -34
+
+    def gx_dialogue_control_icon(kind, color):
+        return Fixed(Transform(silk("icon", kind, color, size=(26, 26)), align=(0.5, 0.5)), xysize=(44, 42))
 
     # ── 선택지 ───────────────────────────────────────────────
-    # 위·아래 가운데 재단 표시를 지우고, 알약 몸통 높이에 맞춰 자른다.
-    def _gx_choice(name, width, rows, left):
-        y0, y1 = rows
-        img = gx_patch(name, (width, y1 - y0), origin=(0, y0), patches=((262, 0, 26, y1 - y0, 232, y0),))
-        return gx_frame(img, (left, 16, 42, 16), 1.5)
+    # A 묶음(v2) gui_choice_*: 높이 86px 알약(투명 여백 2px 포함 90px). 양 끝 반원(45px)만 두고 가운데를 늘린다.
+    # 친밀 선택지는 하트가 왼쪽 끝(x 26~45)에 있어 왼쪽 조각을 넉넉히 잡는다.
+    GX_CHOICE_CAP = 45
 
-    gx_choice_idle = _gx_choice("choice_idle", 469, (14, 71), 42)
-    gx_choice_hover = _gx_choice("choice_hover", 475, (2, 64), 42)
-    gx_choice_intimate = _gx_choice("choice_intimate", 468, (0, 61), 64)
+    def _gx_choice(name, left=GX_CHOICE_CAP):
+        return Frame(GX_V2_DIR + name + ".png", left, 0, GX_CHOICE_CAP, 0)
+
+    gx_choice_idle = _gx_choice("gui_choice_idle")
+    gx_choice_hover = _gx_choice("gui_choice_hover")
+    gx_choice_intimate = _gx_choice("gui_choice_intimate", 52)
     gx_choice_intimate_hover = Transform(gx_choice_intimate, matrixcolor=BrightnessMatrix(0.08))
 
     # ── 빠른 메뉴 아이콘 ─────────────────────────────────────
@@ -137,29 +133,36 @@ init -8 python:
             (107, 13), Transform(Crop((17, 13, 25, 25), _gx_phone_src), xzoom=-1))
 
     # ── 호감도 막대 ──────────────────────────────────────────
-    # 원본의 분홍 채움(70% 정도)을 빈 홈으로 덮고, 값만큼 다시 채운다.
-    _gx_aff_base = gx_patch("affinity_bar", (242, 67), patches=((58, 23, 112, 16, (172, 23, 26, 16)),))
-    _gx_aff_fill = Frame(Crop((58, 23, 112, 16), gx("affinity_bar")), 8, 0, 8, 0)
+    # A 묶음(v2) gui_affinity_bar(170×50): 왼쪽 하트 + 빈 홈. 홈 안쪽은 x 53~165, y 14~35.
+    # 하트 뒤(60px)와 오른쪽 끝(24px)을 두고 홈만 늘려 GX_AFF_W 폭으로 쓴다.
+    # 채움 gui_affinity_fill(95×26, 투명 여백 2px)은 홈 안쪽 왼쪽 끝부터 값만큼 늘린다.
+    GX_AFF_W = 226
+    GX_AFF_H = 50
+    GX_AFF_FILL_X = 53
+    GX_AFF_FILL_Y = 14
+    _gx_aff_base = Frame(GX_V2_DIR + "gui_affinity_bar.png", 60, 0, 24, 0)
+    _gx_aff_fill = Frame(GX_V2_DIR + "gui_affinity_fill.png", 14, 0, 14, 0)
 
     def gx_affinity(value):
         value = max(0, min(100, int(value)))
-        w = int(round(112 * value / 100.0))
-        layers = [(0, 0), _gx_aff_base]
-        if w >= 16:
-            layers += [(58, 23), Transform(_gx_aff_fill, xysize=(w, 16))]
-        elif w > 0:
-            layers += [(58, 23), Crop((58, 23, w, 16), gx("affinity_bar"))]
-        return Composite((242, 67), *layers)
+        full = GX_AFF_W - 4 - GX_AFF_FILL_X
+        w = int(round(full * value / 100.0))
+        layers = [(0, 0), Transform(_gx_aff_base, xysize=(GX_AFF_W, GX_AFF_H))]
+        if w > 0:
+            layers += [(GX_AFF_FILL_X - 2, GX_AFF_FILL_Y - 2), Transform(_gx_aff_fill, xysize=(w + 4, 26))]
+        return Composite((GX_AFF_W, GX_AFF_H), *layers)
 
     # ── 상단 HUD 막대 ────────────────────────────────────────
-    # 날짜·장소 글자 길이에 맞춰 두 군데가 늘어나도록 다섯 조각으로 나눈다(하트 막대는 오른쪽 호감도 위젯이 맡는다).
-    gx_hud_left = gx_crop("hud_bar_blank", (0, 0, 172, 75))
-    gx_hud_stretch = Frame(gx_crop("hud_bar_blank", (180, 0, 8, 75)), 0, 0, 0, 0)
-    gx_hud_pin = gx_crop("hud_bar_blank", (300, 0, 52, 75))
-    gx_hud_right = gx_crop("hud_bar_blank", (721, 0, 24, 75))
+    # A 묶음(v2) gui_hud_bar(327×58): 짙은 알약 + 왼쪽 분홍 알약(x 11~88, y 13~46)에 장 번호.
+    # 분홍 알약까지(96px)와 오른쪽 끝(30px)을 두고 가운데만 늘린다. 달력·핀 아이콘은 코드가 그린다.
+    GX_HUD_H = 58
+    GX_HUD_PILL_CENTER = (50, 29)
+    gx_hud_bar = Frame(GX_V2_DIR + "gui_hud_bar.png", 96, 0, 30, 0)
 
     # ── 알림 토스트 ──────────────────────────────────────────
-    gx_toast = gx_patch("affinity_toast", (476, 57), patches=((48, 17, 196, 14, 48, 31),))
+    # A 묶음(v2) gui_affinity_toast(183×64): 흰 알약 + 왼쪽 하트(x 12~22). 하트 쪽 34px과 오른쪽 끝 32px을 둔다.
+    GX_TOAST_SIZE = (476, 64)
+    gx_toast = Frame(GX_V2_DIR + "gui_affinity_toast.png", 34, 0, 32, 0)
 
     # ── 시스템 화면 ──────────────────────────────────────────
     # 저장 칸 카드(450×286): save_slot_card.png 디자인(회색 겉판 + 머리 줄 + 흰 속판 + 어두운 화면 칸 + 구분선)을
@@ -371,11 +374,12 @@ init -8 python:
 # 친밀 장면·이벤트 컷의 작은 막대: 사진 찍기 · 창 숨기기 · 기록함(그림 순서대로).
 screen gx_cg_minibar():
     fixed:
-        xanchor 1.0 xpos 1875 ypos 140 xysize (203, 66)
-        add gx("cg_mode_minibar")
+        xanchor 1.0 xpos 1875 ypos 140 xysize (156, 76)
+        add gx("gui_cg_minibar")
+        # 아이콘 가운데 x: 36·78·119, y: 38 (A 묶음 v2 gui_cg_minibar 156×76 기준).
         for n, (alt_label, act) in enumerate((("화면 사진 찍기", Screenshot()), ("창 숨기기", HideInterface()), ("기록함", ShowMenu("progression_hub")))):
             button:
-                xpos 18 + n * 56 ypos 8 xysize (56, 50) padding (0, 0)
+                xpos (15, 57, 98)[n] ypos 15 xysize (42, 46) padding (0, 0)
                 background None
                 hover_background Transform(silk("flat", "#FFFFFF", 14), alpha=0.22)
                 action act
@@ -388,10 +392,10 @@ screen gx_affinity_bar(value):
 # 마음이 크게 움직였을 때 잠깐 뜨는 알림(affinity_toast.png).
 screen gx_toast_note(message):
     fixed:
-        xalign 0.5 ypos 128 xysize (476, 57)
+        xalign 0.5 ypos 128 xysize GX_TOAST_SIZE
         at (silk_header_in(-20) if silk_motion_on() else silk_still)
         add gx_toast
-        text message xpos 52 yalign 0.5 size 22 color "#2B2F38" outlines [] xmaximum 380
+        text message xpos 42 yalign 0.5 size 22 color "#2B2F38" outlines [] xmaximum 380
 
 # 공용 대형 메뉴판의 탭 알약(full_menu_panel.png): 고른 탭은 진한 테두리.
 style gx_tab_button is button:

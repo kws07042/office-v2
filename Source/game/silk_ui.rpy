@@ -26,6 +26,9 @@ init -9 python:
         "qsave": '<path d="M10 2L4 10h5l-1 6 6-8H9z"/>',
         "qload": '<path d="M4.5 10a4.5 4.5 0 1 0 1.3-4.2M4 3v3.5h3.5"/>',
         "album": '<rect x="3" y="4" width="12" height="10" rx="1.5"/><path d="M3 12l4-3.5 3 2.5 2-1.5 3 2.5"/>',
+        "hide": '<path d="M2 9s2.6-4.8 7-4.8 7 4.8 7 4.8-2.6 4.8-7 4.8S2 9 2 9z"/><circle cx="9" cy="9" r="2.1"/><path d="M3.5 15L14.5 3"/>',
+        "calendar": '<rect x="3" y="4" width="12" height="11" rx="1.6"/><path d="M3 8h12M6.5 2.5v3M11.5 2.5v3"/>',
+        "pin": '<path d="M9 16s-5-4.6-5-8.6a5 5 0 0 1 10 0C14 11.4 9 16 9 16z"/><circle cx="9" cy="7.4" r="1.8"/>',
     }
     SILK_ENGLISH = {"강리아": "Kang Ria", "백지현": "Baek Jihyun", "차유진": "Cha Yujin", "한서윤": "Han Seoyun"}
 
