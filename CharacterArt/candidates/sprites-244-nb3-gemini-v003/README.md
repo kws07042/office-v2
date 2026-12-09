@@ -1,56 +1,59 @@
-# sprites-244-nb3-gemini-v003 — Gemini 재생성 얼굴 후보
+# sprites-244-nb3-gemini-v003 — 얼굴 부분 수정 후보 (2차)
 
 - 상태: **후보(미승인)**. 게임 폴더에는 반영하지 않았다.
 - 작업일: 2026-12-09. 사용자가 Gemini API 결제를 직접 연결한 뒤 재생성을 지시했다.
 - 외부 전송: Google Gemini API(`gemini-3-pro-image`, Nano Banana Pro)에 입력 사진 17장과 참고 얼굴 크롭 5장을 보냈다. 대본·코드·다른 파일은 보내지 않았다.
 - 우선순위: v003 > v002(`../sprites-244-nb3-upscale-v002/`) > v001(`../sprites-244-nb3-fix-v001/`) > 업로드 zip 원본.
 
-## 고친 것 (15장)
+## 1차본을 버린 이유
 
-| 파일 | 문제 | 수정 |
+1차본(커밋 2017300)은 Gemini가 다시 그린 얼굴 전체(타원)를 덮었다. 재검수에서 다음 문제가 나와 폐기했다.
+- 얼굴 설계가 바뀜: 눈 모양·눈동자 색(유진 주황 → 탁한 갈색), 안경테 굵기·색, 코 표현, 입 모양.
+- **서윤 생활복 pose01 teary에서 매력점(APPEARANCE_CURRENT 명세)이 사라짐.**
+- 선이 원본보다 옅음(가장 어두운 5% 밝기 7~25 → 12~39). 전역 색 보정이 선까지 밝혔다.
+- 리아 teary 눈동자 일부가 흰 덩어리로 바뀜, 지현 teary 흰 눈물 덩어리.
+
+## 2차 방법 (원본 유지, 필요한 부분만)
+
+| 파일 | 바꾼 부분 | 방법 |
 |---|---|---|
-| yujin/yujin_office_pose01·02·03_laugh, yujin_special_pose01_laugh | 감은 눈 사이로 눈동자·흰자가 보임 | 두 눈을 감은 곡선으로. 입은 Gemini가 크게 웃는 열린 입으로 바꿈 |
-| jihyun/jihyun_home_pose02_smile | 윙크 눈 바깥에 회색·흰 덩어리 | 두 눈 모두 감은 곡선 |
-| jihyun/jihyun_home_pose02_surprise | 미소 입 위에 입이 겹침 | 작은 'o' 놀란 입 |
-| jihyun/jihyun_casual_pose01_teary | 눈물이 점 노이즈 | 같은 포즈 sad에 깨끗한 눈물을 새로 그림 |
-| yujin/yujin_casual_pose02_neutral | 오른쪽 눈만 붉은색 | 두 눈 모두 갈색 |
-| jihyun_casual_pose02, ria_casual_pose01·02, seoyun_casual_pose01·02, yujin_casual_pose01·02 의 teary | 눈물이 없거나 약함 | 같은 포즈 sad에 눈물 추가 |
+| yujin office pose01·02·03, special pose01 laugh | 두 눈만 | Gemini의 감은 눈 영역만 덮음. 안경테(같은 포즈 neutral에서 찾은 테 픽셀)와 이를 드러낸 원래 입·코는 원본 유지 (`tools/v2_eyes.py`) |
+| jihyun_home_pose02_smile | 오른쪽(윙크) 눈만 | 같은 방법 |
+| jihyun_home_pose02_surprise | 입만 | 입 타원(중심 551,232 / 반지름 21×11.5)만 Gemini의 'o' 입 |
+| yujin_casual_pose02_neutral | 오른쪽 눈동자 색만 | **Gemini 미사용.** 오른쪽 눈동자 픽셀의 색 분포를 왼쪽 눈동자에 맞춤 |
+| 생활복 teary 8장 (지현·리아·서윤·유진 각 2) | 눈물만 | 같은 포즈 sad 원본 위에, 평평한 피부에서 Gemini와 달라진 선·물방울과 아래 눈꺼풀 바로 밑의 흰 눈물만 가져와 대비 1.8배로 얹음. 눈동자·입·코·점·안경은 원본 (`tools/v2_tears.py`) |
 
-## 방법
-
-1. 원본 RGBA를 단색 배경(파랑 #0047FF, 리아 초록 #00B140, 서윤 회색 #B8B8B8)에 합성해 Gemini에 보냈다. 프롬프트는 고칠 항목 하나만 지정하고 나머지는 그대로 두라고 했다(`tools/gemini_edit.py`).
-2. 항목마다 후보 2장을 받아 SIFT 특징점 + RANSAC 닮음변환으로 원본 1024×1536 좌표에 맞췄다(`tools/align.py`).
-3. 얼굴 타원 영역만 원본 위에 덮었다(`tools/composite.py`): 가우스 6px 경계, 외곽선에서 6px 안쪽만, Gemini 배경색에 가까운 픽셀 제외, 주변 링으로 색 차이 보정. **알파와 얼굴 밖 픽셀은 원본과 같다.**
-4. `seoyun_casual_pose02_teary`는 Gemini가 서윤의 왼쪽 눈 아래 매력점(APPEARANCE_CURRENT 명세)을 지워서 원본 점을 다시 얹었다.
-5. 스크립트 경로는 작업 환경 기준이다. API 키는 환경 프록시가 넣으며 파일에 없다.
-
-## 고르지 않은 것
-
-- 16 `seoyun_special_pose01` 머리 띠, 17 `jihyun_office_pose03` 머리색: Gemini가 머리 윤곽 자체를 다시 그려 원본 알파에 맞출 수 없었다. 17은 두 후보 모두 지현에게 안경을 추가했다. 반영하지 않음.
+색 보정은 마스크 주변 고리에서 3%·60% 분위수 두 점을 맞추는 채널별 선형 변환이다.
 
 ## 검사
 
-- 15장 모두 1024×1536 RGBA, 알파가 기준 파일과 완전히 같음, 변경 범위는 얼굴 상자 안(약 x 451~618, y 129~308).
-- 3배 확대 전후 비교로 눈·입·눈물·경계 이음새 확인. 리아 턱선 초록 번짐은 배경색 제외 처리 뒤 사라짐.
-- 남은 차이: 유진은 렌즈 안쪽 안경테가 Gemini 쪽으로 조금 가늘고 분홍빛이다. 유진 laugh 4장은 이를 드러낸 미소에서 열린 웃음 입으로 바뀌었다. 리아 teary는 원래 sad보다 눈썹·입이 더 슬픈 표정이다.
+- 15장 모두 1024×1536 RGBA, 알파가 기준 파일과 완전히 같음.
+- 바뀐 픽셀 수: 눈 4장 1,682~2,025px, 윙크 690px, 입 326px, 눈동자 색 325px, 눈물 303~737px. 모두 얼굴 상자 안.
+- 6배 확대: 유진 laugh 4장·지현 윙크 눈에 눈동자·흰자 없음. 안경테·입·코 원본과 같음. 서윤 점 두 장 모두 남아 있음.
+- 게임 크기(0.9배) 비교: 눈물이 sad와 구분되는 정도는 지현 2장·리아 2장·서윤 pose02·유진 pose02는 보임, **서윤 pose01·유진 pose01은 약함.**
+- 남은 차이: 유진 laugh 렌즈 안 볼터치에 Gemini의 빗금이 조금 들어감. 유진 special laugh 왼쪽 눈 위에 원본 눈꺼풀 선이 옅게 남음.
 - 실제 Ren'Py 실행 확인은 하지 않았다.
+
+## 반영하지 않은 것
+
+- 16 `seoyun_special_pose01` 머리 띠, 17 `jihyun_office_pose03` 머리색: Gemini가 머리 윤곽을 다시 그려 원본 알파에 맞출 수 없었다. 17은 두 후보 모두 안경을 추가했다.
 
 ## 파일 해시
 
 | 파일 | SHA-256 |
 |---|---|
-| jihyun/jihyun_casual_pose01_teary.png | `f197ad21a14230f85952d656fff6eb5b8bbb4fd8ccbff54ea9e04eb1c632c9b5` |
-| jihyun/jihyun_casual_pose02_teary.png | `823f0bfdfba39d437763ca2a1e27cb5f22664a752cfc4cabd9a7e674e1a11cbd` |
-| jihyun/jihyun_home_pose02_smile.png | `ac547ff90156825cc821b43b12526563e414818a8d0234c60fb9f940bc977986` |
-| jihyun/jihyun_home_pose02_surprise.png | `d5b42d2813ceac2433527938fd2f077471f07f04fe24335d4bef8caa492cbfdd` |
-| ria/ria_casual_pose01_teary.png | `2c79685a8896672415c5ea1b78687b52d7a0ade7ac3a2a323551e5644e546222` |
-| ria/ria_casual_pose02_teary.png | `2601af6b8f31d6c971200c1ac48e74497f7c2026d65e310b7c2fee1e461a65e6` |
-| seoyun/seoyun_casual_pose01_teary.png | `9576deb75374422eeb4243df3fab7f754b5d0dbc3a97a2e08da92a22bea26408` |
-| seoyun/seoyun_casual_pose02_teary.png | `4999fdd690d5a8c57dbfb07f8d8503e76f6026e625b7ad0bd74ef65f95b6cc4f` |
-| yujin/yujin_casual_pose01_teary.png | `8d94eb219ff2fa1f2150d1a34b8878b207cc8892f3a7f4e3a630b743e4605c67` |
-| yujin/yujin_casual_pose02_neutral.png | `a8bd00815fe42952990e12026ee507bc95d0bc11784d7323474bfbf27f4ffc22` |
-| yujin/yujin_casual_pose02_teary.png | `6def80ba514e5e8e314084e0495d61fdda41ea12fb53737cc12ffc85aa9ab2f3` |
-| yujin/yujin_office_pose01_laugh.png | `4cb4570eb4026cfdd56e237b56609ee02ee7f658487d485617f76b7ae4081d24` |
-| yujin/yujin_office_pose02_laugh.png | `eaebdd228388d61e36757a02e87235cba4dc3bee35d52a08a5d90f2fa7824f6c` |
-| yujin/yujin_office_pose03_laugh.png | `718439b98cba3ca8f0f0ce06e9aee8225d86587bec650fed712d8aa0b799d025` |
-| yujin/yujin_special_pose01_laugh.png | `bbd06376a9a39f515f0f6db07a1da0526777ab72e9594f54f6c06836e516a2f0` |
+| jihyun/jihyun_casual_pose01_teary.png | `d739c7b74088670aae419b3149f8816d80c93a80cb22aef2d116ced9639f8339` |
+| jihyun/jihyun_casual_pose02_teary.png | `6d1e19edc5bbe8e45d2e8a31cfa6f911208ac6f89d9ee884aa480db6ee721c7e` |
+| jihyun/jihyun_home_pose02_smile.png | `b824649ad2d6870d888236c052fb01eae8e7d77e8665c784b7144edf8fc18cd8` |
+| jihyun/jihyun_home_pose02_surprise.png | `7fdc918397f04ea1f2e008a3d80d8c76e8fc8c63066a3b405ceceee341567950` |
+| ria/ria_casual_pose01_teary.png | `40101e719ceac4e938695b0e278b268c11c16a271a783c04c19840e86adbea3d` |
+| ria/ria_casual_pose02_teary.png | `7ae5540683a6c3a19e1042ceacf496373ce6f626cd45a282238c0167b7915b67` |
+| seoyun/seoyun_casual_pose01_teary.png | `446e56798f27a54a51b5fa638ad2d521df11f5ea7af0cf651499ec8e68aec04d` |
+| seoyun/seoyun_casual_pose02_teary.png | `65865b18d0cfc724d3d27a6d0d07cc71d40fe3815818ee6712ff32f75df000c2` |
+| yujin/yujin_casual_pose01_teary.png | `7a4edad13f1412eeab88719c287834465884342269bca28065e1571f63fafe00` |
+| yujin/yujin_casual_pose02_neutral.png | `db391918a361a763564ac669bb94b28d98081c250e8ee4c9a1d965928b4afa15` |
+| yujin/yujin_casual_pose02_teary.png | `e35f8c9796d2b9d6081af6a79c0922ba85cc00d8ac5583b02736b65934c876f3` |
+| yujin/yujin_office_pose01_laugh.png | `275a50890c3730499a97ce1f25a566dd347f40f32bc4bd89681e352f3faaee8f` |
+| yujin/yujin_office_pose02_laugh.png | `c05b0ad93c342a20e34dc519e6ed496131a87a64d59b03a2019b0cc6dc00e8ab` |
+| yujin/yujin_office_pose03_laugh.png | `7a30381e433a291a3dd346a7aabdaca5f4b7e029958437de999a371765c6e01a` |
+| yujin/yujin_special_pose01_laugh.png | `56afe5e9335879f87c0b7382487416051139b31accc3c3d4f238602bfd8bb512` |
