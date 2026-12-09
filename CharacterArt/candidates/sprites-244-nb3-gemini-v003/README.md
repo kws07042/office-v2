@@ -30,7 +30,7 @@
 - 15장 모두 1024×1536 RGBA, 알파가 기준 파일과 완전히 같음.
 - 바뀐 픽셀 수: 눈 4장 1,682~2,025px, 윙크 690px, 입 326px, 눈동자 색 325px, 눈물 303~737px. 모두 얼굴 상자 안.
 - 6배 확대: 유진 laugh 4장·지현 윙크 눈에 눈동자·흰자 없음. 안경테·입·코 원본과 같음. 서윤 점 두 장 모두 남아 있음.
-- 게임 크기(0.9배) 비교: 눈물이 sad와 구분되는 정도는 지현 2장·리아 2장·서윤 pose02·유진 pose02는 보임, **서윤 pose01·유진 pose01은 약함.**
+- 게임 크기(0.9배) 비교: 눈물이 sad와 구분되는 정도는 지현 2장·리아 2장·서윤 pose02·유진 pose02는 보임, 서윤 pose01·유진 pose01은 1차에서 약했으나 3차 재생성으로 보완(아래).
 - 남은 차이: 유진 laugh 렌즈 안 볼터치에 Gemini의 빗금이 조금 들어감. 유진 special laugh 왼쪽 눈 위에 원본 눈꺼풀 선이 옅게 남음.
 - 실제 Ren'Py 실행 확인은 하지 않았다.
 
@@ -42,18 +42,35 @@
 
 | 파일 | SHA-256 |
 |---|---|
-| jihyun/jihyun_casual_pose01_teary.png | `d739c7b74088670aae419b3149f8816d80c93a80cb22aef2d116ced9639f8339` |
+| jihyun/jihyun_casual_pose01_teary.png | `5d8bd6fdc7c7c49a67ecf078acf3704ad5e5bfd0f886f538434be6b534da066a` |
 | jihyun/jihyun_casual_pose02_teary.png | `6d1e19edc5bbe8e45d2e8a31cfa6f911208ac6f89d9ee884aa480db6ee721c7e` |
 | jihyun/jihyun_home_pose02_smile.png | `b824649ad2d6870d888236c052fb01eae8e7d77e8665c784b7144edf8fc18cd8` |
 | jihyun/jihyun_home_pose02_surprise.png | `7fdc918397f04ea1f2e008a3d80d8c76e8fc8c63066a3b405ceceee341567950` |
-| ria/ria_casual_pose01_teary.png | `40101e719ceac4e938695b0e278b268c11c16a271a783c04c19840e86adbea3d` |
-| ria/ria_casual_pose02_teary.png | `7ae5540683a6c3a19e1042ceacf496373ce6f626cd45a282238c0167b7915b67` |
-| seoyun/seoyun_casual_pose01_teary.png | `446e56798f27a54a51b5fa638ad2d521df11f5ea7af0cf651499ec8e68aec04d` |
+| ria/ria_casual_pose01_teary.png | `d1682c68122f51d964113501e0bd6fa87958998aaacb4a520b6b59f96b93f58e` |
+| ria/ria_casual_pose02_teary.png | `e18b9ee5c667b090518c61d158bc4c5bbe550b4bc6445359a5b5a8795efbe808` |
+| seoyun/seoyun_casual_pose01_teary.png | `962b68128066418e40085a4635215bcef51d65303eb4d452756c5bd05331d2d8` |
 | seoyun/seoyun_casual_pose02_teary.png | `65865b18d0cfc724d3d27a6d0d07cc71d40fe3815818ee6712ff32f75df000c2` |
-| yujin/yujin_casual_pose01_teary.png | `7a4edad13f1412eeab88719c287834465884342269bca28065e1571f63fafe00` |
+| yujin/yujin_casual_pose01_teary.png | `a152ead37379301e13460d013c76b69ad2f38b3ecb11e884407c63a39d9a61b0` |
 | yujin/yujin_casual_pose02_neutral.png | `db391918a361a763564ac669bb94b28d98081c250e8ee4c9a1d965928b4afa15` |
-| yujin/yujin_casual_pose02_teary.png | `e35f8c9796d2b9d6081af6a79c0922ba85cc00d8ac5583b02736b65934c876f3` |
+| yujin/yujin_casual_pose02_teary.png | `834d9946c72a3a5b2f9158c082ea2e6de6e8901f3da147504505e85a72fe86d1` |
 | yujin/yujin_office_pose01_laugh.png | `275a50890c3730499a97ce1f25a566dd347f40f32bc4bd89681e352f3faaee8f` |
 | yujin/yujin_office_pose02_laugh.png | `c05b0ad93c342a20e34dc519e6ed496131a87a64d59b03a2019b0cc6dc00e8ab` |
 | yujin/yujin_office_pose03_laugh.png | `7a30381e433a291a3dd346a7aabdaca5f4b7e029958437de999a371765c6e01a` |
 | yujin/yujin_special_pose01_laugh.png | `56afe5e9335879f87c0b7382487416051139b31accc3c3d4f238602bfd8bb512` |
+
+## 3차: 약한 눈물 2장 재생성
+
+- 대상: `seoyun_casual_pose01_teary`, `yujin_casual_pose01_teary`.
+- 외부 전송: 두 포즈의 sad 입력 이미지 2장만 Gemini 이미지 모델에 다시 보냄(장당 후보 3개, c3~c5). 다른 파일 전송 없음.
+- 프롬프트: 기존 `#4`보다 눈물 양을 키운 `#4b`(아래쪽 눈꺼풀에 맺힌 눈물 + 볼을 타고 내려가는 눈물 줄기 한 줄씩, 다른 곳은 변경 금지).
+- 선택: 서윤 c3, 유진 c3. 기존 방식대로 눈물만 추출해 원래 sad 위에 얹음.
+- 추가 보호: 입 영역과 눈 윗선 위(앞머리·눈썹·이마)는 원본 sad 픽셀로 되돌림. 서윤 매력점·코·입, 유진 안경테·코·입 변화 없음을 5배 확대로 확인.
+- 변경 픽셀: 서윤 약 740, 유진 약 700. 투명도(alpha)는 원본과 동일.
+
+## 4차: 눈물 표정 추가 검수 후 정리
+
+전체 15장의 변경 픽셀을 겹쳐 본 검수에서, 눈물 외 부분이 바뀐 곳을 원본 sad 픽셀로 되돌림.
+- `yujin_casual_pose02_teary`: 입 모양 변화, 안경 브리지의 주황·흰 얼룩, 렌즈 안 주황빛 눈물 픽셀 → 원본으로.
+- `ria_casual_pose01_teary`, `ria_casual_pose02_teary`: 코·입 영역(코의 흰 광택 덩어리, 입선 변화) → 원본으로.
+- `jihyun_casual_pose01_teary`: 코·입 영역, 눈 위 앞머리·눈썹의 흰 점 → 원본으로.
+- 결과: 눈물 줄기·맺힘만 남음. 투명도는 원본과 동일. 해시 표 갱신.
