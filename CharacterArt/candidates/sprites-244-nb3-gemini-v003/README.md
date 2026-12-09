@@ -45,7 +45,7 @@
 | jihyun/jihyun_casual_pose01_teary.png | `5d8bd6fdc7c7c49a67ecf078acf3704ad5e5bfd0f886f538434be6b534da066a` |
 | jihyun/jihyun_casual_pose02_teary.png | `6d1e19edc5bbe8e45d2e8a31cfa6f911208ac6f89d9ee884aa480db6ee721c7e` |
 | jihyun/jihyun_home_pose02_smile.png | `4995415523e05071f24843901b13e9c50434398cb294bd3747daa348edefcd8c` |
-| jihyun/jihyun_home_pose02_surprise.png | `7fdc918397f04ea1f2e008a3d80d8c76e8fc8c63066a3b405ceceee341567950` |
+| jihyun/jihyun_home_pose02_surprise.png | `0dccd7bb45c1e0fc7b3983ba5567cc9d69cc5aec539579f3efd7c68e9d9ca28e` |
 | ria/ria_casual_pose01_teary.png | `d1682c68122f51d964113501e0bd6fa87958998aaacb4a520b6b59f96b93f58e` |
 | ria/ria_casual_pose02_teary.png | `e18b9ee5c667b090518c61d158bc4c5bbe550b4bc6445359a5b5a8795efbe808` |
 | seoyun/seoyun_casual_pose01_teary.png | `34d51adde63df3df85fca283226f04d1a07370307c1488231ef2367beec79892` |
@@ -101,3 +101,9 @@
 - 게임 폴더에서 제거: 지현 생활복 pose01·02, 유진 생활복 pose01·02, 리아 생활복 pose02, 서윤 생활복 pose02의 teary. `SPRITES.json`·`SPRITE_METRICS.json` 항목도 삭제(238장).
 - 후보 폴더의 파일은 기록용으로 남겨 둔다.
 - 확인: lint 통과, `sprite_checks`·`art_checks` 통과.
+
+## 6차 (2026-12-09, 전체 재검수 후)
+
+- `jihyun_home_pose02_surprise`: 'o' 입 위·오른쪽에 남아 있던 예전 미소 입꼬리 점과 옅은 윗입술 호를 피부색 채움(skinfill)으로 제거. 알파 변화 없음. 게임 폴더 파일과 같은 파일.
+- 픽셀 보정을 시도했다가 쓰지 않은 것: `seoyun_special_pose01` 오른쪽 머리 연보라 띠·떠 있는 조각. 보정 시 가장자리가 점선처럼 거칠어져 원본 유지.
+- Gemini 웹 처리 대기 목록(저장소 밖 `cache/review/gemini_web_kit`): 지현 잠옷 smile 윙크, 유진 laugh 4장 볼터치·감은 눈, 유진 생활복2 neutral 눈, 서윤 업무복3 sad/serious/surprise 입, (선택) 서윤 특별복 머리, 지현 업무복3 머리.
