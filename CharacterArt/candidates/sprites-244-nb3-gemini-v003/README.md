@@ -44,12 +44,12 @@
 |---|---|
 | jihyun/jihyun_casual_pose01_teary.png | `5d8bd6fdc7c7c49a67ecf078acf3704ad5e5bfd0f886f538434be6b534da066a` |
 | jihyun/jihyun_casual_pose02_teary.png | `6d1e19edc5bbe8e45d2e8a31cfa6f911208ac6f89d9ee884aa480db6ee721c7e` |
-| jihyun/jihyun_home_pose02_smile.png | `b824649ad2d6870d888236c052fb01eae8e7d77e8665c784b7144edf8fc18cd8` |
+| jihyun/jihyun_home_pose02_smile.png | `4995415523e05071f24843901b13e9c50434398cb294bd3747daa348edefcd8c` |
 | jihyun/jihyun_home_pose02_surprise.png | `7fdc918397f04ea1f2e008a3d80d8c76e8fc8c63066a3b405ceceee341567950` |
 | ria/ria_casual_pose01_teary.png | `d1682c68122f51d964113501e0bd6fa87958998aaacb4a520b6b59f96b93f58e` |
 | ria/ria_casual_pose02_teary.png | `e18b9ee5c667b090518c61d158bc4c5bbe550b4bc6445359a5b5a8795efbe808` |
-| seoyun/seoyun_casual_pose01_teary.png | `962b68128066418e40085a4635215bcef51d65303eb4d452756c5bd05331d2d8` |
-| seoyun/seoyun_casual_pose02_teary.png | `65865b18d0cfc724d3d27a6d0d07cc71d40fe3815818ee6712ff32f75df000c2` |
+| seoyun/seoyun_casual_pose01_teary.png | `34d51adde63df3df85fca283226f04d1a07370307c1488231ef2367beec79892` |
+| seoyun/seoyun_casual_pose02_teary.png | `204fe16f4b7a6fc63e588f2d8ddb2569ce8056c5e1b06e9d4187d736e8bfa01d` |
 | yujin/yujin_casual_pose01_teary.png | `a152ead37379301e13460d013c76b69ad2f38b3ecb11e884407c63a39d9a61b0` |
 | yujin/yujin_casual_pose02_neutral.png | `db391918a361a763564ac669bb94b28d98081c250e8ee4c9a1d965928b4afa15` |
 | yujin/yujin_casual_pose02_teary.png | `834d9946c72a3a5b2f9158c082ea2e6de6e8901f3da147504505e85a72fe86d1` |
@@ -74,3 +74,23 @@
 - `ria_casual_pose01_teary`, `ria_casual_pose02_teary`: 코·입 영역(코의 흰 광택 덩어리, 입선 변화) → 원본으로.
 - `jihyun_casual_pose01_teary`: 코·입 영역, 눈 위 앞머리·눈썹의 흰 점 → 원본으로.
 - 결과: 눈물 줄기·맺힘만 남음. 투명도는 원본과 동일. 해시 표 갱신.
+
+## 5차: 눈썹 수정 (Gemini 사용 안 함, 픽셀 보정)
+
+- `jihyun_home_pose02_smile`: 2차본의 감은 눈이 눈썹 바로 밑에 위로 휜 곡선으로 그려져 눈썹이 두 개처럼 보였음. 원래 그림의 윙크 선(정상 높이)으로 되돌리고, 바깥 끝의 회색·흰 덩어리와 검은 뭉침을 주변 피부색으로 채운 뒤 짧은 바깥 속눈썹 3가닥을 그림. 눈썹과 눈 사이 분홍 세로 얼룩도 제거.
+- `seoyun_casual_pose01_sad`, `seoyun_casual_pose02_sad` (새 파일)와 같은 포즈의 `teary`: 보이는 쪽 눈썹 아래 분홍빛 흐린 붓자국(두 번째 눈썹처럼 보임)을 주변 피부색으로 채움. 눈썹 선·머리카락·눈은 그대로.
+- Gemini 재시도는 결제 한도(HTTP 402)로 실패해 쓰지 않음. 이 단계에서 외부로 보낸 이미지: 눈썹 후보 생성용 sad 4장(지현·서윤 생활복 pose01·02), 결과는 눈동자까지 바뀌어 채택하지 않음.
+- 모든 파일 투명도(alpha)는 원본과 동일.
+
+## 게임 반영 (2026-12-09)
+
+- `Source/game/images/characters/` 244장을 v003 > v002 > v001 > zip 원본 순서로 교체. `SPRITES.json`의 sha256·출처 갱신(누락돼 있던 16장 항목 추가), `SPRITE_METRICS.json` 20장 갱신.
+- 확인: 244장 열기·크기(1024x1536 RGBA)·중복 해시 0(check_image_assets.py), 위치 정보와 실제 머리끝·발끝 차이 3px 이하(244장 전부).
+- 공식 Ren'Py 8.5.3 SDK(해시 고정값 일치)로 lint 통과, `sprite_checks` 통과(실행 1건, 단언 10개). `ria_expression_checks`는 반영 전 코드에서도 같은 시간초과로 실패(기존 문제).
+
+### 5차 추가 파일 해시
+
+| 파일 | SHA-256 |
+|---|---|
+| seoyun/seoyun_casual_pose01_sad.png | `bc1914b1afb6c3648416e1269617f3b1c1f65cc75a7e89ad71cebafc9fe24a9a` |
+| seoyun/seoyun_casual_pose02_sad.png | `d8d3be01d13c1c81d1f4f20a149e82f9a9d7595582646252079a9d0b00fb10a4` |
