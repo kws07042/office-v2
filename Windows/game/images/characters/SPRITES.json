@@ -1,0 +1,1603 @@
+{
+  "source": "CharacterArt/candidates/chatgpt-v001 (PR #22, #24, 서윤 사복 v003) + chatgpt-v002 (PR #25, #26), latest approved version per sprite + special-outfit-v001 (codex/special-outfit-v001, R12 데이트복) + seoyun-office-master-v002 (서윤 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v001 (지현·리아·유진 업무복 3포즈×8표정, 마스터 그림체) + heroine-office-master-v002 (네 히로인 업무복 무광 그림체 v2) + ria-v2-outfits-v001 (리아 사복·집·특별·겨울 v2 그림체 통일) + seoyun-v2-outfits-v001 (서윤 사복·집·특별·겨울 v2 그림체 통일, 분홍 안쪽 머리 없음) + jihyun-v2-outfits-v001 + yujin-v2-outfits-v001 (지현·유진 사복·집·특별·겨울 v2 통일) + heroine-office-v3-v001 (네 히로인 업무복 v3, 사복과 같은 방식·얼굴) + heroine-hair-edge-v001 (228장 머리카락 누끼 정리: 밝은 테두리·떠 있는 조각, 업무복은 머리 사이 초록 배경 구멍까지) + winter-v3-v001 (네 히로인 겨울 외투 v3 다시 그림, 업무복 v3 얼굴) + yujin-home2-chin-v001 (유진 집옷 pose02 이중 턱 정리) + jihyun-casual-pose02-redraw-v001 (지현 생활복 pose02 전체 다시 그림, seed 7) + jihyun-casual-hair-v001 (지현 생활복 pose01 머리끝 정리) + yujin-outfits-redraw-v002 (유진 생활복·집옷·겨울옷 새 디자인, 전신 다시 그림·손 정리)",
+  "approved_by_user": "2026-11-19 (PR #22), 2026-11-21 (나머지 연결 지시), 2026-11-23 (R12 데이트복 32장 연결 지시), 2026-11-29 (서윤 업무복 마스터 그림체 24장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 마스터 그림체 72장 연결 지시), 2026-11-30 (지현·리아·유진 업무복 teary 9장 연결 지시), 2026-11-30 (업무복 teary 9장 제거 지시: 대본상 눈물 장면이 없어 sad로 대체), 2026-11-30 (유진 pose01 한 손 머그컵 8장 교체 지시), 2026-11-30 (서윤 업무복 pose02·03 사원증 이름 넣기 지시), 2026-12-01 (업무복 무광 s7 그림체 96장 재제작 지시), 2026-12-01 (서윤 pose02·03 턱 길이 수정 지시), 2026-12-01 (지현 얼굴형 순하게 F1 s404), 2026-12-03 (리아 사복·집·특별·겨울 30장 v2 그림체 통일·연결 지시), 2026-12-03 (서윤 사복·집·특별·겨울 30장 v2 통일·연결 지시, 업무복은 그대로), 2026-12-03 (리아·서윤 사복류 얼굴형까지 업무복과 맞춤 지시), 2026-12-03 (서윤 입가 점 제거 지시), 2026-12-04 (서윤 슬픔 표정 왼쪽 눈 아래 여분의 점 제거 지시), 2026-12-04 (지현·유진 사복류 72장 게임 연결 지시, 업무복은 다음에 네 히로인 함께 다시), 2026-12-05 (업무복 다시 만들기 지시, 목선 레이스·서윤 머리색 수정·전수 확대 검수), 2026-12-06 (유진·서윤 pose03 레이스·유진 컵 손가락 수정 후 업무복 v3 96장 게임 연결 지시), 2026-12-06 (업무복 사원증 합성 티 정리·지현 pose02 사원증 서류철 뒤로·지현 업무복 블라우스 비침 수정 지시), 2026-12-06 (리아 pose01 사원증도 새 카드로 맞추라는 지시), 2026-12-06 (사원증 12포즈 같은 세로형 카드·같은 글씨 크기로 통일 지시), 2026-12-06 (머리카락 누끼 정리 지시), 2026-12-06 (머리 사이 구멍 경계 다듬기 지시), 2026-12-06 (셔츠 안 레이스 어색한 곳 바로 수정 지시), 2026-12-06 (지현 업무복 셔츠 어색함 수정·업무복 목선 pose01·02처럼 살짝 풀림으로 통일 지시), 2026-12-06 (머리카락 가장자리 자글자글한 밝은 띠 정리 지시), 2026-12-06 (지현 겨울 pose01 연어색 가닥 수정 지시), 2026-12-06 (지현 겨울 pose01 연어색 가닥 수정 되돌림: 원래 머리 질감 선호), 2026-12-06 (지현 겨울 pose01 손가락 어색함 수정 지시: 원래 손 모양 유지), 2026-12-06 (지현 겨울 pose01 손 원본 그림체 유지 지시), 2026-12-06 (지현 겨울 pose01 손 수정본 그림체 어긋남: 원본 손으로 되돌리고 2048에서 다시 그리기로 결정), 2026-12-06 (겨울옷 v3 12장 게임 연결 승인: 유진 푼 더플코트 포함), 2026-12-06 (유진 집옷 pose02 턱이 두 개처럼 보이는 것 수정 지시), 2026-12-06 (지현 생활복 pose02 시드 7 다시 그림 7장 + pose01 머리끝 정리 6장 게임 연결 승인), 2026-12-07 (유진 생활복·집옷·겨울옷 v002 전신 다시 그린 판 28장 게임 연결 승인)",
+  "files": {
+    "images/characters/jihyun/jihyun_casual_pose01_blush.png": {
+      "from": "jihyun-casual-hair-v001/final_1024/jihyun_casual_pose01_blush.png",
+      "sha256": "446a6da34a0ff3703f0bb4e601608f2f801081b4fe6b4d43b074291fe91806f0",
+      "source_sha256": "446a6da34a0ff3703f0bb4e601608f2f801081b4fe6b4d43b074291fe91806f0",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 왼쪽 아래 머리끝 회청색 얼룩·가닥 사이 회색 배경·귀 옆 테두리 정리(hair_fix clean_edges), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_casual_pose01_neutral.png": {
+      "from": "jihyun-casual-hair-v001/final_1024/jihyun_casual_pose01_neutral.png",
+      "sha256": "12fee1684a2154035502e8a29c50c1d2473e7e1b52aa907e629e647f46f26f39",
+      "source_sha256": "12fee1684a2154035502e8a29c50c1d2473e7e1b52aa907e629e647f46f26f39",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 왼쪽 아래 머리끝 회청색 얼룩·가닥 사이 회색 배경·귀 옆 테두리 정리(hair_fix clean_edges), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_casual_pose01_sad.png": {
+      "from": "jihyun-casual-hair-v001/final_1024/jihyun_casual_pose01_sad.png",
+      "sha256": "dcf757104bdac4e3e36ad8b4698e9a3445f4051dcac95b2a2c79b0fe1373c501",
+      "source_sha256": "dcf757104bdac4e3e36ad8b4698e9a3445f4051dcac95b2a2c79b0fe1373c501",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 왼쪽 아래 머리끝 회청색 얼룩·가닥 사이 회색 배경·귀 옆 테두리 정리(hair_fix clean_edges), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_casual_pose01_serious.png": {
+      "from": "jihyun-casual-hair-v001/final_1024/jihyun_casual_pose01_serious.png",
+      "sha256": "8c5bb24c07fa315518939445f63c9646334b58e56add9dc944e3ade4b9350f36",
+      "source_sha256": "8c5bb24c07fa315518939445f63c9646334b58e56add9dc944e3ade4b9350f36",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 왼쪽 아래 머리끝 회청색 얼룩·가닥 사이 회색 배경·귀 옆 테두리 정리(hair_fix clean_edges), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_casual_pose01_smile.png": {
+      "from": "jihyun-casual-hair-v001/final_1024/jihyun_casual_pose01_smile.png",
+      "sha256": "ab1d16943b802bda3054ac7dd8613c68eb984cef007899847dd6e12ec1351317",
+      "source_sha256": "ab1d16943b802bda3054ac7dd8613c68eb984cef007899847dd6e12ec1351317",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 왼쪽 아래 머리끝 회청색 얼룩·가닥 사이 회색 배경·귀 옆 테두리 정리(hair_fix clean_edges), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_casual_pose01_surprise.png": {
+      "from": "jihyun-casual-hair-v001/final_1024/jihyun_casual_pose01_surprise.png",
+      "sha256": "34a1fd405a24c999cd48caca26785ba54b09885e3480f3ee6caa7ed877a35284",
+      "source_sha256": "34a1fd405a24c999cd48caca26785ba54b09885e3480f3ee6caa7ed877a35284",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 왼쪽 아래 머리끝 회청색 얼룩·가닥 사이 회색 배경·귀 옆 테두리 정리(hair_fix clean_edges), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_casual_pose02_blush.png": {
+      "from": "jihyun-casual-pose02-redraw-v001/final_1024/jihyun_casual_pose02_blush.png",
+      "sha256": "459e4cf77df39598d6fd3d503b5e0e7c22791a3f355154f57418aef719c1f5cc",
+      "source_sha256": "459e4cf77df39598d6fd3d503b5e0e7c22791a3f355154f57418aef719c1f5cc",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 포즈2 전체 다시 그림(v2 뒷머리 판 안내, seed 7, 양쪽 머리 볼륨) + 업무복 표정 얼굴형째, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_casual_pose02_neutral.png": {
+      "from": "jihyun-casual-pose02-redraw-v001/final_1024/jihyun_casual_pose02_neutral.png",
+      "sha256": "9c39114a2f7029bc3f42091317fb737b433a94827ee17f24cc48e785f68afba5",
+      "source_sha256": "9c39114a2f7029bc3f42091317fb737b433a94827ee17f24cc48e785f68afba5",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 포즈2 전체 다시 그림(v2 뒷머리 판 안내, seed 7, 양쪽 머리 볼륨) + 업무복 표정 얼굴형째, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_casual_pose02_sad.png": {
+      "from": "jihyun-casual-pose02-redraw-v001/final_1024/jihyun_casual_pose02_sad.png",
+      "sha256": "78e03e392866d97dcde5b667f271403fc268bc1e2f64fc8e6449aafe262626b8",
+      "source_sha256": "78e03e392866d97dcde5b667f271403fc268bc1e2f64fc8e6449aafe262626b8",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 포즈2 전체 다시 그림(v2 뒷머리 판 안내, seed 7, 양쪽 머리 볼륨) + 업무복 표정 얼굴형째, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_casual_pose02_serious.png": {
+      "from": "jihyun-casual-pose02-redraw-v001/final_1024/jihyun_casual_pose02_serious.png",
+      "sha256": "8c013cf6c06cbf4cb3312ae3e78fca702d5acf427ce07641a0ed146e971992b0",
+      "source_sha256": "8c013cf6c06cbf4cb3312ae3e78fca702d5acf427ce07641a0ed146e971992b0",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 포즈2 전체 다시 그림(v2 뒷머리 판 안내, seed 7, 양쪽 머리 볼륨) + 업무복 표정 얼굴형째, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_casual_pose02_smile.png": {
+      "from": "jihyun-casual-pose02-redraw-v001/final_1024/jihyun_casual_pose02_smile.png",
+      "sha256": "902cdb9eaa1cf0bc1983756710faf044d63b50087ea9ab39648085730313d67e",
+      "source_sha256": "902cdb9eaa1cf0bc1983756710faf044d63b50087ea9ab39648085730313d67e",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 포즈2 전체 다시 그림(v2 뒷머리 판 안내, seed 7, 양쪽 머리 볼륨) + 업무복 표정 얼굴형째, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_casual_pose02_surprise.png": {
+      "from": "jihyun-casual-pose02-redraw-v001/final_1024/jihyun_casual_pose02_surprise.png",
+      "sha256": "96d1c6320f34eeec9c811a543347938937789fc8bfb47725f872173bcb9d744e",
+      "source_sha256": "96d1c6320f34eeec9c811a543347938937789fc8bfb47725f872173bcb9d744e",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 포즈2 전체 다시 그림(v2 뒷머리 판 안내, seed 7, 양쪽 머리 볼륨) + 업무복 표정 얼굴형째, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_casual_pose02_teary.png": {
+      "from": "jihyun-casual-pose02-redraw-v001/final_1024/jihyun_casual_pose02_teary.png",
+      "sha256": "78e03e392866d97dcde5b667f271403fc268bc1e2f64fc8e6449aafe262626b8",
+      "source_sha256": "78e03e392866d97dcde5b667f271403fc268bc1e2f64fc8e6449aafe262626b8",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 포즈2 전체 다시 그림(v2 뒷머리 판 안내, seed 7, 양쪽 머리 볼륨) + 업무복 표정 얼굴형째, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_home_pose01_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_home_pose01_blush.png",
+      "sha256": "94d6bd1cf0929f180cd62cc88cf7d603913082d6b1d12dd44ca1f3025778a1dd",
+      "source_sha256": "94d6bd1cf0929f180cd62cc88cf7d603913082d6b1d12dd44ca1f3025778a1dd",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_home_pose01_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_home_pose01_neutral.png",
+      "sha256": "a8b41fb846321319aa858b9af9d79c41db017013b0041fe7b72644fa071cd2d6",
+      "source_sha256": "a8b41fb846321319aa858b9af9d79c41db017013b0041fe7b72644fa071cd2d6",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_home_pose01_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_home_pose01_sad.png",
+      "sha256": "a973b633435db0ced02ebe3aaa9db7f0d0aeb3032484ac2f6a043ce514148632",
+      "source_sha256": "a973b633435db0ced02ebe3aaa9db7f0d0aeb3032484ac2f6a043ce514148632",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_home_pose01_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_home_pose01_serious.png",
+      "sha256": "0d86f6f8a47fe58b214363626e53e4df97c787381902536cd5d509a3800bc576",
+      "source_sha256": "0d86f6f8a47fe58b214363626e53e4df97c787381902536cd5d509a3800bc576",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_home_pose01_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_home_pose01_smile.png",
+      "sha256": "6159c40881f6e5989746f3633aa804896e681b0d242019c78ffab1ea085d8769",
+      "source_sha256": "6159c40881f6e5989746f3633aa804896e681b0d242019c78ffab1ea085d8769",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_home_pose01_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_home_pose01_surprise.png",
+      "sha256": "876682a5541b6e8743c39ccc9a44cf13e8f7b40aa49ef908fc08240f72d1d38b",
+      "source_sha256": "876682a5541b6e8743c39ccc9a44cf13e8f7b40aa49ef908fc08240f72d1d38b",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_home_pose02_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_home_pose02_blush.png",
+      "sha256": "e8b2b49723e3b03a1d18e78f1a4ad292d3362283c3330a9a357f01a3de384ddd",
+      "source_sha256": "e8b2b49723e3b03a1d18e78f1a4ad292d3362283c3330a9a357f01a3de384ddd",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_home_pose02_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_home_pose02_neutral.png",
+      "sha256": "edbcb20f80f12da5502d128a9babe1cf310c11f6829dc484ddd4792e68090ff2",
+      "source_sha256": "edbcb20f80f12da5502d128a9babe1cf310c11f6829dc484ddd4792e68090ff2",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_home_pose02_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_home_pose02_sad.png",
+      "sha256": "468e266e690dc8bebb1605506a274efa52d868db4895aca98a0fd92ae451da65",
+      "source_sha256": "468e266e690dc8bebb1605506a274efa52d868db4895aca98a0fd92ae451da65",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_home_pose02_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_home_pose02_serious.png",
+      "sha256": "05d3675253d0859820384a0889a1d2925e692ef960edba7bb18ce0d1b0b393c0",
+      "source_sha256": "05d3675253d0859820384a0889a1d2925e692ef960edba7bb18ce0d1b0b393c0",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_home_pose02_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_home_pose02_smile.png",
+      "sha256": "a9fd976ae8683b986780eff1a9a8206abaafb4cd52feac721656dd3d03b6d542",
+      "source_sha256": "a9fd976ae8683b986780eff1a9a8206abaafb4cd52feac721656dd3d03b6d542",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_home_pose02_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_home_pose02_surprise.png",
+      "sha256": "e848b49f533d36b58674e91dd6ecb4c4e090213e4beb77f083fcd347d5fa5627",
+      "source_sha256": "e848b49f533d36b58674e91dd6ecb4c4e090213e4beb77f083fcd347d5fa5627",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose01_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose01_blush.png",
+      "sha256": "8d837ec7b5cef7c9c3a4a7a8c20e986ec20e4b245f241fa69ec8c4b83ef3294f",
+      "source_sha256": "8d837ec7b5cef7c9c3a4a7a8c20e986ec20e4b245f241fa69ec8c4b83ef3294f",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose01_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose01_laugh.png",
+      "sha256": "3a6ac146b4ddf95bd14126133f4ae3d364fe0b42bd8d349b60930a0434407602",
+      "source_sha256": "3a6ac146b4ddf95bd14126133f4ae3d364fe0b42bd8d349b60930a0434407602",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose01_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose01_neutral.png",
+      "sha256": "095f90f80aee57bc520d20623223df48776a0cb711938f9beeef2b04762dbef6",
+      "source_sha256": "095f90f80aee57bc520d20623223df48776a0cb711938f9beeef2b04762dbef6",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose01_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose01_pout.png",
+      "sha256": "55564b137120c8383bb3aad7da992302b7ecb541e335214388678dd84852e239",
+      "source_sha256": "55564b137120c8383bb3aad7da992302b7ecb541e335214388678dd84852e239",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose01_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose01_sad.png",
+      "sha256": "4743ca8b3e1ffae66cff293cf823f609eadf5f17a2d70f29d48b383009f74df6",
+      "source_sha256": "4743ca8b3e1ffae66cff293cf823f609eadf5f17a2d70f29d48b383009f74df6",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose01_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose01_serious.png",
+      "sha256": "7ee8aced86ccfca510ad473876d2365128ce1f95e48f46d1e9137fbcd1848fac",
+      "source_sha256": "7ee8aced86ccfca510ad473876d2365128ce1f95e48f46d1e9137fbcd1848fac",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose01_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose01_smile.png",
+      "sha256": "6846cedee283855b3961fc4455faabfe275c5456035926c955bec26eba5cb9f0",
+      "source_sha256": "6846cedee283855b3961fc4455faabfe275c5456035926c955bec26eba5cb9f0",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose01_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose01_surprise.png",
+      "sha256": "25ef75d75a71aa07a03545f06f0e9bd2489f57ca0aa9c8cd0f16d2435600f0ef",
+      "source_sha256": "25ef75d75a71aa07a03545f06f0e9bd2489f57ca0aa9c8cd0f16d2435600f0ef",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose02_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose02_blush.png",
+      "sha256": "178caae696f32e7c6a15c212c5b742d08152d25b8979dc26780459bdc40d65fa",
+      "source_sha256": "178caae696f32e7c6a15c212c5b742d08152d25b8979dc26780459bdc40d65fa",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose02_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose02_laugh.png",
+      "sha256": "639002b6e81b00ab4e1bbd39448768676ca409f6c3a34ec148f53d6f1500d62c",
+      "source_sha256": "639002b6e81b00ab4e1bbd39448768676ca409f6c3a34ec148f53d6f1500d62c",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose02_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose02_neutral.png",
+      "sha256": "e6b2bb321eb5148db471832852ce42b64ab7b8ede8f0f7d9c785373e91f234ec",
+      "source_sha256": "e6b2bb321eb5148db471832852ce42b64ab7b8ede8f0f7d9c785373e91f234ec",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose02_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose02_pout.png",
+      "sha256": "45a6384a5716aa6bce5454cf273558b51ffca9090a43049de816cd52d6dbedb9",
+      "source_sha256": "45a6384a5716aa6bce5454cf273558b51ffca9090a43049de816cd52d6dbedb9",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose02_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose02_sad.png",
+      "sha256": "b2850e404dfd9f24b9e39b8db41d225397b30c2a41bb8b8657cbcc98557605f1",
+      "source_sha256": "b2850e404dfd9f24b9e39b8db41d225397b30c2a41bb8b8657cbcc98557605f1",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose02_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose02_serious.png",
+      "sha256": "8d9f3544c4bdbf3ab9f38db136286722034a270d1700844f98dacf46fbc7b336",
+      "source_sha256": "8d9f3544c4bdbf3ab9f38db136286722034a270d1700844f98dacf46fbc7b336",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose02_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose02_smile.png",
+      "sha256": "c67b94dfcf1e010a87335bb944b794d686a401b5511c08d34b8d35a3a1c8b539",
+      "source_sha256": "c67b94dfcf1e010a87335bb944b794d686a401b5511c08d34b8d35a3a1c8b539",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose02_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose02_surprise.png",
+      "sha256": "94ffc8dfad596901fbea2c523e88f8770d6b68ca14d0d206a704d2fa4e8dfcf9",
+      "source_sha256": "94ffc8dfad596901fbea2c523e88f8770d6b68ca14d0d206a704d2fa4e8dfcf9",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose03_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose03_blush.png",
+      "sha256": "824607135f70cd2105fea2c98ec1fe5ff22a841673b25420505770c764e9f6b4",
+      "source_sha256": "824607135f70cd2105fea2c98ec1fe5ff22a841673b25420505770c764e9f6b4",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 블라우스 목선을 pose01·02와 같게 다시 그림(윗단추만 풀린 작은 V, 가슴골 없음), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose03_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose03_laugh.png",
+      "sha256": "9f901afbb95e86f4322781e31d5afb32b9d7f6bdefdab8a223fa44d58e59fac8",
+      "source_sha256": "9f901afbb95e86f4322781e31d5afb32b9d7f6bdefdab8a223fa44d58e59fac8",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 블라우스 목선을 pose01·02와 같게 다시 그림(윗단추만 풀린 작은 V, 가슴골 없음), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose03_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose03_neutral.png",
+      "sha256": "4b119654d99b26f28490da6b1ccbbdc68558ecf6347eae919fc8e627f4dda206",
+      "source_sha256": "4b119654d99b26f28490da6b1ccbbdc68558ecf6347eae919fc8e627f4dda206",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 블라우스 목선을 pose01·02와 같게 다시 그림(윗단추만 풀린 작은 V, 가슴골 없음), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose03_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose03_pout.png",
+      "sha256": "af479c319a4c65139ce8a5bbbdf0a48a5b29f2db43e23b9250ad022f55c4ac82",
+      "source_sha256": "af479c319a4c65139ce8a5bbbdf0a48a5b29f2db43e23b9250ad022f55c4ac82",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 블라우스 목선을 pose01·02와 같게 다시 그림(윗단추만 풀린 작은 V, 가슴골 없음), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose03_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose03_sad.png",
+      "sha256": "30aab180d937b71122f702d0845ae9561f0ae03afc7025b74197039353cbe111",
+      "source_sha256": "30aab180d937b71122f702d0845ae9561f0ae03afc7025b74197039353cbe111",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 블라우스 목선을 pose01·02와 같게 다시 그림(윗단추만 풀린 작은 V, 가슴골 없음), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose03_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose03_serious.png",
+      "sha256": "960874693b22cb8c0c2b813a2564c21822f5064fa76f174d6af640c3028a394e",
+      "source_sha256": "960874693b22cb8c0c2b813a2564c21822f5064fa76f174d6af640c3028a394e",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 블라우스 목선을 pose01·02와 같게 다시 그림(윗단추만 풀린 작은 V, 가슴골 없음), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose03_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose03_smile.png",
+      "sha256": "47e1dd363475d3a5fe4a08b4c7abada16b2eba186b818f957e769a8c2f49d409",
+      "source_sha256": "47e1dd363475d3a5fe4a08b4c7abada16b2eba186b818f957e769a8c2f49d409",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 블라우스 목선을 pose01·02와 같게 다시 그림(윗단추만 풀린 작은 V, 가슴골 없음), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_office_pose03_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_office_pose03_surprise.png",
+      "sha256": "b4757495a4490f25a065680dc0d572ebee1a0c341dd6993305e85125751399c8",
+      "source_sha256": "b4757495a4490f25a065680dc0d572ebee1a0c341dd6993305e85125751399c8",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 블라우스 목선을 pose01·02와 같게 다시 그림(윗단추만 풀린 작은 V, 가슴골 없음), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_special_pose01_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_special_pose01_blush.png",
+      "sha256": "9247f11614137d2501724810d19b281378a20515a6ef1dd6a68b50e6c2ae890f",
+      "source_sha256": "9247f11614137d2501724810d19b281378a20515a6ef1dd6a68b50e6c2ae890f",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_special_pose01_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_special_pose01_laugh.png",
+      "sha256": "6ea839ae5a7255bce234465be11599b4fa7236fb2b5463606708e3bdfc537fe4",
+      "source_sha256": "6ea839ae5a7255bce234465be11599b4fa7236fb2b5463606708e3bdfc537fe4",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_special_pose01_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_special_pose01_neutral.png",
+      "sha256": "e7dbff82625a0987b76d0a95f2198d7f69315609c3a4cc8ccf62099e3c3aae53",
+      "source_sha256": "e7dbff82625a0987b76d0a95f2198d7f69315609c3a4cc8ccf62099e3c3aae53",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_special_pose01_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_special_pose01_pout.png",
+      "sha256": "a67e2beec8e97d303b3d8fc31f13aead6ee0e7cdf4ed6ac596912320e6b325e6",
+      "source_sha256": "a67e2beec8e97d303b3d8fc31f13aead6ee0e7cdf4ed6ac596912320e6b325e6",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_special_pose01_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_special_pose01_sad.png",
+      "sha256": "73543c82fdea33ac643461fd2cea02664858fff8ab9020d1ca2c39854a49c259",
+      "source_sha256": "73543c82fdea33ac643461fd2cea02664858fff8ab9020d1ca2c39854a49c259",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_special_pose01_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_special_pose01_serious.png",
+      "sha256": "cce8663c3b47150457027ecb9a93598c1c6bf8d8c0457a5f4d42a95bbb4f0032",
+      "source_sha256": "cce8663c3b47150457027ecb9a93598c1c6bf8d8c0457a5f4d42a95bbb4f0032",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_special_pose01_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_special_pose01_smile.png",
+      "sha256": "350659e9285223981cf5a71bf5db0e49ffbf4ee50d0751649281b3ffd4902af9",
+      "source_sha256": "350659e9285223981cf5a71bf5db0e49ffbf4ee50d0751649281b3ffd4902af9",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_special_pose01_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/jihyun_special_pose01_surprise.png",
+      "sha256": "32d82d9eda00874a1beedc3e692b0bac933d1a54f21aadbc6f1f2bbfeba93421",
+      "source_sha256": "32d82d9eda00874a1beedc3e692b0bac933d1a54f21aadbc6f1f2bbfeba93421",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_winter_pose01_blush.png": {
+      "from": "winter-v3-v001/final_1024/jihyun_winter_pose01_blush.png",
+      "sha256": "9b0de1e166894c453e6e2b65e298b16131661722dab837a300d3a72cdff178e4",
+      "source_sha256": "9b0de1e166894c453e6e2b65e298b16131661722dab837a300d3a72cdff178e4",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_winter_pose01_neutral.png": {
+      "from": "winter-v3-v001/final_1024/jihyun_winter_pose01_neutral.png",
+      "sha256": "9ed8ce6e542c77ed65f3527a43a13ee21e1aefe9a3a91c1a7d3956def4ed0c54",
+      "source_sha256": "9ed8ce6e542c77ed65f3527a43a13ee21e1aefe9a3a91c1a7d3956def4ed0c54",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/jihyun/jihyun_winter_pose01_smile.png": {
+      "from": "winter-v3-v001/final_1024/jihyun_winter_pose01_smile.png",
+      "sha256": "61a51ab2ddc4b9d9849f40ddb971d89f83a8bce1cfdde1feb9c5eee7367d95ba",
+      "source_sha256": "61a51ab2ddc4b9d9849f40ddb971d89f83a8bce1cfdde1feb9c5eee7367d95ba",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_casual_pose01_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_casual_pose01_blush.png",
+      "sha256": "1755ab0d5a15bb510bce0a42b758a469682b555f362d09bf4207f85e94e5c1e8",
+      "source_sha256": "1755ab0d5a15bb510bce0a42b758a469682b555f362d09bf4207f85e94e5c1e8",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_casual_pose01_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_casual_pose01_neutral.png",
+      "sha256": "0bd02650383b6b5903ee700cab39f0efee9b6511b45c93aaa1fcb9c241086cb5",
+      "source_sha256": "0bd02650383b6b5903ee700cab39f0efee9b6511b45c93aaa1fcb9c241086cb5",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_casual_pose01_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_casual_pose01_smile.png",
+      "sha256": "b53d896a4eb4103e7a815f0b1b0d7bb9dd3942b9e1e0b28d9814887426aa11ed",
+      "source_sha256": "b53d896a4eb4103e7a815f0b1b0d7bb9dd3942b9e1e0b28d9814887426aa11ed",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_casual_pose02_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_casual_pose02_blush.png",
+      "sha256": "348df09e18bcd368372846cb5c2cffc63111d0d29606fd52ade58cdbcfcdea54",
+      "source_sha256": "348df09e18bcd368372846cb5c2cffc63111d0d29606fd52ade58cdbcfcdea54",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_casual_pose02_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_casual_pose02_neutral.png",
+      "sha256": "9e8ee2671e7d0c2ac302bfd1d49956f35e8b42464ba9ce3fcf946d18f41ed932",
+      "source_sha256": "9e8ee2671e7d0c2ac302bfd1d49956f35e8b42464ba9ce3fcf946d18f41ed932",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_casual_pose02_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_casual_pose02_sad.png",
+      "sha256": "fa33295357775ab8bff5a7266ba0d435abe2d2f9fb9b46d0da73e5e45a503aeb",
+      "source_sha256": "fa33295357775ab8bff5a7266ba0d435abe2d2f9fb9b46d0da73e5e45a503aeb",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_casual_pose02_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_casual_pose02_serious.png",
+      "sha256": "84ec27987529f591f9bb09da75c782430057756e320336070db61b411dd365ae",
+      "source_sha256": "84ec27987529f591f9bb09da75c782430057756e320336070db61b411dd365ae",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_casual_pose02_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_casual_pose02_smile.png",
+      "sha256": "422146522da94ad3955d7c405be4d422bac0f6682cd7e1526d58b4a2dedd4178",
+      "source_sha256": "422146522da94ad3955d7c405be4d422bac0f6682cd7e1526d58b4a2dedd4178",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_casual_pose02_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_casual_pose02_surprise.png",
+      "sha256": "fc8d68775a003c9945804b1b5f257bdc7edc0d8ef72cc10bb164e536a58f3536",
+      "source_sha256": "fc8d68775a003c9945804b1b5f257bdc7edc0d8ef72cc10bb164e536a58f3536",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_casual_pose02_teary.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_casual_pose02_teary.png",
+      "sha256": "3c9288449c5693b19e256f9180f5c9651d9efacb2a3f34829ea8c0f6bb9f612c",
+      "source_sha256": "3c9288449c5693b19e256f9180f5c9651d9efacb2a3f34829ea8c0f6bb9f612c",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_home_pose01_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_home_pose01_blush.png",
+      "sha256": "0abb7d00c548614706dde73aff42cbb11dafc9c4ebd3abf5bb6152c17fd8bf97",
+      "source_sha256": "0abb7d00c548614706dde73aff42cbb11dafc9c4ebd3abf5bb6152c17fd8bf97",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_home_pose01_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_home_pose01_neutral.png",
+      "sha256": "73989e19d2105a8472edd980b4773664e010bb7691105156bbac2694c800a17b",
+      "source_sha256": "73989e19d2105a8472edd980b4773664e010bb7691105156bbac2694c800a17b",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_home_pose01_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_home_pose01_smile.png",
+      "sha256": "66a2a76e0810298f37ce1252cf47dfbbbf2b1ef5dac8f3a90271d00d0c94825f",
+      "source_sha256": "66a2a76e0810298f37ce1252cf47dfbbbf2b1ef5dac8f3a90271d00d0c94825f",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_home_pose02_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_home_pose02_blush.png",
+      "sha256": "2ae995f5526504b553186af6974af0c5e6b0cb9070a76ef82055d9fc65b2d9c4",
+      "source_sha256": "2ae995f5526504b553186af6974af0c5e6b0cb9070a76ef82055d9fc65b2d9c4",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_home_pose02_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_home_pose02_neutral.png",
+      "sha256": "a30d35d2600a2cd99df7d83ba0f075e5f6d88edcb5519bea1fed96204d59b67c",
+      "source_sha256": "a30d35d2600a2cd99df7d83ba0f075e5f6d88edcb5519bea1fed96204d59b67c",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_home_pose02_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_home_pose02_sad.png",
+      "sha256": "b6aa11c91662c63a85b09e90b7cb7214bb5505365aaca937be42342b84c5f300",
+      "source_sha256": "b6aa11c91662c63a85b09e90b7cb7214bb5505365aaca937be42342b84c5f300",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_home_pose02_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_home_pose02_serious.png",
+      "sha256": "92b54f484028f366f1cc9f2bb8ddc024b99c64cd1f4d7525b35cbbd232362364",
+      "source_sha256": "92b54f484028f366f1cc9f2bb8ddc024b99c64cd1f4d7525b35cbbd232362364",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_home_pose02_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_home_pose02_smile.png",
+      "sha256": "059fd8ece2219b0150f2d1ce9aa817354cc61c6fa8349d32cd2522e60f2fff48",
+      "source_sha256": "059fd8ece2219b0150f2d1ce9aa817354cc61c6fa8349d32cd2522e60f2fff48",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_home_pose02_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_home_pose02_surprise.png",
+      "sha256": "a098eafdc14d722926f85fb7ef7bdd79e3b9bde0ced11da2a4d42f6f50b264c9",
+      "source_sha256": "a098eafdc14d722926f85fb7ef7bdd79e3b9bde0ced11da2a4d42f6f50b264c9",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose01_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose01_blush.png",
+      "sha256": "2f0383fd2e448f9d9685f15c8b3929b85e679a164115c163a01bb6e79ed54237",
+      "source_sha256": "2f0383fd2e448f9d9685f15c8b3929b85e679a164115c163a01bb6e79ed54237",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose01_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose01_laugh.png",
+      "sha256": "f7449c0f6efcd5cc00d317f15d23c22b1ad2a519bd8ec9a08b6c7f8d86c7d121",
+      "source_sha256": "f7449c0f6efcd5cc00d317f15d23c22b1ad2a519bd8ec9a08b6c7f8d86c7d121",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose01_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose01_neutral.png",
+      "sha256": "17a3be9f315fcadf9993b98d29e4f7250d49a2c26c05e384fe5b5783fb86cdc1",
+      "source_sha256": "17a3be9f315fcadf9993b98d29e4f7250d49a2c26c05e384fe5b5783fb86cdc1",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose01_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose01_pout.png",
+      "sha256": "8dc20853fd9327fd968347fb28d5a36f1847a1c386efae7df6459a55d88e2d99",
+      "source_sha256": "8dc20853fd9327fd968347fb28d5a36f1847a1c386efae7df6459a55d88e2d99",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose01_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose01_sad.png",
+      "sha256": "54cc8ae1a3e78db9bc59f7b33ab665e9f18f9068f049c88b1bceeef21e24ad38",
+      "source_sha256": "54cc8ae1a3e78db9bc59f7b33ab665e9f18f9068f049c88b1bceeef21e24ad38",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose01_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose01_serious.png",
+      "sha256": "4d2e1df85ba0a0a6682de021143926db53293acf7f59b957b7dcabc3c1901e39",
+      "source_sha256": "4d2e1df85ba0a0a6682de021143926db53293acf7f59b957b7dcabc3c1901e39",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose01_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose01_smile.png",
+      "sha256": "0c654e5e4f69f672d9e2e29ca1a49a05052220918f36d6cd6623554739d59b5f",
+      "source_sha256": "0c654e5e4f69f672d9e2e29ca1a49a05052220918f36d6cd6623554739d59b5f",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose01_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose01_surprise.png",
+      "sha256": "1f6119cfe9fbab839eefb231867363fb76a3c012c84815ce2dbf4356ae8db34e",
+      "source_sha256": "1f6119cfe9fbab839eefb231867363fb76a3c012c84815ce2dbf4356ae8db34e",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose02_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose02_blush.png",
+      "sha256": "72c30f710c86cac0dde461c4e4ff5c5edad2bc8de783fa7c579d9e39b66a148f",
+      "source_sha256": "72c30f710c86cac0dde461c4e4ff5c5edad2bc8de783fa7c579d9e39b66a148f",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose02_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose02_laugh.png",
+      "sha256": "576434375db16e120478f3dce1d0475b684548154a0d84265d824a05cb36dd9b",
+      "source_sha256": "576434375db16e120478f3dce1d0475b684548154a0d84265d824a05cb36dd9b",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose02_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose02_neutral.png",
+      "sha256": "ad56db8f00a2d9434ba9e1b6a53bb46a087e0ed8d2dba180fc4901d31455e156",
+      "source_sha256": "ad56db8f00a2d9434ba9e1b6a53bb46a087e0ed8d2dba180fc4901d31455e156",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose02_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose02_pout.png",
+      "sha256": "7370dac058436a6686d7b17f539b3a81ff40fb4b63e0c3bd23a3c39b8cd5cc90",
+      "source_sha256": "7370dac058436a6686d7b17f539b3a81ff40fb4b63e0c3bd23a3c39b8cd5cc90",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose02_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose02_sad.png",
+      "sha256": "2ae6992fef4e800e68f13ea3e03a83e09ad0cb66402978a1f34807f277b7d736",
+      "source_sha256": "2ae6992fef4e800e68f13ea3e03a83e09ad0cb66402978a1f34807f277b7d736",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose02_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose02_serious.png",
+      "sha256": "5d1b687f9afda40c6a6a21775a8c8f21dc3bded0afa6fbac224e3b8a62862c49",
+      "source_sha256": "5d1b687f9afda40c6a6a21775a8c8f21dc3bded0afa6fbac224e3b8a62862c49",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose02_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose02_smile.png",
+      "sha256": "144e7d99db141175ce6b7f4690bf9d6b7760f552b76af7b00d45cab5b9db1016",
+      "source_sha256": "144e7d99db141175ce6b7f4690bf9d6b7760f552b76af7b00d45cab5b9db1016",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose02_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose02_surprise.png",
+      "sha256": "88503882896f55c2dc44ae263d05e5661ec9c43bee09a6f046dd82b72a7e3d0e",
+      "source_sha256": "88503882896f55c2dc44ae263d05e5661ec9c43bee09a6f046dd82b72a7e3d0e",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose03_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose03_blush.png",
+      "sha256": "198af61054ac1cdad16fb825ea065e3597a9023af23c28cc1825d4f77112f04c",
+      "source_sha256": "198af61054ac1cdad16fb825ea065e3597a9023af23c28cc1825d4f77112f04c",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose03_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose03_laugh.png",
+      "sha256": "850cfb801703c5fcdd2ccd310194d26f4eb18c1d949af617638ad91bd6c928c6",
+      "source_sha256": "850cfb801703c5fcdd2ccd310194d26f4eb18c1d949af617638ad91bd6c928c6",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose03_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose03_neutral.png",
+      "sha256": "91382ea31ec23ffa4c2a410e566f1e469d4e4ec845b6f1a44e4df7bc19c95555",
+      "source_sha256": "91382ea31ec23ffa4c2a410e566f1e469d4e4ec845b6f1a44e4df7bc19c95555",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose03_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose03_pout.png",
+      "sha256": "6f34580d0b56cb496ea4ce2d979a89fd83d43b4b689558a0c0c1d612acf1ff14",
+      "source_sha256": "6f34580d0b56cb496ea4ce2d979a89fd83d43b4b689558a0c0c1d612acf1ff14",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose03_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose03_sad.png",
+      "sha256": "c7b7a3f1ac550ee11e8673f5bc0a79fbb267215738017e231e2d17528f100fc6",
+      "source_sha256": "c7b7a3f1ac550ee11e8673f5bc0a79fbb267215738017e231e2d17528f100fc6",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose03_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose03_serious.png",
+      "sha256": "9bf4c6526e380521ed150f577d1cc94c6378dde8fd91df8ab2ceb7df40d94c38",
+      "source_sha256": "9bf4c6526e380521ed150f577d1cc94c6378dde8fd91df8ab2ceb7df40d94c38",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose03_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose03_smile.png",
+      "sha256": "641d16fa079b3d68536ecbc51a397e8c2d5c0d5a626e1cda671e428a8fa8e928",
+      "source_sha256": "641d16fa079b3d68536ecbc51a397e8c2d5c0d5a626e1cda671e428a8fa8e928",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_office_pose03_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_office_pose03_surprise.png",
+      "sha256": "7468dc316ee11fe54811ac1847626315c62667e69d48eee4f38e32f07e40145f",
+      "source_sha256": "7468dc316ee11fe54811ac1847626315c62667e69d48eee4f38e32f07e40145f",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_special_pose01_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_special_pose01_blush.png",
+      "sha256": "051b184c4c618b0b45bcde37bd83c54d5146526179f0fa01a62a18a39ebcd27f",
+      "source_sha256": "051b184c4c618b0b45bcde37bd83c54d5146526179f0fa01a62a18a39ebcd27f",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_special_pose01_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_special_pose01_laugh.png",
+      "sha256": "636c5b0eb53f780d58ff220a28810a10975220c4190dcf9998fe1e9f373b22a4",
+      "source_sha256": "636c5b0eb53f780d58ff220a28810a10975220c4190dcf9998fe1e9f373b22a4",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_special_pose01_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_special_pose01_neutral.png",
+      "sha256": "faf9c2f6bc63acb2ac8a57712e70d6406d5f7e840bbcc412c0f2b7448fd9d560",
+      "source_sha256": "faf9c2f6bc63acb2ac8a57712e70d6406d5f7e840bbcc412c0f2b7448fd9d560",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_special_pose01_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_special_pose01_pout.png",
+      "sha256": "d430a397fe61b3b3e5f3b3e11d76a89ca65ba13523aa7abaecccd25c463dae18",
+      "source_sha256": "d430a397fe61b3b3e5f3b3e11d76a89ca65ba13523aa7abaecccd25c463dae18",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_special_pose01_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_special_pose01_sad.png",
+      "sha256": "af5e3da955f7f302f96692fed3213c1a728b1cd55f0c98b59772cfc76fce7d7c",
+      "source_sha256": "af5e3da955f7f302f96692fed3213c1a728b1cd55f0c98b59772cfc76fce7d7c",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_special_pose01_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_special_pose01_serious.png",
+      "sha256": "5c761866ae1e73e621aa8a8b2c854bf615f7616fe2cbee2dffafb09f6dd73350",
+      "source_sha256": "5c761866ae1e73e621aa8a8b2c854bf615f7616fe2cbee2dffafb09f6dd73350",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_special_pose01_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_special_pose01_smile.png",
+      "sha256": "7d274d326d94e7e70617e277e7873633ba8db50fef517e06be054e6e6e0b52c3",
+      "source_sha256": "7d274d326d94e7e70617e277e7873633ba8db50fef517e06be054e6e6e0b52c3",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_special_pose01_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/ria_special_pose01_surprise.png",
+      "sha256": "edacbfc82a456bee72825b096c16f414434b1b2efebc02b1520c9fd8faaa25f6",
+      "source_sha256": "edacbfc82a456bee72825b096c16f414434b1b2efebc02b1520c9fd8faaa25f6",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 표정 얼굴) + 얼굴형까지 업무복과 같게, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_winter_pose01_blush.png": {
+      "from": "winter-v3-v001/final_1024/ria_winter_pose01_blush.png",
+      "sha256": "dfccb508da75cc8b4d471374eedf12f5886ce29f38117952284b6d301c7c36d8",
+      "source_sha256": "dfccb508da75cc8b4d471374eedf12f5886ce29f38117952284b6d301c7c36d8",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_winter_pose01_neutral.png": {
+      "from": "winter-v3-v001/final_1024/ria_winter_pose01_neutral.png",
+      "sha256": "e3b3d09611cca4132a60b8a2f57895f585c7504d3ecd605c7d500d5b6d3aa6ea",
+      "source_sha256": "e3b3d09611cca4132a60b8a2f57895f585c7504d3ecd605c7d500d5b6d3aa6ea",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/ria/ria_winter_pose01_smile.png": {
+      "from": "winter-v3-v001/final_1024/ria_winter_pose01_smile.png",
+      "sha256": "d0bb15ca97062ed89080ba89afa1de806aa3dee816727ef31b797abd735eee58",
+      "source_sha256": "d0bb15ca97062ed89080ba89afa1de806aa3dee816727ef31b797abd735eee58",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_casual_pose01_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_casual_pose01_blush.png",
+      "sha256": "276a43a6ee7f64eb69185600002dd6f85a3152cf5a4c9cced3fab1e0f935794b",
+      "source_sha256": "276a43a6ee7f64eb69185600002dd6f85a3152cf5a4c9cced3fab1e0f935794b",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_casual_pose01_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_casual_pose01_neutral.png",
+      "sha256": "b5bc07bf9dc46694b8a2af2fffb0469ed7971992caba3114ebc60301c5a7160a",
+      "source_sha256": "b5bc07bf9dc46694b8a2af2fffb0469ed7971992caba3114ebc60301c5a7160a",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_casual_pose01_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_casual_pose01_smile.png",
+      "sha256": "72b57fabfd34f0cf2dcc7bb66ad0bc5c14ea613483291b9baf9dfb6e81ade72e",
+      "source_sha256": "72b57fabfd34f0cf2dcc7bb66ad0bc5c14ea613483291b9baf9dfb6e81ade72e",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_casual_pose02_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_casual_pose02_blush.png",
+      "sha256": "89969df9ccf24bf3cb562bb6c29f116e1e618e2873340fd53cf4a99731ca506f",
+      "source_sha256": "89969df9ccf24bf3cb562bb6c29f116e1e618e2873340fd53cf4a99731ca506f",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_casual_pose02_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_casual_pose02_neutral.png",
+      "sha256": "5369885ba8f91d3ead8889ebe3e6e84db8db0838cc10ba6ecf0c9ccd30ace883",
+      "source_sha256": "5369885ba8f91d3ead8889ebe3e6e84db8db0838cc10ba6ecf0c9ccd30ace883",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_casual_pose02_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_casual_pose02_sad.png",
+      "sha256": "64cf0bdcb02877decaf0feb583d62be30b0c537da6080b78639e2ed1beb5d663",
+      "source_sha256": "64cf0bdcb02877decaf0feb583d62be30b0c537da6080b78639e2ed1beb5d663",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_casual_pose02_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_casual_pose02_serious.png",
+      "sha256": "224d44a54a24ded54fc8298518721a40d310fc86b1d2ec49f8e1f92b249689f8",
+      "source_sha256": "224d44a54a24ded54fc8298518721a40d310fc86b1d2ec49f8e1f92b249689f8",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_casual_pose02_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_casual_pose02_smile.png",
+      "sha256": "1663e019bdf6ae93056dcc988b2659c6ec195107643bf0d60d9056acb0a4c15f",
+      "source_sha256": "1663e019bdf6ae93056dcc988b2659c6ec195107643bf0d60d9056acb0a4c15f",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_casual_pose02_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_casual_pose02_surprise.png",
+      "sha256": "d343da8e354598f18f67991685a69858ef4125a1ed35c4345687bdaf3e00f0d2",
+      "source_sha256": "d343da8e354598f18f67991685a69858ef4125a1ed35c4345687bdaf3e00f0d2",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_casual_pose02_teary.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_casual_pose02_teary.png",
+      "sha256": "64cf0bdcb02877decaf0feb583d62be30b0c537da6080b78639e2ed1beb5d663",
+      "source_sha256": "64cf0bdcb02877decaf0feb583d62be30b0c537da6080b78639e2ed1beb5d663",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_home_pose01_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_home_pose01_blush.png",
+      "sha256": "5af042dc88e61325e82312251b6a4e56aec297a3b8ebfd4b241237c9eeddb38f",
+      "source_sha256": "5af042dc88e61325e82312251b6a4e56aec297a3b8ebfd4b241237c9eeddb38f",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_home_pose01_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_home_pose01_neutral.png",
+      "sha256": "a1ab2bc99ef90ddf0b7ca2cc129f9c6f6933bf58ee2557feab60e16a5de6fb4f",
+      "source_sha256": "a1ab2bc99ef90ddf0b7ca2cc129f9c6f6933bf58ee2557feab60e16a5de6fb4f",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_home_pose01_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_home_pose01_smile.png",
+      "sha256": "43434e65873f744521dbc5c3cce576c8b1152578c7b46e0b00acc74bafb8c7c6",
+      "source_sha256": "43434e65873f744521dbc5c3cce576c8b1152578c7b46e0b00acc74bafb8c7c6",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_home_pose02_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_home_pose02_blush.png",
+      "sha256": "d04824d97494fbcc2756370701ceaa242a6d2283c9a344271e58ee98753e4911",
+      "source_sha256": "d04824d97494fbcc2756370701ceaa242a6d2283c9a344271e58ee98753e4911",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_home_pose02_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_home_pose02_neutral.png",
+      "sha256": "67c99aa492115d69b7b5c5580b5f36118ba744aba482a466c1b882e4f34a67c3",
+      "source_sha256": "67c99aa492115d69b7b5c5580b5f36118ba744aba482a466c1b882e4f34a67c3",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_home_pose02_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_home_pose02_sad.png",
+      "sha256": "77b9fc1ecfcffd06c79c4a7027acce3e9aa39fd4dae688fe6eefb3a121685d6a",
+      "source_sha256": "77b9fc1ecfcffd06c79c4a7027acce3e9aa39fd4dae688fe6eefb3a121685d6a",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_home_pose02_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_home_pose02_serious.png",
+      "sha256": "78297eda99bdf8bdc2500f54d8b459ec6e187b22a9a14fc0840f119927678ff0",
+      "source_sha256": "78297eda99bdf8bdc2500f54d8b459ec6e187b22a9a14fc0840f119927678ff0",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_home_pose02_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_home_pose02_smile.png",
+      "sha256": "b89c1dd87d31da36bff3f71cc54c35200abd1e427c0e4bb9ad5b61c72578814c",
+      "source_sha256": "b89c1dd87d31da36bff3f71cc54c35200abd1e427c0e4bb9ad5b61c72578814c",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_home_pose02_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_home_pose02_surprise.png",
+      "sha256": "535db69ab02ede2009282c157ce62cb133d7c21050befe23f547c702555ec31d",
+      "source_sha256": "535db69ab02ede2009282c157ce62cb133d7c21050befe23f547c702555ec31d",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose01_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose01_blush.png",
+      "sha256": "79769b69fcdaec323c186fd2276f680b2b778a9da8ecb9768b19c6ef53aa0074",
+      "source_sha256": "79769b69fcdaec323c186fd2276f680b2b778a9da8ecb9768b19c6ef53aa0074",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose01_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose01_laugh.png",
+      "sha256": "a8840c987be9f62b41df9f7c919ce054efcb220d4c157dbc159f628d11404a28",
+      "source_sha256": "a8840c987be9f62b41df9f7c919ce054efcb220d4c157dbc159f628d11404a28",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose01_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose01_neutral.png",
+      "sha256": "27521abe0bd2ca7b9155e6804d5edd5e8c36901a64636bee89c93b4d37e8acbb",
+      "source_sha256": "27521abe0bd2ca7b9155e6804d5edd5e8c36901a64636bee89c93b4d37e8acbb",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose01_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose01_pout.png",
+      "sha256": "3752f00ca61a7292b739e04bb43c4b9c2942fa040c98f83b29c982d5dc74065a",
+      "source_sha256": "3752f00ca61a7292b739e04bb43c4b9c2942fa040c98f83b29c982d5dc74065a",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose01_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose01_sad.png",
+      "sha256": "e3f0b4f15d04a63cb3ce313bf6a871394c3013be86db19721c6e3ee76ca33200",
+      "source_sha256": "e3f0b4f15d04a63cb3ce313bf6a871394c3013be86db19721c6e3ee76ca33200",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose01_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose01_serious.png",
+      "sha256": "398131805ce3b73f59b2e66f81bbe21e7bd55f2f12cc9736cdf5168ab8c1e8bc",
+      "source_sha256": "398131805ce3b73f59b2e66f81bbe21e7bd55f2f12cc9736cdf5168ab8c1e8bc",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose01_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose01_smile.png",
+      "sha256": "3e7bee28160979fc58a474408e9bfb5c32361a97417c3af6b7ff4313193dcecf",
+      "source_sha256": "3e7bee28160979fc58a474408e9bfb5c32361a97417c3af6b7ff4313193dcecf",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose01_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose01_surprise.png",
+      "sha256": "ba424460e33c2c818ef3542eb6c4f5fbba1f5966f25dc2434859a3512a5e6fd7",
+      "source_sha256": "ba424460e33c2c818ef3542eb6c4f5fbba1f5966f25dc2434859a3512a5e6fd7",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose02_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose02_blush.png",
+      "sha256": "e2fb239a598fedb4fd23ebc2179ab8b6f05f09ef6335d9114180ba3cac9756f9",
+      "source_sha256": "e2fb239a598fedb4fd23ebc2179ab8b6f05f09ef6335d9114180ba3cac9756f9",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose02_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose02_laugh.png",
+      "sha256": "f8c6a02b7596c20c30c7f3f751ae83071e706127de66acdb262f2f70c5a90771",
+      "source_sha256": "f8c6a02b7596c20c30c7f3f751ae83071e706127de66acdb262f2f70c5a90771",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose02_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose02_neutral.png",
+      "sha256": "88f01b389f86cad7c68da5d111f3fd647cb6d25aaff9d9367c9f507c6e9907af",
+      "source_sha256": "88f01b389f86cad7c68da5d111f3fd647cb6d25aaff9d9367c9f507c6e9907af",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose02_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose02_pout.png",
+      "sha256": "0e2f7c5f3daf607557df38e3b557c866de1008026eea548edbc77fa1ca109f20",
+      "source_sha256": "0e2f7c5f3daf607557df38e3b557c866de1008026eea548edbc77fa1ca109f20",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose02_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose02_sad.png",
+      "sha256": "6c183078b998069b63eaf64bcad9114500c102ea742a64b26132e3cdc0bcba9e",
+      "source_sha256": "6c183078b998069b63eaf64bcad9114500c102ea742a64b26132e3cdc0bcba9e",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose02_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose02_serious.png",
+      "sha256": "62b57bc8c38ec6afb389f46cc05f943f629d7ac87e26ffc119ae41116f8c33e7",
+      "source_sha256": "62b57bc8c38ec6afb389f46cc05f943f629d7ac87e26ffc119ae41116f8c33e7",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose02_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose02_smile.png",
+      "sha256": "526119582da5cf76c7af9aa1af1c72f2ed5cb084224129c188725190b93c2a6a",
+      "source_sha256": "526119582da5cf76c7af9aa1af1c72f2ed5cb084224129c188725190b93c2a6a",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose02_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose02_surprise.png",
+      "sha256": "dee7d4f492e7c075f6ca0a78339e6b926ee3d87482fc482e4bc4d81f6642bd68",
+      "source_sha256": "dee7d4f492e7c075f6ca0a78339e6b926ee3d87482fc482e4bc4d81f6642bd68",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose03_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose03_blush.png",
+      "sha256": "60bfed1e9c6a4c4a5d6ce35fc7d32a9843bd303ae406cbf3473d00f8fe2ff2d1",
+      "source_sha256": "60bfed1e9c6a4c4a5d6ce35fc7d32a9843bd303ae406cbf3473d00f8fe2ff2d1",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose03_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose03_laugh.png",
+      "sha256": "297f4a23f2431762c3c032da39165bfbdda6901b8641221b0df3f72f6c2a9482",
+      "source_sha256": "297f4a23f2431762c3c032da39165bfbdda6901b8641221b0df3f72f6c2a9482",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose03_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose03_neutral.png",
+      "sha256": "bfc25df92a6b1aa18247349cb0daf1d615b36abad255e95a4e1935add3ee9a93",
+      "source_sha256": "bfc25df92a6b1aa18247349cb0daf1d615b36abad255e95a4e1935add3ee9a93",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose03_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose03_pout.png",
+      "sha256": "57a0e5105ede211874d543958e9e9bc36eb9bf2af1cccaeb36ee5cb9587970d2",
+      "source_sha256": "57a0e5105ede211874d543958e9e9bc36eb9bf2af1cccaeb36ee5cb9587970d2",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose03_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose03_sad.png",
+      "sha256": "54efe00158b0578dcebae88721952b01c2ba651fd69dac281da07f1701541855",
+      "source_sha256": "54efe00158b0578dcebae88721952b01c2ba651fd69dac281da07f1701541855",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose03_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose03_serious.png",
+      "sha256": "5f3b504036ce6724b4f0a4b68c18bbbf4bf4475c1f629bcbccdb40989182f0cf",
+      "source_sha256": "5f3b504036ce6724b4f0a4b68c18bbbf4bf4475c1f629bcbccdb40989182f0cf",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose03_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose03_smile.png",
+      "sha256": "c792d1109c4b5aae4818c465c6447e5230d267992d76fccd5ef39911759dd947",
+      "source_sha256": "c792d1109c4b5aae4818c465c6447e5230d267992d76fccd5ef39911759dd947",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_office_pose03_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_office_pose03_surprise.png",
+      "sha256": "caac58bab14ca29eded22df5561906d46c8c25accfcc065ec348dcc8467a0348",
+      "source_sha256": "caac58bab14ca29eded22df5561906d46c8c25accfcc065ec348dcc8467a0348",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_special_pose01_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_special_pose01_blush.png",
+      "sha256": "9a9d6931a31302e60d35c537d8cf1a4e1416d5a7ed2fcf3c967cc8e11f0019e5",
+      "source_sha256": "9a9d6931a31302e60d35c537d8cf1a4e1416d5a7ed2fcf3c967cc8e11f0019e5",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_special_pose01_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_special_pose01_laugh.png",
+      "sha256": "8df4faf01463448e67396ea6843db4fe7c5f11167eab2b210634b9a72d9fa508",
+      "source_sha256": "8df4faf01463448e67396ea6843db4fe7c5f11167eab2b210634b9a72d9fa508",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_special_pose01_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_special_pose01_neutral.png",
+      "sha256": "848ebe6c958c9bbb8b5c2dd692da09cc99d57df03637374a5223631c5ddd690c",
+      "source_sha256": "848ebe6c958c9bbb8b5c2dd692da09cc99d57df03637374a5223631c5ddd690c",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_special_pose01_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_special_pose01_pout.png",
+      "sha256": "ba4d9d9bf010346afc043208d2841ef682b9a7bc3bc239d88b0e93def0f7b048",
+      "source_sha256": "ba4d9d9bf010346afc043208d2841ef682b9a7bc3bc239d88b0e93def0f7b048",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_special_pose01_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_special_pose01_sad.png",
+      "sha256": "7793894e6b86d1003dca34c8a8ea37c4e4b8b535d744b39b792e647094a62815",
+      "source_sha256": "7793894e6b86d1003dca34c8a8ea37c4e4b8b535d744b39b792e647094a62815",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_special_pose01_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_special_pose01_serious.png",
+      "sha256": "56bfc947557ea4ecfbf44000658cd94eedf8c8e762bf107b8eebd340986dca45",
+      "source_sha256": "56bfc947557ea4ecfbf44000658cd94eedf8c8e762bf107b8eebd340986dca45",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_special_pose01_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_special_pose01_smile.png",
+      "sha256": "65fbd4ac06771241387e9e659361f9f2c22fb783ddaf476104b89d3b992e55be",
+      "source_sha256": "65fbd4ac06771241387e9e659361f9f2c22fb783ddaf476104b89d3b992e55be",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_special_pose01_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/seoyun_special_pose01_surprise.png",
+      "sha256": "c230afcc6fbb6c540f5ab099cfcc208af8b99135a034ae30d2a9d005259a1253",
+      "source_sha256": "c230afcc6fbb6c540f5ab099cfcc208af8b99135a034ae30d2a9d005259a1253",
+      "note": "업무복 v2 그림체로 통일, 분홍 안쪽 머리 없음(다시 그림 + 업무복 v12 표정 얼굴) + 얼굴형까지 업무복과 같게 + 입가 점 제거, 2026-12-03; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_winter_pose01_blush.png": {
+      "from": "winter-v3-v001/final_1024/seoyun_winter_pose01_blush.png",
+      "sha256": "ce0d45c6d50584ad0816b8bc3d68eb3533dfab8406e1101fe28e729868a679f3",
+      "source_sha256": "ce0d45c6d50584ad0816b8bc3d68eb3533dfab8406e1101fe28e729868a679f3",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_winter_pose01_neutral.png": {
+      "from": "winter-v3-v001/final_1024/seoyun_winter_pose01_neutral.png",
+      "sha256": "3368ac80debd9fdb771558545aafa56041c71a813f0c30cf43ba99162a6a04ec",
+      "source_sha256": "3368ac80debd9fdb771558545aafa56041c71a813f0c30cf43ba99162a6a04ec",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/seoyun/seoyun_winter_pose01_smile.png": {
+      "from": "winter-v3-v001/final_1024/seoyun_winter_pose01_smile.png",
+      "sha256": "dcfaa62737243d7d7bf68f2391b33608dd450b0e92f0cca01efe13671ba86602",
+      "source_sha256": "dcfaa62737243d7d7bf68f2391b33608dd450b0e92f0cca01efe13671ba86602",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_casual_pose01_blush.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_blush.png",
+      "sha256": "80d360dc53a197d1c87fa1ce96de47f3a64c10768e0926d49de5d1a284214e91",
+      "source_sha256": "80d360dc53a197d1c87fa1ce96de47f3a64c10768e0926d49de5d1a284214e91",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_casual_pose01_neutral.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_neutral.png",
+      "sha256": "5dad710641c255db911462e59848548396d6cf38ad3020a5e402d5de1b1b900f",
+      "source_sha256": "5dad710641c255db911462e59848548396d6cf38ad3020a5e402d5de1b1b900f",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_casual_pose01_sad.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_sad.png",
+      "sha256": "db62fad4e0a695a22c2f6da312c4ae6cf04a9bf3e0f60ae6cc036728765df690",
+      "source_sha256": "db62fad4e0a695a22c2f6da312c4ae6cf04a9bf3e0f60ae6cc036728765df690",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_casual_pose01_serious.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_serious.png",
+      "sha256": "16750e4b37c582cfbae393f8a075403f1a670ebbd296c4be45dedb1d89e601c6",
+      "source_sha256": "16750e4b37c582cfbae393f8a075403f1a670ebbd296c4be45dedb1d89e601c6",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_casual_pose01_smile.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_smile.png",
+      "sha256": "5ebe716ae5bb46ec8fc3ad2fc8480547928d6c7c0ca0d53c82f5c76b2063d249",
+      "source_sha256": "5ebe716ae5bb46ec8fc3ad2fc8480547928d6c7c0ca0d53c82f5c76b2063d249",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_casual_pose01_surprise.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_surprise.png",
+      "sha256": "3f120ae67e18c148997637093ea8c268546dc45a388a4d76ed9fe6c42c7b2822",
+      "source_sha256": "3f120ae67e18c148997637093ea8c268546dc45a388a4d76ed9fe6c42c7b2822",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_casual_pose01_teary.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose01_teary.png",
+      "sha256": "db62fad4e0a695a22c2f6da312c4ae6cf04a9bf3e0f60ae6cc036728765df690",
+      "source_sha256": "db62fad4e0a695a22c2f6da312c4ae6cf04a9bf3e0f60ae6cc036728765df690",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_casual_pose02_blush.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose02_blush.png",
+      "sha256": "10f26d1c165ebfe3865d8a26a3edf1ab2e641ad463fa67257d6928fe9785683a",
+      "source_sha256": "10f26d1c165ebfe3865d8a26a3edf1ab2e641ad463fa67257d6928fe9785683a",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_casual_pose02_neutral.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose02_neutral.png",
+      "sha256": "8f8ceb2f2788bfb98a65c32f59e9e5cadcb4a11c1716be407b02cb4c93f3704e",
+      "source_sha256": "8f8ceb2f2788bfb98a65c32f59e9e5cadcb4a11c1716be407b02cb4c93f3704e",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_casual_pose02_sad.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose02_sad.png",
+      "sha256": "86fe8dd124cf320d764c92f26ee1c4abf71ae9636791375801811e45ae8d0592",
+      "source_sha256": "86fe8dd124cf320d764c92f26ee1c4abf71ae9636791375801811e45ae8d0592",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_casual_pose02_serious.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose02_serious.png",
+      "sha256": "d60e64e649cc13051932f515ce50dfd9c5aaa3c6bc7032e058f7bf44f27a40d7",
+      "source_sha256": "d60e64e649cc13051932f515ce50dfd9c5aaa3c6bc7032e058f7bf44f27a40d7",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_casual_pose02_smile.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose02_smile.png",
+      "sha256": "6aa7017e4f23c69ea2b732f97645c844eb7fc83046f4f2491069d6136d4cead3",
+      "source_sha256": "6aa7017e4f23c69ea2b732f97645c844eb7fc83046f4f2491069d6136d4cead3",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_casual_pose02_surprise.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_casual_pose02_surprise.png",
+      "sha256": "fc6c0df8f80f12ae417a6146c18205b0c44538d3f8c019b0b6001d3d27a82662",
+      "source_sha256": "fc6c0df8f80f12ae417a6146c18205b0c44538d3f8c019b0b6001d3d27a82662",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_home_pose01_blush.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose01_blush.png",
+      "sha256": "8bdc456d9b3ebdd4c6b6d9ab894886da85e68a47ed8a2263aff89f6eb35c9f67",
+      "source_sha256": "8bdc456d9b3ebdd4c6b6d9ab894886da85e68a47ed8a2263aff89f6eb35c9f67",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_home_pose01_neutral.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose01_neutral.png",
+      "sha256": "1eb751bc69502705b77aded2e93fdcca565edbcd4dff26617d20cd66d576f597",
+      "source_sha256": "1eb751bc69502705b77aded2e93fdcca565edbcd4dff26617d20cd66d576f597",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_home_pose01_sad.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose01_sad.png",
+      "sha256": "719b246752fb39d486430e93b01ebc89cb96ee462fdec11818e20b67441a97e3",
+      "source_sha256": "719b246752fb39d486430e93b01ebc89cb96ee462fdec11818e20b67441a97e3",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_home_pose01_serious.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose01_serious.png",
+      "sha256": "66046435cec24c8fd61058bf66d3ec63a9f0ac0ae3270b87e90d9878fa3456c2",
+      "source_sha256": "66046435cec24c8fd61058bf66d3ec63a9f0ac0ae3270b87e90d9878fa3456c2",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_home_pose01_smile.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose01_smile.png",
+      "sha256": "3c8346a47ae225f36453e61cdeede4a30d2289c3113549892c4d708478bc931f",
+      "source_sha256": "3c8346a47ae225f36453e61cdeede4a30d2289c3113549892c4d708478bc931f",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_home_pose01_surprise.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose01_surprise.png",
+      "sha256": "cf78d28ee9f4d2fb0303b99fbfb6a7a53a93023fbbc199339cf7060313c9b9fd",
+      "source_sha256": "cf78d28ee9f4d2fb0303b99fbfb6a7a53a93023fbbc199339cf7060313c9b9fd",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_home_pose02_blush.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose02_blush.png",
+      "sha256": "67b0fad334460e8b3518078fdc3dbf9ef7af418064104aa593345f8bbeb9f673",
+      "source_sha256": "67b0fad334460e8b3518078fdc3dbf9ef7af418064104aa593345f8bbeb9f673",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_home_pose02_neutral.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose02_neutral.png",
+      "sha256": "56f0ef17b5826ea276a0f1368c60dcda344edfdac13503769a321840d92a00c7",
+      "source_sha256": "56f0ef17b5826ea276a0f1368c60dcda344edfdac13503769a321840d92a00c7",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_home_pose02_sad.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose02_sad.png",
+      "sha256": "ec596bed41a095d06aaf673da996209a931f289a233d7ff5139f25fa02b464e8",
+      "source_sha256": "ec596bed41a095d06aaf673da996209a931f289a233d7ff5139f25fa02b464e8",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_home_pose02_serious.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose02_serious.png",
+      "sha256": "bc94b0993090667f092c44076f10bce913ca32594e85427cafbe5af9e23436fd",
+      "source_sha256": "bc94b0993090667f092c44076f10bce913ca32594e85427cafbe5af9e23436fd",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_home_pose02_smile.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose02_smile.png",
+      "sha256": "2a6ef20ac22e1f2214ffb770b054f080978946ceb379ddf78ec34a7bbb6948b3",
+      "source_sha256": "2a6ef20ac22e1f2214ffb770b054f080978946ceb379ddf78ec34a7bbb6948b3",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_home_pose02_surprise.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_home_pose02_surprise.png",
+      "sha256": "6f14f3a92fcd7a54b75b5218832ff3874c2bd0fc4cf972b678539a91492b7841",
+      "source_sha256": "6f14f3a92fcd7a54b75b5218832ff3874c2bd0fc4cf972b678539a91492b7841",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 턱 아래 남은 원래 턱선·밝은 턱 띠를 목 색으로 정리해 이중 턱 없앰(chin_double_fix), 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose01_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose01_blush.png",
+      "sha256": "364423c590bd56ed88ab038ce85e14a1b51b83e7d28c825a37df9644881f96f2",
+      "source_sha256": "364423c590bd56ed88ab038ce85e14a1b51b83e7d28c825a37df9644881f96f2",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose01_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose01_laugh.png",
+      "sha256": "8a41023db69080c7c0edcc231800e1b2b4162e55a90cb9cb16b3d7c541ae10be",
+      "source_sha256": "8a41023db69080c7c0edcc231800e1b2b4162e55a90cb9cb16b3d7c541ae10be",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose01_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose01_neutral.png",
+      "sha256": "c98fdf2d9c532c6bd70f1c88ae081a49e6cdb33a182d9f090c33f11f965b3ec2",
+      "source_sha256": "c98fdf2d9c532c6bd70f1c88ae081a49e6cdb33a182d9f090c33f11f965b3ec2",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose01_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose01_pout.png",
+      "sha256": "9763642d93d003c7f3062ab0a1a51fffe1c3c582927d172e31235ff9f5ef95bc",
+      "source_sha256": "9763642d93d003c7f3062ab0a1a51fffe1c3c582927d172e31235ff9f5ef95bc",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose01_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose01_sad.png",
+      "sha256": "403f55b638fa6fd630084fa50730debedafceb40b15652ba1fd7ee1ebf521f2d",
+      "source_sha256": "403f55b638fa6fd630084fa50730debedafceb40b15652ba1fd7ee1ebf521f2d",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose01_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose01_serious.png",
+      "sha256": "da52c03a93c2431b4530ce01309867c7abfd6ceb8afc27ed0cd268e3e7370eec",
+      "source_sha256": "da52c03a93c2431b4530ce01309867c7abfd6ceb8afc27ed0cd268e3e7370eec",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose01_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose01_smile.png",
+      "sha256": "97018d1abdad5491f83ee2b47d39d904ac17408880311dbac275bbda7fde776c",
+      "source_sha256": "97018d1abdad5491f83ee2b47d39d904ac17408880311dbac275bbda7fde776c",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose01_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose01_surprise.png",
+      "sha256": "4dbed180f680fc4474618742aeefc4a959f270fe24a298cff5d9deb9f12cffb7",
+      "source_sha256": "4dbed180f680fc4474618742aeefc4a959f270fe24a298cff5d9deb9f12cffb7",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose02_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose02_blush.png",
+      "sha256": "1a3992050a33a3f04e90af49404fe846e01d51faac72c485c3a3a2cb493be546",
+      "source_sha256": "1a3992050a33a3f04e90af49404fe846e01d51faac72c485c3a3a2cb493be546",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose02_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose02_laugh.png",
+      "sha256": "273177e686e2a09f2f9ba0fbf2fbaa4136dc1c186d166c9a1c1910ee26c7e741",
+      "source_sha256": "273177e686e2a09f2f9ba0fbf2fbaa4136dc1c186d166c9a1c1910ee26c7e741",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose02_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose02_neutral.png",
+      "sha256": "aa6f828e2e0d6f8395f0b0236a567f26f2eb0ad37d24b2e1b74a6ac93c41fcc1",
+      "source_sha256": "aa6f828e2e0d6f8395f0b0236a567f26f2eb0ad37d24b2e1b74a6ac93c41fcc1",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose02_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose02_pout.png",
+      "sha256": "c15705343f20dc012cb4b1559eefb74b6bc25877f9752284a22d2cef580a95c6",
+      "source_sha256": "c15705343f20dc012cb4b1559eefb74b6bc25877f9752284a22d2cef580a95c6",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose02_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose02_sad.png",
+      "sha256": "c7eb8f8d7a22943695457a75718d94f424412912fecc826ac075c4d54968a1e1",
+      "source_sha256": "c7eb8f8d7a22943695457a75718d94f424412912fecc826ac075c4d54968a1e1",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose02_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose02_serious.png",
+      "sha256": "1d9f1d01250c82d90dd8ce9be219145c7d14aaa519ae1b0dc337d6ebcac6b06d",
+      "source_sha256": "1d9f1d01250c82d90dd8ce9be219145c7d14aaa519ae1b0dc337d6ebcac6b06d",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose02_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose02_smile.png",
+      "sha256": "90490bba607cb67f68b1fa18f63ffab6c7afea3ed656d09eb8a06d23dbfb9f85",
+      "source_sha256": "90490bba607cb67f68b1fa18f63ffab6c7afea3ed656d09eb8a06d23dbfb9f85",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose02_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose02_surprise.png",
+      "sha256": "7bda6cd32547d7bcb306cb5f9035d6ce3d17c8d6afba37249b1de31c1a49a634",
+      "source_sha256": "7bda6cd32547d7bcb306cb5f9035d6ce3d17c8d6afba37249b1de31c1a49a634",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 목선 레이스 덧댄 티 다시 그림(로컬 ComfyUI), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose03_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose03_blush.png",
+      "sha256": "59f2a7f55baf3f565631905ea543b251c869a60a7a0da9356e2bc42a53669329",
+      "source_sha256": "59f2a7f55baf3f565631905ea543b251c869a60a7a0da9356e2bc42a53669329",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose03_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose03_laugh.png",
+      "sha256": "2a9699586cbe4e7e6abbe525fbc4f26886d9dcc628f34b39a9af8b130905e7f0",
+      "source_sha256": "2a9699586cbe4e7e6abbe525fbc4f26886d9dcc628f34b39a9af8b130905e7f0",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose03_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose03_neutral.png",
+      "sha256": "5d5831a55a40089993234949e81ff6ec49c8be2aec876684fcbce5c94838467c",
+      "source_sha256": "5d5831a55a40089993234949e81ff6ec49c8be2aec876684fcbce5c94838467c",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose03_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose03_pout.png",
+      "sha256": "a667527295bce90b970c19f823c7d9fb5ea35922b5f9ff98525e1e5d6839ed3f",
+      "source_sha256": "a667527295bce90b970c19f823c7d9fb5ea35922b5f9ff98525e1e5d6839ed3f",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose03_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose03_sad.png",
+      "sha256": "d0f8cd18e4165b0ad76ac1bf10286b8ed18c5c0819a1b44c438dda4345f928bf",
+      "source_sha256": "d0f8cd18e4165b0ad76ac1bf10286b8ed18c5c0819a1b44c438dda4345f928bf",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose03_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose03_serious.png",
+      "sha256": "63661ee0e0b0157935374bb1c35766545aa728b835be62d6d1a48ae71fba1b19",
+      "source_sha256": "63661ee0e0b0157935374bb1c35766545aa728b835be62d6d1a48ae71fba1b19",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose03_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose03_smile.png",
+      "sha256": "3d07623deb8e9bba62f1a1f0be41a5aba9ca632f90ba9cd1ff756ef3570c5ca6",
+      "source_sha256": "3d07623deb8e9bba62f1a1f0be41a5aba9ca632f90ba9cd1ff756ef3570c5ca6",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_office_pose03_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_office_pose03_surprise.png",
+      "sha256": "c680b288b9aec6cd11e8b1f5e98e1e42d14af0fc04876da41f7cb7fe01ef4510",
+      "source_sha256": "c680b288b9aec6cd11e8b1f5e98e1e42d14af0fc04876da41f7cb7fe01ef4510",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_special_pose01_blush.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_special_pose01_blush.png",
+      "sha256": "99adb053b7d3a3c065a64c5a98f0d472a1e87e24bd864235f9871f9af857b21f",
+      "source_sha256": "99adb053b7d3a3c065a64c5a98f0d472a1e87e24bd864235f9871f9af857b21f",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_special_pose01_laugh.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_special_pose01_laugh.png",
+      "sha256": "d4afca100d5134348722e612236d87bc7aee87c8bb209ac3a63b7360a986cea5",
+      "source_sha256": "d4afca100d5134348722e612236d87bc7aee87c8bb209ac3a63b7360a986cea5",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_special_pose01_neutral.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_special_pose01_neutral.png",
+      "sha256": "795b681d353ab59c765fca022b8d66684c6ac433611de1ca42fc96477d8c024b",
+      "source_sha256": "795b681d353ab59c765fca022b8d66684c6ac433611de1ca42fc96477d8c024b",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_special_pose01_pout.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_special_pose01_pout.png",
+      "sha256": "a1afeb671d58764f63f2e6e4db16d2404f7e17fd48c8aa60bd110b767f3e2317",
+      "source_sha256": "a1afeb671d58764f63f2e6e4db16d2404f7e17fd48c8aa60bd110b767f3e2317",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_special_pose01_sad.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_special_pose01_sad.png",
+      "sha256": "6dc03b52d39b0a3fd9e5a107cd1c9d6a19b9e3067963b5b49e142280254efbce",
+      "source_sha256": "6dc03b52d39b0a3fd9e5a107cd1c9d6a19b9e3067963b5b49e142280254efbce",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_special_pose01_serious.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_special_pose01_serious.png",
+      "sha256": "2f6fd1ffee7a574707541d9512c684e07ffa6ada2727f46ed8b44badac838380",
+      "source_sha256": "2f6fd1ffee7a574707541d9512c684e07ffa6ada2727f46ed8b44badac838380",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_special_pose01_smile.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_special_pose01_smile.png",
+      "sha256": "6847b7a1225286a4e14311f6fd43ec3014dc9dc04955e9027ea39332d9dc7ec2",
+      "source_sha256": "6847b7a1225286a4e14311f6fd43ec3014dc9dc04955e9027ea39332d9dc7ec2",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_special_pose01_surprise.png": {
+      "from": "heroine-hair-edge-v001/final_1024/yujin_special_pose01_surprise.png",
+      "sha256": "bb3ab2be49d6c72a882d1595d30d06b1c82f0a5c66463d4eea67acba675cc780",
+      "source_sha256": "bb3ab2be49d6c72a882d1595d30d06b1c82f0a5c66463d4eea67acba675cc780",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose01 표정 얼굴, 얼굴형·배율 맞춤), 생활복은 새 디자인, 생활복2·집2 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_winter_pose01_blush.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_winter_pose01_blush.png",
+      "sha256": "f52cd9f6f094d639d96e5278d14d40b91495a418aa5f84e571f8af75171179be",
+      "source_sha256": "f52cd9f6f094d639d96e5278d14d40b91495a418aa5f84e571f8af75171179be",
+      "note": "겨울 v3: 사용자 사진의 머스터드 더플코트를 푼 모양으로 새로 그림(나무 막대 토글·크림 밧줄 고리), 키를 기존 43/1488에 맞춤, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_winter_pose01_neutral.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_winter_pose01_neutral.png",
+      "sha256": "70a36be4bca4470498eb5ab613cb8fd8b2f626469e135ef405ef68f9ae15490e",
+      "source_sha256": "70a36be4bca4470498eb5ab613cb8fd8b2f626469e135ef405ef68f9ae15490e",
+      "note": "겨울 v3: 사용자 사진의 머스터드 더플코트를 푼 모양으로 새로 그림(나무 막대 토글·크림 밧줄 고리), 키를 기존 43/1488에 맞춤, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    },
+    "images/characters/yujin/yujin_winter_pose01_smile.png": {
+      "from": "yujin-outfits-redraw-v002/final_1024/yujin_winter_pose01_smile.png",
+      "sha256": "b98beec1389ff67d184a6ef7232db1bd953581c939972a6bd55e91f5ca2287cb",
+      "source_sha256": "b98beec1389ff67d184a6ef7232db1bd953581c939972a6bd55e91f5ca2287cb",
+      "note": "겨울 v3: 사용자 사진의 머스터드 더플코트를 푼 모양으로 새로 그림(나무 막대 토글·크림 밧줄 고리), 키를 기존 43/1488에 맞춤, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; 유진 의상 v002: 생활복 올리브 케이블 가디건+갈색 바지(pose01 흰 머그, pose02 안경), 집옷 라벤더 후드+차콜 조거, 겨울옷 업무복 위 차콜 롱코트; 옷·포즈·얼굴 유지한 채 전신 다시 그림(손 정리), 2026-12-07",
+      "locked": true
+    }
+  },
+  "runtime_size": "676x1014 (66% of 1024x1536, premultiplied Lanczos). Regenerate from the source files for higher resolutions."
+}
