@@ -94,3 +94,10 @@
 |---|---|
 | seoyun/seoyun_casual_pose01_sad.png | `bc1914b1afb6c3648416e1269617f3b1c1f65cc75a7e89ad71cebafc9fe24a9a` |
 | seoyun/seoyun_casual_pose02_sad.png | `d8d3be01d13c1c81d1f4f20a149e82f9a9d7595582646252079a9d0b00fb10a4` |
+
+## 안 쓰이는 teary 6장 게임에서 제거 (2026-12-09)
+
+- 대본의 울먹 장면 8곳을 엔진에서 확인한 결과, 실제로 보이는 teary는 `ria_casual_pose01_teary`, `seoyun_casual_pose01_teary` 두 장뿐이었다. 나머지 장면은 업무복이라 sad로 대체된다.
+- 게임 폴더에서 제거: 지현 생활복 pose01·02, 유진 생활복 pose01·02, 리아 생활복 pose02, 서윤 생활복 pose02의 teary. `SPRITES.json`·`SPRITE_METRICS.json` 항목도 삭제(238장).
+- 후보 폴더의 파일은 기록용으로 남겨 둔다.
+- 확인: lint 통과, `sprite_checks`·`art_checks` 통과.
