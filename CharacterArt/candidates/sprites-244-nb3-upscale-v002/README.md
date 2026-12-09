@@ -18,6 +18,10 @@
 2. 모델로 4배 확대(색과 알파를 따로)한 뒤 1024×1536으로 줄인다.
 3. 몸은 포즈의 neutral 1장만 처리한다. 다른 표정은 neutral과 달라진 얼굴 영역(+48px)만 같은 방법으로 처리해 16px 경계를 부드럽게 섞어 붙인다. 그래서 표정끼리 몸 픽셀이 같다.
 
+## 개별 수정
+
+- `yujin_office_pose01_laugh`: 업로드 원본부터 오른쪽 눈에 눈동자가 반쯤 남아 있었다(다른 유진 laugh는 두 눈 모두 감은 곡선). 같은 얼굴 배치의 `yujin_office_pose03_laugh` 오른쪽 감은 눈(x 525~600, y 145~210 안의 변화 영역)을 옮기고, 두 neutral의 저주파 색 차이를 더해 피부색을 맞춘 뒤 얼굴 영역만 다시 업스케일해 합성했다.
+
 ## 검사
 
 - 41장 모두 1024×1536 RGBA, 실루엣 덩어리 1개, 초록 번짐 0.
@@ -64,7 +68,7 @@
 | yujin/yujin_home_pose02_smile.png | `2599eda5c7c4de47b67c3dd880d392273aea0bfa3b95be89da7756c83257a5eb` | `5eb55b928b6b747d1db8542e174cc51b4d7f14a6c9d815e6f06bb7616fddd473` |
 | yujin/yujin_home_pose02_surprise.png | `246f71fab3ebf5b43c816f96fc6bfc2db3886b02fd08886c3ec74249af3a3a8b` | `be21bd489fbaa445a5b0083d3b9f8e08615d87a2111f4e93c701a52bb98a48cf` |
 | yujin/yujin_office_pose01_blush.png | `6c26dbba5a3e30950760007cc7eb03b5581e2001295d9535f31db3616fd64258` | `7f60ca238eeae6e5d0cd343780d73c6698958673bec86eabfaabb5b4e3dd32ee` |
-| yujin/yujin_office_pose01_laugh.png | `db5ff0a1068d2644d32b9dbf3e662317882e506c56c9eabffd90b9221b034cab` | `e2ae711b240c32ead2084d29012321754759de4c975b8b130cf675e34d1f8424` |
+| yujin/yujin_office_pose01_laugh.png | `db5ff0a1068d2644d32b9dbf3e662317882e506c56c9eabffd90b9221b034cab` | `7cc86e8b1b60b4c6edb01e05eb21d53500ed7c8123225770efc95c90ee927a59` |
 | yujin/yujin_office_pose01_neutral.png | `03b7a1dfebdb12a87daddf5458dd3c202917c2633d5789d1f3f5949917a5974f` | `904a0a2b9f5430783d09cd0914f339555ef538a62a6e60d5ea1e198bf6e6fc56` |
 | yujin/yujin_office_pose01_pout.png | `b3dbe76fcc769caacf3f24347d079cc8110507326ef51e72016a499047e12e99` | `a2959ba314fa9a11663dd79c0d2803f7fe82d49af772ed89ce68964e67ee8b00` |
 | yujin/yujin_office_pose01_sad.png | `8251ed1a0f3868e75bfea75c893a97a94a639e78eff4980e0f401e4704c0892f` | `07cfed544407f2ca67e05c078d6e9f2a87333634378ca50720e726367d34a1e5` |
