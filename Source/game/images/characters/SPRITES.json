@@ -396,23 +396,23 @@
     },
     "images/characters/jihyun/jihyun_winter_pose01_blush.png": {
       "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_winter_pose01_blush.png",
-      "sha256": "703838e5f3d9c44cc0c2be2b4441a08710f188254ca30ee6cd049f7b1be5c3de",
+      "sha256": "30246f76186bc78f3153027e0b52ea5a24c1c7d6deb3d10db057e3919515a025",
       "source_sha256": "0e9624f125465730e651a90908fb53d4f89b7ba81f9811b218da5e54154a83f0",
-      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 사용자 요청으로 겨울옷 재생성본(조끼 없음, 갈색 벨트)으로 교체 — neutral 몸 공통, 얼굴은 표정별, Real-ESRGAN 선명화, 기존 알파 유지, 오른쪽 소매 보라빛 사각 자국 색 보정 / 2026-12-10 재교체: 검은 벨트 버전(사용자가 채팅에 첨부한 Gemini 이미지 3장)으로 교체, 같은 방법",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 사용자 요청으로 겨울옷 재생성본(조끼 없음, 갈색 벨트)으로 교체 — neutral 몸 공통, 얼굴은 표정별, Real-ESRGAN 선명화, 기존 알파 유지, 오른쪽 소매 보라빛 사각 자국 색 보정 / 2026-12-10 재교체: 검은 벨트 버전(사용자가 채팅에 첨부한 Gemini 이미지 3장)으로 교체, 같은 방법 / 2026-12-10: 벨트 가죽 색을 업무복(pose03) 벨트 갈색에 맞춤, 버클은 그대로",
       "locked": true
     },
     "images/characters/jihyun/jihyun_winter_pose01_neutral.png": {
       "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_winter_pose01_neutral.png",
-      "sha256": "1fd450b50c66dcdb70c14f68aae1577296d2054bfa149e1018dccc686bff8d9f",
+      "sha256": "88d5b9dcd5f50cbfcb6303594ef393e1a739967c4a07f5676e1bc2d78ab4ed77",
       "source_sha256": "1cc2addb78f829e8cac35f7c103407f24635c3d98ba5ea5b2c0291fe442b4352",
-      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 사용자 요청으로 겨울옷 재생성본(조끼 없음, 갈색 벨트)으로 교체 — neutral 몸 공통, 얼굴은 표정별, Real-ESRGAN 선명화, 기존 알파 유지, 오른쪽 소매 보라빛 사각 자국 색 보정 / 2026-12-10 재교체: 검은 벨트 버전(사용자가 채팅에 첨부한 Gemini 이미지 3장)으로 교체, 같은 방법",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 사용자 요청으로 겨울옷 재생성본(조끼 없음, 갈색 벨트)으로 교체 — neutral 몸 공통, 얼굴은 표정별, Real-ESRGAN 선명화, 기존 알파 유지, 오른쪽 소매 보라빛 사각 자국 색 보정 / 2026-12-10 재교체: 검은 벨트 버전(사용자가 채팅에 첨부한 Gemini 이미지 3장)으로 교체, 같은 방법 / 2026-12-10: 벨트 가죽 색을 업무복(pose03) 벨트 갈색에 맞춤, 버클은 그대로",
       "locked": true
     },
     "images/characters/jihyun/jihyun_winter_pose01_smile.png": {
       "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_winter_pose01_smile.png",
-      "sha256": "bdad94cb1d9f59eb1894bc04e3516428286fc823cc839dc4523d2cee3e557cbc",
+      "sha256": "76ec1a4e7504c672a28cdb55e72aa989def01fde077f588f19fb1da3e27a5124",
       "source_sha256": "12f21a804103a840a5b56d6c8f5ecaa586b180f82e730aa858cc31af1987baad",
-      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 감은 눈 두 곳을 사용자 Gemini 결과(closed_eyes zip)의 깨끗한 감은 눈 선으로 교체, 눈 위 쌍꺼풀 선은 지움. 눈 부분만 / 2026-12-10: 사용자 요청으로 겨울옷 재생성본(조끼 없음, 갈색 벨트)으로 교체 — neutral 몸 공통, 얼굴은 표정별, Real-ESRGAN 선명화, 기존 알파 유지, 오른쪽 소매 보라빛 사각 자국 색 보정 / 2026-12-10 재교체: 검은 벨트 버전(사용자가 채팅에 첨부한 Gemini 이미지 3장)으로 교체, 같은 방법",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 감은 눈 두 곳을 사용자 Gemini 결과(closed_eyes zip)의 깨끗한 감은 눈 선으로 교체, 눈 위 쌍꺼풀 선은 지움. 눈 부분만 / 2026-12-10: 사용자 요청으로 겨울옷 재생성본(조끼 없음, 갈색 벨트)으로 교체 — neutral 몸 공통, 얼굴은 표정별, Real-ESRGAN 선명화, 기존 알파 유지, 오른쪽 소매 보라빛 사각 자국 색 보정 / 2026-12-10 재교체: 검은 벨트 버전(사용자가 채팅에 첨부한 Gemini 이미지 3장)으로 교체, 같은 방법 / 2026-12-10: 벨트 가죽 색을 업무복(pose03) 벨트 갈색에 맞춤, 버클은 그대로",
       "locked": true
     },
     "images/characters/ria/ria_casual_pose01_blush.png": {
