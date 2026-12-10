@@ -31,10 +31,10 @@
       "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose01_smile.png": {
-      "from": "sprites-244-nb3-fix-v001/jihyun/jihyun_casual_pose01_smile.png",
-      "sha256": "04aeb82137b6bc4d85935925bf637282746446bc3efd7da995b5752623fcfba2",
+      "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_casual_pose01_smile.png",
+      "sha256": "e4f2ef5b854e393286e21ffd6f7f5bdcbbaa032a695f5911cedd4863bfb3eb72",
       "source_sha256": "04aeb82137b6bc4d85935925bf637282746446bc3efd7da995b5752623fcfba2",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 왼쪽 아래 머리끝 회청색 얼룩·가닥 사이 회색 배경·귀 옆 테두리 정리(hair_fix clean_edges), 2026-12-06; nb3 244장 세트로 교체(v001), 2026-12-09",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 왼쪽 아래 머리끝 회청색 얼룩·가닥 사이 회색 배경·귀 옆 테두리 정리(hair_fix clean_edges), 2026-12-06; nb3 244장 세트로 교체(v001), 2026-12-09 / 2026-12-10: 감은 눈 두 곳을 사용자 Gemini 결과(closed_eyes zip)의 깨끗한 감은 눈 선으로 교체, 눈 위 쌍꺼풀 선은 지움. 눈 부분만",
       "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose01_surprise.png": {
@@ -73,10 +73,10 @@
       "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose02_smile.png": {
-      "from": "sprites-244-nb3-upscale-v002/jihyun/jihyun_casual_pose02_smile.png",
-      "sha256": "0f9425339dd6954a2237026b2d4a77a53f08814a37f47c0c8aa50b982a1796f0",
+      "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_casual_pose02_smile.png",
+      "sha256": "59ea8c9e57b5457e943b5eec6a7317e86ef74a2bfbef705317600c0c4df11741",
       "source_sha256": "0f9425339dd6954a2237026b2d4a77a53f08814a37f47c0c8aa50b982a1796f0",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 포즈2 전체 다시 그림(v2 뒷머리 판 안내, seed 7, 양쪽 머리 볼륨) + 업무복 표정 얼굴형째, 2026-12-06; nb3 244장 세트로 교체(v002), 2026-12-09",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; 포즈2 전체 다시 그림(v2 뒷머리 판 안내, seed 7, 양쪽 머리 볼륨) + 업무복 표정 얼굴형째, 2026-12-06; nb3 244장 세트로 교체(v002), 2026-12-09 / 2026-12-10: 감은 눈 두 곳을 사용자 Gemini 결과(closed_eyes zip)의 깨끗한 감은 눈 선으로 교체, 눈 위 쌍꺼풀 선은 지움. 눈 부분만",
       "locked": true
     },
     "images/characters/jihyun/jihyun_casual_pose02_surprise.png": {
@@ -115,10 +115,10 @@
       "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose01_smile.png": {
-      "from": "(zip) office-v2-sprites-244-nb3-final.zip:jihyun/jihyun_home_pose01_smile.png",
-      "sha256": "5afefa195ed5a47cf866214a449ffcb24890283f34189f63a1abaccddc87cc93",
+      "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_home_pose01_smile.png",
+      "sha256": "603762b7853a7aeee477b8b71cbbbfeedc85ccea07d25d9107e8918a497137d1",
       "source_sha256": "5afefa195ed5a47cf866214a449ffcb24890283f34189f63a1abaccddc87cc93",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 감은 눈 두 곳을 사용자 Gemini 결과(closed_eyes zip)의 깨끗한 감은 눈 선으로 교체, 눈 위 쌍꺼풀 선은 지움. 눈 부분만",
       "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose01_surprise.png": {
@@ -213,10 +213,10 @@
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_smile.png": {
-      "from": "(zip) office-v2-sprites-244-nb3-final.zip:jihyun/jihyun_office_pose01_smile.png",
-      "sha256": "aa5372294d6a986ffb01340d2088e3713e16f9f6d4138e2686a9f82064d32a6d",
+      "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_office_pose01_smile.png",
+      "sha256": "cd3d5f3bcd0e508c4eb56e629f9980c97d63d8a6efa9625ae8cef5f78c374382",
       "source_sha256": "aa5372294d6a986ffb01340d2088e3713e16f9f6d4138e2686a9f82064d32a6d",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 리아 사원증도 같은 새 카드(pose01은 기울기 맞춤), 남은 옛 판 조각 제거; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 감은 눈 두 곳을 사용자 Gemini 결과(closed_eyes zip)의 깨끗한 감은 눈 선으로 교체, 눈 위 쌍꺼풀 선은 지움. 눈 부분만",
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose01_surprise.png": {
@@ -269,10 +269,10 @@
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose02_smile.png": {
-      "from": "(zip) office-v2-sprites-244-nb3-final.zip:jihyun/jihyun_office_pose02_smile.png",
-      "sha256": "dc2242f00626c6c64e753d6a1e610f91d5d437ba506de903b8b4b2fa3716e8f0",
+      "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_office_pose02_smile.png",
+      "sha256": "5d05698d27bf0c1989539c504b8a95d5729a5360a0a19a54b58a5116e48ec5c8",
       "source_sha256": "dc2242f00626c6c64e753d6a1e610f91d5d437ba506de903b8b4b2fa3716e8f0",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 감은 눈 두 곳을 사용자 Gemini 결과(closed_eyes zip)의 깨끗한 감은 눈 선으로 교체, 눈 위 쌍꺼풀 선은 지움. 눈 부분만",
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose02_surprise.png": {
@@ -325,10 +325,10 @@
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose03_smile.png": {
-      "from": "(zip) office-v2-sprites-244-nb3-final.zip:jihyun/jihyun_office_pose03_smile.png",
-      "sha256": "422cf9c1a968bde5624d00767d3cc45480d60b2320156a63cc68f80e91bd387a",
+      "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_office_pose03_smile.png",
+      "sha256": "fc144819cb16746a186402765dc3349e2063778c4a978668422c1e973bb91f59",
       "source_sha256": "422cf9c1a968bde5624d00767d3cc45480d60b2320156a63cc68f80e91bd387a",
-      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 블라우스 목선을 pose01·02와 같게 다시 그림(윗단추만 풀린 작은 V, 가슴골 없음), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09",
+      "note": "업무복 v3: 사복과 같은 방식으로 다시 그림(정면, 불투명 셔츠), 사복과 같은 기준 얼굴을 얼굴형까지, B안 목선 레이스, 2026-12-06; 사원증 새로 그림(옛 붙임 자국 제거, 지현 pose02는 서류철 뒤로), 지현 블라우스 비침 제거, 2026-12-06; 사원증 규격 통일(같은 크기 세로형 카드·같은 글씨 크기); 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거, 머리 사이 옛 초록 배경 구멍), 2026-12-06; 머리 사이 구멍 경계 다듬음, 2026-12-06; 블라우스 목선을 pose01·02와 같게 다시 그림(윗단추만 풀린 작은 V, 가슴골 없음), 2026-12-06; 어두운 머리 바깥 살구색·흰색 테두리 가닥을 주변 머리색으로 정리(hair_rim_fix), 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 감은 눈 두 곳을 사용자 Gemini 결과(closed_eyes zip)의 깨끗한 감은 눈 선으로 교체, 눈 위 쌍꺼풀 선은 지움. 눈 부분만",
       "locked": true
     },
     "images/characters/jihyun/jihyun_office_pose03_surprise.png": {
@@ -409,10 +409,10 @@
       "locked": true
     },
     "images/characters/jihyun/jihyun_winter_pose01_smile.png": {
-      "from": "(zip) office-v2-sprites-244-nb3-final.zip:jihyun/jihyun_winter_pose01_smile.png",
-      "sha256": "12f21a804103a840a5b56d6c8f5ecaa586b180f82e730aa858cc31af1987baad",
+      "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_winter_pose01_smile.png",
+      "sha256": "fa899955e783f229f7617b1fa12a09bc58311bd098f4ae60e57e94825dc0c1bb",
       "source_sha256": "12f21a804103a840a5b56d6c8f5ecaa586b180f82e730aa858cc31af1987baad",
-      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 감은 눈 두 곳을 사용자 Gemini 결과(closed_eyes zip)의 깨끗한 감은 눈 선으로 교체, 눈 위 쌍꺼풀 선은 지움. 눈 부분만",
       "locked": true
     },
     "images/characters/ria/ria_casual_pose01_blush.png": {
