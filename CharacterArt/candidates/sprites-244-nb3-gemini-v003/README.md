@@ -107,3 +107,13 @@
 - `jihyun_home_pose02_surprise`: 'o' 입 위·오른쪽에 남아 있던 예전 미소 입꼬리 점과 옅은 윗입술 호를 피부색 채움(skinfill)으로 제거. 알파 변화 없음. 게임 폴더 파일과 같은 파일.
 - 픽셀 보정을 시도했다가 쓰지 않은 것: `seoyun_special_pose01` 오른쪽 머리 연보라 띠·떠 있는 조각. 보정 시 가장자리가 점선처럼 거칠어져 원본 유지.
 - Gemini 웹 처리 대기 목록(저장소 밖 `cache/review/gemini_web_kit`): 지현 잠옷 smile 윙크, 유진 laugh 4장 볼터치·감은 눈, 유진 생활복2 neutral 눈, 서윤 업무복3 sad/serious/surprise 입, (선택) 서윤 특별복 머리, 지현 업무복3 머리.
+
+## 7차 (2026-12-10, 사용자가 Gemini 웹으로 만든 결과 반영)
+
+- 입력: 사용자 업로드 `edited_character_sprites.zip` (SHA-256 `f8cd59d44b623fe5884ed9d3a610d08943ac0273324a3a5c21cc4e9ec4c61e65`, 13장, 832×1248). 외부 전송은 사용자가 직접 함.
+- 방법: Real-ESRGAN 애니 모델로 선명화 → SIFT 정렬 → 고칠 부위 타원만 색 맞춰 합성. 알파·나머지 픽셀은 원본 그대로.
+- 반영: `jihyun_home_pose02_smile`(윙크 눈), `seoyun_office_pose03_sad`·`serious`(X자 입 → 한 줄 입), `seoyun_office_pose03_surprise`(겹친 입 → 작은 벌린 입).
+- 쓰지 않음:
+  - 08 유진 생활복2 neutral: Gemini 눈은 모양·안경 콧등이 바뀌고 분홍빛이라 기존 유지.
+  - 02~05 유진 laugh: 얼굴 전체가 흐려지고 볼터치 개선이 미미.
+  - 06·07 머리: 머리 모양이 바뀌어 원래 몸에 맞출 수 없음.
