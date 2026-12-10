@@ -158,9 +158,9 @@
     },
     "images/characters/jihyun/jihyun_home_pose02_smile.png": {
       "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_home_pose02_smile.png",
-      "sha256": "9511011054ec995af175a56cc73a2671abb03baff0cb4b8f9f35c1faace838e1",
+      "sha256": "a384386388ea1650399e5399d506c407067b5ae4baf5a3b482386497623f1874",
       "source_sha256": "4995415523e05071f24843901b13e9c50434398cb294bd3747daa348edefcd8c",
-      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; nb3 244장 세트로 교체(v003), 2026-12-09 / 2026-12-10: 윙크 눈을 Gemini 웹 결과(업스케일 후)의 감은 눈 선으로 교체, 눈 부분만",
+      "note": "업무복 v2 그림체로 통일(다시 그림 + 업무복 pose02 표정 얼굴, 얼굴형까지), 생활복2는 정면판, 2026-12-04; 머리카락 누끼 정리(밝은 테두리·떠 있는 조각 제거), 2026-12-06; nb3 244장 세트로 교체(v003), 2026-12-09 / 2026-12-10: 윙크 눈을 Gemini 웹 결과(업스케일 후)의 감은 눈 선으로 교체, 눈 부분만 / 2026-12-10: 윙크 대신 두 눈 모두 감은 웃는 눈(Gemini 웹 결과, 눈 부분만)으로 변경 — home_pose01 smile과 같은 방식",
       "locked": true
     },
     "images/characters/jihyun/jihyun_home_pose02_surprise.png": {
