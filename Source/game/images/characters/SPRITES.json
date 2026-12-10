@@ -396,23 +396,23 @@
     },
     "images/characters/jihyun/jihyun_winter_pose01_blush.png": {
       "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_winter_pose01_blush.png",
-      "sha256": "312a238d7d53405fdc521f071e0c199b071a26d03fe3f555692f1ea808bceb2b",
+      "sha256": "703838e5f3d9c44cc0c2be2b4441a08710f188254ca30ee6cd049f7b1be5c3de",
       "source_sha256": "0e9624f125465730e651a90908fb53d4f89b7ba81f9811b218da5e54154a83f0",
-      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 사용자 요청으로 겨울옷 재생성본(조끼 없음, 갈색 벨트)으로 교체 — neutral 몸 공통, 얼굴은 표정별, Real-ESRGAN 선명화, 기존 알파 유지, 오른쪽 소매 보라빛 사각 자국 색 보정",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 사용자 요청으로 겨울옷 재생성본(조끼 없음, 갈색 벨트)으로 교체 — neutral 몸 공통, 얼굴은 표정별, Real-ESRGAN 선명화, 기존 알파 유지, 오른쪽 소매 보라빛 사각 자국 색 보정 / 2026-12-10 재교체: 검은 벨트 버전(사용자가 채팅에 첨부한 Gemini 이미지 3장)으로 교체, 같은 방법",
       "locked": true
     },
     "images/characters/jihyun/jihyun_winter_pose01_neutral.png": {
       "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_winter_pose01_neutral.png",
-      "sha256": "23223207236fd17629578e10c968f4a35ac81a7808a8efcc5cdaf85642ca8557",
+      "sha256": "1fd450b50c66dcdb70c14f68aae1577296d2054bfa149e1018dccc686bff8d9f",
       "source_sha256": "1cc2addb78f829e8cac35f7c103407f24635c3d98ba5ea5b2c0291fe442b4352",
-      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 사용자 요청으로 겨울옷 재생성본(조끼 없음, 갈색 벨트)으로 교체 — neutral 몸 공통, 얼굴은 표정별, Real-ESRGAN 선명화, 기존 알파 유지, 오른쪽 소매 보라빛 사각 자국 색 보정",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 사용자 요청으로 겨울옷 재생성본(조끼 없음, 갈색 벨트)으로 교체 — neutral 몸 공통, 얼굴은 표정별, Real-ESRGAN 선명화, 기존 알파 유지, 오른쪽 소매 보라빛 사각 자국 색 보정 / 2026-12-10 재교체: 검은 벨트 버전(사용자가 채팅에 첨부한 Gemini 이미지 3장)으로 교체, 같은 방법",
       "locked": true
     },
     "images/characters/jihyun/jihyun_winter_pose01_smile.png": {
       "from": "sprites-244-nb3-gemini-v003/jihyun/jihyun_winter_pose01_smile.png",
-      "sha256": "4ed5703e27799cfc184a5d677c95f7466adaadd8d648da89abf6860f09b097fc",
+      "sha256": "bdad94cb1d9f59eb1894bc04e3516428286fc823cc839dc4523d2cee3e557cbc",
       "source_sha256": "12f21a804103a840a5b56d6c8f5ecaa586b180f82e730aa858cc31af1987baad",
-      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 감은 눈 두 곳을 사용자 Gemini 결과(closed_eyes zip)의 깨끗한 감은 눈 선으로 교체, 눈 위 쌍꺼풀 선은 지움. 눈 부분만 / 2026-12-10: 사용자 요청으로 겨울옷 재생성본(조끼 없음, 갈색 벨트)으로 교체 — neutral 몸 공통, 얼굴은 표정별, Real-ESRGAN 선명화, 기존 알파 유지, 오른쪽 소매 보라빛 사각 자국 색 보정",
+      "note": "겨울 v3: 지금 디자인 그대로 다시 그림, 업무복 v3 얼굴을 얼굴형까지 옮김, 2026-12-06; nb3 244장 세트로 교체(zip), 2026-12-09 / 2026-12-10: 감은 눈 두 곳을 사용자 Gemini 결과(closed_eyes zip)의 깨끗한 감은 눈 선으로 교체, 눈 위 쌍꺼풀 선은 지움. 눈 부분만 / 2026-12-10: 사용자 요청으로 겨울옷 재생성본(조끼 없음, 갈색 벨트)으로 교체 — neutral 몸 공통, 얼굴은 표정별, Real-ESRGAN 선명화, 기존 알파 유지, 오른쪽 소매 보라빛 사각 자국 색 보정 / 2026-12-10 재교체: 검은 벨트 버전(사용자가 채팅에 첨부한 Gemini 이미지 3장)으로 교체, 같은 방법",
       "locked": true
     },
     "images/characters/ria/ria_casual_pose01_blush.png": {
