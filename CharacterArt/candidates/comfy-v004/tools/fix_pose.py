@@ -16,6 +16,8 @@ WORK = os.environ.get("WORK", "C:/Users/rhgks/AppData/Local/Temp/claude/ea177327
 # 포즈별 설정: box=얼굴 상자(없으면 진단값), body_sharpen=포즈 전체 선명화, face_sharpen_below=이 비율 밑이면 얼굴 선명화
 CFG = {
     "jihyun_office_pose02": {"box": [420, 112, 634, 262], "body_sharpen": True},
+    "jihyun_home_pose02": {"body_sharpen": True},
+    "jihyun_winter_pose01": {"body_sharpen": True},
 }
 
 
@@ -50,7 +52,7 @@ def run(who, pose, only=None):
             m = feature_mask(body, Es, box)
             fm = getattr(fix_body, f"{g}_{e}_mask", None)
             if fm: m = fm(m)
-            out, f = compose_face(body, Es, m)
+            out, f = compose_face(body, Es, m, extra=soft_diff(body, Es, box))
             pr = getattr(fix_body, f"{g}_protect", None)
             if pr:  # 얼굴 위에 놓인 손 등: 공통 몸 픽셀 유지
                 p = pr(body)[..., None]

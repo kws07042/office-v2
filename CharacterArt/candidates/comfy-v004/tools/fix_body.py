@@ -21,3 +21,86 @@ def jihyun_office_pose01_protect(body):
 def jihyun_office_pose01(N):
     # 왼쪽 어깨 위 점선처럼 끊긴 가는 머리카락 한 가닥 → 매끈한 한 가닥으로
     return redraw_strand(N, (436, 168, 452, 262))
+
+
+# jihyun_winter_pose01: 왼쪽 어깨 V자는 코트 어깨 주름 디자인으로 보여 손대지 않음(확인 필요).
+
+
+def jihyun_office_pose03(N):
+    # 왼쪽 어깨 쪽 머리의 살구색(탈색처럼 보이는) 가닥 → 같은 머리의 장밋빛 하이라이트 색으로. 명암 유지, 손·재킷 흰 테두리 제외
+    poly = _poly_mask(N.shape, [(395, 268), (428, 238), (463, 238), (463, 276), (440, 300), (426, 330), (418, 397), (399, 397), (399, 428), (356, 428), (356, 370)], soft=0)
+    rgb = N[..., :3].astype(np.float32); r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    peach = np.clip((g - 110) / 50, 0, 1) * (r > 170) * ((r - b) > 30) * (N[..., 3] > 0)
+    w = (peach * poly)[..., None]
+    w = np.maximum(w, cv2.GaussianBlur(w[..., 0], (0, 0), 0.8)[..., None] * (poly[..., None] > 0) * (r[..., None] > 120))
+    gain = np.array([171 / 246, 87 / 208, 87 / 184], np.float32)
+    out = N.copy()
+    out[..., :3] = (rgb * (1 - w) + rgb * gain * w).round().clip(0, 255).astype(np.uint8)
+    return out
+
+
+def _clean_above_lid(img, boxes, up=6, keep=1):
+    """감은 눈 선(진한 곡선) 바로 위의 중간 밝기 잔상(회색 속눈썹 번짐)을 주변 피부색으로 메운다."""
+    out = img.copy(); rgb = img[..., :3].astype(np.float32); lum = rgb.mean(-1)
+    for (x0, y0, x1, y1) in boxes:
+        L = lum[y0:y1, x0:x1]; dark = (L < 60).astype(np.uint8)
+        # 진한 선의 각 열 맨 윗점 위쪽 up px 띠
+        band = np.zeros_like(dark)
+        for x in range(dark.shape[1]):
+            ys = np.where(dark[:, x])[0]
+            if len(ys): t = ys.min(); band[max(0, t - up):max(0, t - keep), x] = 1
+        RB = rgb[y0:y1, x0:x1, 0] - rgb[y0:y1, x0:x1, 2]
+        m = band.astype(bool) & (((L > 70) & (L < 216)) | (RB < 44))
+        if not m.any(): continue
+        mm = np.zeros(lum.shape, np.uint8); mm[y0:y1, x0:x1] = m
+        mm = cv2.dilate(mm, np.ones((2, 2), np.uint8))
+        bgr = np.ascontiguousarray(out[..., 2::-1])
+        fixed = cv2.inpaint(bgr, mm, 3, cv2.INPAINT_TELEA)[..., ::-1]
+        out[..., :3][mm > 0] = fixed[mm > 0]
+    return out
+
+
+def jihyun_casual_pose02_smile(Es):
+    return _clean_above_lid(Es, [(482, 176, 528, 192), (560, 158, 602, 174)])
+
+
+_OUT = "C:/Users/rhgks/Documents/Codex/office-v2-comfy/CharacterArt/candidates/comfy-v004/characters"
+
+
+def _erase_mouth(img, box, drop=10, grow=2):
+    """box 안에서 피부보다 G가 drop 이상 낮은 픽셀(입선·입술)을 LaMa로 피부로 메운다."""
+    from lama_run import inpaint
+    x0, y0, x1, y1 = box; g = img[y0:y1, x0:x1, 1].astype(int)
+    m = np.zeros(img.shape[:2], np.uint8); m[y0:y1, x0:x1] = g < np.median(g) - drop
+    m = cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=grow)
+    P = 56; X0, Y0, X1, Y1 = max(0, x0 - P), max(0, y0 - P), x1 + P, y1 + P  # 주변 맥락 포함해 잘라서
+    out = img.copy()
+    out[Y0:Y1, X0:X1, :3] = inpaint(np.ascontiguousarray(img[Y0:Y1, X0:X1, :3]), m[Y0:Y1, X0:X1] > 0)
+    return out
+
+
+def _paste_lines(dst, src, sbox, center, scale=1.0, angle=0.0):
+    """src의 sbox 안 선·입술 명암(피부 대비 어두운 비율)만 곱하기로 dst의 center에 얹는다."""
+    x0, y0, x1, y1 = sbox; P = src[y0:y1, x0:x1, :3].astype(np.float32)
+    ref = np.median(P.reshape(-1, 3), axis=0)
+    ratio = np.clip(P / ref, 0, 1)
+    ratio = np.where(ratio.min(-1, keepdims=True) > 0.97, 1.0, ratio)
+    h, w = ratio.shape[:2]
+    M = cv2.getRotationMatrix2D((w / 2, h / 2), angle, scale)
+    M[0, 2] += center[0] - w / 2; M[1, 2] += center[1] - h / 2
+    R = cv2.warpAffine(ratio, M, (dst.shape[1], dst.shape[0]), flags=cv2.INTER_CUBIC, borderValue=(1, 1, 1))
+    out = dst.copy(); out[..., :3] = (dst[..., :3].astype(np.float32) * np.clip(R, 0, 1)).round().clip(0, 255).astype(np.uint8)
+    return out
+
+
+def jihyun_home_pose02_sad(Es):
+    # 슬픔인데 웃는 입 → 같은 지현 집1 sad의 입(선·입술 명암)으로. 집1 결과(characters/)가 먼저 만들어져 있어야 한다.
+    e = _erase_mouth(Es, (526, 216, 574, 245))
+    src = load(f"{_OUT}/jihyun/jihyun_home_pose01_sad.png")
+    return _paste_lines(e, src, (536, 224, 568, 242), (550, 232), scale=0.9)
+
+
+def jihyun_home_pose02_serious(Es):
+    e = _erase_mouth(Es, (526, 216, 574, 245))
+    src = load(f"{_OUT}/jihyun/jihyun_home_pose01_serious.png")
+    return _paste_lines(e, src, (528, 224, 566, 242), (549, 232), scale=0.9)

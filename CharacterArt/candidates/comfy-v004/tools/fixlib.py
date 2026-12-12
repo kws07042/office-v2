@@ -69,7 +69,7 @@ def fill_color_outward(rgba, it=12):
     return res.clip(0, 255).astype(np.uint8)
 
 
-def smooth_alpha(a, scale=4, sigma=2.0, lo=0.36, hi=0.56, band=3, close=7):
+def smooth_alpha(a, scale=4, sigma=2.0, lo=0.2, hi=0.8, band=3, close=7):
     """외곽 계단을 둥글게: 알파를 scale배 확대→가우시안→좁은 문턱 램프→면적 평균 축소. 외곽 band px 안만 바꾼다."""
     A = a[..., 3].astype(np.float32) / 255.0
     H, W = A.shape
@@ -141,8 +141,10 @@ def feature_mask(N, Es, box, thr=16, close=13, minpx=60):
     return (keep > 0) & hull
 
 
-def compose_face(N, Es, mask, grow=4, soft=2.5):
-    f = feather(mask, grow=grow, soft=soft)[..., None]
+def compose_face(N, Es, mask, grow=4, soft=2.5, extra=None):
+    f = feather(mask, grow=grow, soft=soft)
+    if extra is not None: f = np.maximum(f, extra)
+    f = f[..., None]
     out = N.astype(np.float32).copy()
     out[..., :3] = N[..., :3] * (1 - f) + Es[..., :3] * f
     return out.round().astype(np.uint8), f[..., 0]
@@ -201,3 +203,54 @@ def redraw_strand(a, box, deg=3, width=1.6, scale=8, amin=25, main_thr=200):
     crop[..., 3] = (newA * 255 + 0.5).astype(np.uint8)
     out = a.copy(); out[y0:y1, x0:x1] = crop
     return out
+
+
+def reshape_edge(a, box, chain, fill_rgb=None, hi_w=1.3, dk_w=1.2, dk_off=2.2, near=4, scale=8):
+    """box 안 윤곽을 chain(꺾은선, 윤곽 바깥에서 본 순서) 오른쪽/아래를 몸으로 다시 정한다.
+    옛 윤곽 근처의 밝은 테두리·검은 선은 몸 색으로 덮고, 새 윤곽을 따라 밝은 선(가장자리)·검은 선(안쪽)을 다시 그린다."""
+    x0, y0, x1, y1 = box; h, w = y1 - y0, x1 - x0
+    crop = a[y0:y1, x0:x1].astype(np.float32); A0 = crop[..., 3]
+    pts = np.array([(x - x0, y - y0) for x, y in chain], np.float32)
+    # 새 실루엣: chain + 상자 오른쪽 아래 모서리로 닫은 다각형(슈퍼샘플)
+    poly = np.vstack([pts, [[w + 2, pts[-1][1]], [w + 2, h + 2], [w + 2, -2], [pts[0][0], -2]]]) if False else None
+    big = np.zeros((h * scale, w * scale), np.uint8)
+    closed = np.vstack([pts, [[w, h], [w, 0]]]) if pts[0][1] <= 0.5 else np.vstack([pts, [[w, h], [w, pts[0][1]]]])
+    cv2.fillPoly(big, [((closed + 0.5) * scale).astype(np.int32)], 255)
+    newA = cv2.resize(big.astype(np.float32) / 255, (w, h), interpolation=cv2.INTER_AREA)
+    newA = np.maximum(newA, (A0 / 255) * (newA > 0.01))  # 원래 불투명은 실루엣 안에서 유지
+    # 옛 윤곽 근처(알파 경계 near px 이내)의 밝은·검은 선 → 몸 색
+    din = cv2.distanceTransform((A0 > 128).astype(np.uint8), cv2.DIST_L2, 3)
+    nearold = (din <= near) & (newA > 0.01)
+    rgb = crop[..., :3]; lum = rgb.mean(-1)
+    if fill_rgb is None:
+        body = (A0 > 250) & (lum > 25) & (lum < 110) & ~nearold
+        fill_rgb = np.median(rgb[body], axis=0)
+    rgb[nearold] = fill_rgb
+    # 새 선 그리기
+    def stroke(off, width):
+        c = np.zeros((h * scale, w * scale), np.uint8)
+        d = np.diff(pts, axis=0); nrm = np.stack([-d[:, 1], d[:, 0]], 1); nrm /= np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-6
+        nv = np.vstack([nrm[:1], (nrm[:-1] + nrm[1:]) / 2, nrm[-1:]])
+        nv /= np.linalg.norm(nv, axis=1, keepdims=True) + 1e-6
+        q = pts + nv * off  # chain 진행방향 기준 왼쪽 법선 = 몸 안쪽이 되게 chain 방향을 고른다
+        cv2.polylines(c, [((q + 0.5) * scale).astype(np.int32)], False, 255, max(1, int(width * scale)), cv2.LINE_AA)
+        return cv2.resize(c.astype(np.float32) / 255, (w, h), interpolation=cv2.INTER_AREA)
+    hi = stroke(-hi_w / 2, hi_w); dk = stroke(-dk_off, dk_w)
+    oldhi = a[y0:y1, x0:x1, :3].astype(np.float32)[(A0 > 200) & (lum > 140)]
+    hi_rgb = np.median(oldhi, axis=0) if len(oldhi) else np.array([200, 180, 160.])
+    rgb[:] = rgb * (1 - dk[..., None]) + np.array([0, 0, 0.]) * dk[..., None]
+    rgb[:] = rgb * (1 - hi[..., None]) + hi_rgb * hi[..., None]
+    crop[..., 3] = newA * 255
+    out = a.copy(); out[y0:y1, x0:x1] = crop.round().clip(0, 255).astype(np.uint8)
+    return out
+
+
+def soft_diff(N, Es, box, lo=3, hi=14, sigma=3.0):
+    """얼굴 피부 범위 안에서 차이 크기에 비례한 부드러운 섞음 비율(홍조처럼 옅게 퍼지는 차이용)."""
+    bn = cv2.GaussianBlur(N[..., :3].astype(np.float32), (0, 0), 2.5)
+    be = cv2.GaussianBlur(Es[..., :3].astype(np.float32), (0, 0), 2.5)
+    d = np.abs(be - bn).max(-1)
+    f = np.clip((d - lo) / (hi - lo), 0, 1)
+    hull = skin_hull(N, box, grow=0).astype(np.float32)
+    hull = cv2.GaussianBlur(cv2.erode(hull, np.ones((5, 5), np.uint8)), (0, 0), 2.0)
+    return cv2.GaussianBlur(f, (0, 0), sigma) * hull
