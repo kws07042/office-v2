@@ -147,12 +147,27 @@ def _smooth_hatch(img, boxes, sigma=2.2):
 
 
 # laugh: 렌즈 안 빗금 홍조 → blush 표정처럼 부드러운 홍조(획만 펴고 색은 유지)
+def _clean_pale(img, boxes, rb=22, lo=120):
+    """감은 눈 위 회백색 속눈썹 획(흰 얼룩처럼 보임) → 주변 피부로 메움. 붉은 쌍꺼풀 선·피부(R-B 큼)는 제외."""
+    out = img.copy()
+    for (x0, y0, x1, y1) in boxes:
+        sub = out[y0:y1, x0:x1, :3].astype(int)
+        L = sub @ np.array([0.299, 0.587, 0.114])
+        m = (((sub[..., 0] - sub[..., 2]) < rb) & (L > lo)).astype(np.uint8)
+        m = cv2.dilate(m, np.ones((3, 3), np.uint8))
+        red = cv2.dilate((((sub[..., 0] - sub[..., 2]) > 50) & (L < 215)).astype(np.uint8), np.ones((3, 3), np.uint8))
+        m = m & (1 - red)  # 붉은 쌍꺼풀 선과 그 1px 주변은 보호
+        out[y0:y1, x0:x1, :3] = cv2.inpaint(np.ascontiguousarray(out[y0:y1, x0:x1, :3]), m, 3, cv2.INPAINT_TELEA)
+    return out
+
+
 def yujin_office_pose01_laugh(Es):
-    return _smooth_hatch(Es, [(460, 176, 512, 202), (538, 174, 585, 200)])
+    # 오른쪽 감은 눈 위 회백색 획 정리(왼쪽은 회색 머리와 겹쳐 제외) + 렌즈 안 빗금 홍조 정리
+    return _smooth_hatch(_clean_pale(Es, [(535, 152, 592, 178)]), [(460, 176, 512, 202), (538, 174, 585, 200)])
 
 
 def yujin_office_pose02_laugh(Es):
-    return _smooth_hatch(Es, [(456, 180, 510, 202), (536, 178, 587, 200)])
+    return _smooth_hatch(_clean_pale(Es, [(535, 156, 595, 180)]), [(456, 180, 510, 202), (536, 178, 587, 200)])
 
 
 def yujin_office_pose03_laugh(Es):
@@ -160,7 +175,7 @@ def yujin_office_pose03_laugh(Es):
 
 
 def yujin_special_pose01_laugh(Es):
-    return _smooth_hatch(Es, [(465, 185, 512, 207), (535, 183, 589, 205)])
+    return _smooth_hatch(_clean_pale(Es, [(537, 160, 592, 184)]), [(465, 185, 512, 207), (535, 183, 589, 205)])
 
 
 def yujin_special_pose01(N):
@@ -242,8 +257,15 @@ def seoyun_special_pose01(N):
     # [알려진] 오른쪽 머리 가닥의 라벤더 점무늬(체크 노이즈) → 머리 띠 안에서만 3x3 중앙값으로 고르게(가닥 색·모양 유지)
     out = N.copy(); x0, y0, x1, y1 = 605, 130, 668, 330
     sub = N[y0:y1, x0:x1]; med = cv2.medianBlur(np.ascontiguousarray(sub[..., :3]), 3)
-    sel = sub[..., 3] > 230
+    rgb = sub[..., :3].astype(np.int16); lum = rgb.mean(-1)
+    # 머리(푸른·라벤더 계열, b>=r)만 바꾸고 후드(베이지, r>b)·검은 외곽선(lum<=45)은 원본 유지 → 후드 모서리 선이 점으로 끊기지 않게
+    sel = (sub[..., 3] > 230) & (rgb[..., 2] >= rgb[..., 0]) & (lum > 45) & (med.astype(np.int16).mean(-1) > 45)
     o = out[y0:y1, x0:x1, :3]; o[sel] = med[sel]
+    # 후드 모서리 안쪽의 흰 잔점(원본 합성 자국) → 주변 베이지로 메움
+    hx0, hy0, hx1, hy1 = 600, 280, 640, 310
+    h = out[hy0:hy1, hx0:hx1, :3]; hm = (h.astype(np.int16).mean(-1) > 228).astype(np.uint8)
+    if hm.any():
+        out[hy0:hy1, hx0:hx1, :3] = cv2.inpaint(np.ascontiguousarray(h), cv2.dilate(hm, np.ones((3, 3), np.uint8)), 2, cv2.INPAINT_TELEA)
     return smooth_edge_color(out)
 
 
@@ -279,3 +301,47 @@ def seoyun_winter_pose01_protect(body):
 def seoyun_casual_pose01_blush(Es):
     # 홍조가 세로 줄무늬 사각형(합성 자국) → 부드러운 홍조. 점·속눈썹 같은 어두운 선과 주변은 그대로
     return _smooth_hatch(Es, [(466, 180, 504, 228), (534, 180, 566, 228)], sigma=2.6)
+
+
+def _blush_boxes(Es, who, pose, pad=6, min_area=150):
+    """blush 표정이 neutral보다 붉어진 볼 영역(가장 큰 덩어리 2개)의 상자."""
+    N = load(f"{_SRC}/{who}/{who}_{pose}_neutral.png")
+    e = cv2.GaussianBlur(Es[..., :3].astype(np.float32), (0, 0), 3); n = cv2.GaussianBlur(N[..., :3].astype(np.float32), (0, 0), 3)
+    red = ((n[..., 1] - e[..., 1]) > 6) & ((e[..., 0] - e[..., 1]) > (n[..., 0] - n[..., 1]) + 4) & (Es[..., 3] > 250)
+    k, lab, st, _ = cv2.connectedComponentsWithStats(red.astype(np.uint8), 8)
+    idx = sorted(range(1, k), key=lambda i: -st[i, 4])[:2]
+    return [(int(st[i, 0]) - pad, int(st[i, 1]) - pad, int(st[i, 0] + st[i, 2]) + pad, int(st[i, 1] + st[i, 3]) + pad) for i in idx if st[i, 4] >= min_area]
+
+
+def _seoyun_blush(pose):
+    def f(Es):
+        # 세로 줄무늬 홍조(합성 자국) → 부드러운 홍조. 점·속눈썹 등 어두운 선과 그 주변은 그대로
+        return _smooth_hatch(Es, _blush_boxes(Es, "seoyun", pose), sigma=2.6)
+    return f
+
+
+seoyun_casual_pose02_blush = _seoyun_blush("casual_pose02")
+seoyun_office_pose01_blush = _seoyun_blush("office_pose01")
+seoyun_office_pose02_blush = _seoyun_blush("office_pose02")
+seoyun_special_pose01_blush = _seoyun_blush("special_pose01")
+seoyun_winter_pose01_blush = _seoyun_blush("winter_pose01")
+
+
+# 지현·유진 몸 외곽: 점선처럼 끊긴 외곽선 색을 리아·서윤과 같은 방식으로 고르게(2026-12-12 전수 확대 검수 후 추가)
+def _with_edge(f):
+    def g(N):
+        return smooth_edge_color(f(N) if f else N)
+    return g
+
+
+for _g in ["jihyun_casual_pose01", "jihyun_casual_pose02", "jihyun_home_pose01", "jihyun_home_pose02", "jihyun_office_pose01",
+           "jihyun_office_pose02", "jihyun_office_pose03", "jihyun_special_pose01", "jihyun_winter_pose01",
+           "yujin_casual_pose01", "yujin_casual_pose02", "yujin_home_pose01", "yujin_home_pose02", "yujin_office_pose01",
+           "yujin_office_pose02", "yujin_office_pose03", "yujin_winter_pose01"]:
+    globals()[_g] = _with_edge(globals().get(_g))
+
+
+def yujin_home_pose01_protect(body):
+    # 얼굴 밖 왼쪽 아래 머리끝 틈 가장자리(476~490, 250~262): 표정 원본마다 미세하게 다른 머리끝 → 공통 몸 유지(외곽 색 고르기 후 잔여 2~3px 발생 자리)
+    p = np.zeros(body.shape[:2], np.float32); p[250:262, 476:490] = 1
+    return p

@@ -87,7 +87,7 @@ def run(who, pose, only=None):
                 resid = int(rm.sum())
                 if resid == 0: break
                 m = m | (cv2.dilate(rm.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=3) > 0)
-            log[e] = {"resid": resid, "sharpened": bool(ratio < cfg.get("face_sharpen_below", 0.9) or cfg.get("body_sharpen")), "mask_px": int(m.sum())}
+            log[e] = {"resid": resid, "resid_xy": [[int(x), int(y)] for y, x in np.argwhere(rm)[:6]], "sharpened": bool(ratio < cfg.get("face_sharpen_below", 0.9) or cfg.get("body_sharpen")), "mask_px": int(m.sum())}
         post = getattr(fix_body, f"{g}_{e}_post", None)
         if post: out = post(out)
         save(out, f"{OUT}/{who}/{g}_{e}.png")

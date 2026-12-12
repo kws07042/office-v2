@@ -96,7 +96,8 @@ def smooth_alpha(a, scale=4, sigma=2.0, lo=0.2, hi=0.8, band=3, close=7):
     out[..., 3] = (newA * 255 + 0.5).clip(0, 255).astype(np.uint8)
     # 새로 생기거나 반투명이 된 외곽 픽셀 색은 안쪽 불투명 색으로(검은 점·배경색 번짐 제거)
     ext = fill_color_outward(a)
-    semi = edge & (out[..., 3] < 250)
+    # 틈·구멍이 메워져 새로 불투명해진 자리(원본 알파<128)도 안쪽 색으로(메운 자리에 검은 점이 남지 않게)
+    semi = edge & ((out[..., 3] < 250) | (a[..., 3] < 128))
     out[..., :3][semi] = ext[semi]
     return out
 
