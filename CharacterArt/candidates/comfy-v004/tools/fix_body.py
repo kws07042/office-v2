@@ -207,3 +207,75 @@ def ria_winter_pose01(N):
     return smooth_edge_color(N)
 
 
+
+
+# 서윤: 진단 "머리 외곽 점선" — 9개 포즈 모두 외곽 2px 띠 색을 고르게
+def seoyun_casual_pose01(N):
+    return smooth_edge_color(N)
+
+
+def seoyun_casual_pose02(N):
+    return smooth_edge_color(N)
+
+
+def seoyun_home_pose01(N):
+    return smooth_edge_color(N)
+
+
+def seoyun_home_pose02(N):
+    return smooth_edge_color(N)
+
+
+def seoyun_office_pose01(N):
+    return smooth_edge_color(N)
+
+
+def seoyun_office_pose02(N):
+    return smooth_edge_color(N)
+
+
+def seoyun_office_pose03(N):
+    return smooth_edge_color(N)
+
+
+def seoyun_special_pose01(N):
+    # [알려진] 오른쪽 머리 가닥의 라벤더 점무늬(체크 노이즈) → 머리 띠 안에서만 3x3 중앙값으로 고르게(가닥 색·모양 유지)
+    out = N.copy(); x0, y0, x1, y1 = 605, 130, 668, 330
+    sub = N[y0:y1, x0:x1]; med = cv2.medianBlur(np.ascontiguousarray(sub[..., :3]), 3)
+    sel = sub[..., 3] > 230
+    o = out[y0:y1, x0:x1, :3]; o[sel] = med[sel]
+    return smooth_edge_color(out)
+
+
+def seoyun_winter_pose01(N):
+    return smooth_edge_color(N)
+
+
+
+
+# 서윤: 입술·턱에 댄 손가락과 턱 아래(손·목)는 표정마다 섞이지 않게 공통 몸 고정
+def _finger_below(body, finger, below_y):
+    m = _poly_mask(body.shape, finger)
+    m[below_y:, :] = 1.0
+    return m
+
+
+def seoyun_casual_pose01_protect(body):
+    return _finger_below(body, [(512, 232), (530, 232), (562, 292), (536, 300)], 262)
+
+
+def seoyun_home_pose01_protect(body):
+    return _finger_below(body, [(512, 240), (528, 240), (560, 300), (535, 305)], 266)
+
+
+def seoyun_special_pose01_protect(body):
+    return _finger_below(body, [(524, 228), (540, 228), (572, 285), (548, 292)], 255)
+
+
+def seoyun_winter_pose01_protect(body):
+    return _finger_below(body, [(513, 236), (530, 236), (565, 300), (540, 305)], 262)
+
+
+def seoyun_casual_pose01_blush(Es):
+    # 홍조가 세로 줄무늬 사각형(합성 자국) → 부드러운 홍조. 점·속눈썹 같은 어두운 선과 주변은 그대로
+    return _smooth_hatch(Es, [(466, 180, 504, 228), (534, 180, 566, 228)], sigma=2.6)

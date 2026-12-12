@@ -28,6 +28,9 @@ CFG = {
     "ria_office_pose03": {"box": [437, 158, 657, 295]},
     "ria_special_pose01": {"box": [445, 159, 640, 355]},  # 진단 상자는 흔드는 손까지 포함 → 얼굴만
     "ria_winter_pose01": {"box": [447, 166, 674, 304]},
+    "seoyun_home_pose01": {"body_sharpen": True},  # neutral이 다른 표정보다 흐림
+    "seoyun_home_pose02": {"body_sharpen": True},
+    "seoyun_office_pose03": {"box": [438, 105, 605, 275]},  # 진단 상자가 어깨·팔까지 포함 → 얼굴만
 }
 
 
@@ -48,7 +51,7 @@ def run(who, pose, only=None):
     import fix_body
     fb = getattr(fix_body, g, None)
     if fb: N = fb(N)
-    body = smooth_alpha(N)
+    body = remove_specks(smooth_alpha(N), maxarea=40)  # 정리 후 본체와 떨어진 40px 이하 점 제거(지현·유진·리아는 해당 없음: 조각 0)
     os.makedirs(WORK, exist_ok=True); save(body, f"{WORK}/{g}_BODY.png")
     log = {}
     for e in exprs:

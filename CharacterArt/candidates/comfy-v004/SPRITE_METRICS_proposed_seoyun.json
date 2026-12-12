@@ -1,0 +1,29 @@
+{
+ "_note": "comfy-v004 seoyun: 외곽 정리로 알파>16 머리끝/발끝이 바뀐 파일만(원본 측정값 대비 변화량을 현재 값에 더함). 승인 시 SPRITE_METRICS.json의 해당 항목만 교체.",
+ "changes": {
+  "images/characters/seoyun/seoyun_home_pose01_blush.png": [
+   44,
+   1492
+  ],
+  "images/characters/seoyun/seoyun_home_pose01_neutral.png": [
+   44,
+   1492
+  ],
+  "images/characters/seoyun/seoyun_home_pose01_sad.png": [
+   44,
+   1491
+  ],
+  "images/characters/seoyun/seoyun_home_pose01_serious.png": [
+   44,
+   1491
+  ],
+  "images/characters/seoyun/seoyun_home_pose01_smile.png": [
+   44,
+   1492
+  ],
+  "images/characters/seoyun/seoyun_home_pose01_surprise.png": [
+   44,
+   1491
+  ]
+ }
+}

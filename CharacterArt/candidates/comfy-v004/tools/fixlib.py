@@ -287,3 +287,34 @@ def smooth_edge_color(a, band=2, sigma=1.6):
     sm = acc / np.maximum(ww, 1e-3)[..., None]
     out = a.copy(); out[..., :3][bandm] = sm[bandm].round().clip(0, 255).astype(np.uint8)
     return out
+
+
+def remove_specks(a, maxarea=40, thr=16):
+    """본체와 떨어진 작은 조각(알파>thr, 면적<=maxarea)을 투명하게."""
+    A = a[..., 3]
+    n, lab, st, _ = cv2.connectedComponentsWithStats((A > thr).astype(np.uint8), 8)
+    if n <= 2: return a
+    big = 1 + int(np.argmax(st[1:, 4]))
+    out = a.copy()
+    for i in range(1, n):
+        if i != big and st[i, 4] <= maxarea:
+            zone = cv2.dilate((lab == i).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+            out[..., 3][zone & (A <= 255)] = np.where(lab[zone & (A <= 255)] == big, A[zone & (A <= 255)], 0)
+    return out
+
+
+def darken_edge_bleed(a, box, band=3, lum_thr=105, dark_thr=80, sigma=4.0):
+    """box 안, 투명에서 band px 이내의 밝은 픽셀(배경색 번짐) → 주변 어두운 머리 픽셀 평균색으로."""
+    x0, y0, x1, y1 = box
+    out = a.copy()
+    sub = a[y0:y1, x0:x1].astype(np.float32)
+    A = sub[..., 3]
+    din = cv2.distanceTransform((A > 128).astype(np.uint8), cv2.DIST_L2, 3)
+    lum = sub[..., :3] @ np.array([0.299, 0.587, 0.114], np.float32)
+    edge = (A > 8) & (din <= band) & (lum > lum_thr) & (lum < 200) & (sub[..., 2] >= sub[..., 0] + 4)  # 라벤더(파랑≥빨강)만: 베이지 후드 등 제외
+    dark = ((A > 200) & (lum < dark_thr)).astype(np.float32)
+    acc = cv2.GaussianBlur(sub[..., :3] * dark[..., None], (0, 0), sigma); w = cv2.GaussianBlur(dark, (0, 0), sigma)
+    ok = edge & (w > 0.02)
+    col = acc / np.maximum(w, 1e-3)[..., None]
+    o = out[y0:y1, x0:x1, :3]; o[ok] = col[ok].round().clip(0, 255).astype(np.uint8)
+    return out
