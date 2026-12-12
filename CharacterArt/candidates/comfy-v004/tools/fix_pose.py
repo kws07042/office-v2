@@ -33,6 +33,28 @@ CFG = {
     "seoyun_office_pose03": {"box": [438, 105, 605, 275]},  # 진단 상자가 어깨·팔까지 포함 → 얼굴만
 }
 
+# 공통 몸 수리 목록(2026-12-13 전수 확대 검수): 끊긴 가닥 잇기(auto_bridge: 상자 안 마주 보는 끝 반복 잇기), 떨어진 조각(floats: 상자),
+# 외곽 파임 닫기(close_boxes), 작은 구멍 메우기 제외(hole_exclude: 신발끈 고리·허벅지 사이 등 원래 뚫린 곳)
+REPAIR = {
+    "jihyun_casual_pose01": {"floats": [[730, 520, 745, 545]]},
+    "jihyun_office_pose01": {"auto_bridge": [[638, 230, 678, 295]], "floats": [[650, 252, 660, 264]], "hole_exclude": [[530, 1115, 545, 1135]]},
+    "jihyun_office_pose02": {"auto_bridge": [[638, 230, 678, 295]]},
+    "jihyun_office_pose03": {"auto_bridge": [[638, 230, 678, 295]]},
+    "jihyun_winter_pose01": {"auto_bridge": [[638, 230, 678, 295]]},
+    "ria_casual_pose01": {"auto_bridge": [[650, 275, 690, 305]]},
+    "ria_casual_pose02": {"auto_bridge": [[650, 275, 690, 305]], "hole_exclude": [[525, 1320, 540, 1335]]},
+    "ria_office_pose02": {"auto_bridge": [[650, 275, 690, 305]]},
+    "ria_winter_pose01": {"auto_bridge": [[650, 275, 690, 305]], "floats": [[465, 105, 474, 113, 0]]},
+    "seoyun_casual_pose02": {"hole_exclude": [[455, 1375, 470, 1390]]},
+    "seoyun_office_pose02": {"auto_bridge": [[615, 250, 650, 290]]},
+    "seoyun_office_pose03": {"close_boxes": [[440, 1175, 465, 1200], [548, 1355, 570, 1390]]},
+    "seoyun_special_pose01": {"auto_bridge": [[618, 238, 648, 272], [660, 350, 692, 382]], "floats": [[630, 252, 640, 264], [673, 363, 683, 373], [707, 400, 715, 408]]},
+    "yujin_winter_pose01": {"auto_bridge": [[605, 185, 640, 260]], "floats": [[618, 228, 630, 254]]},
+}
+for _k, _v in REPAIR.items():
+    CFG.setdefault(_k, {}).update(_v)
+
+
 
 def run(who, pose, only=None):
     import fixlib
@@ -52,6 +74,7 @@ def run(who, pose, only=None):
     fb = getattr(fix_body, g, None)
     if fb: N = fb(N)
     body = remove_specks(smooth_alpha(N), maxarea=40)  # 정리 후 본체와 떨어진 40px 이하 점 제거(지현·유진·리아는 해당 없음: 조각 0)
+    body = repair_body(body, cfg)  # 끊긴 가닥·떨어진 조각·외곽 파임·작은 구멍(2026-12-13 전수 검수)
     os.makedirs(WORK, exist_ok=True); save(body, f"{WORK}/{g}_BODY.png")
     log = {}
     for e in exprs:

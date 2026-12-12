@@ -319,3 +319,189 @@ def darken_edge_bleed(a, box, band=3, lum_thr=105, dark_thr=80, sigma=4.0):
     col = acc / np.maximum(w, 1e-3)[..., None]
     o = out[y0:y1, x0:x1, :3]; o[ok] = col[ok].round().clip(0, 255).astype(np.uint8)
     return out
+
+
+def _end_info(A, rgb, x, y, r=2):
+    """끝점 주변 r px 안 불투명 픽셀의 평균색과 가닥 폭(거리변환 최대×2)."""
+    H, W = A.shape
+    y0, y1, x0, x1 = max(0, y - r), min(H, y + r + 1), max(0, x - r), min(W, x + r + 1)
+    sub = A[y0:y1, x0:x1] > 200
+    c = rgb[y0:y1, x0:x1][sub].mean(0) if sub.any() else rgb[y, x].astype(np.float32)
+    dt = cv2.distanceTransform((A > 128).astype(np.uint8), cv2.DIST_L2, 3)
+    w = float(dt[max(0, y - 3):y + 4, max(0, x - 3):x + 4].max()) * 2
+    return c.astype(np.float32), max(1.4, min(w, 4.0))
+
+
+def bridge_strands(a, pairs, scale=4):
+    """끊긴 머리 가닥 잇기: (x1,y1,x2,y2) 끝점 사이를 양 끝 가닥 폭·색으로 이은 선을 그린다(원본 불투명 픽셀은 그대로)."""
+    out = a.copy(); A = a[..., 3]; rgb = a[..., :3].astype(np.float32)
+    H, W = A.shape
+    for x1, y1, x2, y2 in pairs:
+        c1, w1 = _end_info(A, rgb, x1, y1); c2, w2 = _end_info(A, rgb, x2, y2)
+        pad = 8; bx0, by0 = max(0, min(x1, x2) - pad), max(0, min(y1, y2) - pad)
+        bx1, by1 = min(W, max(x1, x2) + pad + 1), min(H, max(y1, y2) + pad + 1)
+        hw, hh = (bx1 - bx0) * scale, (by1 - by0) * scale
+        cov = np.zeros((hh, hw), np.float32)
+        p1 = ((x1 - bx0 + 0.5) * scale, (y1 - by0 + 0.5) * scale); p2 = ((x2 - bx0 + 0.5) * scale, (y2 - by0 + 0.5) * scale)
+        n = 24
+        for i in range(n + 1):  # 폭을 w1→w2로 바꾸며 원을 이어 찍기
+            t = i / n; cx = p1[0] + (p2[0] - p1[0]) * t; cy = p1[1] + (p2[1] - p1[1]) * t
+            r = (w1 + (w2 - w1) * t) * scale / 2
+            cv2.circle(cov, (int(round(cx)), int(round(cy))), max(1, int(round(r))), 1.0, -1, lineType=cv2.LINE_AA)
+        cov = cv2.GaussianBlur(cov, (0, 0), scale * 0.35)
+        cov = cv2.resize(cov, (bx1 - bx0, by1 - by0), interpolation=cv2.INTER_AREA).clip(0, 1)
+        # 색: 끝점 사이 투영 위치에 따라 c1→c2
+        yy, xx = np.mgrid[by0:by1, bx0:bx1].astype(np.float32)
+        d = np.array([x2 - x1, y2 - y1], np.float32); L2 = float((d ** 2).sum()) or 1.0
+        t = (((xx - x1) * d[0] + (yy - y1) * d[1]) / L2).clip(0, 1)[..., None]
+        col = c1 * (1 - t) + c2 * t
+        sA = A[by0:by1, bx0:bx1].astype(np.float32) / 255
+        newA = np.maximum(sA, cov)
+        add = cov > sA + 0.02  # 새로 덮는 자리만 색을 바꾼다(가닥 쪽으로 기존 색과 섞음)
+        o = out[by0:by1, bx0:bx1]
+        mix = (rgb[by0:by1, bx0:bx1] * sA[..., None] + col * (newA - sA)[..., None]) / np.maximum(newA, 1e-3)[..., None]
+        o[..., :3][add] = mix[add].round().clip(0, 255).astype(np.uint8)
+        o[..., 3] = (newA * 255 + 0.5).clip(0, 255).astype(np.uint8)
+    return out
+
+
+def attach_or_drop(a, box, reach=10):
+    """box 안 떨어진 조각(알파>128 기준): 본체까지 reach px 안이면 가장 가까운 점끼리 이어 붙이고, 아니면 지운다."""
+    A = a[..., 3]; m = (A > 128).astype(np.uint8)
+    k, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    big = 1 + int(np.argmax(st[1:, 4]))
+    x0, y0, x1, y1 = box
+    ids = set(np.unique(lab[y0:y1, x0:x1])) - {0, big}
+    out = a
+    for i in ids:
+        if st[i, 4] > 400: continue
+        comp = lab == i
+        dist, (iy, ix) = cv2.distanceTransformWithLabels((lab != big).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)[0], (None, None)
+        bys, bxs = np.where(lab == big)
+        cys, cxs = np.where(comp)
+        # 가까운 쌍(조각 점마다 본체까지 거리, 최소)
+        dmap = cv2.distanceTransform((lab != big).astype(np.uint8), cv2.DIST_L2, 5)
+        j = int(np.argmin(dmap[cys, cxs])); fy, fx = int(cys[j]), int(cxs[j])
+        if dmap[fy, fx] <= reach:
+            win = 14; yy0, xx0 = max(0, fy - win), max(0, fx - win)
+            sub = (lab[yy0:fy + win + 1, xx0:fx + win + 1] == big)
+            ys2, xs2 = np.where(sub)
+            q = int(np.argmin((ys2 + yy0 - fy) ** 2 + (xs2 + xx0 - fx) ** 2))
+            out = bridge_strands(out, [(fx, fy, int(xs2[q] + xx0), int(ys2[q] + yy0))])
+        else:
+            out = out.copy(); zone = cv2.dilate(comp.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=2) > 0
+            zone &= ~(lab == big)
+            out[..., 3][zone] = 0
+    return out
+
+
+def fill_small_holes(a, exclude=(), max_area=14, max_side=5):
+    """몸 안 작은 막힌 구멍(알파>128 기준 5x5 닫기로 메워지는 2~14px, 둘레 95% 이상이 몸, 가로·세로 5px 이하) → 불투명 + 주변색.
+    exclude: 디자인상 뚫린 곳(신발끈 고리 등)을 담은 상자 목록."""
+    A = a[..., 3]; m = (A > 128).astype(np.uint8)
+    cl = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+    new = ((cl > 0) & (m == 0)).astype(np.uint8)
+    k, lab, st, _ = cv2.connectedComponentsWithStats(new, 8)
+    fill = np.zeros(A.shape, np.uint8)
+    for i in range(1, k):
+        x, y, w, h, ar = st[i]
+        if not (2 <= ar <= max_area) or max(w, h) > max_side: continue
+        if any(x0 <= x + w / 2 <= x1 and y0 <= y + h / 2 <= y1 for x0, y0, x1, y1 in exclude): continue
+        comp = (lab == i).astype(np.uint8)
+        ring = (cv2.dilate(comp, np.ones((3, 3), np.uint8)) > 0) & (comp == 0)
+        if m[ring].mean() >= 0.95: fill |= comp
+    if not fill.any(): return a, 0
+    out = a.copy()
+    f = cv2.dilate(fill, np.ones((3, 3), np.uint8)) & (A < 250).astype(np.uint8)  # 구멍과 그 반투명 테두리
+    out[..., :3] = cv2.inpaint(np.ascontiguousarray(a[..., :3]), f, 2, cv2.INPAINT_TELEA)
+    out[..., 3][f > 0] = 255
+    return out, int(fill.sum())
+
+
+def close_box(a, box, k=5):
+    """box 안 외곽의 작은 파임·점선 틈을 닫기(타원 k)로 메우고 새 자리 색은 주변에서."""
+    x0, y0, x1, y1 = box
+    out = a.copy(); sub = a[y0:y1, x0:x1]
+    m = (sub[..., 3] > 128).astype(np.uint8)
+    cl = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    new = ((cl > 0) & (sub[..., 3] < 250)).astype(np.uint8)
+    if new.any():
+        o = out[y0:y1, x0:x1]
+        o[..., :3] = cv2.inpaint(np.ascontiguousarray(sub[..., :3]), new, 2, cv2.INPAINT_TELEA)
+        o[..., 3][new > 0] = 255
+    return out
+
+
+def repair_body(a, cfg):
+    """공통 몸 마무리: 끊긴 가닥 잇기 → 떨어진 조각 붙이기/지우기 → 외곽 파임 닫기 → 작은 구멍 메우기."""
+    if cfg.get("bridges"): a = bridge_strands(a, cfg["bridges"])
+    for b in cfg.get("floats", []): a = attach_or_drop(a, b[:4], reach=b[4] if len(b) > 4 else 10)  # 5번째 값 0 = 붙이지 않고 지움
+    for b in cfg.get("close_boxes", []): a = close_box(a, b)
+    a, n = fill_small_holes(a, cfg.get("hole_exclude", ()))
+    return a
+
+
+
+def find_gaps(A, box, maxd=12):
+    """box 안 가는 가닥 골격 끝점 중 서로 마주 보는 쌍(사이가 투명)을 찾는다(strand_gaps.py와 같은 규칙)."""
+    from skimage.morphology import skeletonize
+    x0, y0, x1, y1 = box
+    sub = A[y0:y1, x0:x1]
+    m = (sub > 128).astype(np.uint8); K = np.ones((3, 3), np.uint8)
+    thick = cv2.dilate(cv2.erode(m, np.ones((6, 6), np.uint8)), np.ones((6, 6), np.uint8))
+    thin = (m > 0) & ~(cv2.dilate(thick, K) > 0)
+    k, lab, st, _ = cv2.connectedComponentsWithStats(thin.astype(np.uint8), 8)
+    sk = skeletonize(thin)
+    nb = cv2.filter2D(sk.astype(np.uint8), -1, K, borderType=cv2.BORDER_CONSTANT) - sk.astype(np.uint8)
+    eps = np.argwhere(sk & (nb == 1))
+
+    def tangent(y, x, steps=6):
+        pts = [(y, x)]; seen = {(y, x)}; cy, cx = y, x
+        for _ in range(steps):
+            nxt = None
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    q = (cy + dy, cx + dx)
+                    if q in seen or not (0 <= q[0] < sk.shape[0] and 0 <= q[1] < sk.shape[1]): continue
+                    if sk[q]: nxt = q
+            if nxt is None: break
+            seen.add(nxt); pts.append(nxt); cy, cx = nxt
+        v = np.array(pts[0], float) - np.array(pts[-1], float); n = np.linalg.norm(v)
+        return (v / n if n > 0 else v), len(pts)
+
+    out = []
+    for i in range(len(eps)):
+        y1_, x1_ = eps[i]; l1 = lab[y1_, x1_]; t1, n1 = tangent(y1_, x1_)
+        for j in range(i + 1, len(eps)):
+            y2_, x2_ = eps[j]; l2 = lab[y2_, x2_]
+            if l1 == l2: continue
+            d = np.hypot(y2_ - y1_, x2_ - x1_)
+            if d < 2 or d > maxd: continue
+            u = np.array([y2_ - y1_, x2_ - x1_], float) / d
+            t2, n2 = tangent(y2_, x2_)
+            # 방향을 알 수 있는 끝(골격 3점 이상)은 서로를 향해야 한다. 점 같은 조각은 6px 안일 때만
+            ok1 = np.dot(t1, u) >= 0.5 if n1 >= 3 else d <= 6
+            ok2 = np.dot(t2, -u) >= 0.5 if n2 >= 3 else d <= 6
+            if not (ok1 and ok2): continue
+            ys = np.linspace(y1_, y2_, int(d) + 1).round().astype(int); xs = np.linspace(x1_, x2_, int(d) + 1).round().astype(int)
+            if (sub[ys, xs] < 128).sum() < 1: continue
+            out.append((d, (int(x1_) + x0, int(y1_) + y0, int(x2_) + x0, int(y2_) + y0)))
+    return [p for _, p in sorted(out)]
+
+
+def auto_bridge(a, box, rounds=6, maxd=12):
+    """box 안 마주 보는 가닥 끝을 반복해서 잇는다(이을 때마다 다시 찾음)."""
+    for _ in range(rounds):
+        g = find_gaps(a[..., 3], box, maxd)
+        if not g: break
+        a = bridge_strands(a, [g[0]])
+    return a
+
+
+_repair_prev = repair_body
+
+
+def repair_body(a, cfg):
+    for b in cfg.get("auto_bridge", []): a = auto_bridge(a, b)
+    return _repair_prev(a, cfg)
+
