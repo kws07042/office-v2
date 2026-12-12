@@ -22,6 +22,8 @@ CFG = {
 
 
 def run(who, pose, only=None):
+    import fixlib
+    fixlib.HULL_UNION = True  # 앞머리 사이 이마 조각(눈썹 자리)까지 포함 — 지현 눈썹 두 줄 문제(사용자 지적)로 전체 적용
     g = f"{who}_{pose}"; cfg = CFG.get(g, {})
     files = sorted(glob.glob(f"{SRC}/{who}/{g}_*.png"))
     exprs = [os.path.basename(f)[len(g) + 1:-4] for f in files]
@@ -52,13 +54,23 @@ def run(who, pose, only=None):
             m = feature_mask(body, Es, box)
             fm = getattr(fix_body, f"{g}_{e}_mask", None)
             if fm: m = fm(m)
-            out, f = compose_face(body, Es, m, extra=soft_diff(body, Es, box))
             pr = getattr(fix_body, f"{g}_protect", None)
-            if pr:  # 얼굴 위에 놓인 손 등: 공통 몸 픽셀 유지
-                p = pr(body)[..., None]
-                out = (out.astype(np.float32) * (1 - p) + body.astype(np.float32) * p).round().astype(np.uint8)
-            out[..., 3] = body[..., 3]
-            log[e] = {"sharpened": bool(ratio < cfg.get("face_sharpen_below", 0.9) or cfg.get("body_sharpen")), "mask_px": int(m.sum())}
+            hin = cv2.erode(skin_hull(body, box, grow=8).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0  # 검사 범위(눈썹 자리 포함)
+            if pr: hin &= pr(body) < 0.01
+            sd = soft_diff(body, Es, box)
+            for it in range(4):
+                out, f = compose_face(body, Es, m, extra=sd)
+                if pr:  # 얼굴 위에 놓인 손 등: 공통 몸 픽셀 유지
+                    p = pr(body)[..., None]
+                    out = (out.astype(np.float32) * (1 - p) + body.astype(np.float32) * p).round().astype(np.uint8)
+                out[..., 3] = body[..., 3]
+                # 자동 검사: 범위 안에서 결과가 표정 원본(수정본)과 다른 픽셀 → 0이어야 함. 남으면 마스크에 더해 다시 합성
+                dd = np.abs(cv2.GaussianBlur(out[..., :3].astype(np.float32), (0, 0), 1) - cv2.GaussianBlur(Es[..., :3].astype(np.float32), (0, 0), 1)).max(-1)
+                rm = (dd > 20) & hin
+                resid = int(rm.sum())
+                if resid == 0: break
+                m = m | (cv2.dilate(rm.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=3) > 0)
+            log[e] = {"resid": resid, "sharpened": bool(ratio < cfg.get("face_sharpen_below", 0.9) or cfg.get("body_sharpen")), "mask_px": int(m.sum())}
         post = getattr(fix_body, f"{g}_{e}_post", None)
         if post: out = post(out)
         save(out, f"{OUT}/{who}/{g}_{e}.png")

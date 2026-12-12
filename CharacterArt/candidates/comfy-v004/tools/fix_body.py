@@ -104,3 +104,65 @@ def jihyun_home_pose02_serious(Es):
     e = _erase_mouth(Es, (526, 216, 574, 245))
     src = load(f"{_OUT}/jihyun/jihyun_home_pose01_serious.png")
     return _paste_lines(e, src, (528, 224, 566, 242), (549, 232), scale=0.9)
+
+
+# ---------------- 유진 ----------------
+_SRC = "C:/Users/rhgks/Documents/Codex/office-v2-comfy/Source/game/images/characters"
+
+
+def _neutral_from_smile(N, who, pose, mbox, center, keep_box):
+    """neutral 얼굴이 다른 표정과 어긋날 때: 같은 포즈 smile 얼굴에서 입만 neutral 입으로 바꿔 새 neutral 얼굴로."""
+    S = load(f"{_SRC}/{who}/{who}_{pose}_smile.png")
+    S2 = _erase_mouth(S, mbox, drop=8)
+    x0, y0, x1, y1 = mbox
+    S2 = _paste_lines(S2, N, (x0 - 4, y0 - 4, x1 + 4, y1 + 4), center, scale=1.0)
+    m = feature_mask(N, S2, keep_box)
+    out, _ = compose_face(N, S2, m, extra=soft_diff(N, S2, keep_box))
+    out[..., 3] = N[..., 3]
+    return out
+
+
+def yujin_home_pose02(N):
+    # neutral만 안경테 모양·렌즈 위치가 다르고 흐림 → smile 얼굴 + neutral 입(확인 필요)
+    return _neutral_from_smile(N, "yujin", "home_pose02", (500, 216, 544, 232), (522, 224), (434, 124, 591, 252))
+
+
+def yujin_casual_pose02(N):
+    # neutral만 눈 색이 옅은 회갈색 → smile 얼굴 + neutral 입(확인 필요)
+    return _neutral_from_smile(N, "yujin", "casual_pose02", (498, 212, 550, 228), (524, 220), (433, 121, 592, 255))
+
+
+def _smooth_hatch(img, boxes, sigma=2.2):
+    """렌즈 안 빗금 홍조를 부드러운 홍조로: 밝은 피부·홍조 픽셀만 흐린 값으로 바꾼다(안경테·속눈썹 같은 어두운 선과 그 2px 주변은 그대로)."""
+    out = img.copy(); rgb = img[..., :3].astype(np.float32); lum = rgb.mean(-1)
+    for (x0, y0, x1, y1) in boxes:
+        sub = rgb[y0:y1, x0:x1]; L = lum[y0:y1, x0:x1]
+        dark = cv2.dilate((L < 150).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        ok = (~dark).astype(np.float32)
+        acc = cv2.GaussianBlur(sub * ok[..., None], (0, 0), sigma); w = cv2.GaussianBlur(ok, (0, 0), sigma)
+        bl = acc / np.maximum(w, 1e-3)[..., None]
+        sel = ~dark
+        o = out[y0:y1, x0:x1, :3]; o[sel] = bl[sel].round().clip(0, 255).astype(np.uint8)
+    return out
+
+
+# laugh: 렌즈 안 빗금 홍조 → blush 표정처럼 부드러운 홍조(획만 펴고 색은 유지)
+def yujin_office_pose01_laugh(Es):
+    return _smooth_hatch(Es, [(460, 176, 512, 202), (538, 174, 585, 200)])
+
+
+def yujin_office_pose02_laugh(Es):
+    return _smooth_hatch(Es, [(456, 180, 510, 202), (536, 178, 587, 200)])
+
+
+def yujin_office_pose03_laugh(Es):
+    return _smooth_hatch(Es, [(460, 180, 510, 202), (540, 178, 594, 200)])
+
+
+def yujin_special_pose01_laugh(Es):
+    return _smooth_hatch(Es, [(465, 185, 512, 207), (535, 183, 589, 205)])
+
+
+def yujin_special_pose01(N):
+    # 재킷·스커트 바깥 가장자리 색이 회색 점선처럼 끊김 → 외곽 2px 띠 색을 띠를 따라 고르게
+    return smooth_edge_color(N)

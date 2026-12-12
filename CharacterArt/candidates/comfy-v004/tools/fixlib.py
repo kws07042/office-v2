@@ -84,6 +84,14 @@ def smooth_alpha(a, scale=4, sigma=2.0, lo=0.2, hi=0.8, band=3, close=7):
     K = np.ones((3, 3), np.uint8)
     edge = (cv2.dilate(body, K, iterations=band) > 0) & ~(cv2.erode(body, K, iterations=band) > 0)
     newA = np.where(edge, dn, A)
+    # 정리로 본체에서 떨어져 나간 조각(원본에선 옅은 알파로 이어져 있던 머리끝 등) → 그 주변은 원본 알파를 되살려 다시 잇는다
+    nb = (newA > 16 / 255).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(nb, 8)
+    if n > 2:
+        big = 1 + int(np.argmax(st[1:, 4]))
+        frag = ((lab > 0) & (lab != big)).astype(np.uint8)
+        zone = cv2.dilate(frag, np.ones((3, 3), np.uint8), iterations=4) > 0
+        newA = np.where(zone, np.maximum(newA, A), newA)
     out = a.copy()
     out[..., 3] = (newA * 255 + 0.5).clip(0, 255).astype(np.uint8)
     # 새로 생기거나 반투명이 된 외곽 픽셀 색은 안쪽 불투명 색으로(검은 점·배경색 번짐 제거)
@@ -106,16 +114,26 @@ def lap_var(rgb, mask):
     return float(v[mask].var())
 
 
+HULL_UNION = False  # True: 안경 등으로 피부가 여러 조각일 때 큰 조각들을 모두 포함(유진부터 사용)
+
+
 def skin_hull(N, box, grow=4):
     """neutral 얼굴 상자 안 피부색 픽셀의 볼록 껍질(얼굴 안쪽). 머리카락 바깥쪽은 제외된다."""
     x0, y0, x1, y1 = box
     r, g, b = [N[..., i].astype(int) for i in range(3)]
-    skin = (r > 200) & (g > 160) & (b > 140) & (r - b > 15) & (r - b < 90) & (N[..., 3] >= 250)
+    if HULL_UNION:
+        skin = (r > 185) & (g > 135) & (b > 115) & (r - b > 10) & (r - b < 110) & (N[..., 3] >= 250)
+    else:
+        skin = (r > 200) & (g > 160) & (b > 140) & (r - b > 15) & (r - b < 90) & (N[..., 3] >= 250)
     m = np.zeros(skin.shape, np.uint8); m[y0:y1, x0:x1] = skin[y0:y1, x0:x1]
     n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
     if n <= 1: return m.astype(bool)
     big = 1 + int(np.argmax(st[1:, 4]))
-    pts = np.column_stack(np.where(lab == big))[:, ::-1].astype(np.int32)
+    if HULL_UNION:
+        keep = [i for i in range(1, n) if st[i, 4] >= max(40, 0.03 * st[big, 4])]
+        pts = np.column_stack(np.where(np.isin(lab, keep)))[:, ::-1].astype(np.int32)
+    else:
+        pts = np.column_stack(np.where(lab == big))[:, ::-1].astype(np.int32)
     hull = cv2.convexHull(pts)
     out = np.zeros_like(m); cv2.fillConvexPoly(out, hull, 1)
     if grow: out = cv2.dilate(out, np.ones((3, 3), np.uint8), iterations=grow)
@@ -124,10 +142,11 @@ def skin_hull(N, box, grow=4):
 
 def feature_mask(N, Es, box, thr=16, close=13, minpx=60):
     """표정이 neutral과 실제로 다른 곳(눈·눈썹·입·홍조)을 덩어리째로. 머리카락 바깥은 제외."""
-    bn = cv2.GaussianBlur(N[..., :3].astype(np.float32), (0, 0), 2.0)
-    be = cv2.GaussianBlur(Es[..., :3].astype(np.float32), (0, 0), 2.0)
+    sg = 1.0; thr = min(thr, 12)  # 가는 입선도 잡도록(2px 흐림·16 문턱은 지현 캐주얼2 sad 입을 놓쳤다)
+    bn = cv2.GaussianBlur(N[..., :3].astype(np.float32), (0, 0), sg)
+    be = cv2.GaussianBlur(Es[..., :3].astype(np.float32), (0, 0), sg)
     d = np.abs(be - bn).max(-1) > thr
-    hull = skin_hull(N, box)
+    hull = skin_hull(N, box, grow=8)  # 앞머리에 걸친 눈썹 끝까지
     m = (d & hull).astype(np.uint8)
     k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (close, close))
     m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, k)
@@ -254,3 +273,17 @@ def soft_diff(N, Es, box, lo=3, hi=14, sigma=3.0):
     hull = skin_hull(N, box, grow=0).astype(np.float32)
     hull = cv2.GaussianBlur(cv2.erode(hull, np.ones((5, 5), np.uint8)), (0, 0), 2.0)
     return cv2.GaussianBlur(f, (0, 0), sigma) * hull
+
+
+def smooth_edge_color(a, band=2, sigma=1.6):
+    """실루엣 안쪽 band px 띠의 색을 띠 안에서만 가우시안 평균(점선처럼 번갈아 끊긴 외곽 색을 고르게)."""
+    A = a[..., 3]
+    body = (A > 128).astype(np.uint8)
+    din = cv2.distanceTransform(body, cv2.DIST_L2, 3)
+    bandm = ((din > 0) & (din <= band)) | ((A > 16) & (A <= 128))
+    w = bandm.astype(np.float32)
+    rgb = a[..., :3].astype(np.float32)
+    acc = cv2.GaussianBlur(rgb * w[..., None], (0, 0), sigma); ww = cv2.GaussianBlur(w, (0, 0), sigma)
+    sm = acc / np.maximum(ww, 1e-3)[..., None]
+    out = a.copy(); out[..., :3][bandm] = sm[bandm].round().clip(0, 255).astype(np.uint8)
+    return out
