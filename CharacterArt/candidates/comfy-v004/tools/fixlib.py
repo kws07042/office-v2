@@ -1,0 +1,203 @@
+# fixlib.py — comfy-v004 정리용 공통 함수. 로컬 파일·로컬 GPU만 쓴다.
+import os
+import numpy as np, cv2, torch
+from PIL import Image
+
+MODELS = "C:/Users/rhgks/Documents/Codex/2026-11-06/files-pasted-by-the-user-ai/work/comfy-pilot/models"
+_esr = None
+
+
+def load(p):
+    return np.asarray(Image.open(p).convert("RGBA")).copy()
+
+
+def save(a, p):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    Image.fromarray(a.astype(np.uint8), "RGBA").save(p, optimize=True)
+
+
+def esrgan():
+    """Real-ESRGAN x4plus anime 6B. pickle 파일이라 weights_only=True(텐서만 허용)로 읽는다."""
+    global _esr
+    if _esr is None:
+        from spandrel import ModelLoader
+        sd = torch.load(f"{MODELS}/upscale_models/RealESRGAN_x4plus_anime_6B.pth", map_location="cpu", weights_only=True)
+        if "params_ema" in sd: sd = sd["params_ema"]
+        elif "params" in sd: sd = sd["params"]
+        _esr = ModelLoader().load_from_state_dict(sd).cuda().eval()
+    return _esr
+
+
+def sharpen_rgb(rgb, pad=16):
+    """같은 설정(4배 확대 → INTER_AREA 1/4 축소)으로 선명하게. rgb: HxWx3 uint8 → 같은 크기."""
+    h, w = rgb.shape[:2]
+    x = cv2.copyMakeBorder(rgb, pad, pad, pad, pad, cv2.BORDER_REFLECT)
+    with torch.no_grad():
+        t = torch.from_numpy(x).float().div(255).permute(2, 0, 1)[None].cuda()
+        y = esrgan()(t)[0].clamp(0, 1).permute(1, 2, 0).cpu().numpy()
+    y = (y * 255 + 0.5).astype(np.uint8)
+    y = cv2.resize(y, (x.shape[1], x.shape[0]), interpolation=cv2.INTER_AREA)
+    return y[pad:pad + h, pad:pad + w]
+
+
+def sharpen_rgba_region(a, box, pad=24):
+    """RGBA의 box 영역 색만 선명화(알파는 그대로). 반투명 경계는 원래 색을 유지."""
+    x0, y0, x1, y1 = box
+    x0, y0 = max(x0 - pad, 0), max(y0 - pad, 0); x1, y1 = min(x1 + pad, a.shape[1]), min(y1 + pad, a.shape[0])
+    crop = a[y0:y1, x0:x1]
+    al = crop[..., 3:4] / 255.0
+    bg = fill_color_outward(crop)  # 투명부를 안쪽 색으로 채워 경계 오염 방지
+    s = sharpen_rgb(bg)
+    out = a.copy()
+    m = (crop[..., 3] >= 250)[..., None]
+    out[y0:y1, x0:x1, :3] = np.where(m, s, crop[..., :3])
+    return out
+
+
+def fill_color_outward(rgba, it=12):
+    """투명·반투명 픽셀 색을 주변 불투명 색으로 채운 RGB(확대 모델 입력용)."""
+    rgb = rgba[..., :3].astype(np.float32); w = (rgba[..., 3] >= 250).astype(np.float32)
+    acc = rgb * w[..., None]; ww = w.copy()
+    res = rgb.copy(); known = w > 0
+    for i in range(it):
+        k = 2 ** min(i, 6) + 1
+        a2 = cv2.blur(acc, (k, k)); w2 = cv2.blur(ww, (k, k))
+        fill = (~known) & (w2 > 1e-4)
+        res[fill] = a2[fill] / w2[fill][..., None]
+        known = known | fill
+        acc = res * known[..., None]; ww = known.astype(np.float32)
+    return res.clip(0, 255).astype(np.uint8)
+
+
+def smooth_alpha(a, scale=4, sigma=2.0, lo=0.36, hi=0.56, band=3, close=7):
+    """외곽 계단을 둥글게: 알파를 scale배 확대→가우시안→좁은 문턱 램프→면적 평균 축소. 외곽 band px 안만 바꾼다."""
+    A = a[..., 3].astype(np.float32) / 255.0
+    H, W = A.shape
+    up = cv2.resize(A, (W * scale, H * scale), interpolation=cv2.INTER_CUBIC)
+    if close:  # 점선처럼 끊긴 가는 머리카락 잇기(원본 기준 약 1.5px 틈까지)
+        up = cv2.morphologyEx(up, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (close, close)))
+    up = cv2.GaussianBlur(up, (0, 0), sigma)
+    up = np.clip((up - lo) / (hi - lo), 0, 1)
+    up = up * up * (3 - 2 * up)
+    dn = cv2.resize(up, (W, H), interpolation=cv2.INTER_AREA)
+    body = (A > 0.06).astype(np.uint8)
+    K = np.ones((3, 3), np.uint8)
+    edge = (cv2.dilate(body, K, iterations=band) > 0) & ~(cv2.erode(body, K, iterations=band) > 0)
+    newA = np.where(edge, dn, A)
+    out = a.copy()
+    out[..., 3] = (newA * 255 + 0.5).clip(0, 255).astype(np.uint8)
+    # 새로 생기거나 반투명이 된 외곽 픽셀 색은 안쪽 불투명 색으로(검은 점·배경색 번짐 제거)
+    ext = fill_color_outward(a)
+    semi = edge & (out[..., 3] < 250)
+    out[..., :3][semi] = ext[semi]
+    return out
+
+
+def feather(mask, grow=6, soft=4):
+    m = mask.astype(np.uint8)
+    if grow: m = cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=grow)
+    f = cv2.GaussianBlur(m.astype(np.float32), (0, 0), soft) if soft else m.astype(np.float32)
+    return np.clip(f * (1 if not soft else 1.6), 0, 1)
+
+
+def lap_var(rgb, mask):
+    g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    v = cv2.Laplacian(g, cv2.CV_32F)
+    return float(v[mask].var())
+
+
+def skin_hull(N, box, grow=4):
+    """neutral 얼굴 상자 안 피부색 픽셀의 볼록 껍질(얼굴 안쪽). 머리카락 바깥쪽은 제외된다."""
+    x0, y0, x1, y1 = box
+    r, g, b = [N[..., i].astype(int) for i in range(3)]
+    skin = (r > 200) & (g > 160) & (b > 140) & (r - b > 15) & (r - b < 90) & (N[..., 3] >= 250)
+    m = np.zeros(skin.shape, np.uint8); m[y0:y1, x0:x1] = skin[y0:y1, x0:x1]
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    if n <= 1: return m.astype(bool)
+    big = 1 + int(np.argmax(st[1:, 4]))
+    pts = np.column_stack(np.where(lab == big))[:, ::-1].astype(np.int32)
+    hull = cv2.convexHull(pts)
+    out = np.zeros_like(m); cv2.fillConvexPoly(out, hull, 1)
+    if grow: out = cv2.dilate(out, np.ones((3, 3), np.uint8), iterations=grow)
+    return out.astype(bool)
+
+
+def feature_mask(N, Es, box, thr=16, close=13, minpx=60):
+    """표정이 neutral과 실제로 다른 곳(눈·눈썹·입·홍조)을 덩어리째로. 머리카락 바깥은 제외."""
+    bn = cv2.GaussianBlur(N[..., :3].astype(np.float32), (0, 0), 2.0)
+    be = cv2.GaussianBlur(Es[..., :3].astype(np.float32), (0, 0), 2.0)
+    d = np.abs(be - bn).max(-1) > thr
+    hull = skin_hull(N, box)
+    m = (d & hull).astype(np.uint8)
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (close, close))
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, k)
+    # 구멍 메우기
+    ff = m.copy(); h, w = m.shape; mk = np.zeros((h + 2, w + 2), np.uint8)
+    cv2.floodFill(ff, mk, (0, 0), 1); m = m | (1 - ff)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m, 8)
+    keep = np.zeros_like(m)
+    for i in range(1, n):
+        if st[i, 4] >= minpx: keep[lab == i] = 1
+    return (keep > 0) & hull
+
+
+def compose_face(N, Es, mask, grow=4, soft=2.5):
+    f = feather(mask, grow=grow, soft=soft)[..., None]
+    out = N.astype(np.float32).copy()
+    out[..., :3] = N[..., :3] * (1 - f) + Es[..., :3] * f
+    return out.round().astype(np.uint8), f[..., 0]
+
+
+def close_region(a, box, k=17, scale=4, sigma=2.0, lo=0.36, hi=0.56):
+    """box 안의 끊긴 가는 선(점선 머리카락)을 이어 붙인다: 4배 알파에 큰 닫힘 → 평활 → 축소. 늘어난 곳 색은 주변 선 색."""
+    x0, y0, x1, y1 = box
+    A = a[y0:y1, x0:x1, 3].astype(np.float32) / 255.0
+    h, w = A.shape
+    up = cv2.resize(A, (w * scale, h * scale), interpolation=cv2.INTER_CUBIC)
+    up = cv2.morphologyEx(up, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    up = cv2.GaussianBlur(up, (0, 0), sigma)
+    up = np.clip((up - lo) / (hi - lo), 0, 1); up = up * up * (3 - 2 * up)
+    dn = cv2.resize(up, (w, h), interpolation=cv2.INTER_AREA)
+    out = a.copy()
+    newA = np.maximum(dn, A * (A > 0.9))
+    crop = a[y0:y1, x0:x1].copy()
+    # 선 색: 부분 알파도 포함해 주변 색을 퍼뜨림
+    rgb = crop[..., :3].astype(np.float32); wgt = (crop[..., 3] > 60).astype(np.float32)
+    acc = cv2.GaussianBlur(rgb * wgt[..., None], (0, 0), 2.0); ww = cv2.GaussianBlur(wgt, (0, 0), 2.0)
+    col = np.where(ww[..., None] > 1e-3, acc / np.maximum(ww, 1e-3)[..., None], rgb)
+    grown = newA > A + 0.05
+    crop[..., :3][grown] = col[grown].clip(0, 255).astype(np.uint8)
+    crop[..., 3] = (newA * 255 + 0.5).clip(0, 255).astype(np.uint8)
+    out[y0:y1, x0:x1] = crop
+    return out
+
+
+def redraw_strand(a, box, deg=3, width=1.6, scale=8, amin=25, main_thr=200):
+    """box 안의 끊긴 가는 머리카락(본체와 떨어진 점들)에 곡선을 맞춰 매끈한 한 가닥으로 다시 그린다."""
+    x0, y0, x1, y1 = box
+    crop = a[y0:y1, x0:x1].copy(); A = crop[..., 3]
+    big = (a[..., 3] > main_thr).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(big, 8)
+    main = (lab == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8)
+    main = cv2.dilate(main, np.ones((3, 3), np.uint8), iterations=1)[y0:y1, x0:x1]
+    pts = np.column_stack(np.where((A > amin) & (main == 0)))  # (y, x)
+    if len(pts) < 8: return a
+    ys, xs = pts[:, 0].astype(float), pts[:, 1].astype(float)
+    wts = A[pts[:, 0], pts[:, 1]].astype(float)
+    cf = np.polyfit(ys, xs, deg, w=wts)
+    yy = np.linspace(ys.min(), ys.max(), 200); xx = np.polyval(cf, yy)
+    cs = crop[pts[:, 0], pts[:, 1], :3].astype(float); lum = cs.sum(1)
+    col = cs[lum >= np.percentile(lum, 60)].mean(0)  # 가닥의 밝은 쪽 색
+    h, w = A.shape
+    canvas = np.zeros((h * scale, w * scale), np.uint8)
+    poly = np.column_stack([(xx + 0.5) * scale, (yy + 0.5) * scale]).astype(np.int32)
+    cv2.polylines(canvas, [poly], False, 255, thickness=max(1, int(width * scale)), lineType=cv2.LINE_AA)
+    line = cv2.resize(canvas.astype(np.float32) / 255, (w, h), interpolation=cv2.INTER_AREA)
+    # 기존 떨어진 점은 지우고 새 선으로
+    old = ((A > 0) & (main == 0))
+    newA = np.where(old, 0, A / 255.0); newA = np.maximum(newA, line)
+    rgbm = (line > 0.02) & (A < 250)
+    crop[..., :3][rgbm] = col.astype(np.uint8)
+    crop[..., 3] = (newA * 255 + 0.5).astype(np.uint8)
+    out = a.copy(); out[y0:y1, x0:x1] = crop
+    return out

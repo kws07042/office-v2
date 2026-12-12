@@ -1,0 +1,67 @@
+# fix_pose.py <who> <pose> [표정,...] — 포즈 하나를 정리해 comfy-v004/characters/<who>/에 쓴다.
+# 순서: 원본 neutral → (포즈 전체 선명화) → 몸 부분 수정(fix_body.py의 함수) → 외곽 알파 정리 = 공통 몸
+#       각 표정: (흐리면 얼굴 상자 선명화) → 표정이 실제로 다른 곳(눈·눈썹·입·홍조)만 공통 몸 위에 합성.
+#       → 얼굴 밖 픽셀과 알파는 모든 표정이 공통 몸과 같다.
+# 원본(Source/game/images/characters)은 읽기만 한다. 로컬 파일·로컬 GPU만.
+import sys, os, json, glob
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from fixlib import *
+
+ROOT = "C:/Users/rhgks/Documents/Codex/office-v2-comfy"
+SRC = f"{ROOT}/Source/game/images/characters"
+OUT = f"{ROOT}/CharacterArt/candidates/comfy-v004/characters"
+DIAG = json.load(open(f"{ROOT}/CharacterArt/candidates/comfy-v004/diag_auto_before.json", encoding="utf-8"))
+WORK = os.environ.get("WORK", "C:/Users/rhgks/AppData/Local/Temp/claude/ea17732799471dc1/4b930c19-ec19-41c4-b0c9-ad57769801a1/scratchpad/work")
+
+# 포즈별 설정: box=얼굴 상자(없으면 진단값), body_sharpen=포즈 전체 선명화, face_sharpen_below=이 비율 밑이면 얼굴 선명화
+CFG = {
+    "jihyun_office_pose02": {"box": [420, 112, 634, 262], "body_sharpen": True},
+}
+
+
+def run(who, pose, only=None):
+    g = f"{who}_{pose}"; cfg = CFG.get(g, {})
+    files = sorted(glob.glob(f"{SRC}/{who}/{g}_*.png"))
+    exprs = [os.path.basename(f)[len(g) + 1:-4] for f in files]
+    base = "neutral" if "neutral" in exprs else exprs[0]
+    box = cfg.get("box") or DIAG[f"{g}_{base}.png"]["face_box"]
+    box = [box[0] - 12, box[1] - 12, box[2] + 12, box[3] + 12]
+    N0 = load(f"{SRC}/{who}/{g}_{base}.png")
+    N = N0
+    if cfg.get("body_sharpen"):
+        ys, xs = np.where(N[..., 3] > 0)
+        N = sharpen_rgba_region(N, (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
+    import fix_body
+    fb = getattr(fix_body, g, None)
+    if fb: N = fb(N)
+    body = smooth_alpha(N)
+    os.makedirs(WORK, exist_ok=True); save(body, f"{WORK}/{g}_BODY.png")
+    log = {}
+    for e in exprs:
+        if only and e not in only: continue
+        if e == base:
+            out = body
+        else:
+            E = load(f"{SRC}/{who}/{g}_{e}.png")
+            ratio = DIAG[f"{g}_{e}.png"].get("sharp_face_ratio") or 1
+            Es = sharpen_rgba_region(E, box) if (ratio < cfg.get("face_sharpen_below", 0.9) or cfg.get("body_sharpen")) else E
+            fe = getattr(fix_body, f"{g}_{e}", None)
+            if fe: Es = fe(Es)
+            m = feature_mask(body, Es, box)
+            fm = getattr(fix_body, f"{g}_{e}_mask", None)
+            if fm: m = fm(m)
+            out, f = compose_face(body, Es, m)
+            pr = getattr(fix_body, f"{g}_protect", None)
+            if pr:  # 얼굴 위에 놓인 손 등: 공통 몸 픽셀 유지
+                p = pr(body)[..., None]
+                out = (out.astype(np.float32) * (1 - p) + body.astype(np.float32) * p).round().astype(np.uint8)
+            out[..., 3] = body[..., 3]
+            log[e] = {"sharpened": bool(ratio < cfg.get("face_sharpen_below", 0.9) or cfg.get("body_sharpen")), "mask_px": int(m.sum())}
+        post = getattr(fix_body, f"{g}_{e}_post", None)
+        if post: out = post(out)
+        save(out, f"{OUT}/{who}/{g}_{e}.png")
+    print(g, "box", box, json.dumps(log, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    run(sys.argv[1], sys.argv[2], sys.argv[3].split(",") if len(sys.argv) > 3 else None)
