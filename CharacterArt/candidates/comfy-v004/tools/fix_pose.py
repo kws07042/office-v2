@@ -18,6 +18,16 @@ CFG = {
     "jihyun_office_pose02": {"box": [420, 112, 634, 262], "body_sharpen": True},
     "jihyun_home_pose02": {"body_sharpen": True},
     "jihyun_winter_pose01": {"body_sharpen": True},
+    # 리아: 머리색이 피부색과 비슷해 진단 상자(정수리부터)를 쓰면 합성 범위가 정수리 머리까지 번짐 → 위쪽을 홍채 윗선-45px(눈썹 높이)로 제한
+    "ria_casual_pose01": {"box": [421, 166, 600, 343]},
+    "ria_casual_pose02": {"box": [418, 166, 601, 359]},
+    "ria_home_pose01": {"box": [432, 166, 624, 308]},
+    "ria_home_pose02": {"box": [431, 175, 594, 309], "body_sharpen": True},
+    "ria_office_pose01": {"box": [434, 159, 657, 299]},
+    "ria_office_pose02": {"box": [434, 158, 670, 299]},
+    "ria_office_pose03": {"box": [437, 158, 657, 295]},
+    "ria_special_pose01": {"box": [445, 159, 640, 355]},  # 진단 상자는 흔드는 손까지 포함 → 얼굴만
+    "ria_winter_pose01": {"box": [447, 166, 674, 304]},
 }
 
 
@@ -57,12 +67,16 @@ def run(who, pose, only=None):
             pr = getattr(fix_body, f"{g}_protect", None)
             hin = cv2.erode(skin_hull(body, box, grow=8).astype(np.uint8), np.ones((7, 7), np.uint8)) > 0  # 검사 범위(눈썹 자리 포함)
             if pr: hin &= pr(body) < 0.01
+            # 실루엣 외곽 띠(투명에서 3px 안쪽까지·반투명): 외곽은 공통 몸에서 이미 정리됨 → 표정 원본의 거친 외곽을 되가져오지 않게 항상 공통 몸 사용
+            sil = cv2.distanceTransform((body[..., 3] > 250).astype(np.uint8), cv2.DIST_L2, 3) <= 3
+            hin &= ~sil
             sd = soft_diff(body, Es, box)
             for it in range(4):
                 out, f = compose_face(body, Es, m, extra=sd)
                 if pr:  # 얼굴 위에 놓인 손 등: 공통 몸 픽셀 유지
                     p = pr(body)[..., None]
                     out = (out.astype(np.float32) * (1 - p) + body.astype(np.float32) * p).round().astype(np.uint8)
+                out[sil] = body[sil]
                 out[..., 3] = body[..., 3]
                 # 자동 검사: 범위 안에서 결과가 표정 원본(수정본)과 다른 픽셀 → 0이어야 함. 남으면 마스크에 더해 다시 합성
                 dd = np.abs(cv2.GaussianBlur(out[..., :3].astype(np.float32), (0, 0), 1) - cv2.GaussianBlur(Es[..., :3].astype(np.float32), (0, 0), 1)).max(-1)
