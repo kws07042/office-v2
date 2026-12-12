@@ -166,3 +166,44 @@ def yujin_special_pose01_laugh(Es):
 def yujin_special_pose01(N):
     # 재킷·스커트 바깥 가장자리 색이 회색 점선처럼 끊김 → 외곽 2px 띠 색을 띠를 따라 고르게
     return smooth_edge_color(N)
+
+
+
+
+# 리아: 진단 '머리 외곽 (갈색) 점선' — 9개 포즈 모두 외곽 2px 띠 색을 띠를 따라 고르게(알파 정리 전)
+def ria_casual_pose01(N):
+    return smooth_edge_color(N)
+
+
+def ria_casual_pose02(N):
+    return smooth_edge_color(N)
+
+
+def ria_home_pose01(N):
+    return smooth_edge_color(N)
+
+
+def ria_home_pose02(N):
+    return smooth_edge_color(N)
+
+
+def ria_office_pose01(N):
+    return smooth_edge_color(N)
+
+
+def ria_office_pose02(N):
+    return smooth_edge_color(N)
+
+
+def ria_office_pose03(N):
+    return smooth_edge_color(N)
+
+
+def ria_special_pose01(N):
+    return smooth_edge_color(N)
+
+
+def ria_winter_pose01(N):
+    return smooth_edge_color(N)
+
+
