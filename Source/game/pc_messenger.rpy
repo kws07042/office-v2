@@ -5,7 +5,7 @@
 #
 # 선택지로 쓰기:  menu (pc=True):  → choice 화면이 이 메신저 모양으로 그려진다.
 #   앞의 네 항목은 PC_CONTACTS 순서(리아·지현·유진·서윤)의 사람, 다섯 번째가 있으면 창 아래의 작은 글자 버튼.
-#   항목 글자(caption)는 버튼의 alt로 남겨 두어 자동 검사가 예전처럼 글자로 누를 수 있다.
+#   연락처는 대화만 연다. 오른쪽의 휴대폰 버튼만 해당 메뉴 선택을 실행한다.
 
 default pc_peek = None
 
@@ -15,9 +15,20 @@ init -1 python:
         ("ria", "강리아", "현장 운영", "현장 체질. 의자 없어도 됨", "#3FB950"),
         ("jihyun", "백지현", "연말 피칭 TF 팀장", "회의 중이면 직접 오세요", "#E5484D"),
         ("yujin", "차유진", "브랜드디자인팀", "(스케치 중)", "#F0B429"),
-        ("seoyun", "한서윤", "클라이언트 · 카피", "카피는 짧게, 퇴근은 빠르게", "#3FB950"),
+        ("seoyun", "한서윤", "외주 카피 실장", "카피는 짧게, 퇴근은 빠르게", "#3FB950"),
     )
     PC_AVATAR_CROP = (248, 46, 180, 180)
+
+    def pc_profile(who, default_status):
+        st = renpy.store
+        if st.active_route == who and st.dating:
+            return {
+                "ria": "오늘 현장 사진은 제가 고릅니다",
+                "jihyun": "회의 자료는 두 장까지만",
+                "yujin": "창가 자리, 잠시 비워요",
+                "seoyun": "퇴근 후엔 한 줄에 두 배",
+            }.get(who, default_status)
+        return default_status
 
     def pc_avatar(who, size=48):
         path = "images/characters/%s/%s_office_pose01_smile.png" % (who, who)
@@ -27,7 +38,24 @@ init -1 python:
         return Transform(path, crop=tuple(int(round(v * k)) for v in PC_AVATAR_CROP), xysize=(size, size))
 
     def pc_c08_thread(who):
-        """C08 퇴근 십 분 전, 그날 업무 대화. (보낸 사람, 글, 시각)"""
+        """C08. 같이 퇴근했던 상대만 그날의 기억을 꺼낸다. 열어 봐도 기록은 바꾸지 않는다."""
+        if renpy.store.memory.get("x_sched_3") == who:
+            if who == "ria":
+                return [("ria", ri("현장 사진 올렸어!", "현장 사진 올렸어요!"), "오후 4:12"),
+                        ("dohyun", ri("맨 끝에 소금빵은 뭐야?", "맨 끝에 소금빵은 뭐예요?"), "오후 4:15"),
+                        ("ria", ri("앗 그건 너한테만 보내려던 건데 ㅋㅋ", "앗 그건 도현 씨한테만 보내려던 건데요 ㅋㅋ"), "오후 4:15")]
+            if who == "jihyun":
+                return [("jihyun", "내일 일정표 확인했어?", "오후 5:30"),
+                        ("dohyun", "네. 저녁 칸은 이번에도 비어 있던데요.", "오후 5:31"),
+                        ("jihyun", "거기까지 보라고 보낸 건 아닌데.", "오후 5:32")]
+            if who == "yujin":
+                return [("yujin", "그 골목 사진 한 장만 더 부탁드려도 돼요?", "오후 4:54"),
+                        ("dohyun", "고양이 그림자 생길 때요?", "오후 4:55"),
+                        ("yujin", "네… 근데 이번엔 저도 같이 가고 싶어요.", "오후 4:55")]
+            if who == "seoyun":
+                return [("seoyun", "원고 보냈어. 마지막 장까지 읽어 봐.", "오후 5:05"),
+                        ("dohyun", "이번엔 제가 다 읽을 때까지 안 기다리세요?", "오후 5:06"),
+                        ("seoyun", "그건 옆자리에 앉은 사람한테만 해 주는 건데~", "오후 5:06")]
         if who == "ria":
             return [("ria", ri("이번 주 현장 사진 공유 폴더 방금 봤어!", "이번 주 현장 사진 공유 폴더 방금 봤어요!"), "오후 4:12"),
                     ("ria", ri("근데 왜 다 내가 눈 감은 사진이야?", "근데 왜 다 제가 눈 감은 사진이에요?"), "오후 4:12"),
@@ -107,7 +135,7 @@ screen pc_messenger_choice(items):
             vbox:
                 frame:
                     xpos 21 ypos 21 xysize (453, 51) padding (18, 0) background pc_glass("#EEEEF1", 1.0, 6)
-                    text "이름, 부서 검색" style "pc_small" yalign 0.5
+                    text "이름을 눌러 대화 보기" style "pc_small" yalign 0.5
                 null height 39
                 text ("연말 피칭 TF · %d" % len(people)) style "pc_small" xpos 24
                 null height 9
@@ -116,9 +144,8 @@ screen pc_messenger_choice(items):
                         id "pc_contact_" + key
                         style "pc_contact_button"
                         selected (shown == key)
-                        hovered SetVariable("pc_peek", key)
-                        action item.action
-                        alt renpy.substitute(item.caption)
+                        action SetVariable("pc_peek", key)
+                        alt name + " 대화 보기"
                         hbox:
                             spacing 18
                             fixed:
@@ -132,7 +159,7 @@ screen pc_messenger_choice(items):
                                     spacing 9
                                     text name style "pc_text" size 26
                                     text dept style "pc_small" yalign 1.0
-                                text status style "pc_small" size 21 color "#6E6E78"
+                                text pc_profile(key, status) style "pc_small" size 21 color "#6E6E78"
             add Solid("#ECECF0") xpos 494 xysize (2, 800)
             text "나 · 도현 (기획팀)" style "pc_small" xpos 24 ypos 750
 
@@ -173,7 +200,7 @@ screen pc_messenger_choice(items):
                     spacing 12
                     if shown_item is not None:
                         text pc_caption_note(renpy.substitute(shown_item.caption)) style "pc_text" size 26 color "#2B2B33"
-                    text "회사 메신저로 할 말은 아니다. 이름을 누르면 이 사람에게 휴대폰으로 따로 연락한다." style "pc_small" size 21
+                    text "이름을 눌러 대화를 읽어 보세요. 휴대폰으로 연락하면 상대가 정해집니다." style "pc_small" size 21
                     if shown_item is not None:
                         textbutton (info[1] + "에게 휴대폰으로 연락하기"):
                             id "pc_pick_" + shown
@@ -260,7 +287,7 @@ screen pc_chat_screen(contact, rows, when="오후"):
                         spacing 12
                         text info[1] style "pc_text" size 27
                         text info[2] style "pc_small" yalign 1.0
-                    text info[3] style "pc_small" size 20
+                    text pc_profile(contact, info[3]) style "pc_small" size 20
         add Solid("#E2E2E6") ypos 150 xysize (1140, 2)
         frame:
             ypos 152 xysize (1140, 599) padding (36, 27, 36, 27) background Solid("#BCC9D8")

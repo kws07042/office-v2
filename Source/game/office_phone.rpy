@@ -8,6 +8,25 @@ default phone_active_contact = "ria"
 default persistent.phone_typing_enabled = True
 
 init python:
+    def phone_subtitle(who, archive, typing):
+        if archive:
+            return "지난 대화"
+        if typing:
+            return "입력 중…"
+        st = renpy.store
+        if st.active_route != who or not st.dating:
+            return "대화 중"
+        if st.memory.get(who + "_o01_status") == "completed":
+            return {"ria": "점심 메뉴 맞히기 2차전!",
+                    "jihyun": "오늘 비 예보 확인했어?",
+                    "yujin": "벤치 옆자리, 맡아 뒀어요",
+                    "seoyun": "그 페이지는 접어 뒀어"}.get(who, "대화 중")
+        return {"ria": "퇴근하면 불러 줘~", "jihyun": "급한 일 아니어도 돼",
+                "yujin": "오늘 본 색, 그리는 중", "seoyun": "한 줄 더 기다리는 중"}.get(who, "대화 중")
+
+    def phone_typing_delay(who):
+        return {"ria": 0.55, "jihyun": 0.75, "yujin": 1.15, "seoyun": 0.95}.get(who, 0.9)
+
     def phone_follow_adjustment():
         # 내용 높이(range)가 바뀔 때마다 값을 끝으로 맞춘다. 직접 위로 올려 읽는 동안에는
         # 새 메시지가 오기 전까지 그 자리를 유지한다.
@@ -80,7 +99,7 @@ screen office_phone(replies=None, waiting=False):
     # 자동 검사에서는 '입력 중' 화면이 저절로 닫히지 않게 한다. 검사가 화면을 확인하는 사이에
     # 닫히면 다음 단계가 어긋난다. 검사는 '바로 보기' 버튼으로 넘긴다.
     if waiting and not cream_menu_open() and not renpy.is_in_test():
-        timer 0.9 action Return("next")
+        timer phone_typing_delay(phone_active_contact) action Return("next")
 
 screen office_phone_archive():
     modal not cream_menu_open()
@@ -181,7 +200,7 @@ screen office_phone_contents(replies, waiting, archive):
             use window_phone_avatar(66, 27, 63, selected)
             text phone_names(selected) xpos 108 ypos 63 size 32 font "fonts/Jua-Regular.ttf" color "#2B2F38"
             add silk("flat", ("#E46A7B" if (waiting and not archive) else "#B7A8D6"), 5, size=(10, 10)) xpos 111 ypos 111
-            text ("지난 대화" if archive else ("입력 중…" if (waiting and selected == phone_active_contact) else "대화 중")) xpos 128 ypos 102 size 18 color ("#C2416A" if (waiting and not archive) else "#8A8F9A")
+            text phone_subtitle(selected, archive, waiting and selected == phone_active_contact) xpos 128 ypos 102 size 18 color ("#C2416A" if (waiting and not archive) else "#8A8F9A")
             if archive:
                 textbutton "닫기" id "phone_archive_close" xanchor 1.0 xpos 552 ypos 69 action Hide("office_phone_archive") style "phone_archive_button"
             # 대화방 바꾸기
@@ -424,8 +443,11 @@ label ria_r08_phone_conversation:
         call phone_deliver("r08_followup", "dohyun", ri("나도 컵만 봤어. 눈 마주치면 무슨 말 할지 까먹을 것 같아서.", "저도 컵만 봤어요. 눈 마주치면 무슨 말 할지 까먹을 것 같아서요."))
         call phone_deliver("r08_answer_2", "ria", ri("좋아 :) 다음엔 조용해져도 할 말 찾느라 컵만 만지작거리진 않을게~", "좋아요 :) 다음엔 조용해져도 할 말 찾느라 컵만 만지작거리진 않을게요~"), important=True)
     if memory.get("ria_o01_status") == "completed":
-        call phone_deliver("r08_lunch", "ria", ri("참, 오늘 점심은 나도 국수! 지난번 네 거 보고 생각났어.", "참, 오늘 점심은 저도 국수요! 지난번 드시는 거 보고 생각났어요."))
-        call phone_deliver("r08_lunch_reply", "dohyun", ri("국수 먹을 줄은 몰랐네. 맛있게 먹어.", "국수 드실 줄은 몰랐네요. 맛있게 드세요."))
+        if memory.get("ria_o01_guess") == "hint":
+            call phone_deliver("r08_lunch", "ria", ri("점심은 국수! 이번엔 힌트 달라기 전에 알려 줬다~", "점심은 국수! 이번엔 힌트 달라고 하시기 전에 알려 드렸어요~"))
+        else:
+            call phone_deliver("r08_lunch", "ria", ri("참, 오늘 점심은 나도 국수! 지난번 네 거 보고 생각났어.", "참, 오늘 점심은 저도 국수요! 지난번 드시는 거 보고 생각났어요."))
+        call phone_deliver("r08_lunch_reply", "dohyun", ri("덮밥에 걸 뻔했네. 맛있게 먹어.", "덮밥에 걸 뻔했네요. 맛있게 드세요."))
     else:
         call phone_deliver("r08_lunch", "ria", ri("점심은 국수 먹으려고. 너도 끼니는 챙겨!", "점심은 국수 먹으려고요. 도현 씨도 끼니는 챙기세요!"))
     $ phone_context = None
@@ -446,7 +468,7 @@ label office_phone_preview:
             return
 
 label ria_disclosure_phone:
-    call phone_deliver("ria_disclosure_1", "ria_shared", ri("언니, 나 도현이랑 사귀어. 우리 둘이 같이 알려 주고 싶어서 보냈어! 다른 사람들한테는 아직 말하지 말아 줘~", "언니, 나 도현 씨랑 사귀어. 우리 둘이 같이 알려 주고 싶어서 보냈어! 다른 사람들한테는 아직 말하지 말아 줘~"), contact="seoyun")
+    call phone_deliver("ria_disclosure_1", "ria_shared", ri("언니, 도현이 옆에 있어. 우리 둘 사귀어! 같이 얘기하고 싶었어. 아직은 언니만 알아 줘~", "언니, 나 도현 씨랑 사귀어. 우리 둘이 같이 알려 주고 싶어서 보냈어! 다른 사람들한테는 아직 말하지 말아 줘~"), contact="seoyun")
     call phone_deliver("ria_disclosure_2", "seoyun", "어머 둘이 드디어 말해 주네~ 축하해!!\n다른 사람들한텐 너희가 얘기할 때까지 비밀로 할게", contact="seoyun", important=True)
     call phone_deliver("ria_disclosure_3", "seoyun", "리아야 데이트 일정까지 캠페인처럼 빡빡하게 짜진 말고 ㅋㅋ\n도현 씨도 즐거운 저녁 보내요 :)", contact="seoyun")
     call phone_deliver("ria_disclosure_4", "dohyun", "감사합니다 서윤 씨 ㅎㅎ 오늘은 저녁만 같이 만들려고요", contact="seoyun")
@@ -455,11 +477,14 @@ label ria_disclosure_phone:
 label jihyun_r08_interactive_phone:
     $ phone_active_contact = "jihyun"
     call phone_deliver("jh_r08_extra_q", "jihyun", "잠깐, 하나만 더. 내일 회사에서 마주치면 표정 어떡할 거야?", contact="jihyun", important=True)
-    if renpy.is_in_test():
+    $ phone_context = "jihyun_r08_extra"
+    if renpy.is_in_test() and not getattr(store, "test_manual_extra_reply", False):
         $ _jh_reply = "tease"
     else:
         call screen office_phone(replies=[("tease", "팀장님 말고 지현 씨라고 실수할지도요."), ("secret", "쿨한 척 지나가고 몰래 톡 보낼게요."), ("honest", "솔직히 웃음 참기 힘들 것 같아요.")])
         $ _jh_reply = _return
+    $ remember("jihyun_r08_extra_reply", _jh_reply)
+    $ phone_context = None
     if _jh_reply == "tease":
         $ award_once("jh_r08_phone_bonus", "jihyun", 2)
         call phone_deliver("jh_r08_extra_a1", "dohyun", "팀장님 말고 '지현 씨'라고 실수할지도 몰라요.", contact="jihyun")
@@ -477,11 +502,14 @@ label jihyun_r08_interactive_phone:
 label yujin_r08_interactive_phone:
     $ phone_active_contact = "yujin"
     call phone_deliver("yj_r08_extra_q", "yujin", "저… 약속 정하고 나서도 계속 휴대폰만 보게 되네요. 도현 씨도 그러세요?", contact="yujin", important=True)
-    if renpy.is_in_test():
+    $ phone_context = "yujin_r08_extra"
+    if renpy.is_in_test() and not getattr(store, "test_manual_extra_reply", False):
         $ _yj_reply = "direct"
     else:
         call screen office_phone(replies=[("direct", "유진 씨 답장 기다리느라 아무것도 못 했어요."), ("bold", "약속까지 너무 먼데, 내일 점심에 5분만 볼래요?"), ("sweet", "저도 달력에 벌써 별표 쳐 뒀어요.")])
         $ _yj_reply = _return
+    $ remember("yujin_r08_extra_reply", _yj_reply)
+    $ phone_context = None
     if _yj_reply == "direct":
         $ award_once("yj_r08_phone_bonus", "yujin", 2)
         call phone_deliver("yj_r08_extra_a1", "dohyun", "지금 유진 씨 답장 기다리느라 아무것도 못 했어요.", contact="yujin")
@@ -499,15 +527,18 @@ label yujin_r08_interactive_phone:
 label seoyun_r08_interactive_phone:
     $ phone_active_contact = "seoyun"
     call phone_deliver("sy_r08_extra_q", "seoyun", "근데 도현 씨, 오늘 내가 너무 얼버무렸나? 혹시 삐진 건 아니지?", contact="seoyun", important=True)
-    if renpy.is_in_test():
+    $ phone_context = "seoyun_r08_extra"
+    if renpy.is_in_test() and not getattr(store, "test_manual_extra_reply", False):
         $ _sy_reply = "tease"
     else:
         call screen office_phone(replies=[("tease", "조금 삐졌어요. 수요일에 제대로 풀어 주세요."), ("pierce", "숨기는 게 있을 때 웃는 거, 이제 좀 보여요."), ("call", "안 삐졌어요. 그냥 목소리 듣고 싶어서요.")])
         $ _sy_reply = _return
+    $ remember("seoyun_r08_extra_reply", _sy_reply)
+    $ phone_context = None
     if _sy_reply == "tease":
         $ award_once("sy_r08_phone_bonus", "seoyun", 2)
         call phone_deliver("sy_r08_extra_a1", "dohyun", "조금 삐졌어요. 수요일에 제대로 풀어 주세요.", contact="seoyun")
-        call phone_deliver("sy_r08_extra_b1", "seoyun", "어머, 이도현이 삐졌다고 직접 말하네?\n좋아, 수요일에 아주 톡톡히 풀어 줄게~", contact="seoyun", important=True)
+        call phone_deliver("sy_r08_extra_b1", "seoyun", "어머, 도현이 삐졌다고 직접 말하네?\n좋아, 수요일에 아주 톡톡히 풀어 줄게~", contact="seoyun", important=True)
     elif _sy_reply == "pierce":
         $ award_once("sy_r08_phone_bonus", "seoyun", 2)
         call phone_deliver("sy_r08_extra_a2", "dohyun", "서윤 씨가 숨기는 게 있을 때 웃는 거, 이제 좀 보여요.", contact="seoyun")

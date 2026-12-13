@@ -6,6 +6,7 @@ testsuite clear_compat_checks:
         assert screen "main_menu" timeout 10.0
 
     testcase previous_choice_save:
+        assert eval FileLoadable("9")
         run FileLoad("9", confirm=False)
         assert screen "choice" timeout 10.0
         assert eval cream_preview_active is True
@@ -16,6 +17,7 @@ testsuite clear_compat_checks:
         assert eval cream_preview_reply == "walk"
 
     testcase previous_event_save:
+        assert eval FileLoadable("8")
         run FileLoad("8", confirm=False)
         assert screen "event_cut" timeout 10.0
         assert eval event_cut_cursor == 2
