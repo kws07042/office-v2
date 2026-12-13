@@ -115,7 +115,7 @@ screen gallery():
                 frame:
                     xpos 60 ypos 240 xysize (1830, 690) padding (0, 0) background None
                     viewport:
-                        mousewheel True draggable True scrollbars "vertical"
+                        mousewheel True draggable True arrowkeys True scrollbars "vertical"
                         vscrollbar_xsize 9 vscrollbar_base_bar Solid("#E1D7CF") vscrollbar_thumb Solid("#B3123F") vscrollbar_unscrollable "hide"
                         vbox:
                             spacing 21
@@ -138,7 +138,7 @@ screen gallery():
             frame:
                 xpos 60 ypos 240 xysize (1830, 690) padding (0, 0) background None
                 viewport:
-                    mousewheel True draggable True scrollbars "vertical"
+                    mousewheel True draggable True arrowkeys True scrollbars "vertical"
                     vscrollbar_xsize 9 vscrollbar_base_bar Solid("#E1D7CF") vscrollbar_thumb Solid("#B3123F") vscrollbar_unscrollable "hide"
                     vbox:
                         spacing 21

@@ -295,7 +295,7 @@ screen progression_hub(initial_tab="relations"):
                 viewport:
                     id "window_story"
                     xsize 1190 ysize 480
-                    mousewheel True draggable True
+                    mousewheel True draggable True arrowkeys True
                     vbox:
                         spacing 8
                         for node in PROGRESSION_NODES:
@@ -327,7 +327,7 @@ screen progression_hub(initial_tab="relations"):
                     vpgrid:
                         id "window_gallery"
                         xsize 1196 ysize 400
-                        mousewheel True draggable True
+                        mousewheel True draggable True arrowkeys True
                         cols 4 spacing 18
                         for tile_index, row in enumerate(progression_gallery_rows(person, category)):
                             if progression_asset_ready(row):

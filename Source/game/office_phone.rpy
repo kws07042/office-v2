@@ -136,8 +136,8 @@ style phone_send_button_text is phone_text:
     size 24
     color "#FFFFFF"
 style phone_reply_button is button:
-    background gx_soft("#FFFFFF", 0.98, "#DCD2C9", 1.5, r=40, shadow=False)
-    hover_background gx_soft("#FDEBEE", 1.0, GX_ROSE, 2.5, r=40, shadow=False)
+    background gx_soft("#FFFFFF", 0.98, "#DCD2C9", 1.5, r=20, shadow=False)
+    hover_background gx_soft("#283246", 1.0, "#F5B7A3", 2.5, r=20, shadow=False)
     xfill True
     yminimum 62
     padding (24, 14, 24, 16)
@@ -145,7 +145,8 @@ style phone_reply_button is button:
 style phone_reply_button_text is phone_text:
     size 23
     color "#2B2F38"
-    hover_color "#2B2F38"
+    hover_color "#FFFFFF"
+    hover_underline True
     text_align 0.5
     xalign 0.5
     line_spacing 5
@@ -200,7 +201,7 @@ screen office_phone_contents(replies, waiting, archive):
             use window_phone_avatar(66, 27, 63, selected)
             text phone_names(selected) xpos 108 ypos 63 size 32 font "fonts/Jua-Regular.ttf" color "#2B2F38"
             add silk("flat", ("#E46A7B" if (waiting and not archive) else "#B7A8D6"), 5, size=(10, 10)) xpos 111 ypos 111
-            text phone_subtitle(selected, archive, waiting and selected == phone_active_contact) xpos 128 ypos 102 size 18 color ("#C2416A" if (waiting and not archive) else "#8A8F9A")
+            text phone_subtitle(selected, archive, waiting and selected == phone_active_contact) xpos 128 ypos 102 size 20 color ("#C2416A" if (waiting and not archive) else "#626977")
             if archive:
                 textbutton "닫기" id "phone_archive_close" xanchor 1.0 xpos 552 ypos 69 action Hide("office_phone_archive") style "phone_archive_button"
             # 대화방 바꾸기
@@ -289,20 +290,20 @@ screen office_phone_contents(replies, waiting, archive):
             # 아래쪽: 답장 / 다음 / 안내
             if archive:
                 $ photos = [row["media"] for row in contact_rows if row.get("media")]
-                text "이 회차에서 받은 메시지만 표시합니다." xpos 33 ypos (below + 24) size 20 color "#8A8F9A"
+                text "이 회차에서 받은 메시지만 표시합니다." xpos 33 ypos (below + 24) size 20 color "#626977"
                 if photos:
                     textbutton "최근 사진 다시 보기":
                         id "phone_archive_photo"
                         xpos 30 ypos (below + 66) style "phone_archive_button"
                         action [Function(phone_note_photo, photos[-1]), Show("office_phone_photo", media=photos[-1])]
             elif selected != phone_active_contact:
-                text (phone_names(phone_active_contact) + " 대화가 기다리고 있어요.") xpos 33 ypos (below + 24) size 21 xmaximum 510 color "#8A8F9A"
+                text (phone_names(phone_active_contact) + " 대화가 기다리고 있어요.") xpos 33 ypos (below + 24) size 21 xmaximum 510 color "#626977"
                 textbutton "진행 중인 대화로 돌아가기" xpos 30 ypos (below + 66) action SetLocalVariable("selected", phone_active_contact) style "phone_send_button"
             elif waiting:
                 frame:
                     xpos 27 ypos (below + 33) xsize 348 ysize 63 padding (24, 0)
                     background gx_soft("#FFFFFF", 0.98, "#E3DAD2", 1.5, r=40, shadow=False)
-                    text (phone_names(phone_active_contact) + " 님이 입력 중…") size 21 color "#8A8F9A" yalign 0.5
+                    text (phone_names(phone_active_contact) + " 님이 입력 중…") size 21 color "#626977" yalign 0.5
                 textbutton "바로 보기" id "phone_next" xanchor 1.0 xpos 555 ypos (below + 30) action Return("next") style "phone_send_button"
             elif replies:
                 hbox:
@@ -326,7 +327,7 @@ screen office_phone_contents(replies, waiting, archive):
                 frame:
                     xpos 27 ypos (below + 33) xsize 348 ysize 63 padding (24, 0)
                     background gx_soft("#FFFFFF", 0.98, "#E3DAD2", 1.5, r=40, shadow=False)
-                    text "눌러서 다음 메시지" size 21 color "#A3A7B0" yalign 0.5
+                    text "눌러서 다음 메시지" size 21 color "#626977" yalign 0.5
                 # 글꼴에 ▸ 글자가 없어 네모로 나오므로, 화살표는 코드로 그린 아이콘을 오른쪽에 붙인다.
                 textbutton "다음" id "phone_next" xanchor 1.0 xpos 555 ypos (below + 30) action Return("next") style "phone_send_button" right_padding 54 foreground Transform(silk("icon", "skip", "#FFFFFF", size=(20, 20)), xpos=1.0, xanchor=1.0, xoffset=-26, yalign=0.5) alt "다음 메시지"
             add silk("flat", "#2B2F38", 2) xalign 0.5 ypos 977 xysize (165, 6)
@@ -392,7 +393,7 @@ screen office_phone_photo(media):
                         add silk("icon", "album", "#B5ABA3", size=(56, 56)) xalign 0.5
                         text "사진 준비 중" size 46 xalign 0.5 color "#2B2F38"
                         text "실제 이미지가 들어오면 이 자리에서 확대됩니다." size 30 color "#6F7480"
-                        text "빈 자리는 사진 감상 완료로 기록하지 않습니다." size 24 color "#8A8F9A"
+                        text "빈 자리는 사진 감상 완료로 기록하지 않습니다." size 24 color "#626977"
             textbutton "대화로 돌아가기" id "phone_photo_close" action Hide("office_phone_photo") text_size 30 xalign 0.5
 
 label phone_deliver(mid, sender, body, media=None, important=False, contact="ria"):

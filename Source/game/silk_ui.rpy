@@ -299,31 +299,33 @@ style silk_choice_button is button:
     hover_background gx_choice_hover
     selected_background gx_choice_hover
     padding (30, 14, 24, 16)
-    yminimum 66
+    yminimum 89
     xfill True
     keyboard_focus True
 style silk_choice_num is default:
     font "fonts/Pretendard-Regular.otf"
     size 26
     kerning 1.0
-    color "#9A9EA8"
-    hover_color "#C2416A"
-    selected_color "#C2416A"
+    color "#626977"
+    hover_underline True
+    selected_underline True
+    hover_color "#FFFFFF"
+    selected_color "#FFFFFF"
     outlines []
 style silk_choice_sub is default:
     font "fonts/Pretendard-Regular.otf"
     size 23
     color "#6E4553"
-    hover_color "#5A2A3A"
-    selected_color "#5A2A3A"
+    hover_color "#FFFFFF"
+    selected_color "#FFFFFF"
     outlines []
 
 style silk_choice_text is default:
     font "fonts/Pretendard-Regular.otf"
     size 27
     color "#2B2F38"
-    hover_color "#2B2F38"
-    selected_color "#2B2F38"
+    hover_color "#FFFFFF"
+    selected_color "#FFFFFF"
     outlines []
     line_spacing 6
     yalign 0.5
@@ -339,9 +341,9 @@ style silk_choice_text_on_pink is silk_choice_text:
 
 style silk_quick_button is button:
     background None
-    hover_background None
+    hover_background silk("flat", "#FFFFFF30", 12)
     insensitive_background None
-    padding (14, 9, 15, 9)
+    padding (0, 0)
 style silk_quick_text is default:
     font "fonts/Pretendard-Regular.otf"
     size 20

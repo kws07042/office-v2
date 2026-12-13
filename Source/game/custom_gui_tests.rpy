@@ -61,6 +61,18 @@ testsuite custom_gui_checks:
         assert eval all(renpy.image_size(GX_V2_DIR + n + ".png") == GX_C_SIZES[n] for n in GX_C_SIZES)
         assert eval "hide" in SILK_ICONS and all(c[2] in SILK_ICONS for c in GX_DLG_CONTROLS)
 
+    testcase reading_toolbar:
+        run Start("test_silk_speakers")
+        assert screen "say" timeout 5.0
+        assert eval len(GX_DLG_CONTROLS) == len(set(c[2] for c in GX_DLG_CONTROLS))
+        assert eval GX_DLG_BOX[1] + GX_DLG_BOX[3] <= config.screen_height
+        assert eval sum(c[1] + 14 for c in GX_READ_TOOLS + GX_EXTRA_TOOLS) + 118 <= GX_DLG_BOX[2] - 88
+        assert eval renpy.get_widget("quick_menu", "gx_read_save") is not None
+        click id "gx_read_burger"
+        assert eval renpy.get_widget("quick_menu", "gx_read_qsave") is not None
+        click id "gx_read_burger"
+        assert eval renpy.get_widget("quick_menu", "gx_read_save") is not None
+
     testcase dialogue_speakers_and_narration:
         run Start("test_silk_speakers")
         pause 0.9

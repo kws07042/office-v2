@@ -153,7 +153,7 @@ init -8 python:
     gx_pill_hover = gx_soft("#FFF1F3", 1.0, GX_ROSE, 2.0, r=40, shadow=False)
     gx_pill_on = gx_soft("#9C2449", 1.0, None, 1.5, r=40, shadow=False)
     gx_menutab_on = gx_soft("#FCE4E8", 1.0, GX_ROSE, 1.5, r=40, shadow=False)
-    gx_filter_on = gx_soft("#DC5C72", 1.0, None, 1.5, r=40, shadow=False)
+    gx_filter_on = gx_soft("#A63858", 1.0, None, 1.5, r=40, shadow=False)
     gx_tabbar = gx_soft("#F2ECE6", 0.92, "#E3DAD2", 1.5, r=40, shadow=False)
 
     # ── 대화창 ───────────────────────────────────────────────
@@ -170,29 +170,24 @@ init -8 python:
     gx_dialogue_frame_plain = gx_dialogue_frame
     # 이름표 판: 차콜, 모서리 14px.
     gx_name_plate = gx_soft("#2B2F38", 0.97, None, 1.5, r=14, pad=(10, 6, 10, 16))
-    # 판 오른쪽 아래 조작 버튼 다섯 개(가운데 x는 판 오른쪽 끝 기준). 아이콘은 SILK_ICONS를 코드로 그리고,
-    # 아래에 작은 영문 이름을 단다.
-    GX_DLG_CONTROLS = (
-        ("자동 진행", -262, "auto"),
-        ("빨리 넘기기", -206, "skip"),
-        ("지난 대사", -150, "log"),
-        ("메뉴", -94, "burger"),
-        ("대화창 숨기기", -38, "hide"),
-    )
-    GX_DLG_CONTROL_LABEL = {"auto": "AUTO", "skip": "SKIP", "log": "LOG", "burger": "MENU", "hide": "HIDE"}
-    GX_DLG_CONTROL_DY = -42
-    GX_DLG_CONTROL_SIZE = (54, 58)
+    gx_dialogue_night = gx_soft("#202635", 0.97, "#495064", 1.5, r=24)
 
-    def gx_dialogue_control_icon(kind, color):
-        w, h = GX_DLG_CONTROL_SIZE
-        return Fixed(
-            Transform(silk("icon", kind, color, size=(26, 26)), xalign=0.5, ypos=6),
-            Text(GX_DLG_CONTROL_LABEL.get(kind, ""), font="fonts/Pretendard-Regular.otf", size=13, color=color,
-                 kerning=0.6, outlines=[], xalign=0.5, ypos=37),
-            xysize=(w, h))
+    # 대화창 아래 한 줄. (표시 이름, 버튼 폭, 선 아이콘)
+    GX_READ_TOOLS = (
+        ("되돌리기", 136, "rollback"), ("기록", 98, "log"),
+        ("자동", 98, "auto"), ("스킵", 98, "skip"), ("숨기기", 118, "hide"),
+    )
+    GX_FILE_TOOLS = (
+        ("저장", 98, "save"), ("불러오기", 136, "load"), ("설정", 98, "prefs"),
+    )
+    GX_EXTRA_TOOLS = (
+        ("퀵저장", 118, "qsave"), ("퀵로드", 118, "qload"), ("기록함", 118, "album"),
+        ("게임 메뉴", 136, "history"), ("타이틀", 118, "menu"),
+    )
+    GX_DLG_CONTROLS = GX_READ_TOOLS + GX_FILE_TOOLS + GX_EXTRA_TOOLS + (("더보기", 118, "burger"),)
 
     # ── 선택지 ───────────────────────────────────────────────
-    # 목업: 아이보리 알약 + 웜그레이 가는 선. 고르면(hover) 연분홍 면 + 장미색 테두리.
+    # 아이보리 바탕, 포커스는 남색 면과 번호 밑줄.
     # 친밀한 장면으로 이어지는 줄은 장미색 면(목업처럼 하트 없이).
     GX_CHOICE_CAP = 45
     GX_CHOICE_PAD = (8, 6, 8, 12)
@@ -200,10 +195,10 @@ init -8 python:
     def _gx_choice(name, left=GX_CHOICE_CAP):
         return Frame(GX_V2_DIR + name + ".png", left, 0, GX_CHOICE_CAP, 0)
 
-    gx_choice_idle = gx_soft(GX_IVORY, 0.96, "#D9CFC7", 1.5, r=36, pad=GX_CHOICE_PAD)
-    gx_choice_hover = gx_soft("#FDECEF", 0.98, GX_ROSE, 2.5, r=36, pad=GX_CHOICE_PAD)
-    gx_choice_intimate = gx_soft(GX_ROSE, 0.97, None, 1.5, r=36, pad=GX_CHOICE_PAD)
-    gx_choice_intimate_hover = gx_soft("#EC7E8E", 1.0, "#FFFFFF", 2.5, r=36, pad=GX_CHOICE_PAD)
+    gx_choice_idle = gx_soft(GX_IVORY, 0.96, "#D9CFC7", 1.5, r=20, pad=GX_CHOICE_PAD)
+    gx_choice_hover = gx_soft("#283246", 0.99, "#F5B7A3", 2.5, r=20, pad=GX_CHOICE_PAD)
+    gx_choice_intimate = gx_soft("#A53858", 0.99, None, 1.5, r=20, pad=GX_CHOICE_PAD)
+    gx_choice_intimate_hover = gx_soft("#772745", 1.0, "#FFFFFF", 2.5, r=20, pad=GX_CHOICE_PAD)
 
     # ── 빠른 메뉴 아이콘 ─────────────────────────────────────
     # 작은 아이콘 셋은 원본 아래쪽에 잘린 영문 글자가 붙어 있어 원 모양까지만 쓴다.
@@ -395,18 +390,18 @@ init -8 python:
         return 32 if n <= 4 else (27 if n <= 6 else 23)
 
     # 대화창 자리(1920×1080): 왼쪽, 위, 너비, 높이.
-    GX_DLG_BOX = (160, 770, 1600, 250)
+    GX_DLG_BOX = (144, 772, 1632, 272)
 
-    def gx_dialogue_control(kind):
+    def gx_read_actions():
         return {
-            "auto": Preference("auto-forward", "toggle"),
-            "skip": Skip(),
-            "history": ShowMenu("history"),
-            "log": ShowMenu("history"),
-            "menu": ShowMenu(),
-            "burger": ShowMenu(),
-            "hide": HideInterface(),
-        }[kind]
+            "rollback": Rollback(), "log": ShowMenu("history"),
+            "auto": Preference("auto-forward", "toggle"), "skip": Skip(),
+            "hide": HideInterface(), "save": ShowMenu("save"), "load": ShowMenu("load"),
+            "qsave": QuickSave(), "qload": QuickLoad(confirm=True),
+            "album": ShowMenu("progression_hub"), "prefs": ShowMenu("preferences"),
+            "history": ShowMenu(), "menu": MainMenu(confirm=True),
+            "burger": ToggleScreenVariable("read_more"),
+        }
 
     # 빠른 메뉴: 기존 항목 이름 → 아이콘 파일.
     GX_QUICK_ICON = {

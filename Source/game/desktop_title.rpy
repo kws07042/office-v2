@@ -59,7 +59,7 @@ init -2 python:
         new_game = [SetVariable("cream_preview_active", False), SetVariable("cream_preview_mode", None), Start()]
         items = [
             ("doc", "처음부터", new_game, "start_button"),
-            ("folder_play", "이어하기", ShowMenu("load"), "continue_button"),
+            ("folder_play", "불러오기", ShowMenu("load"), "continue_button"),
             ("album", "우리의 기록", ShowMenu("progression_hub"), "album_button"),
             ("photo", "회상 갤러리", ShowMenu("gallery"), "gallery_button"),
             ("pad", "미니게임", ShowMenu("minigame_hub"), "minigame_button"),
