@@ -658,3 +658,13 @@ def refit_edge(a, box, side, deg=3, **kw):
         S = np.where(near, inner, up)
         return S
     return _outline_redo(a, box, S_fn, **kw)
+
+
+def solidify_interior(a, d_min=2.5, a_lo=16):
+    """몸 안쪽 반투명(투명에서 d_min px 넘게 떨어졌는데 알파<255) → 불투명. 외곽 안티에일리어스는 그대로.
+    누끼 흔적으로 머리·옷 안쪽에 남은 반투명 점·가닥(게임 배경이 비쳐 보임) 제거용(2026-12-13)."""
+    A = a[..., 3]
+    d = cv2.distanceTransform((A > a_lo).astype(np.uint8), cv2.DIST_L2, 5)
+    m = (d > d_min) & (A < 255)
+    out = a.copy(); out[..., 3][m] = 255
+    return out, int(m.sum())

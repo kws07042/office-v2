@@ -79,6 +79,7 @@ def run(who, pose, only=None):
     if fb: N = fb(N)
     body = remove_specks(smooth_alpha(N, sigma=cfg.get("alpha_sigma", 2.0), band=cfg.get("alpha_band", 3)), maxarea=40)  # 정리 후 본체와 떨어진 40px 이하 점 제거(지현·유진·리아는 해당 없음: 조각 0)
     body = repair_body(body, cfg)  # 끊긴 가닥·떨어진 조각·외곽 파임·작은 구멍(2026-12-13 전수 검수)
+    body, _ = solidify_interior(body)  # 몸 안쪽 반투명(누끼 흔적, 배경 비침) → 불투명(2026-12-13 5차 검수)
     for o in cfg.get("outline", []):  # 다리 윤곽 턱·들쭉날쭉 → 매끈한 곡선+일정한 검은 선(2026-12-13 "완벽해질 때까지" 전수 검수)
         body = smooth_outline(body, o[1], sigma=o[2], **(o[3] if len(o) > 3 else {})) if o[0] == "smooth" else refit_edge(body, o[1], o[2], deg=o[3])
     body, _, _ = decontam_edge(body, exclude=cfg.get("decontam_exclude", []))  # 외곽 배경색 섞임(회색 테) 제거 — 머리 끊겨 보이는 원인(2026-12-13 사용자 지적)
