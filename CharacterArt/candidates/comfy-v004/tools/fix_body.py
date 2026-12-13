@@ -23,6 +23,11 @@ def jihyun_office_pose01(N):
     return redraw_strand(N, (436, 168, 452, 262))
 
 
+def jihyun_special_pose01(N):
+    # 얼굴 왼쪽 가는 호 모양 가닥이 원본부터 점선처럼 끊김(2026-12-13 사용자 지적) → 한 가닥으로 다시 그림
+    return redraw_strand(N, (422, 160, 446, 268))
+
+
 # jihyun_winter_pose01: 왼쪽 어깨 V자는 코트 어깨 주름 디자인으로 보여 손대지 않음(확인 필요).
 
 

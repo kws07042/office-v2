@@ -505,3 +505,82 @@ def repair_body(a, cfg):
     for b in cfg.get("auto_bridge", []): a = auto_bridge(a, b)
     return _repair_prev(a, cfg)
 
+
+
+
+def _sat(rgb):
+    mx = rgb.max(-1); return (mx - rgb.min(-1)) / np.maximum(mx, 1.0)
+
+
+def grey_bleed(a, band=8, k=15, sat_ratio=0.7, min_sat=0.12, lum=(45, 215), max_comp=400, wmin=0.15):
+    """누끼 때 배경 회색이 섞인 외곽 픽셀: 투명에서 band px 안, 주변(k x k) 색 있는 이웃 평균색 M보다 채도가 sat_ratio배 미만.
+    돌려줌: (마스크, M). 흰 하이라이트·검은 외곽선은 lum 범위로 제외, 큰 무채색 덩어리(max_comp px 초과)는 제외."""
+    A = a[..., 3]; rgb = a[..., :3].astype(np.float32)
+    op = A > 200
+    din = cv2.distanceTransform(op.astype(np.uint8), cv2.DIST_L2, 3)
+    L = rgb.mean(-1); S = _sat(rgb)
+    colored = op & (S >= min_sat) & (L > lum[0]) & (L < 235)
+    w = cv2.blur(colored.astype(np.float32), (k, k))
+    M = cv2.blur(rgb * colored[..., None], (k, k)) / np.maximum(w, 1e-3)[..., None]
+    SM = _sat(M)
+    cand = op & (din <= band) & (w > wmin) & (SM >= min_sat) & (S < sat_ratio * SM) & (L > lum[0]) & (L < lum[1])
+    n, lab, st, _ = cv2.connectedComponentsWithStats(cand.astype(np.uint8), 8)
+    keep = np.zeros_like(cand)
+    for i in range(1, n):
+        if 2 <= st[i, 4] <= max_comp: keep |= lab == i
+    return keep, M
+
+
+def fix_grey_bleed(a, exclude=(), edge=3, **kw):
+    """grey_bleed 자리 고치기. 알파 쪽 안쪽 edge px 넘는 곳: 색만 '주변 머리색 × 이 픽셀 밝기 비율'(명암 유지).
+    맨 바깥 edge px 안: 배경이 섞인 테두리로 보고 색 = 주변 머리색, 알파 × (채도 비율 = 머리가 덮은 비율 추정) → 회색 테가 걷힘."""
+    m, M = grey_bleed(a, **kw)
+    for x0, y0, x1, y1 in exclude: m[y0:y1, x0:x1] = False
+    if not m.any(): return a, 0
+    rgb = a[..., :3].astype(np.float32); A = a[..., 3].astype(np.float32)
+    S = _sat(rgb); SM = _sat(M)
+    din = cv2.distanceTransform((a[..., 3] > 200).astype(np.uint8), cv2.DIST_L2, 3)
+    L = rgb.mean(-1); LM = M.mean(-1)
+    outer = m & (din <= edge) & (L < 0.85 * LM); inner = m & ~outer  # 바깥 테두리 중 주변 머리보다 어두운 회색만 걷어냄
+    r = np.clip(rgb.mean(-1) / np.maximum(M.mean(-1), 1.0), 0.3, 1.6)[..., None]
+    out = a.copy()
+    out[..., :3][inner] = (M * r).clip(0, 255)[inner].round().astype(np.uint8)
+    out[..., :3][outer] = M.clip(0, 255)[outer].round().astype(np.uint8)
+    t = np.clip(S / np.maximum(SM, 1e-3), 0, 1)
+    out[..., 3][outer] = (A * t)[outer].round().astype(np.uint8)
+    return out, int(m.sum())
+
+
+def decontam_edge(a, depth=3, lmin=45, sat_frac=0.75, min_sat=0.12, exclude=(), lmax=200, sat_abs=0.2):
+    """외곽 색 오염 제거(포토샵 '색상 정화'와 같은 생각): 투명에서 depth px 안 띠의 픽셀이 안쪽(depth px 넘는 곳에서 번져 온) 색보다
+    채도가 sat_frac배 미만이고 더 밝지 않으면(흰 하이라이트 제외) 배경이 섞인 것으로 보고 안쪽 색으로 바꾼다(밝기 비율 0.85~1 유지).
+    검은 외곽선(lum<lmin)·무채색 옷(안쪽도 무채색)은 건드리지 않는다. 알파 그대로. 돌려줌: (결과, 바뀐 픽셀 수, 마스크)."""
+    A = a[..., 3]
+    din = cv2.distanceTransform((A > 200).astype(np.uint8), cv2.DIST_L2, 3)
+    core = din > depth
+    tmp = a.copy(); tmp[..., 3] = np.where(core, 255, 0).astype(np.uint8)
+    inner = fill_color_outward(tmp, it=8).astype(np.float32)
+    rgb = a[..., :3].astype(np.float32)
+    L = rgb.mean(-1); Li = inner.mean(-1); S = _sat(rgb); Si = _sat(inner)
+    band = (A > 0) & ~core
+    m = band & (L > lmin) & (Si >= min_sat) & (S < np.minimum(sat_frac * Si, sat_abs)) & (L <= lmax)  # sat_abs: 회색에 가까운 것만(살구색 하이라이트 가닥은 제외 — 지현 옆 가닥이 점선이 된 문제)  # 흰 하이라이트(lmax 초과)만 제외 — 안쪽보다 밝은 회색 가닥도 오염으로 봄(리아 옆머리)
+    for x0, y0, x1, y1 in exclude: m[y0:y1, x0:x1] = False
+    r = np.clip(L / np.maximum(Li, 1.0), 0.85, 1.0)[..., None]
+    out = a.copy(); out[..., :3][m] = (inner * r).clip(0, 255)[m].round().astype(np.uint8)
+    return out, int(m.sum()), m
+
+
+
+def soften_dark_rim(a, band=3, lum_max=50, red_ratio=1.4, k=0.5):
+    """지현 전용: 머리(안쪽 색이 붉은 쪽: r > g*red_ratio) 외곽 band px 안 검은 픽셀을 안쪽 색 × k(짙은 크림슨)로.
+    울퉁불퉁·계단 모양 검은 테가 밝은 배경에서 도드라지는 것을 줄인다. 알파 그대로, 맨 바깥 반투명 픽셀도 포함."""
+    A = a[..., 3]
+    din = cv2.distanceTransform((A > 200).astype(np.uint8), cv2.DIST_L2, 3)
+    core = din > band
+    tmp = a.copy(); tmp[..., 3] = np.where(core, 255, 0).astype(np.uint8)
+    inner = fill_color_outward(tmp, it=8).astype(np.float32)
+    rgb = a[..., :3].astype(np.float32); L = rgb.mean(-1)
+    hair = inner[..., 0] > inner[..., 1] * red_ratio
+    m = (A > 0) & ~core & (L < lum_max) & hair
+    out = a.copy(); out[..., :3][m] = (inner * k).clip(0, 255)[m].round().astype(np.uint8)
+    return out, int(m.sum())

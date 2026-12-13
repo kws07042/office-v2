@@ -37,10 +37,11 @@ CFG = {
 # 외곽 파임 닫기(close_boxes), 작은 구멍 메우기 제외(hole_exclude: 신발끈 고리·허벅지 사이 등 원래 뚫린 곳)
 REPAIR = {
     "jihyun_casual_pose01": {"floats": [[730, 520, 745, 545]]},
+    "jihyun_casual_pose02": {"alpha_sigma": 3.5, "alpha_band": 4},  # 외곽이 4~6px 계단(저해상도 확대 흔적) — 이 포즈만 더 매끈하게
     "jihyun_office_pose01": {"auto_bridge": [[638, 230, 678, 295]], "floats": [[650, 252, 660, 264]], "hole_exclude": [[530, 1115, 545, 1135]]},
     "jihyun_office_pose02": {"auto_bridge": [[638, 230, 678, 295]]},
     "jihyun_office_pose03": {"auto_bridge": [[638, 230, 678, 295]]},
-    "jihyun_winter_pose01": {"auto_bridge": [[638, 230, 678, 295]]},
+    "jihyun_winter_pose01": {"auto_bridge": [[638, 230, 678, 295], [422, 165, 452, 235]]},
     "ria_casual_pose01": {"auto_bridge": [[650, 275, 690, 305]]},
     "ria_casual_pose02": {"auto_bridge": [[650, 275, 690, 305]], "hole_exclude": [[525, 1320, 540, 1335]]},
     "ria_office_pose02": {"auto_bridge": [[650, 275, 690, 305]]},
@@ -73,8 +74,12 @@ def run(who, pose, only=None):
     import fix_body
     fb = getattr(fix_body, g, None)
     if fb: N = fb(N)
-    body = remove_specks(smooth_alpha(N), maxarea=40)  # 정리 후 본체와 떨어진 40px 이하 점 제거(지현·유진·리아는 해당 없음: 조각 0)
+    body = remove_specks(smooth_alpha(N, sigma=cfg.get("alpha_sigma", 2.0), band=cfg.get("alpha_band", 3)), maxarea=40)  # 정리 후 본체와 떨어진 40px 이하 점 제거(지현·유진·리아는 해당 없음: 조각 0)
     body = repair_body(body, cfg)  # 끊긴 가닥·떨어진 조각·외곽 파임·작은 구멍(2026-12-13 전수 검수)
+    body, _, _ = decontam_edge(body, exclude=cfg.get("decontam_exclude", []))  # 외곽 배경색 섞임(회색 테) 제거 — 머리 끊겨 보이는 원인(2026-12-13 사용자 지적)
+    if who == "jihyun": body, _ = soften_dark_rim(body)  # 머리 외곽 검은 테(울퉁불퉁·계단)를 짙은 크림슨으로 — 캐주얼2·업무2(2026-12-13)
+    from crisp_esr import crisp_pose
+    body = crisp_pose(body, who, box)  # 화질 B안(2026-12-13 사용자 승인): ESRGAN 왕복+후광 없는 선명화, 재묘사 없음
     os.makedirs(WORK, exist_ok=True); save(body, f"{WORK}/{g}_BODY.png")
     log = {}
     for e in exprs:
@@ -87,6 +92,7 @@ def run(who, pose, only=None):
             Es = sharpen_rgba_region(E, box) if (ratio < cfg.get("face_sharpen_below", 0.9) or cfg.get("body_sharpen")) else E
             fe = getattr(fix_body, f"{g}_{e}", None)
             if fe: Es = fe(Es)
+            Es = crisp_pose(Es, who, box, region=box)  # 얼굴 영역만 같은 처리(몸과 같은 결과가 되도록)
             m = feature_mask(body, Es, box)
             fm = getattr(fix_body, f"{g}_{e}_mask", None)
             if fm: m = fm(m)
@@ -97,7 +103,7 @@ def run(who, pose, only=None):
             sil = cv2.distanceTransform((body[..., 3] > 250).astype(np.uint8), cv2.DIST_L2, 3) <= 3
             hin &= ~sil
             sd = soft_diff(body, Es, box)
-            for it in range(4):
+            for it in range(8):
                 out, f = compose_face(body, Es, m, extra=sd)
                 if pr:  # 얼굴 위에 놓인 손 등: 공통 몸 픽셀 유지
                     p = pr(body)[..., None]
