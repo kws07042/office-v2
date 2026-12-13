@@ -15,21 +15,18 @@ WORK = os.environ.get("WORK", "C:/Users/rhgks/AppData/Local/Temp/claude/ea177327
 
 # 포즈별 설정: box=얼굴 상자(없으면 진단값), body_sharpen=포즈 전체 선명화, face_sharpen_below=이 비율 밑이면 얼굴 선명화
 CFG = {
-    "jihyun_office_pose02": {"box": [420, 112, 634, 262], "body_sharpen": True},
-    "jihyun_home_pose02": {"body_sharpen": True},
-    "jihyun_winter_pose01": {"body_sharpen": True},
-    # 리아: 머리색이 피부색과 비슷해 진단 상자(정수리부터)를 쓰면 합성 범위가 정수리 머리까지 번짐 → 위쪽을 홍채 윗선-45px(눈썹 높이)로 제한
+    "jihyun_office_pose02": {"box": [420, 112, 634, 262]},
+            # 리아: 머리색이 피부색과 비슷해 진단 상자(정수리부터)를 쓰면 합성 범위가 정수리 머리까지 번짐 → 위쪽을 홍채 윗선-45px(눈썹 높이)로 제한
     "ria_casual_pose01": {"box": [421, 166, 600, 343]},
     "ria_casual_pose02": {"box": [418, 166, 601, 359]},
     "ria_home_pose01": {"box": [432, 166, 624, 308]},
-    "ria_home_pose02": {"box": [431, 175, 594, 309], "body_sharpen": True},
+    "ria_home_pose02": {"box": [431, 175, 594, 309]},
     "ria_office_pose01": {"box": [434, 159, 657, 299]},
     "ria_office_pose02": {"box": [434, 158, 670, 299]},
     "ria_office_pose03": {"box": [437, 158, 657, 295]},
     "ria_special_pose01": {"box": [445, 159, 640, 355]},  # 진단 상자는 흔드는 손까지 포함 → 얼굴만
     "ria_winter_pose01": {"box": [447, 166, 674, 304]},
-    "seoyun_home_pose01": {"body_sharpen": True},  # neutral이 다른 표정보다 흐림
-    "seoyun_home_pose02": {"body_sharpen": True},
+    # body_sharpen(포즈 전체 선명화)은 화질 B안(crisp)과 겹쳐 눈·머리 하이라이트가 과하게 붉어짐(지현 집2 슬픔) → 2026-12-13 모두 끔
     "seoyun_office_pose03": {"box": [438, 105, 605, 275]},  # 진단 상자가 어깨·팔까지 포함 → 얼굴만
 }
 
@@ -48,9 +45,12 @@ REPAIR = {
     "ria_winter_pose01": {"auto_bridge": [[650, 275, 690, 305]], "floats": [[465, 105, 474, 113, 0]]},
     "seoyun_casual_pose02": {"hole_exclude": [[455, 1375, 470, 1390]]},
     "seoyun_office_pose02": {"auto_bridge": [[615, 250, 650, 290]]},
-    "seoyun_office_pose03": {"close_boxes": [[440, 1175, 465, 1200], [548, 1355, 570, 1390]]},
+    "seoyun_office_pose03": {"close_boxes": [[440, 1175, 465, 1200], [548, 1355, 570, 1390]],
+                             "outline": [["refit", [520, 1190, 590, 1352], "right", 3], ["smooth", [540, 1345, 580, 1402], 3.0], ["smooth", [505, 1140, 545, 1235], 3.0]]},
     "seoyun_special_pose01": {"auto_bridge": [[618, 238, 648, 272], [660, 350, 692, 382]], "floats": [[630, 252, 640, 264], [673, 363, 683, 373], [707, 400, 715, 408]]},
-    "yujin_winter_pose01": {"auto_bridge": [[605, 185, 640, 260]], "floats": [[618, 228, 630, 254]]},
+    "yujin_winter_pose01": {"auto_bridge": [[605, 185, 640, 260]], "floats": [[618, 228, 630, 254]], "outline": [["smooth", [490, 1075, 555, 1245], 4.0]]},
+    "yujin_office_pose02": {"outline": [["smooth", [490, 1075, 555, 1245], 4.0]]},
+    "yujin_office_pose03": {"outline": [["smooth", [490, 1075, 555, 1245], 4.0]]},
 }
 for _k, _v in REPAIR.items():
     CFG.setdefault(_k, {}).update(_v)
@@ -76,6 +76,8 @@ def run(who, pose, only=None):
     if fb: N = fb(N)
     body = remove_specks(smooth_alpha(N, sigma=cfg.get("alpha_sigma", 2.0), band=cfg.get("alpha_band", 3)), maxarea=40)  # 정리 후 본체와 떨어진 40px 이하 점 제거(지현·유진·리아는 해당 없음: 조각 0)
     body = repair_body(body, cfg)  # 끊긴 가닥·떨어진 조각·외곽 파임·작은 구멍(2026-12-13 전수 검수)
+    for o in cfg.get("outline", []):  # 다리 윤곽 턱·들쭉날쭉 → 매끈한 곡선+일정한 검은 선(2026-12-13 "완벽해질 때까지" 전수 검수)
+        body = smooth_outline(body, o[1], sigma=o[2]) if o[0] == "smooth" else refit_edge(body, o[1], o[2], deg=o[3])
     body, _, _ = decontam_edge(body, exclude=cfg.get("decontam_exclude", []))  # 외곽 배경색 섞임(회색 테) 제거 — 머리 끊겨 보이는 원인(2026-12-13 사용자 지적)
     if who == "jihyun": body, _ = soften_dark_rim(body)  # 머리 외곽 검은 테(울퉁불퉁·계단)를 짙은 크림슨으로 — 캐주얼2·업무2(2026-12-13)
     from crisp_esr import crisp_pose

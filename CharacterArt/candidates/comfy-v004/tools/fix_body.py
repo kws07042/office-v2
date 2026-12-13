@@ -80,7 +80,10 @@ def _erase_mouth(img, box, drop=10, grow=2):
     m = cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=grow)
     P = 56; X0, Y0, X1, Y1 = max(0, x0 - P), max(0, y0 - P), x1 + P, y1 + P  # 주변 맥락 포함해 잘라서
     out = img.copy()
-    out[Y0:Y1, X0:X1, :3] = inpaint(np.ascontiguousarray(img[Y0:Y1, X0:X1, :3]), m[Y0:Y1, X0:X1] > 0)
+    res = inpaint(np.ascontiguousarray(img[Y0:Y1, X0:X1, :3]), m[Y0:Y1, X0:X1] > 0)
+    # LaMa는 잘라 넣은 영역 전체를 다시 그려 색이 바뀐다(지현 집2 슬픔 눈이 빨개진 원인) → 지운 자리(+1px 부드럽게)만 붙인다
+    w = cv2.GaussianBlur(cv2.dilate(m[Y0:Y1, X0:X1], np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.0)[..., None]
+    out[Y0:Y1, X0:X1, :3] = (img[Y0:Y1, X0:X1, :3] * (1 - w) + res * w).round().clip(0, 255).astype(np.uint8)
     return out
 
 

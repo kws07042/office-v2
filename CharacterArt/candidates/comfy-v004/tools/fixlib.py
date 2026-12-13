@@ -584,3 +584,77 @@ def soften_dark_rim(a, band=3, lum_max=50, red_ratio=1.4, k=0.5):
     m = (A > 0) & ~core & (L < lum_max) & hair
     out = a.copy(); out[..., :3][m] = (inner * k).clip(0, 255)[m].round().astype(np.uint8)
     return out, int(m.sum())
+
+
+
+def _outline_redo(a, box, S_fn, line_w=1.5, feather_px=8, scale=4, line_rgb=None):
+    """공통: S_fn(A_crop, offset)가 준 확대 마스크(scale배)를 새 외곽으로 삼아 알파·선·안쪽 색을 다시 만든다."""
+    x0, y0, x1, y1 = box; m = feather_px + 6
+    X0, Y0, X1, Y1 = max(0, x0 - m), max(0, y0 - m), min(a.shape[1], x1 + m), min(a.shape[0], y1 + m)
+    crop = a[Y0:Y1, X0:X1].astype(np.float32); h, w = crop.shape[:2]
+    A = crop[..., 3] / 255.0
+    S = S_fn(A, (X0, Y0), scale)
+    wt = np.zeros((h, w), np.float32); wt[y0 - Y0:y1 - Y0, x0 - X0:x1 - X0] = 1
+    wt = cv2.GaussianBlur(cv2.erode(wt, np.ones((3, 3), np.uint8), iterations=feather_px // 2), (0, 0), feather_px / 3)
+    newA = cv2.resize(S.astype(np.float32), (w, h), interpolation=cv2.INTER_AREA)
+    newA = A * (1 - wt) + newA * wt
+    din = cv2.distanceTransform(S.astype(np.uint8), cv2.DIST_L2, 5) / scale
+    line = cv2.resize(((din > 0) & (din <= line_w)).astype(np.float32), (w, h), interpolation=cv2.INTER_AREA) * wt
+    rgb = crop[..., :3]; lum = rgb.mean(-1)
+    dold = cv2.distanceTransform((A > 0.5).astype(np.uint8), cv2.DIST_L2, 3)
+    if line_rgb is None:
+        cand = rgb[(dold > 0) & (dold <= 2) & (lum < 45) & (A > 0.9)]
+        line_rgb = np.median(cand, axis=0) if len(cand) > 10 else np.array([12, 10, 12.])
+    core = (dold > line_w + 3).astype(np.uint8)
+    fill = crop.copy(); fill[..., 3] = core * 255
+    ext = fill_color_outward(fill.round().clip(0, 255).astype(np.uint8), it=20)[..., :3].astype(np.float32)
+    dnew = cv2.resize(din, (w, h), interpolation=cv2.INTER_AREA)
+    redo = ((dold <= line_w + 3) | (dnew <= line_w + 3)) & (newA > 0.01)
+    rw = (redo * wt)[..., None]
+    rgb[:] = rgb * (1 - rw) + ext * rw
+    rgb[:] = rgb * (1 - line[..., None]) + np.asarray(line_rgb, np.float32) * line[..., None]
+    crop[..., 3] = newA * 255
+    out = a.copy(); out[Y0:Y1, X0:X1] = crop.round().clip(0, 255).astype(np.uint8)
+    return out
+
+
+def smooth_outline(a, box, sigma=3.0, **kw):
+    """box 안 외곽을 크게 매끈화(계단·턱 제거)하고 일정한 굵기의 검은 선을 다시 그린다. 다리·팔처럼 긴 윤곽용."""
+    def S_fn(A, off, scale):
+        up = cv2.resize(A, (A.shape[1] * scale, A.shape[0] * scale), interpolation=cv2.INTER_CUBIC)
+        return cv2.GaussianBlur(up, (0, 0), sigma * scale) > 0.5
+    return _outline_redo(a, box, S_fn, **kw)
+
+
+def refit_edge(a, box, side, deg=3, **kw):
+    """box 안에서 한쪽(side='left'|'right') 세로 윤곽을 행마다 찾아 다항식 곡선에 맞추고, 그 곡선을 새 외곽으로 다시 그린다.
+    작은 매끈화로 안 펴지는 큰 울퉁불퉁(5~8px)용."""
+    x0, y0, x1, y1 = box
+    def S_fn(A, off, scale):
+        X0, Y0 = off; h, w = A.shape
+        ys, xs = [], []
+        for y in range(y0, y1):
+            row = A[y - Y0, x0 - X0:x1 - X0] > 0.5
+            idx = np.where(row)[0]
+            if not len(idx): continue
+            xs.append(x0 + (idx.max() + 1 if side == "right" else idx.min())); ys.append(y + 0.5)
+        ys, xs = np.array(ys), np.array(xs, float)
+        wts = np.ones_like(ys)
+        for _ in range(4):  # 바깥으로 튀어나온 점·패인 점에 덜 끌리게
+            cf = np.polyfit(ys, xs, deg, w=wts); r = xs - np.polyval(cf, ys)
+            wts = 1 / (1 + (r / 1.5) ** 2)
+        Hs, Ws = h * scale, w * scale
+        up = cv2.resize(A, (Ws, Hs), interpolation=cv2.INTER_CUBIC) > 0.5
+        yy = (np.arange(Hs) + 0.5) / scale + Y0
+        fx = (np.polyval(cf, yy) - X0) * scale
+        cols = np.arange(Ws)[None, :]
+        inrow = ((yy >= y0) & (yy < y1))[:, None]
+        if side == "right":
+            inner = cols < fx[:, None]; band = (cols >= (x0 - X0) * scale)
+        else:
+            inner = cols >= fx[:, None]; band = (cols < (x1 - X0) * scale)
+        # 상자 안 그 쪽 띠: 곡선 안쪽은 채우고 바깥은 비움
+        near = band & inrow & (np.abs(cols - fx[:, None]) < 12 * scale)
+        S = np.where(near, inner, up)
+        return S
+    return _outline_redo(a, box, S_fn, **kw)
