@@ -52,7 +52,7 @@ testsuite editorial_checks:
         advance until screen "choice"
         assert eval r02_plan == ("rebook" if case >= 4 else "together")
         assert eval ("역으로 향하는 길" in editorial_history()) == (case >= 4)
-        assert eval ("공동 명의면" in editorial_history()) == (case in (2,3))
+        assert eval ("카페 쪽으로 두 걸음 앞서가다" in editorial_history()) == (case in (2,3))
         assert eval ("후보 하나는 찾았" in editorial_history()) == (case < 2)
         assert eval bool(memory.get("choice_third_r02_plan")) == (case in (2,3))
         screenshot "editorial-r02-join.png"

@@ -6,7 +6,8 @@ init python:
 
     def yujin_test_menu_end():
         view = renpy.get_screen("choice")
-        return bool(view and any("수록 구간을 마쳤습니다" in x.caption for x in view.scope["items"]))
+        # 루트 끝: 예전 확인 구간 문구 또는 core.rpy의 마지막 메뉴("이야기를 마쳤습니다. 처음 화면으로 돌아가기.")
+        return bool(view and any(("수록 구간을 마쳤습니다" in x.caption or "이야기를 마쳤습니다" in x.caption) for x in view.scope["items"]))
 
     def yujin_test_common_choice():
         captions = [renpy.substitute(x.caption) for x in renpy.get_screen("choice").scope["items"]]
@@ -146,6 +147,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -156,6 +159,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -166,6 +171,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -176,6 +183,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -186,6 +195,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -196,6 +207,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -206,6 +219,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -216,6 +231,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -226,6 +243,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -236,6 +255,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -246,6 +267,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -256,6 +279,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -266,6 +291,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -276,6 +303,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -286,6 +315,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -296,6 +327,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -306,6 +339,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -316,6 +351,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -326,6 +363,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -336,6 +375,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -346,6 +387,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -356,6 +399,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -366,6 +411,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -376,6 +423,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -386,6 +435,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -396,6 +447,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -406,6 +459,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -416,6 +471,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -426,6 +483,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -436,6 +495,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -446,6 +507,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -456,6 +519,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -466,6 +531,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -476,6 +543,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -486,6 +555,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -496,6 +567,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -506,6 +579,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -516,6 +591,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -526,6 +603,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -536,6 +615,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -546,6 +627,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -556,6 +639,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -566,6 +651,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -576,6 +663,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -586,6 +675,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -596,6 +687,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -606,6 +699,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -616,6 +711,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -626,6 +723,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -636,6 +735,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -646,6 +747,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -656,6 +759,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -666,6 +771,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -676,6 +783,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -686,6 +795,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -696,6 +807,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -706,6 +819,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -716,6 +831,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -726,6 +843,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -736,6 +855,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -746,6 +867,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -756,6 +879,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -766,6 +891,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -776,6 +903,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -786,6 +915,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -796,6 +927,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -806,6 +939,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -816,6 +951,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -826,6 +963,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -836,6 +975,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -846,6 +987,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -856,6 +999,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -866,6 +1011,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         if not eval yujin_test_menu_end():
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
@@ -876,6 +1023,8 @@ testsuite yujin_early_checks:
                     click id "phone_next" until not screen "office_phone"
                 advance until screen "choice"
             if not eval yujin_test_menu_end():
+                if eval renpy.get_screen("choice") is None:
+                    advance until screen "choice"
                 click expression yujin_test_common_choice()
         assert eval yujin_test_menu_end()
         assert eval active_route == "yujin"

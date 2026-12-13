@@ -41,8 +41,8 @@ testsuite silk_ui_checks:
         run Start("test_cream_long")
         pause 0.9
         assert eval renpy.get_widget("say", "window").style.background is None
-        assert eval renpy.get_widget("say", "what").style.color == Color("#FFF8F2")
-        assert eval renpy.get_widget("say", "who").style.color == Color("#2A1420")
+        assert eval renpy.get_widget("say", "what").style.color == Color("#2B2F38")
+        assert eval renpy.get_widget("say", "who").style.color == Color("#FFFFFF")
         screenshot "silk-dialogue-long.png"
 
     testcase intimate_choice_look:

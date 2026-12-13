@@ -12,7 +12,7 @@ testsuite windows_smoke:
         click "응, 놓자. 근데 나 진짜 어색하다?" until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C02")
-        assert eval speech_informal is False
+        assert eval speech_informal is True  # 리아와는 반말로 고정(C01 세 선택지 모두)
         assert eval affinity["ria"] == 10
         assert eval memory["c01_approach"] == "observe"
         assert eval "jihyun_intro" not in memory
@@ -150,9 +150,19 @@ testsuite common_romance:
         advance until screen "choice"
         click "농담을 받아치고 본론으로 간다." until not screen "choice"
         advance until screen "choice"
+        assert eval chapter.startswith("C04 · 점심")
+        click "강리아와 점심 — 현장 벤치에서 김밥" until not screen "choice"
+        advance until screen "office_phone"
+        click id "phone_next" until not screen "office_phone"
+        advance until screen "choice"
         assert eval chapter.startswith("C05")
         assert eval memory.get("jihyun_followup_delivered") is True
         click "오늘은 쉬는 쪽이 좋아요." until not screen "choice"
+        advance until screen "choice"
+        assert eval chapter.startswith("C05 · 야근")
+        click "강리아의 야근 — 현장 지도 다시 그리기" until not screen "choice"
+        advance until screen "office_phone"
+        click id "phone_next" until not screen "office_phone"
         advance until screen "choice"
         assert eval chapter.startswith("C06")
         assert eval memory.get("c05_shared_table") is True
@@ -161,6 +171,12 @@ testsuite common_romance:
         advance until screen "choice"
         click "퇴근 후 들르는 장소를 묻는다." until not screen "choice"
         advance until screen "choice"
+        assert eval chapter.startswith("C06 · 퇴근길")
+        click "강리아와 퇴근 — 빵집 앞에서 느려지는 걸음" until not screen "choice"
+        advance until screen "office_phone"
+        click id "phone_next" until not screen "office_phone"
+        advance until screen "choice"
+        assert eval sched_count("ria") == 3
         click "리아와 확인한다." until not screen "choice"
         advance until screen "choice"
         click "나눠 보고 결과를 맞춘다." until not screen "choice"
@@ -170,7 +186,10 @@ testsuite common_romance:
         assert eval dating is False
         assert eval any("창밖 볼 시간 남겨" in h.what for h in _history_list)
         screenshot "romance-c08-choice.png"
-        click "기록" until screen "history"
+        # C08 선택은 사내 메신저(PC) 창이라 빠른 메뉴가 숨는다. 대화 기록 화면은 직접 연다.
+        assert eval pc_choice_open()
+        run ShowMenu("history")
+        assert screen "history" timeout 5.0
         assert eval len(_history_list) > 10
         pause 0.2
         $ history_vp = renpy.get_displayable("history", "history_viewport")
@@ -179,7 +198,13 @@ testsuite common_romance:
         click "돌아가기" until not screen "history"
         run FileSave("3", confirm=False)
         click "강리아와 다음 약속 잡기 — 친구 같은 동갑, 장난 속에서 특별해지는 연애." until not screen "choice"
-        advance until screen "choice"
+        advance until screen "office_phone" timeout 20.0
+        click id "phone_next" until not screen "office_phone"
+        advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("office_phone") is not None
+        if screen "office_phone":
+            click id "phone_next" until not screen "office_phone"
+            advance until screen "choice"
+        assert eval phone_threads["ria"][-1]["sender"] == "ria"
         assert eval chapter.startswith("W_COORD01")
         assert eval work_style == "coordinate"
         click "처음 보는 사람 입장에서 묻는다." until not screen "choice"
