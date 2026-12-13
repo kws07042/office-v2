@@ -279,7 +279,11 @@
 - 자산 검사: 238장 PASS_TECHNICAL, 오류 0.
 - 공식 SDK 8.5.3(해시 일치): lint 통과, `sprite_checks` 통과(단언 10개).
 - 기록: `Docs/validation/sprites-comfy-v004-2026-12-13.md`, README.
-- 남은 것: 새 Windows 실행판 빌드, 전체 회차·저장/불러오기 확인.
+- Windows 실행판 다시 빌드(같은 날, 사용자 "빌드 진행")
+  - 공식 SDK로 빌드했다. 배포물 검사와 Defender 검사를 통과했다.
+  - 실행판에서 새 게임·입상·저장/불러오기를 확인했다.
+  - `Windows/`를 갱신했다. 상세는 `Docs/validation/sprites-comfy-v004-2026-12-13.md`에 있다.
+- 남은 것: 전체 회차 플레이 확인.
 
 ## 도구·모델 기록
 - GPU: RTX 4060 8GB.
