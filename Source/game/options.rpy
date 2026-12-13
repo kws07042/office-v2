@@ -25,6 +25,9 @@ init python:
     build.classify("**/testcases.rpyc", None)
     build.classify("**/progression_smoke.rpyc", None)
     build.classify("**/*_tests.rpyc", None)
+    # GUI 에셋 팩의 참고용 원본 시트와 쓰지 않는 예시 HUD는 배포하지 않는다.
+    build.classify("game/gui/custom/master_sheets/**", None)
+    build.classify("game/gui/custom/hud_bar_sample.png", None)
     build.classify("**/three_choice_cases.json", None)
     build.classify("**/saves/**", None)
     build.classify(".renpy-agent/**", None)
