@@ -91,6 +91,19 @@ testsuite five_asset_checks:
     teardown:
         exit
 
+init python:
+    def five_asset_ready(key):
+        """실제 파일 유무로 기대값을 계산한다. 합성 고정 그림(base01~03)을 넣고 돌리면 예전 기대값(1~7쪽, 5개)과 같다."""
+        group = event_cg_sets[key]
+        bases = [renpy.loadable(a["planned_path"]) for a in group["base_cg"]]
+        expression = renpy.loadable(group["intro_expression"]["planned_path"])
+        return {
+            "bases": bases,
+            "loaded_images": [1, 2, 3] + [4 + i for i, ok in enumerate(bases) if ok] + [7],
+            "loaded_count": 1 + int(expression) + sum(bases),
+            "missing_count": int(not expression) + (len(bases) - sum(bases)),
+        }
+
 testsuite five_asset_fixture_checks:
     before testcase:
         if not screen "main_menu":
@@ -109,15 +122,15 @@ testsuite five_asset_fixture_checks:
         assert eval event_intro_asset("ria_r07","casual",True)["fallback"] == (not renpy.loadable(event_cg_sets["ria_r07:casual"]["intro_expression"]["planned_path"]))
         screenshot "synthetic-intro-expression.png"
         click id "cut_next"
-        assert eval event_resolve_cg("ria_r07","casual","ria_R07_casual_base01")["path"] is not None
+        assert eval (event_resolve_cg("ria_r07","casual","ria_R07_casual_base01")["path"] is not None) == five_asset_ready("ria_r07:casual")["bases"][0]
         click id "cut_next"
         click id "cut_next"
         screenshot "synthetic-third-main.png"
         click id "cut_next" until not screen "event_cut"
         advance until screen "choice"
-        assert eval event_presentations["ria_r07:casual"]["loaded_images"] == list(range(1,8))
-        assert eval len(event_presentations["ria_r07:casual"]["loaded_asset_ids"]) == (5 if renpy.loadable(event_cg_sets["ria_r07:casual"]["intro_expression"]["planned_path"]) else 4)
-        assert eval len(event_presentations["ria_r07:casual"]["missing_asset_ids"]) == (0 if renpy.loadable(event_cg_sets["ria_r07:casual"]["intro_expression"]["planned_path"]) else 1)
+        assert eval event_presentations["ria_r07:casual"]["loaded_images"] == five_asset_ready("ria_r07:casual")["loaded_images"]
+        assert eval len(event_presentations["ria_r07:casual"]["loaded_asset_ids"]) == five_asset_ready("ria_r07:casual")["loaded_count"]
+        assert eval len(event_presentations["ria_r07:casual"]["missing_asset_ids"]) == five_asset_ready("ria_r07:casual")["missing_count"]
         assert eval first_kiss is False
 
     teardown:

@@ -1,0 +1,202 @@
+{
+ "images/characters/jihyun/jihyun_casual_pose02_blush.png": {
+  "current": [
+   10,
+   1497
+  ],
+  "proposed": [
+   43,
+   1504
+  ]
+ },
+ "images/characters/jihyun/jihyun_casual_pose02_neutral.png": {
+  "current": [
+   10,
+   1497
+  ],
+  "proposed": [
+   43,
+   1504
+  ]
+ },
+ "images/characters/jihyun/jihyun_casual_pose02_sad.png": {
+  "current": [
+   10,
+   1497
+  ],
+  "proposed": [
+   43,
+   1504
+  ]
+ },
+ "images/characters/jihyun/jihyun_casual_pose02_serious.png": {
+  "current": [
+   10,
+   1497
+  ],
+  "proposed": [
+   43,
+   1504
+  ]
+ },
+ "images/characters/jihyun/jihyun_casual_pose02_smile.png": {
+  "current": [
+   10,
+   1497
+  ],
+  "proposed": [
+   43,
+   1504
+  ]
+ },
+ "images/characters/jihyun/jihyun_casual_pose02_surprise.png": {
+  "current": [
+   10,
+   1497
+  ],
+  "proposed": [
+   43,
+   1504
+  ]
+ },
+ "images/characters/jihyun/jihyun_casual_pose02_teary.png": {
+  "current": [
+   10,
+   1497
+  ],
+  "proposed": [
+   43,
+   1504
+  ]
+ },
+ "images/characters/yujin/yujin_casual_pose01_blush.png": {
+  "current": [
+   38,
+   1510
+  ],
+  "proposed": [
+   46,
+   1511
+  ]
+ },
+ "images/characters/yujin/yujin_casual_pose01_neutral.png": {
+  "current": [
+   38,
+   1510
+  ],
+  "proposed": [
+   46,
+   1511
+  ]
+ },
+ "images/characters/yujin/yujin_casual_pose01_sad.png": {
+  "current": [
+   38,
+   1510
+  ],
+  "proposed": [
+   46,
+   1511
+  ]
+ },
+ "images/characters/yujin/yujin_casual_pose01_serious.png": {
+  "current": [
+   38,
+   1510
+  ],
+  "proposed": [
+   46,
+   1511
+  ]
+ },
+ "images/characters/yujin/yujin_casual_pose01_smile.png": {
+  "current": [
+   38,
+   1510
+  ],
+  "proposed": [
+   46,
+   1511
+  ]
+ },
+ "images/characters/yujin/yujin_casual_pose01_surprise.png": {
+  "current": [
+   38,
+   1510
+  ],
+  "proposed": [
+   46,
+   1511
+  ]
+ },
+ "images/characters/yujin/yujin_casual_pose01_teary.png": {
+  "current": [
+   38,
+   1510
+  ],
+  "proposed": [
+   46,
+   1511
+  ]
+ },
+ "images/characters/yujin/yujin_home_pose02_blush.png": {
+  "current": [
+   45,
+   1515
+  ],
+  "proposed": [
+   51,
+   1492
+  ]
+ },
+ "images/characters/yujin/yujin_home_pose02_neutral.png": {
+  "current": [
+   45,
+   1515
+  ],
+  "proposed": [
+   51,
+   1492
+  ]
+ },
+ "images/characters/yujin/yujin_home_pose02_sad.png": {
+  "current": [
+   45,
+   1515
+  ],
+  "proposed": [
+   51,
+   1492
+  ]
+ },
+ "images/characters/yujin/yujin_home_pose02_serious.png": {
+  "current": [
+   45,
+   1515
+  ],
+  "proposed": [
+   51,
+   1492
+  ]
+ },
+ "images/characters/yujin/yujin_home_pose02_smile.png": {
+  "current": [
+   45,
+   1515
+  ],
+  "proposed": [
+   51,
+   1492
+  ]
+ },
+ "images/characters/yujin/yujin_home_pose02_surprise.png": {
+  "current": [
+   45,
+   1515
+  ],
+  "proposed": [
+   51,
+   1492
+  ]
+ }
+}

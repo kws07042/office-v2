@@ -4,7 +4,9 @@
 
 ## 실행과 제작 상태
 
-Windows에서는 `Windows/afterwork_script_prototype.exe`를 실행합니다. 이 실행판은 공식 Ren’Py 8.5.3 SDK로 빌드했으며 캐릭터 스프라이트 보정본 244장을 포함합니다.
+Windows에서는 `Windows/afterwork_script_prototype.exe`를 실행합니다. 이 실행판은 공식 Ren’Py 8.5.3 SDK로 빌드했으며 캐릭터 입상 238장의 comfy-v004 정리본을 포함합니다(2026-12-13 빌드).
+
+Source의 입상 238장은 2026-12-13에 comfy-v004 정리본으로 교체했습니다. 그림체·얼굴·의상은 그대로 두고 외곽·구멍·합성 자국·흐림을 정리했습니다. Real-ESRGAN x4plus anime 6B(BSD-3-Clause)와 big-lama(Apache-2.0)를 썼고, `SPRITES.json` 해시와 `SPRITE_METRICS.json` 54항목도 갱신했습니다. 공식 Ren’Py 8.5.3 SDK에서 lint와 `sprite_checks`를 통과했고, 같은 SDK로 Windows 실행판을 다시 빌드해 새 게임·저장·불러오기를 확인했습니다. 모델 출처·해시·라이선스와 바뀐 파일 목록은 [적용 기록](Docs/validation/sprites-comfy-v004-2026-12-13.md)에 있습니다.
 
 공통 C01~C08, 네 히로인의 R01~R16·선택 일상·메신저·후일담, 세 답장과 선택 기억이 연결되어 있습니다. 최근에는 고백 직후 R05~R08의 행동·장난·감정 연결을 편집하고, 속마음을 『…』로 표시하며 히로인 이름 색을 구분했습니다. 친밀한 본장면은 기존 생략·자리 표시 상태입니다. 최종 그림·음성·배경·연출은 미완성입니다.
 

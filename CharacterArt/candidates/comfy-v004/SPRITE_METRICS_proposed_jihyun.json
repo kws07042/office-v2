@@ -1,0 +1,53 @@
+{
+ "_note": "comfy-v004 jihyun: 외곽 정리로 알파>16 머리끝/발끝이 바뀐 파일만(원본 측정값 대비 변화량을 현재 값에 더함). 승인 시 SPRITE_METRICS.json의 해당 항목만 교체.",
+ "changes": {
+  "images/characters/jihyun/jihyun_casual_pose01_blush.png": [
+   46,
+   1505
+  ],
+  "images/characters/jihyun/jihyun_casual_pose01_neutral.png": [
+   46,
+   1505
+  ],
+  "images/characters/jihyun/jihyun_casual_pose01_sad.png": [
+   46,
+   1505
+  ],
+  "images/characters/jihyun/jihyun_casual_pose01_serious.png": [
+   46,
+   1505
+  ],
+  "images/characters/jihyun/jihyun_casual_pose01_smile.png": [
+   46,
+   1505
+  ],
+  "images/characters/jihyun/jihyun_casual_pose01_surprise.png": [
+   46,
+   1505
+  ],
+  "images/characters/jihyun/jihyun_home_pose01_blush.png": [
+   23,
+   1488
+  ],
+  "images/characters/jihyun/jihyun_home_pose01_neutral.png": [
+   23,
+   1488
+  ],
+  "images/characters/jihyun/jihyun_home_pose01_sad.png": [
+   23,
+   1488
+  ],
+  "images/characters/jihyun/jihyun_home_pose01_serious.png": [
+   23,
+   1488
+  ],
+  "images/characters/jihyun/jihyun_home_pose01_smile.png": [
+   23,
+   1488
+  ],
+  "images/characters/jihyun/jihyun_home_pose01_surprise.png": [
+   23,
+   1488
+  ]
+ }
+}

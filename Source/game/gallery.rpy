@@ -97,18 +97,15 @@ init -1 python:
 screen gallery():
     tag menu
     default tab = "ria"
-    use mg_frame("회상 갤러리", "본 장면은 다시 볼 수 있어요 · 전체 %d / %d" % gallery_total()):
+    use mg_frame("회상 갤러리", "본 장면은 다시 볼 수 있어요 · 전체 %d / %d" % gallery_total(), panel=True, close=Return()):
         hbox:
             xpos 60 ypos 156 spacing 12
             for key, name in GALLERY_TABS:
                 $ seen, total = gallery_count(key)
                 textbutton (name + ("  %d/%d" % (seen, total) if total is not None else "  %d장" % seen)):
                     id "gallery_tab_" + key
-                    style "mg_button"
+                    style "gx_tab_button"
                     selected (tab == key)
-                    selected_background Solid("#B3123F")
-                    selected_foreground None
-                    text_selected_color "#FFFDFB"
                     action SetScreenVariable("tab", key)
         if tab == "album":
             $ photos = list(reversed(persistent.album or []))
@@ -130,8 +127,8 @@ screen gallery():
                                                     button:
                                                         id "gallery_photo_%d" % i
                                                         xysize (426, 273) padding (9, 9)
-                                                        background Solid("#FFFDFB")
-                                                        hover_background Solid("#F6D9DF")
+                                                        background gx_row_frame
+                                                        hover_background gx_row_frame_hover
                                                         action Show("gallery_view", kind="photo", items=photos, index=i)
                                                         vbox:
                                                             add Transform(photo_crop(ph["spot"], tuple(ph["cell"])), xysize=(408, 230))
@@ -153,9 +150,9 @@ screen gallery():
                                             button:
                                                 id "gallery_cg_" + name
                                                 xysize (426, 285) padding (9, 9)
-                                                background Solid("#FFFDFB")
-                                                hover_background Solid("#F6D9DF")
-                                                insensitive_background Solid("#EDE6E1")
+                                                background gx_slot_card
+                                                hover_background gx_slot_card_hover
+                                                insensitive_background gx_gallery_locked
                                                 sensitive seen
                                                 action Show("gallery_view", kind="cg", items=[n for n in items if gallery_seen(n)], index=[n for n in items if gallery_seen(n)].index(name) if seen else 0)
                                                 vbox:
@@ -163,11 +160,13 @@ screen gallery():
                                                     if seen:
                                                         add Transform(gallery_path(name), xysize=(408, 230))
                                                     else:
+                                                        # 목업 05: 잠긴 칸은 옅은 판 가운데 자물쇠 + "아직 보지 않은 장면".
                                                         fixed:
-                                                            xysize (408, 230)
-                                                            add Solid("#D9CDC6")
-                                                            text "?" style "mg_title" size 84 color "#FFFDFB" align (0.5, 0.5)
-                                                    text (gallery_label(name) if seen else "아직 보지 않은 장면") style "mg_small" size 21
+                                                            xysize (408, 264)
+                                                            add silk("icon", "padlock", "#B5ABA3", size=(46, 46)) xalign 0.5 ypos 82
+                                                            text "아직 보지 않은 장면" style "mg_small" size 21 color "#8A8F9A" xalign 0.5 ypos 144
+                                                    if seen:
+                                                        text gallery_label(name) style "mg_small" size 21 color "#2B2F38" xpos 4
         textbutton "돌아가기" id "gallery_back" style "mg_button" xpos 60 ypos 960 action Return()
         key "game_menu" action Return()
 

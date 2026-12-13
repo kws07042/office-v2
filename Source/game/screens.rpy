@@ -4,7 +4,7 @@ define prototype_font = FontGroup().add("DejaVuSans.ttf", 0x0000, 0x04ff).add("D
 style default:
     font prototype_font
     size 39
-    color "#3B0B22"
+    color "#2B2F38"
 style button:
     padding (33, 18, 39, 26)
     background silk_surface("button")
@@ -12,8 +12,8 @@ style button:
     selected_background silk_surface("selected")
     insensitive_background silk_surface("soft")
 style button_text:
-    color "#3B0B22"
-    hover_color "#FFFDFB"
+    color "#2B2F38"
+    hover_color "#C2416A"
     selected_color "#FFFDFB"
     insensitive_color "#A3959B"
 style choice_button is button:
@@ -46,6 +46,11 @@ style event_button_text is button_text:
     color "#eef0f5"
     hover_color "#fff3d9"
     selected_color "#fff3d9"
+
+# 선택지(목업 02 왼쪽): 히로인은 가운데 그대로 두고, 얇은 알약 선택지를 화면 가운데에 세운다.
+init python:
+    GX_CHOICE_CENTER_X = 960
+    GX_CHOICE_WIDTH = 700
 
 screen cream_stage():
     zorder -100
@@ -89,39 +94,68 @@ screen silk_big_heart(value, tier="normal"):
         add silk("bigheart", ("line_gold" if tier == "gold" else ("line_low" if tier == "low" else "line")), size=(78, 72))
         text str(value) font "fonts/Jua-Regular.ttf" size 26 color ("#FFFDFB" if value >= 45 else "#3B0B22") xalign 0.5 ypos 20 outlines []
 
+init python:
+    def gx_hud_parts(location):
+        """'토요일 오후 · 비가 내리는 동네 카페' -> ('토요일 오후', '비가 내리는 동네 카페')."""
+        text = location or ""
+        if " · " in text:
+            when, place = text.split(" · ", 1)
+            return when, place
+        return "", text
+
 screen story_header():
     zorder 10
     if not main_menu and not event_cut_active and not cream_menu_open():
         $ chapter_code, chapter_title = silk_chapter_parts(chapter)
-        # 왼쪽 위: 어두운 띠 위에 장 번호(필기체)와 장 제목·장소.
-        fixed:
+        $ hud_when, hud_place = gx_hud_parts(location)
+        # 왼쪽 위 HUD(목업 02): 짙은 반투명 알약 안에 장미색 장 번호 칩 · 달력+때 · 가는 칸막이 · 핀+장소.
+        # 글자 길이만큼 늘어난다. (예전 hud_bar_blank 그림 조각 gx_hud_*는 custom_gui.rpy에 그대로 남아 있다.)
+        vbox:
             at (silk_header_in(-60) if silk_motion_on() else silk_still)
-            xpos 0 ypos 33 xysize (840, 138)
-            add "gui/window/chapter_band.png" xysize (840, 138)
-            hbox:
-                xpos 54 yalign 0.5 spacing 21
-                if chapter_code:
-                    text chapter_code font "fonts/Pretendard-Regular.otf" size 45 kerning 2.25 color "#FFFFFF" outlines [(2, "#1E0C1655", 0, 2)] yalign 0.5
-                    add Solid("#FFFFFF99") xysize (2, 60) yalign 0.5
-                vbox:
-                    spacing 3 yalign 0.5
-                    text chapter_title font silk_title_font(chapter_title) size 32 color "#FFFFFF" outlines [(2, "#1E0C1655", 0, 2)] xmaximum 570
-                    text location size 20 color "#F3E7EA" outlines [(2, "#1E0C1655", 0, 2)] xmaximum 570 kerning 0.75
-        # 오른쪽 위: 반투명 알약 안에 마음 하트·이름·관계.
+            xpos 30 ypos 30 spacing 8
+            frame:
+                padding (9, 8, 26, 8)
+                background gx_soft("#2B2F38", 0.88, None, 1.5, r=40, pad=(8, 5, 8, 14))
+                hbox:
+                    spacing 14
+                    frame:
+                        yalign 0.5 padding (18, 4, 18, 6)
+                        background silk("flat", GX_ROSE, 40)
+                        text (chapter_code or "TODAY") font "fonts/Jua-Regular.ttf" size (26 if len(chapter_code or "TODAY") <= 5 else 20) color "#FFFFFF" outlines [] yalign 0.5
+                    if hud_when:
+                        hbox:
+                            spacing 8 yalign 0.5
+                            add silk("icon", "calendar", "#C9CCD4", size=(24, 24)) yalign 0.5
+                            text hud_when size 23 color "#FFFFFF" outlines [] yalign 0.5 xmaximum 260
+                        add Solid("#FFFFFF40") xysize (2, 26) yalign 0.5
+                    hbox:
+                        spacing 8 yalign 0.5
+                        add silk("icon", "pin", "#C9CCD4", size=(24, 24)) yalign 0.5
+                        text hud_place size 23 color "#FFFFFF" outlines [] yalign 0.5 xmaximum 520
+            if chapter_title:
+                text chapter_title xpos 12 font silk_title_font(chapter_title) size 23 color "#FFFFFF" outlines [(2, "#2B2F3899", 0, 1)] xmaximum 760
+        # 오른쪽 위: 히로인 이름·관계 + 호감도 막대(affinity_bar.png).
         $ focus = active_route if active_route in affinity else (cream_focus if cream_focus in affinity else "ria")
         $ person_name = {"ria":"강리아", "jihyun":"백지현", "yujin":"차유진", "seoyun":"한서윤"}[focus]
+        $ flash = renpy.get_screen("bond_flash")
         frame:
             at (silk_header_in(60) if silk_motion_on() else silk_still)
-            xanchor 1.0 xpos 1773 ypos 39 xsize 321
-            padding (18, 11, 33, 14)
-            background silk("flat", "#2A142099", 30)
-            hbox:
-                spacing 17
-                use silk_big_heart(bond_mind(focus), bond_trust_tier(focus))
-                vbox:
-                    spacing 3 yalign 0.5
-                    text person_name font "fonts/Jua-Regular.ttf" size 30 color "#FFFFFF"
-                    text relation_stage(focus) size 20 color ("#B8A9AF" if bond_trust_tier(focus) == "low" else "#E9C98E")
+            xanchor 1.0 xpos 1773 ypos 34 xsize 312
+            padding (20, 10, 14, 6)
+            # 목업 스타일: 아이보리 판 + 웜그레이 가는 선 + 부드러운 그림자. 하트 게이지 그림은 예전 것을 그대로 쓴다.
+            background gx_soft(GX_IVORY, 0.94, GX_WARM_LINE, 1.5, r=24, pad=(12, 8, 12, 18))
+            vbox:
+                spacing 0
+                hbox:
+                    spacing 12
+                    add silk("flat", gx_speaker_bar(person_name), 3) xysize (6, 30) yalign 0.5
+                    text person_name font "fonts/Jua-Regular.ttf" size 28 color "#2B2F38" yalign 0.5
+                    text relation_stage(focus) size 19 color ("#8A8F9A" if bond_trust_tier(focus) == "low" else "#C2416A") yalign 0.5 xmaximum 150
+                fixed:
+                    xysize (278, 50)
+                    at ((bond_shake if (flash and flash.scope.get("kind") == "drop") else (silk_heart_pulse if ((renpy.get_screen("silk_heart_burst") or flash) and silk_motion_on()) else silk_still)) if silk_motion_on() else silk_still)
+                    add gx_affinity(bond_mind(focus)) zoom 0.9 xpos -6 ypos -6
+                    text str(bond_mind(focus)) font "fonts/Jua-Regular.ttf" size 22 color "#2B2F38" xanchor 1.0 xpos 278 yalign 0.5 outlines []
         if cream_preview_active:
             use cream_preview_controls
 
@@ -153,7 +187,8 @@ init python:
 screen cream_dialogue_panel(who, what, use_substitution=True, advance=True):
     if dialogue_cg_mode or event_cut_active:
         add "gui/window/cg_scrim.png" xpos 0 ypos 795 xysize (1920, 285)
-        textbutton "창 숨기기 · H" action HideInterface() background None hover_background None xanchor 1.0 xpos 1875 ypos 156 text_size 23 text_color "#E8C99A" text_hover_color "#FFFDFB" text_outlines [(2, "#14080E66", 0, 0)]
+        # 친밀 장면 미니바: 사진 찍기 · 창 숨기기 · 기록함
+        use gx_cg_minibar
         window:
             id "window"
             xpos 0 ypos 900 xsize 1920 ysize 165
@@ -177,59 +212,60 @@ screen cream_dialogue_panel(who, what, use_substitution=True, advance=True):
         if advance:
             add silk("next", "#E8C99A", size=(21, 14)) xpos 1764 ypos 969 at (silk_next_bob if silk_motion_on() else silk_still)
     else:
-        # 대화 화면(시안 B): 화면 아래 어두운 그라데이션 + 회사 서류 소품(종이 이름표·클립·메모 도장).
-        add "gui/window/dialogue_scrim.png" xpos 0 ypos 690 xysize (1920, 390) at (silk_panel_in if silk_motion_on() else silk_still)
+        # 대화창(A 묶음 v2 gui_dialogue_box 9조각): 흰 판 + 왼쪽 위 어두운 이름표 + 히로인 색 세로 막대.
+        $ bx, by, bw, bh = GX_DLG_BOX
+        add (gx_dialogue_frame if who else gx_dialogue_frame_plain) xpos bx ypos by xysize (bw, bh) at (silk_panel_in if silk_motion_on() else silk_still)
         if who:
-            hbox:
+            fixed:
                 at (silk_tag_in if silk_motion_on() else silk_still)
-                xpos 207 ypos 792 spacing 24
-                # 종이 이름표: 왼쪽에 히로인 색 띠
-                fixed:
-                    fit_first True
-                    frame:
-                        padding (69, 9, 33, 12)
-                        background silk("flat", "#FFF8F2", 5)
-                        hbox:
-                            spacing 15
-                            text who:
-                                id "who"
-                                font silk_title_font(who)
-                                size 36
-                                color "#2A1420"
-                                outlines []
-                                yalign 1.0
-                            if silk_english(who):
-                                text silk_english(who) font "fonts/PlayfairDisplay-Italic.ttf" size 23 color "#8E1C3D" outlines [] yalign 0.8
-                    add Solid(silk_name_tag_color(who)) xysize (18, 1.0)
-                # 금색 테두리 메모 도장(회사 장면 "내부 메모", 그 밖에는 "개인 메모")
-                frame:
-                    yalign 0.6 padding (14, 3, 14, 5)
-                    background silk("outline", "#E9C98E", 3)
-                    at Transform(rotate=-4, rotate_pad=False)
-                    text dialogue_doc_stamp() size 18 color "#E9C98E" outlines []
-            add "gui/window/paperclip.svg" xpos 218 ypos 762 xysize (33, 93) at Transform(rotate=-12, rotate_pad=False)
+                xpos (bx + 30) ypos (by - 34) xysize (317, 64)
+                add gx_name_plate xysize (317, 64)
+                add silk("flat", gx_speaker_bar(who), 3) xpos 24 ypos 14 xysize (7, 36)
+                hbox:
+                    xpos 48 yalign 0.5 spacing 12
+                    text who:
+                        id "who"
+                        font silk_title_font(who)
+                        size gx_name_size(who)
+                        color "#FFFFFF"
+                        outlines []
+                        yalign 0.5
+                    if silk_english(who):
+                        text silk_english(who) font "fonts/PlayfairDisplay-Italic.ttf" size 19 color "#B9BDC6" outlines [] yalign 0.6
         window:
             at (silk_panel_in if silk_motion_on() else silk_still)
             id "window"
-            xpos 225 ypos 876 xsize 1470 ysize 150
+            xpos (bx + 72) ypos (by + 54) xsize (bw - 150) ysize 136
             padding (0, 0, 0, 0)
             background None
             foreground None
             text what:
                 id "what"
                 font "fonts/Pretendard-Regular.otf"
-                size 38
-                color "#FFF8F2"
-                outlines [(2, "#1E0C1688", 0, 2)]
-                xmaximum 1440
-                line_spacing 9
+                size 34
+                color "#2B2F38"
+                outlines []
+                xmaximum (bw - 150)
+                line_spacing 8
                 language "korean-with-spaces"
                 substitute use_substitution
-        # 아래 금색 줄과 회사 표기
-        add "gui/window/name_line.png" xpos 225 ypos 1032 xysize (1080, 2) matrixcolor TintMatrix("#E9C98E") alpha 0.65
-        text "GY브랜딩 · 연말 피칭 TF" xpos 225 ypos 1046 size 18 color "#FFF8F273" kerning 2.1 outlines []
+        # 판 오른쪽 아래 조작 버튼 다섯 개(아이콘은 코드로 그린다).
+        for alt_label, dx, kind in GX_DLG_CONTROLS:
+            button:
+                xanchor 0.5 yanchor 0.5
+                xpos int(bx + bw + dx) ypos int(by + bh + GX_DLG_CONTROL_DY)
+                xysize GX_DLG_CONTROL_SIZE padding (0, 0)
+                background None
+                foreground gx_dialogue_control_icon(kind, "#BFC2CA")
+                hover_background Transform(silk("flat", "#F7D9DF", 10), alpha=0.75)
+                selected_background Transform(silk("flat", "#F7D9DF", 10), alpha=0.5)
+                idle_foreground gx_dialogue_control_icon(kind, "#6F7480")
+                hover_foreground gx_dialogue_control_icon(kind, "#C2416A")
+                selected_foreground gx_dialogue_control_icon(kind, "#C2416A")
+                action gx_dialogue_control(kind)
+                alt alt_label
         if advance:
-            add silk("next", "#E9C98E", size=(21, 14)) xpos 1710 ypos 996 at (silk_next_bob if silk_motion_on() else silk_still)
+            add silk("next", GX_ROSE, size=(24, 16)) xanchor 0.5 xpos int(bx + bw - 38) ypos int(by + bh - 104) at (silk_next_bob if silk_motion_on() else silk_still)
 
 screen say(who, what):
     use cream_dialogue_panel(who, what)
@@ -242,24 +278,28 @@ screen silk_choice_item(item, i=0, n=0, intimate=False, wide=False):
     button:
         at ((silk_choice_in(i), silk_choice_hover) if silk_motion_on() else (silk_still,))
         style "silk_choice_button"
+        # 친밀한 장면으로 이어지는 줄은 장미색 알약(choice_intimate) + 오른쪽 안쪽 연분홍 꼬리표.
+        background (gx_choice_intimate if choice_chip else gx_choice_idle)
+        hover_background (gx_choice_intimate_hover if choice_chip else gx_choice_hover)
+        selected_background (gx_choice_intimate_hover if choice_chip else gx_choice_hover)
         action ([Function(silk_pick, i, n, intimate), item.action] if n else item.action)
         alt item.caption
-        # 번호(01·02·03) + 본문. 꼬리표는 줄 오른쪽 끝(글상자 폭 602 기준)에 맞춘다.
+        # 번호(01·02·03) + 본문을 붙여 쓰고, 꼬리표는 줄 오른쪽 끝에 맞춘다(알약 폭 700 기준).
         hbox:
-            spacing 18
-            text ("%02d" % (i + 1)) style "silk_choice_num" yalign 0.5 min_width 60
-            text choice_text style "silk_choice_text" language "korean-with-spaces" xmaximum (567 if choice_chip else (1440 if wide else 807)) min_width (567 if choice_chip else 0)
+            spacing 12
+            text ("%02d" % (i + 1)) style ("silk_choice_num_on_pink" if choice_chip else "silk_choice_num") yalign 0.5 min_width 34
+            text choice_text style ("silk_choice_text_on_pink" if choice_chip else "silk_choice_text") language "korean-with-spaces" xmaximum (400 if choice_chip else (1420 if wide else 590)) min_width (400 if choice_chip else 0)
             if choice_sub:
-                text choice_sub style "silk_choice_sub" yalign 0.5 xmaximum (1440 - 29 * len(choice_text))
+                text choice_sub style "silk_choice_sub" yalign 0.5 xmaximum (1420 - 29 * len(choice_text))
             if choice_chip:
                 frame:
-                    background None padding (0, 0) xsize 240 yalign 0.5
+                    background None padding (0, 0) xsize 196 yalign 0.5
                     frame:
                         at (silk_chip_glow if silk_motion_on() else silk_still)
                         xalign 1.0
-                        padding (20, 8)
-                        background silk("flat", "#B3123F", 14)
-                        text choice_chip font "fonts/Pretendard-Regular.otf" size 18 color "#FFFDFB" outlines []
+                        padding (12, 5, 12, 6)
+                        background silk("flat", "#FFE6EA", 14)
+                        text choice_chip font "fonts/Pretendard-Regular.otf" size 16 color "#C2416A" outlines []
 
 screen office_choice_list(items):
     vbox:
@@ -269,9 +309,10 @@ screen office_choice_list(items):
 
 screen choice(items, pc=False):
     zorder 30
-    # 선택지가 뜨면 무대를 살짝 어둡게 해 줄이 인물 그림과 겹쳐도 또렷하게 읽히게 한다(PC 메신저는 자체 어둡게).
+    # 선택지가 뜨면 무대를 살짝 어둡게 한다(PC 메신저는 자체 어둡게).
+    # 목업 스타일: 선택지 판이 밝아 옅게만 깐다.
     if not pc:
-        add Solid("#180A12") alpha 0.42
+        add Solid("#180A12") alpha 0.28
     if pc:
         use pc_messenger_choice(items)
     elif len(items) <= 3:
@@ -286,15 +327,15 @@ screen choice(items, pc=False):
                 use office_choice_list(items)
         else:
             vbox:
-                xalign 0.5 yanchor 1.0 ypos (669 if silk_has_intimate(items) else 714) xsize 990 spacing 18
+                xanchor 0.5 xpos GX_CHOICE_CENTER_X yanchor 1.0 ypos (669 if silk_has_intimate(items) else 714) xsize GX_CHOICE_WIDTH spacing 22
                 for i, item in enumerate(items):
                     use silk_choice_item(item, i, len(items), silk_has_intimate(items))
         if silk_has_intimate(items):
             frame:
-                xalign 0.5 ypos 678
+                xanchor 0.5 xpos (GX_CHOICE_CENTER_X if not office_ui_long_choices(items) else 960) ypos 678
                 padding (21, 6)
-                background silk("flat", "#FFFDFB", 12)
-                text "친밀한 장면을 미루는 선택에는 정답이 없어요." size 20 color "#4A2A36"
+                background silk("flat", "#FBF7F2E6", 12)
+                text "친밀한 장면을 미루는 선택에는 정답이 없어요." size 20 color "#5A4E52"
     else:
         frame:
             xpos 99 ypos 144 xsize 1722 ysize 642 padding (36, 33, 42, 41)
@@ -333,19 +374,10 @@ screen main_menu_silk():
         add silk("band", size=(1920, 876)) at (silk_band_in if silk_motion_on() else silk_still)
     if silk_motion_on():
         add "silk title dots"
-    # 로고: 영문 필기체 한 줄 + 큰 한글 두 줄 + 부제.
-    vbox:
+    # 로고: gui/custom/title_logo.png
+    add Transform(gx("title_logo"), zoom=0.56):
         at ((silk_logo_in, silk_logo_float) if silk_motion_on() else (silk_still,))
-        xpos 129 ypos 105 spacing 0
-        text "After Work, With You" font "fonts/PlayfairDisplay-Italic.ttf" size 36 color "#E9C98E" xpos 6
-        text "퇴근 후{color=#F2C14E},{/color}\n우리":
-            font "fonts/Jua-Regular.ttf"
-            size 144
-            line_spacing -12
-            kerning -3
-            color "#FFF8F2"
-            outlines [(0, "#00000000", 0, 0)]
-        text "오후 여섯 시 이후의 이야기" font "fonts/GowunDodum-Regular.ttf" size 24 color "#FFF8F2D8" kerning 2.4 xpos 6
+        xpos 96 ypos 72
     # 세로 메뉴: 한글 + 영문 캡션, 고른 항목만 금색 막대.
     vbox:
         xpos 135 ypos 525 spacing 0
@@ -381,54 +413,73 @@ screen main_menu_silk():
                     textbutton "지현 전체 대본 확인" action Start("jihyun_early_preview") id "jihyun_preview_button" style "silk_small_button"
                     textbutton "서윤 전체 대본 확인" action Start("seoyun_preview") id "seoyun_preview_button" style "silk_small_button"
 
-screen silk_quick_item(label, icon, target, ring=False):
+# 빠른 메뉴 한 칸: gui/custom/icon_*.png. 글자 대신 아이콘을 보이고, 이름은 alt와 말풍선(tooltip)으로 둔다.
+screen silk_quick_item(label, icon, target, ring=False, size=44):
     button:
         at ((silk_quick_hover, silk_phone_ring) if (ring and silk_motion_on()) else ((silk_quick_hover if silk_motion_on() else silk_still),))
         style "silk_quick_button"
+        xysize (size + 6, size + 6)
         action target
         alt label
-        text label style "silk_quick_text"
+        tooltip label
+        add gx_icon(GX_QUICK_ICON[icon], size) align (0.5, 0.5)
+
+screen silk_quick_tip(xright, ytop):
+    $ tip = GetTooltip("quick_menu")
+    if tip:
+        frame:
+            xanchor 1.0 xpos xright ypos ytop
+            padding (14, 4, 14, 6)
+            background silk("flat", "#2A2F3AE6", 12)
+            text tip size 20 color "#FFFFFF" outlines []
 
 screen quick_menu():
     zorder 100
     if not main_menu and not cream_menu_open() and not pc_choice_open() and not renpy.get_screen("office_phone") and not renpy.get_screen("office_phone_archive"):
         if not event_cut_active and not dialogue_cg_mode:
-            hbox:
-                xanchor 1.0 xpos 1866 ypos 1032 spacing 3
-                use silk_quick_item("되돌리기", "rollback", Rollback())
-                use silk_quick_item("기록", "history", ShowMenu("history"))
-                use silk_quick_item("자동", "auto", Preference("auto-forward", "toggle"))
-                use silk_quick_item("스킵", "skip", Skip())
-                use silk_quick_item("저장", "save", ShowMenu("save"))
-                use silk_quick_item("불러오기", "load", ShowMenu("load"))
-                use silk_quick_item("퀵저장", "qsave", QuickSave())
-                use silk_quick_item("퀵로드", "qload", QuickLoad(confirm=True))
-                use silk_quick_item("기록함", "album", ShowMenu("progression_hub"))
-                use silk_quick_item("설정", "prefs", ShowMenu("preferences"))
-                use silk_quick_item("메뉴", "menu", MainMenu(confirm=True))
+            # 아이콘이 작고 흐려 알아보기 어려워서 44px → 52px로 키우고 바탕을 더 짙게 깐다.
+            frame:
+                xanchor 1.0 xpos 1764 ypos 1026
+                padding (14, 1, 14, 1)
+                # 목업 스타일: 대화창과 같은 아이보리 판 + 가는 선(그림자 없이).
+                background gx_soft(GX_IVORY, 0.9, GX_WARM_LINE, 1.5, r=28, shadow=False)
+                hbox:
+                    spacing 6
+                    use silk_quick_item("되돌리기", "rollback", Rollback(), size=52)
+                    use silk_quick_item("기록", "history", ShowMenu("history"), size=52)
+                    use silk_quick_item("자동", "auto", Preference("auto-forward", "toggle"), size=52)
+                    use silk_quick_item("스킵", "skip", Skip(), size=52)
+                    use silk_quick_item("저장", "save", ShowMenu("save"), size=52)
+                    use silk_quick_item("불러오기", "load", ShowMenu("load"), size=52)
+                    use silk_quick_item("퀵저장", "qsave", QuickSave(), size=52)
+                    use silk_quick_item("퀵로드", "qload", QuickLoad(confirm=True), size=52)
+                    use silk_quick_item("기록함", "album", ShowMenu("progression_hub"), size=52)
+                    use silk_quick_item("설정", "prefs", ShowMenu("preferences"), size=52)
+                    use silk_quick_item("메뉴", "menu", MainMenu(confirm=True), size=52)
+            use silk_quick_tip(1764, 974)
+            # 휴대폰(메신저): icon_phone_unread. 읽지 않은 메시지가 없으면 빨간 점을 감춘 판을 쓴다.
             button:
                 id "phone_open_button"
                 at ((silk_quick_hover, silk_phone_ring) if (silk_phone_has_unread() and silk_motion_on()) else ((silk_quick_hover if silk_motion_on() else silk_still),))
-                xanchor 1.0 xpos 1872 ypos 47 xysize (84, 86) padding (0, 0)
-                background silk("pill", "#FFFDFB", "#3B0B22", "#3B0B22", None)
-                hover_background silk("pill", "#3B0B22", "#3B0B22", "#B3123F", None)
+                xanchor 1.0 xpos 1880 ypos 38 xysize (92, 92) padding (0, 0)
+                background None
+                hover_background None
                 action Show("office_phone_archive")
                 alt "메신저"
-                add silk("icon", "phone", "#3B0B22", size=(36, 36)) xpos 21 ypos 20
-                if silk_phone_has_unread():
-                    add silk("flat", "#B3123F", 7) xysize (21, 21) xpos 57 ypos 0
+                add Transform((gx("icon_phone_unread") if silk_phone_has_unread() else gx_phone_icon_read), xysize=(92, 92), fit="contain") align (0.5, 0.5)
         else:
             frame:
-                xpos 1125 ypos 27
-                padding (18, 3, 24, 3)
-                background silk("flat", "#2A1420AA", 22)
+                xpos 1060 ypos 140
+                padding (14, 3, 14, 3)
+                background silk("flat", "#2A2F3AAA", 26)
                 hbox:
-                    spacing 0
-                    use silk_quick_item("되돌리기", "rollback", Rollback())
-                    use silk_quick_item("기록", "history", ShowMenu("history"))
-                    use silk_quick_item("저장", "save", ShowMenu("save"))
-                    use silk_quick_item("불러오기", "load", ShowMenu("load"))
-                    use silk_quick_item("설정", "prefs", ShowMenu("preferences"))
+                    spacing 2
+                    use silk_quick_item("되돌리기", "rollback", Rollback(), size=40)
+                    use silk_quick_item("기록", "history", ShowMenu("history"), size=40)
+                    use silk_quick_item("저장", "save", ShowMenu("save"), size=40)
+                    use silk_quick_item("불러오기", "load", ShowMenu("load"), size=40)
+                    use silk_quick_item("설정", "prefs", ShowMenu("preferences"), size=40)
+            use silk_quick_tip(1660, 206)
 
 screen cream_preview_controls():
     hbox:
@@ -446,8 +497,8 @@ init python:
 screen silk_menu_title(title, caption):
     hbox:
         spacing 18
-        text title font "fonts/Jua-Regular.ttf" size 60 color "#3B0B22" yalign 1.0
-        text caption font "fonts/PlayfairDisplay-Italic.ttf" size 30 color "#B3123F" yalign 0.8
+        text title font "fonts/Jua-Regular.ttf" size 60 color "#2B2F38" yalign 1.0
+        text caption font "fonts/PlayfairDisplay-Italic.ttf" size 30 color "#8A8F9A" yalign 0.8
 
 # 메뉴 뒤에는 직전 게임 화면을 흐리게 깐다. 타이틀에서 열면 실크 바탕.
 screen silk_menu_backdrop():
@@ -458,36 +509,45 @@ screen silk_menu_backdrop():
         add Transform(FileCurrentScreenshot(), xysize=(1920, 1080), fit="cover", blur=15)
         add Solid("#3B0B2259")
 
+# 설정 슬라이더: C 묶음 gui_slider_track·gui_slider_knob(채운 쪽은 분홍).
 style silk_pref_bar is bar:
     ysize 39
-    left_bar Fixed(Transform(silk("flat", "#B3123F", 4), ysize=12, yalign=0.5))
-    right_bar Fixed(Transform(silk("flat", "#E1D7CF", 4), ysize=12, yalign=0.5))
-    thumb silk("pill", "#FFFDFB", "#3B0B22", "#3B0B22", None, 2, 3, size=(39, 41))
-    thumb_offset 20
+    left_bar Fixed(Transform(gx_slider_fill, ysize=24, yalign=0.5))
+    right_bar Fixed(Transform(gx_slider_track, ysize=24, yalign=0.5))
+    thumb gx_slider_thumb
+    thumb_offset 23
     left_gutter 20
     right_gutter 20
 style silk_tab_button is button:
     background None
-    hover_background silk("flat", "#EADFE2", 24)
-    selected_background silk("pill", "#B3123F", "#3B0B22", "#3B0B22", None, 3, 4)
+    hover_background gx_pill_hover
+    selected_background gx_filter_on
     xsize 285 ysize 78 padding (33, 0, 33, 8)
 style silk_tab_button_text is default:
     font "fonts/Jua-Regular.ttf"
     size 32
-    color "#3B0B22"
+    color "#2B2F38"
+    hover_color "#C2416A"
     selected_color "#FFFDFB"
     yalign 0.5
     outlines []
+# 켜기·끄기 스위치: C 묶음 gui_toggle_on·gui_toggle_off(켜면 손잡이가 오른쪽, 분홍).
 style silk_switch_button is button:
-    background silk("pill", "#FFFDFB", "#3B0B22", None, None, 0, 0)
-    selected_background silk("pill", "#B3123F", "#3B0B22", None, None, 0, 0)
-    xysize (90, 48) padding (0, 0)
+    background Transform(gx_toggle_off, zoom=GX_TOGGLE_ZOOM)
+    selected_background Transform(gx_toggle_on, zoom=GX_TOGGLE_ZOOM)
+    xysize (90, 53) padding (0, 0)
 
-screen silk_pref_slider(label, value):
+screen silk_pref_slider(label, value, speaker=False):
     vbox:
         spacing 12
         text label size 29 color "#3B0B22"
-        bar value value xsize 930 style "silk_pref_bar"
+        hbox:
+            spacing 10
+            if speaker:
+                add Transform(gx_slider_low, zoom=1.3) yalign 0.5
+            bar value value xsize (850 if speaker else 930) style "silk_pref_bar" yalign 0.5
+            if speaker:
+                add Transform(gx_slider_high, zoom=1.3) yalign 0.5
 
 screen silk_pref_switch(label, note, action, on):
     hbox:
@@ -503,7 +563,6 @@ screen silk_pref_switch(label, note, action, on):
             action action
             selected on
             alt label
-            add silk("pill", ("#FFFDFB" if on else "#E1D7CF"), "#3B0B22", None, None, 0, 0, size=(36, 36)) xpos (48 if on else 6) ypos 6
 
 screen preferences():
     tag menu
@@ -516,7 +575,7 @@ screen preferences():
         hbox:
             frame:
                 xsize 369 ysize 894 padding (39, 45, 33, 39)
-                background silk("flat", "#F6F2EE", 22)
+                background silk("flat", "#F4EFEA", 22)
                 vbox:
                     spacing 12
                     use silk_menu_title("설정", "Config")
@@ -528,7 +587,7 @@ screen preferences():
                     textbutton "돌아가기" action Return() style "silk_small_button"
                     if not main_menu:
                         textbutton "처음 화면" action MainMenu(confirm=True) style "silk_small_button"
-            add Solid("#3B0B22") xsize 3 ysize 894
+            add Solid("#E3DAD2") xsize 2 ysize 894
             frame:
                 xsize 1185 ysize 894 padding (84, 69, 75, 60)
                 background None
@@ -548,11 +607,11 @@ screen preferences():
                         use silk_pref_switch("읽은 대사만 스킵", "처음 보는 대사에서는 스킵이 멈춥니다.", Preference("skip", "toggle"), not preferences.skip_unseen)
                     elif tab == "sound":
                         if config.has_music:
-                            use silk_pref_slider("배경 음악", Preference("music volume"))
+                            use silk_pref_slider("배경 음악", Preference("music volume"), speaker=True)
                         if config.has_sound:
-                            use silk_pref_slider("효과음", Preference("sound volume"))
+                            use silk_pref_slider("효과음", Preference("sound volume"), speaker=True)
                         if config.has_voice:
-                            use silk_pref_slider("음성", Preference("voice volume"))
+                            use silk_pref_slider("음성", Preference("voice volume"), speaker=True)
                         use silk_pref_switch("전체 소리 끄기", None, Preference("all mute", "toggle"), preferences.get_mute("music") and preferences.get_mute("sfx"))
                     else:
                         use silk_pref_switch("화면 움직임 효과", "장 제목 카드, 버튼 움직임, 하트 같은 연출", ToggleField(persistent, "silk_motion", True, False), silk_motion_on())
@@ -584,74 +643,148 @@ transform silk_slot_in(i=0):
         pause (0.04 * i)
         easein 0.24 alpha 1.0 yoffset 0
 
+# 저장 칸: C 묶음 gui_save_card + 화면 칸 SVG(450×286). 화면 칸에 썸네일, 오른쪽에 번호·쪽·시간·장소, 아래에 저장 이름.
+# 저장·불러오기(목업 04_save_load_menu): 아이보리 판 + 가로형 흰 카드(왼쪽 장면 사진, 오른쪽 정보).
+# 빈 칸은 점선 테두리에 "+ 빈 칸". 칸·쪽 버튼 id(file_slot_*, file_page_*)와 동작은 그대로 둔다.
 style silk_slot_button is button:
-    background silk_surface("card")
-    hover_background silk_surface("card_on")
-    # 빈 칸도 저장된 칸과 같은 네모 카드 모양(테두리만 옅게).
-    insensitive_background silk_surface("card_empty")
-    padding (17, 17, 20, 23)
-    xysize (438, 345)
-style silk_page_button is silk_small_button:
-    selected_background silk_surface("selected")
-    xminimum 69
-style silk_page_button_text is silk_small_button_text:
-    selected_color "#FFFDFB"
-    xalign 0.5
+    background gx_slot_card
+    hover_background gx_slot_card_hover
+    insensitive_background Transform(gx_slot_card, alpha=0.6)
+    padding (0, 0, 0, 0)
+    xysize GX_SLOT_SIZE
+style gx_slot_empty_button is silk_slot_button:
+    background gx_slot_empty
+    hover_background gx_slot_empty_hover
+    insensitive_background gx_slot_empty
+style silk_page_button is button:
+    background gx_pill
+    hover_background gx_pill_hover
+    selected_background gx_pill_on
+    selected_hover_background gx_pill_on
+    padding (14, 6, 14, 8)
+    xminimum 52 yminimum 52
+style silk_page_button_text is button_text:
+    font "fonts/Pretendard-Regular.otf"
+    size 22
+    color "#3B3F48"
+    hover_color "#C2416A"
+    selected_color "#FFFFFF"
+    xalign 0.5 yalign 0.5
+    outlines []
+style gx_menutab_button is button:
+    background None
+    hover_background gx_pill_hover
+    selected_background gx_menutab_on
+    selected_hover_background gx_menutab_on
+    padding (22, 8, 22, 10)
+style gx_menutab_button_text is button_text:
+    font "fonts/Pretendard-Regular.otf"
+    size 22
+    color "#3B3F48"
+    hover_color "#C2416A"
+    selected_color "#C2416A"
+    outlines []
+style gx_back_button is button:
+    background gx_pill
+    hover_background gx_pill_hover
+    padding (54, 10, 26, 12)
+style gx_back_button_text is button_text:
+    font "fonts/Pretendard-Regular.otf"
+    size 22
+    color "#3B3F48"
+    hover_color "#C2416A"
+    outlines []
+
+# 메뉴 화면 오른쪽 위 탭 줄: 저장 · 불러오기 · 설정 · 대화 기록 · 우리의 기록. 타이틀에서 열면 불러오기·설정만.
+screen gx_menu_tabs(active):
+    frame:
+        xalign 1.0 yalign 0.0
+        padding (6, 6)
+        background gx_tabbar
+        hbox:
+            spacing 4
+            if not main_menu:
+                textbutton "저장" action ShowMenu("save") selected (active == "save") style "gx_menutab_button" id "gx_tab_save"
+            textbutton "불러오기" action ShowMenu("load") selected (active == "load") style "gx_menutab_button" id "gx_tab_load"
+            textbutton "설정" action ShowMenu("preferences") selected (active == "preferences") style "gx_menutab_button" id "gx_tab_prefs"
+            if not main_menu:
+                textbutton "대화 기록" action ShowMenu("history") selected (active == "history") style "gx_menutab_button" id "gx_tab_history"
+                textbutton "우리의 기록" action ShowMenu("progression_hub") selected (active == "progression_hub") style "gx_menutab_button" id "gx_tab_records"
+
+screen gx_back_button(action):
+    textbutton "돌아가기":
+        style "gx_back_button"
+        action action
+        foreground Transform(silk("icon", "rollback", "#3B3F48", size=(22, 22)), xpos=22, yalign=0.5)
+        hover_foreground Transform(silk("icon", "rollback", "#C2416A", size=(22, 22)), xpos=22, yalign=0.5)
 
 screen file_slots(mode):
     $ page = FileCurrentPage()
     if (page in ("auto", "quick") and mode == "save") or (page not in ("auto", "quick") and not (page.isdigit() and 1 <= int(page) <= SILK_FILE_PAGES)):
         $ page = "1"
     use silk_menu_backdrop
-    frame:
+    fixed:
         at (silk_menu_panel if silk_motion_on() else silk_still)
-        xalign 0.5 yalign 0.5 xsize 1515 ysize 990 padding (54, 39, 60, 45)
-        background silk_surface("panel")
-        vbox:
-            spacing 18
+        xalign 0.5 yalign 0.5 xysize (1728, 900)
+        add gx_menu_panel
+        frame:
+            background None
+            xfill True yfill True padding (58, 40, 58, 36)
+            # 머리: 제목 + 안내(왼쪽), 탭 줄(오른쪽)
+            fixed:
+                ysize 110
+                vbox:
+                    spacing 4
+                    hbox:
+                        spacing 14
+                        text ("저장" if mode == "save" else "불러오기") font "fonts/Jua-Regular.ttf" size 56 color "#2B2F38" yalign 1.0
+                        text ("Save" if mode == "save" else "Load") font "fonts/PlayfairDisplay-Italic.ttf" size 32 color "#8A8F9A" yalign 0.85
+                    text ("저장할 칸을 고르세요. 선택과 기억이 함께 저장됩니다." if mode == "save" else "이어서 읽을 장면을 고르세요.") size 22 color "#6F7480"
+                use gx_menu_tabs(mode)
+            add Solid("#E6DDD5") ypos 124 ysize 2
+            # 쪽 버튼: (불러오기면) 자동 · 퀵 | 1~6
             hbox:
-                spacing 27
-                use silk_menu_title(("저장" if mode == "save" else "불러오기"), ("Save" if mode == "save" else "Load"))
-                text ("저장할 칸을 고르세요. 선택과 기억이 함께 저장됩니다." if mode == "save" else "이어서 읽을 장면을 고르세요.") size 26 color "#6E4553" yalign 0.75
-            hbox:
-                spacing 9
-                for p in range(1, SILK_FILE_PAGES + 1):
-                    textbutton str(p) action FilePage(str(p)) selected (page == str(p)) style "silk_page_button" id ("file_page_%d" % p)
-                null width 21
+                ypos 150 spacing 10
                 if mode == "load":
                     textbutton "자동" action FilePage("auto") selected (page == "auto") style "silk_page_button" id "file_page_auto"
                     textbutton "퀵" action FilePage("quick") selected (page == "quick") style "silk_page_button" id "file_page_quick"
+                    add Solid("#DCD2C9") xysize (2, 36) yalign 0.5
+                for p in range(1, SILK_FILE_PAGES + 1):
+                    textbutton str(p) action FilePage(str(p)) selected (page == str(p)) style "silk_page_button" id ("file_page_%d" % p)
             grid SILK_FILE_COLS SILK_FILE_ROWS:
-                spacing 21
+                ypos 232 xspacing 26 yspacing 26
                 for i in range(1, SILK_FILE_COLS * SILK_FILE_ROWS + 1):
                     $ slot = str(i)
                     $ pg = page
                     $ filled = FileLoadable(slot, page=pg)
                     button:
                         at (silk_slot_in(i) if silk_motion_on() else silk_still)
-                        style "silk_slot_button"
+                        style ("silk_slot_button" if filled else "gx_slot_empty_button")
                         id ("file_slot_%s_%s" % (pg, slot))
                         action (FileSave(slot, confirm=True, page=pg) if mode == "save" else FileLoad(slot, confirm=True, page=pg))
                         sensitive (mode == "save" or filled)
                         alt ("%s쪽 %s칸" % (pg, slot))
-                        vbox:
-                            spacing 9
-                            fixed:
-                                xysize (405, 228)
-                                add Solid("#E7DFD8")
-                                if filled:
-                                    add FileScreenshot(slot, page=pg) xysize (405, 228) fit "contain" xalign 0.5 yalign 0.5
-                                else:
-                                    text "비어 있음" size 26 color "#A3959B" xalign 0.5 yalign 0.5
-                            hbox:
-                                spacing 12
-                                text (("자동 " if page == "auto" else ("퀵 " if page == "quick" else "")) + slot) font "fonts/Jua-Regular.ttf" size 27 color "#B3123F"
-                                text FileTime(slot, page=pg, format="%m월 %d일 %H:%M", empty="") size 21 color "#6E4553" yalign 0.8
-                            $ save_line = FileSaveName(slot, empty="", page=pg)
-                            text (save_line if len(save_line) <= 24 else save_line[:23] + "…") size 21 color "#3B0B22" xmaximum 405
-        hbox:
-            yalign 1.0 xalign 1.0 spacing 15
-            textbutton "돌아가기" action Return() style "silk_small_button"
+                        $ save_line = FileSaveName(slot, empty="", page=pg)
+                        $ save_place = save_line.rpartition(" · ")[2] if save_line else ""
+                        $ save_head = save_line.rpartition(" · ")[0] if " · " in save_line else ""
+                        fixed:
+                            xysize GX_SLOT_SIZE
+                            text ("%02d" % int(slot)) xanchor 1.0 xpos 494 ypos 14 font "fonts/PlayfairDisplay-Italic.ttf" size 38 color ("#C2416A" if filled else "#C9BFB7")
+                            if filled:
+                                # 장면 사진은 화면 비율(16:9) 그대로 줄인다.
+                                add Solid("#E3DAD2") xpos 21 ypos 31 xysize (274, 155)
+                                add FileScreenshot(slot, page=pg) xpos 22 ypos 32 xysize (272, 153)
+                                text ("자동 저장" if page == "auto" else ("퀵 저장" if page == "quick" else "%s쪽" % pg)) xpos 314 ypos 62 size 18 color "#2B2F38"
+                                text FileTime(slot, page=pg, format="%m월 %d일 %H:%M", empty="") xpos 314 ypos 90 size 19 color "#5A5F6B"
+                                text ((save_place or save_line) if len(save_place or save_line) <= 8 else (save_place or save_line)[:7] + "…") xpos 314 ypos 120 size 23 color "#2B2F38"
+                                text (save_head if len(save_head) <= 12 else save_head[:11] + "…") xpos 314 ypos 156 size 16 color "#7A808C" xmaximum 190
+                            else:
+                                text "+" xalign 0.5 ypos 54 size 48 color "#B9AFA7"
+                                text "빈 칸" xalign 0.5 ypos 118 size 22 color "#8A8F9A"
+            add Solid("#E6DDD5") ypos 734 ysize 2
+            hbox:
+                xalign 1.0 yalign 1.0
+                use gx_back_button(Return())
 
 screen save():
     tag menu
@@ -675,9 +808,9 @@ screen history():
                 xsize 1686 ysize 735
                 mousewheel True draggable True
                 scrollbars "vertical"
-                vscrollbar_xsize 18
-                vscrollbar_base_bar Solid("#E1D7CF")
-                vscrollbar_thumb Solid("#B3123F")
+                vscrollbar_xsize 8
+                vscrollbar_base_bar Solid("#EFE8E2")
+                vscrollbar_thumb Solid("#D98896")
                 yinitial 1.0
                 vbox:
                     xsize 1605 spacing 21
@@ -687,20 +820,43 @@ screen history():
                         text entry.what size 36 substitute False language "korean-with-spaces"
             textbutton "돌아가기" action Return()
 
+# 확인 팝업: C 묶음 gui_confirm_modal 틀과 버튼(예: 어두운 판, 아니요: 외곽선).
+style gx_modal_yes_button is button:
+    background gx_modal_yes
+    hover_background gx_modal_yes_hover
+    padding (48, 14, 48, 18)
+    xminimum 270
+style gx_modal_yes_button_text is button_text:
+    size 32
+    color "#FFFFFF"
+    hover_color "#FFFFFF"
+    xalign 0.5
+style gx_modal_no_button is button:
+    background gx_modal_no
+    hover_background gx_modal_no_hover
+    padding (48, 14, 48, 18)
+    xminimum 270
+style gx_modal_no_button_text is button_text:
+    size 32
+    color "#2B2F38"
+    hover_color "#8E1C3D"
+    xalign 0.5
+
 screen confirm(message, yes_action, no_action):
     modal True
     zorder 200
     add Solid("#1B0F1499")
     frame:
-        xalign 0.5 yalign 0.5 xsize 1206 padding (53, 45, 59, 53)
-        background silk_surface("panel")
+        xalign 0.5 yalign 0.5 xsize 1020 padding (78, 66, 78, 66)
+        background gx_modal_frame
         vbox:
-            spacing 36
-            text message size 39
+            xfill True
+            spacing 48
+            text message size 36 color "#2B2F38" xalign 0.5 text_align 0.5 xmaximum 860
             hbox:
-                spacing 38
-                textbutton "예" action yes_action
-                textbutton "아니요" action no_action
+                xalign 0.5 spacing 30
+                textbutton "예" action yes_action style "gx_modal_yes_button"
+                textbutton "아니요" action no_action style "gx_modal_no_button"
 
 translate None strings:
     old "Are you sure?"

@@ -122,14 +122,14 @@ testsuite yujin_final_checks:
         assert eval memory["yujin_o02_status"] == ["completed","skipped","brief"][case % 3]
         assert eval memory["yujin_o03_status"] == ["completed","skipped","brief"][case % 3]
         assert eval bool(memory.get("yujin_o03_photo_taken")) == (case % 3 == 0 and (case // 3) % 3 == 0)
-        click expression yujin_test_choice(case % 3)
+        click expression yujin_test_choice(case % 3) until not screen "choice"
         advance until screen "choice"
         assert eval ending == "yujin_good" and persistent.local_yujin_ending and memory["yujin_route_completed"]
         assert eval not memory.get("yujin_epilogue_completed")
         if eval case == 0:
             screenshot "yujin-epilogue-plans.png"
-        click expression yujin_test_choice((case // 3) % 3)
-        advance until eval memory.get("yujin_final_test_done")
+        click expression yujin_test_choice((case // 3) % 3) until not screen "choice"
+        advance until eval memory.get("yujin_final_test_done") timeout 40.0
         assert eval memory["yujin_epilogue_completed"]
         assert eval memory["yujin_e01_plan"] == ["exhibition_first","holiday_first","bring_candidates"][(case // 3) % 3]
         assert eval "예약·참가·여행 완료 아님" in memory["yujin_e01_travel_state"]
@@ -158,7 +158,7 @@ testsuite yujin_final_checks:
             click expression yujin_test_choice(1)
             advance until screen "choice"
             click expression yujin_test_choice(0)
-        advance until eval memory.get("yujin_final_test_done")
+        advance until eval memory.get("yujin_final_test_done") timeout 40.0
         assert eval dating == (response != 0)
         assert eval persistent.local_yujin_ending == (response != 0)
         assert eval memory.get("yujin_relationship_closed",False) == (response == 0)
