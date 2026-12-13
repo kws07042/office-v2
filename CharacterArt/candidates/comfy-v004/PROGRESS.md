@@ -273,6 +273,14 @@
   - 작은 구멍 2는 디자인이다.
   - neutral bbox는 바뀌지 않았다.
 
+## 게임 적용(2026-12-13, 사용자 "게임에 적용")
+- `Source/game/images/characters` 238장을 이 폴더의 정리본으로 교체했다.
+- `SPRITES.json` 238항목의 해시·출처를 갱신했다. `SPRITE_METRICS.json`은 54항목을 1px 고쳤다. 고친 값은 앞서 만든 제안과 같다.
+- 자산 검사: 238장 PASS_TECHNICAL, 오류 0.
+- 공식 SDK 8.5.3(해시 일치): lint 통과, `sprite_checks` 통과(단언 10개).
+- 기록: `Docs/validation/sprites-comfy-v004-2026-12-13.md`, README.
+- 남은 것: 새 Windows 실행판 빌드, 전체 회차·저장/불러오기 확인.
+
 ## 도구·모델 기록
 - GPU: RTX 4060 8GB.
 - ComfyUI 0.44.0: Comfy-Org/ComfyUI 공식, 커밋 70bcb4e, 127.0.0.1 전용.
