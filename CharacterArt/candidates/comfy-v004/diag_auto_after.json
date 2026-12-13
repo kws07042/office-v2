@@ -15813,7 +15813,7 @@
    }
   ],
   "pinholes_px": 242,
-  "hard_edge_all": 0.029,
+  "hard_edge_all": 0.033,
   "hard_edge_hair": 0.044,
   "stair_hair": 0.551,
   "fringe": {
@@ -15838,7 +15838,7 @@
     0
    ]
   },
-  "sharp_all": 16799.9,
+  "sharp_all": 16786.8,
   "pose_group": "seoyun_winter_pose01",
   "face_box": [
    446,
@@ -15926,7 +15926,7 @@
    }
   ],
   "pinholes_px": 242,
-  "hard_edge_all": 0.029,
+  "hard_edge_all": 0.033,
   "hard_edge_hair": 0.044,
   "stair_hair": 0.551,
   "fringe": {
@@ -15951,7 +15951,7 @@
     0
    ]
   },
-  "sharp_all": 16825.7,
+  "sharp_all": 16812.6,
   "pose_group": "seoyun_winter_pose01",
   "face_box": [
    446,
@@ -16034,7 +16034,7 @@
    }
   ],
   "pinholes_px": 242,
-  "hard_edge_all": 0.029,
+  "hard_edge_all": 0.033,
   "hard_edge_hair": 0.044,
   "stair_hair": 0.551,
   "fringe": {
@@ -16059,7 +16059,7 @@
     0
    ]
   },
-  "sharp_all": 16849.1,
+  "sharp_all": 16836.0,
   "pose_group": "seoyun_winter_pose01",
   "face_box": [
    446,

@@ -35,6 +35,7 @@ CFG = {
 REPAIR = {
     "ria_special_pose01": {"outline": [["smooth", [193, 290, 300, 405], 1.0, {"line_w": 1.0, "line_rgb": [110, 52, 52]}]]},  # 손가락 외곽 점선·흐림 → 이어진 가는 갈색 선(2026-12-13)
     "ria_office_pose01": {"outline": [["smooth", [209, 299, 305, 412], 1.0, {"line_w": 1.0, "line_rgb": [110, 52, 52]}]]},  # 손가락 외곽 점선·흐림 → 이어진 가는 갈색 선(2026-12-13)
+    "seoyun_winter_pose01": {"outline": [["smooth", [535, 1280, 580, 1410], 3.0]]},  # 오른쪽 종아리 외곽 잔돌기(원본) → 매끈한 선(2026-12-13)
     "ria_home_pose01": {"outline": [["smooth", [217, 307, 305, 412], 1.0, {"line_w": 1.0, "line_rgb": [110, 52, 52]}]]},  # 손가락 외곽 점선·흐림 → 이어진 가는 갈색 선(2026-12-13)
     "jihyun_casual_pose01": {"floats": [[730, 520, 745, 545]]},
     "jihyun_casual_pose02": {"alpha_sigma": 3.5, "alpha_band": 4},  # 외곽이 4~6px 계단(저해상도 확대 흔적) — 이 포즈만 더 매끈하게
