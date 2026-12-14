@@ -15,7 +15,7 @@ pos = [a for a in sys.argv[1:] if not a.startswith("--")]
 opt = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
 src_dir, out_dir = pos
 ratio = float(opt.get("ratio", 0.75)); model = opt.get("model", "RealCUGAN_up2x-latest-conservative.safetensors")
-TW, TH = 1662, 2496
+TW, TH = int(opt.get("tw", 1662)), int(opt.get("th", 2496))  # 3324×4992로 키울 땐 --tw=3324 --th=4992
 
 
 def http(path, data=None, headers=None):
