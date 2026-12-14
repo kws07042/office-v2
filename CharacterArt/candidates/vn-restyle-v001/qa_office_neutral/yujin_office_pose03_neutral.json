@@ -1,0 +1,72 @@
+{
+ "file": "characters/yujin/yujin_office_pose03_neutral.png",
+ "size": [
+  1024,
+  1536
+ ],
+ "holes": [
+  {
+   "x": 497,
+   "y": 1035,
+   "w": 37,
+   "h": 335,
+   "area": 7915,
+   "kind": "큰틈(확인)",
+   "ring_rgb": [
+    26,
+    20,
+    21
+   ]
+  },
+  {
+   "x": 509,
+   "y": 870,
+   "w": 8,
+   "h": 91,
+   "area": 528,
+   "kind": "결함의심",
+   "ring_rgb": [
+    11,
+    9,
+    9
+   ]
+  },
+  {
+   "x": 468,
+   "y": 258,
+   "w": 18,
+   "h": 17,
+   "area": 157,
+   "kind": "결함의심",
+   "ring_rgb": [
+    69,
+    58,
+    59
+   ]
+  },
+  {
+   "x": 513,
+   "y": 1371,
+   "w": 6,
+   "h": 31,
+   "area": 142,
+   "kind": "결함의심",
+   "ring_rgb": [
+    6,
+    4,
+    5
+   ]
+  }
+ ],
+ "semi_inside_px": 2,
+ "fragments": [],
+ "edge_px": 4266,
+ "hard_edge_ratio": 0.021,
+ "fringe": {
+  "green": 0.0,
+  "blue": 0.0,
+  "purple": 0.0,
+  "pink": 0.0
+ },
+ "white_rim": 0.0014
+}

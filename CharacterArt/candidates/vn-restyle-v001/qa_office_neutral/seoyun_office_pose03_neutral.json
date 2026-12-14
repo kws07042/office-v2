@@ -1,0 +1,85 @@
+{
+ "file": "characters/seoyun/seoyun_office_pose03_neutral.png",
+ "size": [
+  1024,
+  1536
+ ],
+ "holes": [
+  {
+   "x": 507,
+   "y": 1019,
+   "w": 22,
+   "h": 263,
+   "area": 3845,
+   "kind": "큰틈(확인)",
+   "ring_rgb": [
+    26,
+    22,
+    24
+   ]
+  },
+  {
+   "x": 503,
+   "y": 778,
+   "w": 17,
+   "h": 179,
+   "area": 1860,
+   "kind": "큰틈(확인)",
+   "ring_rgb": [
+    44,
+    31,
+    31
+   ]
+  },
+  {
+   "x": 315,
+   "y": 454,
+   "w": 30,
+   "h": 51,
+   "area": 598,
+   "kind": "결함의심",
+   "ring_rgb": [
+    21,
+    21,
+    30
+   ]
+  },
+  {
+   "x": 389,
+   "y": 562,
+   "w": 15,
+   "h": 41,
+   "area": 339,
+   "kind": "결함의심",
+   "ring_rgb": [
+    39,
+    38,
+    51
+   ]
+  },
+  {
+   "x": 617,
+   "y": 527,
+   "w": 15,
+   "h": 39,
+   "area": 260,
+   "kind": "결함의심",
+   "ring_rgb": [
+    34,
+    33,
+    46
+   ]
+  }
+ ],
+ "semi_inside_px": 0,
+ "fragments": [],
+ "edge_px": 5089,
+ "hard_edge_ratio": 0.023,
+ "fringe": {
+  "green": 0.0,
+  "blue": 0.0,
+  "purple": 0.0,
+  "pink": 0.0
+ },
+ "white_rim": 0.0011
+}
