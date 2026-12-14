@@ -71,7 +71,12 @@ fm[y0:y1, x0:x1] = 1
 for kb in [a_[7:] for a_ in sys.argv[1:] if a_.startswith("--keep=")]:  # 얼굴처럼 원본 유지할 상자(예: 가슴)
     k0, k1, k2, k3 = (int(v) for v in kb.split(",")); fm[k1:k3, k0:k2] = 1
 fm = cv2.GaussianBlur(fm, (0, 0), 6)[..., None]
-clean = (clean.astype(np.float32) * (1 - fm) + base.astype(np.float32) * fm).round().astype(np.uint8)
+gm = fm.copy()
+if opt.get("guard", "1") == "1":  # 얼굴 아래 가슴·목선은 결 평탄화에서 빼서 원래 선(가슴골 등)을 유지
+    fw, fh = x1 - x0, y1 - y0; g = np.zeros((H, W), np.float32)
+    g[y1:min(H, y1 + int(fh * 1.1)), max(0, x0 - fw // 4):min(W, x1 + fw // 4)] = 1
+    gm = np.maximum(gm, cv2.GaussianBlur(g, (0, 0), 6)[..., None])
+clean = (clean.astype(np.float32) * (1 - gm) + base.astype(np.float32) * gm).round().astype(np.uint8)
 Image.fromarray(clean).save(pre + "_clean.png")
 
 # 2) 새로 그리기
@@ -95,7 +100,7 @@ wf = {
     "21": {"class_type": "CLIPTextEncode", "inputs": {"text": neg, "clip": ["2", 0]}},
     "22": {"class_type": "VAEEncode", "inputs": {"pixels": ["10", 0], "vae": ["3", 0]}},
     "24": {"class_type": "KSampler", "inputs": {"seed": seed, "steps": steps if turbo else int(opt.get("steps", 30)),
-           "cfg": float(opt.get("cfg", 1.0 if turbo else 4.0)), "sampler_name": "euler" if turbo else "er_sde", "scheduler": "simple",
+           "cfg": float(opt.get("cfg", 1.0 if turbo else 4.0)), "sampler_name": opt.get("sampler", "euler" if turbo else "er_sde"), "scheduler": "simple",
            "denoise": min(den, 1.0), "model": ["14", 0], "positive": ["20", 0], "negative": ["21", 0], "latent_image": ["22", 0]}},
     "25": {"class_type": "VAEDecode", "inputs": {"samples": ["24", 0], "vae": ["3", 0]}},
     "26": {"class_type": "SaveImage", "inputs": {"filename_prefix": "redraw/img", "images": ["25", 0]}},
@@ -130,7 +135,31 @@ if GREEN:
     rgb[..., 1] = np.where(edge & (rgb[..., 1] > gmax), gmax, rgb[..., 1])
     A = (A * 255).round().astype(np.uint8)
 else:
-    sys.exit("흰 배경 키잉은 이 판에서 뺐다(ToonOut 반투명 문제)")
+    rn = upload("redraw_raw.png", Image.fromarray(raw.round().clip(0, 255).astype(np.uint8)))
+    wf2 = {
+        "1": {"class_type": "LoadImage", "inputs": {"image": rn}},
+        "2": {"class_type": "LoadBackgroundRemovalModel", "inputs": {"bg_removal_name": opt.get("bgm", "toonout_anime.safetensors")}},
+        "3": {"class_type": "RemoveBackground", "inputs": {"bg_removal_model": ["2", 0], "image": ["1", 0]}},
+        "4": {"class_type": "MaskToImage", "inputs": {"mask": ["3", 0]}},
+        "5": {"class_type": "SaveImage", "inputs": {"filename_prefix": "redraw/alpha", "images": ["4", 0]}},
+    }
+    At = np.asarray(run(wf2)["5"].convert("L").resize((W, H), Image.LANCZOS)).astype(np.float32) / 255
+    # 안쪽은 완전 불투명: (원래 실루엣 안쪽 7px) 또는 (ToonOut 0.8 이상 영역 안쪽 3px)
+    k = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
+    inner = (cv2.erode((a[..., 3] > 250).astype(np.uint8), k(7)) > 0) | (cv2.erode((At > 0.8).astype(np.uint8), k(3)) > 0)
+    A = At.copy(); A[inner] = 1
+    # 실루엣 안에 갇힌 작은 투명 틈(머리 구멍)은 채움
+    lowm = (A < 0.5).astype(np.uint8); n_, lb_, st_, _ = cv2.connectedComponentsWithStats(lowm, connectivity=4)
+    brd = set(np.unique(np.concatenate([lb_[0], lb_[-1], lb_[:, 0], lb_[:, -1]])))
+    for i in range(1, n_):
+        if i not in brd and st_[i, 4] <= int(opt.get("holemax", 3000)):
+            ys_, xs_ = np.where(lb_ == i)
+            if np.median(raw[ys_, xs_].mean(1)) < 200:  # 흰 배경이 아닌(그림이 칠해진) 틈만
+                A[lb_ == i] = 1
+    A[A > 0.97] = 1; A[A < 0.04] = 0
+    af = np.maximum(A, 1e-3)[..., None]
+    rgb = np.where(af < 1, (raw - BG * (1 - af)) / af, raw).clip(0, 255)
+    A = (A * 255).round().astype(np.uint8)
 # 본체와 떨어진 작은 조각 제거
 n, lb, st, _ = cv2.connectedComponentsWithStats((A > 128).astype(np.uint8))
 if n > 1:

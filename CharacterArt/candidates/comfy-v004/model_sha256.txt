@@ -11,3 +11,4 @@ a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f *comfy-pilot/mo
 e3c47aedb06418c6c331443cd89f2b3b3b34b7ed2102a3d4c4408a8d35aad6b0 *animagine-xl-3.1.safetensors
 344c77bbcb158f17dd143070d1e789f38a66c04202311ae3a258ef66667a9ea9 *downloads-untrusted/big-lama-20261212/big-lama.pt (원본 TorchScript, 로드하지 않음)
 326ae1889b92d07c8819c35eaf561f8b290d057536eeb12524b72997f31005ec *comfy-pilot/models/inpaint/big-lama.safetensors
+3c1868387a3a1ff504bbb87c33678321965ead381fcf87afbd0264daa600c082 *comfy-pilot/models/diffusion_models/anima-aesthetic-v1.1.safetensors (2026-12-14 공식 circlestone-labs/Anima, 4,182,230,656 B, 공식 해시와 일치)
