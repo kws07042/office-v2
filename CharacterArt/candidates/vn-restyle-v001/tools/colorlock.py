@@ -18,8 +18,12 @@ def nb(x, a):
     return num / np.maximum(den, 1e-3), den[..., 0]
 bn, _ = nb(ln, an); bo, dO = nb(lo, ao)
 w = np.clip(dO / 0.5, 0, 1)[..., None]  # 원본 쪽 정보가 없는(실루엣 밖) 곳은 손대지 않음
+# 밝기 흐름이 크게 다른 곳(원본은 붉은 머리, 새 그림은 검은 재킷 등 물체가 어긋난 곳)은 색을 옮기지 않음 → 초록빛 번짐 방지
+dL = np.abs(bo[..., 0] - bn[..., 0]); w = w * np.clip(1 - (dL - 12) / 20, 0, 1)[..., None]
+# 어두운 곳에서는 색 이동을 줄임(검은 옷에 색이 물드는 것 방지)
+w = w * np.clip(ln[..., 0] / 60, 0.25, 1)[..., None]
 out = ln.copy()
-out[..., 1:] = ln[..., 1:] + (bo[..., 1:] - bn[..., 1:]) * w
+out[..., 1:] = ln[..., 1:] + np.clip(bo[..., 1:] - bn[..., 1:], -float(opt.get("maxab", 30)), float(opt.get("maxab", 30))) * w
 out[..., 0] = ln[..., 0] + (bo[..., 0] - bn[..., 0]) * w[..., 0] * lum
 rgb = cv2.cvtColor(out.clip(0, 255).astype(np.uint8), cv2.COLOR_LAB2RGB)
 Image.fromarray(np.dstack([rgb, n[..., 3]]), "RGBA").save(pos[2])
