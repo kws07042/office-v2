@@ -179,3 +179,41 @@
   - 선이 선명해졌고, 외곽 테두리나 흰 테는 생기지 않았다.
   - 입력에 이미 있는 제미나이 별 표시(오른쪽 아래)는 그대로 남는다.
   - 유진 귀에 귀걸이 같은 점이 보이는데, 설정상 귀걸이는 넣지 않는다.
+
+## 제미나이 20장 업스케일 2판 (2026-12-14, 사용자 조건)
+- 사용자가 1판 모델(RealESRGAN_x4plus_anime_6B)은 과보정이라며 쓰지 말라고 했다.
+- 입력: `Downloads/히로인_전체20장_수정본_누끼_20261214.zip`.
+  - 압축은 `downloads-untrusted/heroine20_raw_20261214`에 풀었다. PNG 머리값과 경로를 확인했다.
+  - 크기: 1662×2496 2장, 831×1248 17장, 829×1248 1장.
+- 모델: Real-CUGAN 2배 conservative(잡음 -1).
+  - 출처: bilibili/ailab 깃허브 배포 `updated_weights.zip`, 라이선스 MIT.
+
+  | 파일 | 크기(byte) | SHA256 |
+  |---|---|---|
+  | `updated_weights.zip` | 54,001,450 | 99a8ce2e4a6ce0548668879f148b3db3e143201d3df42c825a4143490396da53 |
+  | `up2x-latest-conservative.pth` | 5,147,249 | 6cfe3b23687915d08ba96010f25198d9cfe8a683aa4131f1acf7eaa58ee1de93 |
+  | `up2x-latest-no-denoise.pth` | 5,147,249 | f491f9ecf6964ead9f3a36bf03e83527f32c6a341b683f7378ac6c1e2a5f0d16 |
+  | 변환본 `RealCUGAN_up2x-latest-conservative.safetensors` | — | ab24d196… |
+  | 변환본 `RealCUGAN_up2x-latest-no-denoise.safetensors` | — | 5612c878… |
+
+  - `.pth`는 pickletools로 정적 검사했다. 참조는 OrderedDict, FloatStorage, _rebuild_tensor_v2뿐이었다.
+  - spandrel의 제한 언피클로 읽어 safetensors로 바꿨다. 변환본은 ComfyUI upscale_models 폴더에 있다.
+  - pro 모델은 공식 배포가 넷디스크와 ncnn 실행 파일 묶음뿐이라 쓰지 않았다.
+  - AnimeJaNai V3는 ONNX만 큰 묶음으로 배포되어 제외했다.
+- 도구 `tools/upscale2.py`
+  1. 알파를 분리한다.
+  2. 알파<200인 곳의 RGB는 가장 가까운 불투명 색으로 채우고, 채운 곳만 흐리게 한다.
+  3. RGB만 AI로 2배 키운다.
+  4. 알파는 Lanczos로 2배 키운다.
+  5. 섞는 비율은 AI 75 : Lanczos 25다.
+  6. 외곽 5px 띠는 AI 비율을 0으로 낮추고, 알파 가중 Lanczos 색을 쓴다. 처음에는 외곽에 톱니 점선이 생겨서 이렇게 고쳤다.
+  7. 1662×2496인 파일은 그대로 복사한다. 829폭은 좌우 투명 2px씩을 붙여 1662로 맞춘다.
+- 후처리
+  - 유진 사복 포즈1·2의 귀걸이를 지웠다. 점 모양 덩어리만 골라 Telea 인페인트로 칠했다.
+  - 리아 업무복 포즈1 손바닥의 점을 지웠다.
+  - 리아 사복 포즈1과 업무복 포즈2의 붙은 손가락은 `tools/hand_redraw.py`로 다시 그렸다.
+    - 방법: 초록 배경 위에서 같은 Anima 모델로 강도 0.7, 후보 6개 중 선택. 초록 거리로 새 알파를 만든다.
+- 출력: `Downloads/히로인_전체20장_수정본_누끼_1662x2496_업스케일_20261214`(저장소 밖). 비교: `review/gemini20_fix_1662.jpg`.
+- 남은 점
+  - 다시 그린 리아 손 두 개는 외곽선이 원래보다 얇고 연하다.
+  - 업무복2 손은 살짝 베이지 쪽 색이다.
