@@ -103,6 +103,43 @@ init python:
             return when, place
         return "", text
 
+# 오른쪽 84px은 메신저 영역. 숫자 표시 설정이 바뀌어도 버튼 중심은 고정한다.
+screen gx_contact_hud(person, show_phone, unread, button_id="phone_open_button"):
+    frame:
+        xalign 1.0 yalign 0.5
+        xsize (390 if person and show_phone else (306 if person else 84))
+        ysize (102 if person else 84)
+        padding (0, 0)
+        background gx_soft("#FCF9F4", 0.96, "#DBD3CC", 1.5, r=25, pad=(12, 8, 12, 18))
+        fixed:
+            if person:
+                $ person_name = {"ria":"강리아", "jihyun":"백지현", "yujin":"차유진", "seoyun":"한서윤"}[person]
+                $ flash = renpy.get_screen("bond_flash")
+                hbox:
+                    xpos 20 ypos 12 spacing 11
+                    add silk("flat", gx_speaker_bar(person_name), 3) xysize (6, 30) yalign 0.5
+                    text person_name font "fonts/Jua-Regular.ttf" size 27 color "#2B2F38" yalign 0.5
+                    text relation_stage(person) size 19 color ("#626977" if bond_trust_tier(person) == "low" else "#915168") yalign 0.5 xmaximum 168
+                fixed:
+                    xpos 20 ypos 43 xysize (272, 50)
+                    at ((bond_shake if (flash and flash.scope.get("kind") == "drop") else (silk_heart_pulse if ((renpy.get_screen("silk_heart_burst") or flash) and silk_motion_on()) else silk_still)) if silk_motion_on() else silk_still)
+                    add gx_affinity(bond_mind(person)) zoom 0.9 xpos -6 ypos -6
+                    if persistent.progression_show_numbers:
+                        text str(bond_mind(person)) font "fonts/Jua-Regular.ttf" size 22 color "#2B2F38" xalign 1.0 yalign 0.5 outlines []
+                if show_phone:
+                    add Solid("#DED8D0") xpos 305 yalign 0.5 xysize (2, 54)
+            if show_phone:
+                button:
+                    id button_id
+                    xpos (312 if person else 6) yalign 0.5 xysize (72, 72)
+                    padding (0, 0)
+                    background None
+                    hover_background silk("flat", "#ECE6DF", 15)
+                    keyboard_focus True
+                    action Show("office_phone_archive")
+                    alt ("메신저, 읽지 않은 메시지 있음" if unread else "메신저")
+                    add silk("chat_bubble", unread, size=(54, 54)) align (0.5, 0.5)
+
 screen story_header():
     zorder 10
     if not main_menu and not event_cut_active and not cream_menu_open():
@@ -134,30 +171,14 @@ screen story_header():
                         text hud_place size 23 color "#FFFFFF" outlines [] yalign 0.5 xmaximum 520
             if chapter_title:
                 text chapter_title xpos 12 font silk_title_font(chapter_title) size 23 color "#FFFFFF" outlines [(2, "#2B2F3899", 0, 1)] xmaximum 760
-        # 오른쪽 위: 히로인 이름·관계 + 호감도 막대(affinity_bar.png).
+        # 호감도와 메신저는 한 판에서 함께 움직인다. 상대가 없을 때도 메신저는 같은 위치에 둔다.
         $ focus = active_route if active_route in affinity else (cream_focus if cream_focus in affinity else None)
-        if focus:
-            $ person_name = {"ria":"강리아", "jihyun":"백지현", "yujin":"차유진", "seoyun":"한서윤"}[focus]
-            $ flash = renpy.get_screen("bond_flash")
-            frame:
+        $ show_phone = not dialogue_cg_mode and not pc_choice_open() and not renpy.get_screen("office_phone") and not renpy.get_screen("office_phone_archive")
+        if focus or show_phone:
+            fixed:
                 at (silk_header_in(60) if silk_motion_on() else silk_still)
-                xanchor 1.0 xpos 1773 ypos 34 xsize 330
-                padding (20, 10, 14, 6)
-                # 목업 스타일: 아이보리 판 + 웜그레이 가는 선 + 부드러운 그림자. 하트 게이지 그림은 예전 것을 그대로 쓴다.
-                background gx_soft(GX_IVORY, 0.94, GX_WARM_LINE, 1.5, r=24, pad=(12, 8, 12, 18))
-                vbox:
-                    spacing 0
-                    hbox:
-                        spacing 12
-                        add silk("flat", gx_speaker_bar(person_name), 3) xysize (6, 30) yalign 0.5
-                        text person_name font "fonts/Jua-Regular.ttf" size 28 color "#2B2F38" yalign 0.5
-                        text relation_stage(focus) size 19 color ("#626977" if bond_trust_tier(focus) == "low" else "#A53858") yalign 0.5 xmaximum 172
-                    fixed:
-                        xysize (278, 50)
-                        at ((bond_shake if (flash and flash.scope.get("kind") == "drop") else (silk_heart_pulse if ((renpy.get_screen("silk_heart_burst") or flash) and silk_motion_on()) else silk_still)) if silk_motion_on() else silk_still)
-                        add gx_affinity(bond_mind(focus)) zoom 0.9 xpos -6 ypos -6
-                        if persistent.progression_show_numbers:
-                            text str(bond_mind(focus)) font "fonts/Jua-Regular.ttf" size 22 color "#2B2F38" xanchor 1.0 xpos 278 yalign 0.5 outlines []
+                xanchor 1.0 xpos 1882 ypos 34 xysize (390, 102)
+                use gx_contact_hud(focus, show_phone, show_phone and silk_phone_has_unread())
         if cream_preview_active:
             use cream_preview_controls
 
@@ -470,16 +491,6 @@ screen quick_menu():
         if not event_cut_active and not dialogue_cg_mode:
             if renpy.get_screen("say") or renpy.get_screen("choice"):
                 use gx_read_bar(read_more)
-            # 휴대폰(메신저): icon_phone_unread. 읽지 않은 메시지가 없으면 빨간 점을 감춘 판을 쓴다.
-            button:
-                id "phone_open_button"
-                at ((silk_quick_hover, silk_phone_ring) if (silk_phone_has_unread() and silk_motion_on()) else ((silk_quick_hover if silk_motion_on() else silk_still),))
-                xanchor 1.0 xpos 1880 ypos 38 xysize (92, 92) padding (0, 0)
-                background None
-                hover_background None
-                action Show("office_phone_archive")
-                alt "메신저"
-                add Transform((gx("icon_phone_unread") if silk_phone_has_unread() else gx_phone_icon_read), xysize=(92, 92), fit="contain") align (0.5, 0.5)
         else:
             frame:
                 xpos 1060 ypos 140

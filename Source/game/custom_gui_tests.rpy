@@ -30,14 +30,16 @@ label test_gx_cg_mode:
     r "불 끄지 말고, 조금만 이대로 있자."
     return
 
-# 휴대폰 아이콘 두 상태(읽지 않음/읽음)를 나란히 띄워 빨간 점이 읽음 상태에서 지워졌는지 본다.
+# 같은 호감도 판에서 읽음·안 읽음과 상대가 없는 장면의 버튼을 비교한다.
 screen test_gx_phone_states():
     zorder 300
     add Solid("#C9AA96")
-    hbox:
-        align (0.5, 0.5) spacing 120
-        add Transform(gx("icon_phone_unread"), zoom=3.0)
-        add Transform(gx_phone_icon_read, zoom=3.0)
+    vbox:
+        align (0.5, 0.5) spacing 32
+        for idx, person, unread in ((0, "ria", False), (1, "ria", True), (2, None, False)):
+            fixed:
+                xysize (390, 102)
+                use gx_contact_hud(person, True, unread, "gx_test_phone_%d" % idx)
 
 testsuite custom_gui_checks:
     before testcase:
@@ -145,6 +147,16 @@ testsuite custom_gui_checks:
         run Show("mg_stamp", stamp="good", cx=960, cy=540)
         pause 0.35
         screenshot "gx-stamp.png"
+
+    testcase open_contact_archive:
+        run Start("test_silk_speakers")
+        assert screen "say" timeout 5.0
+        pause 0.5
+        click id "phone_open_button"
+        assert screen "office_phone_archive" timeout 5.0
+        click id "phone_archive_close"
+        assert not screen "office_phone_archive" timeout 5.0
+        assert screen "say" timeout 5.0
 
     testcase phone_icon_read_state:
         run Show("test_gx_phone_states")

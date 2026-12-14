@@ -214,6 +214,18 @@ init -8 python:
             src = Crop(GX_ICON_CROP[name], src)
         return Transform(src, xysize=(size, size), fit="contain")
 
+    # SilkSVG는 1080p 출력에서 54px 아이콘을 36단위로 그린다.
+    def silk_b_chat_bubble(w, h, unread):
+        ink = "#963B54" if unread else "#535B68"
+        shape = (
+            '<g transform="translate(%s %s) scale(0.8125)" stroke="%s" fill="none" stroke-width="1.85" stroke-linejoin="round">'
+            '<path d="M9 4.5h14a6 6 0 0 1 6 6V18a6 6 0 0 1-6 6H13l-6.3 4v-4.5A5.9 5.9 0 0 1 3 18v-7.5a6 6 0 0 1 6-6Z"/>'
+            '<g fill="%s" stroke="none"><circle cx="10.7" cy="14.5" r="1.45"/><circle cx="16" cy="14.5" r="1.45"/><circle cx="21.3" cy="14.5" r="1.45"/></g></g>'
+        ) % (w / 2.0 - 13, h / 2.0 - 13, ink, ink)
+        if unread:
+            shape += '<circle cx="28" cy="8" r="5" fill="#CC4762" stroke="#FCF9F4" stroke-width="2"/>'
+        return shape
+
     # 휴대폰 아이콘 읽음 상태: 새 판(v2)은 읽음 그림이 따로 있다. 없으면 원본에서 빨간 점(107~131, 13~37)을
     # 비워 두고 그 자리를 반대편 테두리를 뒤집어 채운다(덧대기만 하면 투명한 부분으로 점이 비쳐서 구멍부터 낸다).
     if renpy.loadable(GX_V2_DIR + "icon_phone_read.png"):
