@@ -45,12 +45,13 @@ init 7 python:
 
     config.start_interact_callbacks.append(silk_scene_check)
 
-    def silk_pick(index, count, intimate):
+    def silk_pick():
         if not silk_motion_on():
             return
-        bottom = 669 if intimate else 705
-        y = bottom - (count - index) * 111 + 6
-        renpy.show_screen("silk_pick_flash", y=y, _tag="silk_pick_flash")
+        # 줄바꿈·스크롤이 있어도 선택한 버튼의 실제 위치에 맞춘다.
+        rect = renpy.focus_coordinates()
+        if None not in rect and rect[2] > 0 and rect[3] > 0:
+            renpy.show_screen("silk_pick_flash", rect=tuple(map(int, rect)), _tag="silk_pick_flash")
 
 # ── 장소 전환: 무대 위로 얇은 실크 커튼이 스친다 ──────────────────
 transform silk_sweep:
@@ -67,14 +68,14 @@ screen silk_location_sweep():
 
 # ── 선택한 줄이 한 번 반짝인다 ─────────────────────────────────
 transform silk_pick_glow:
-    alpha 0.0 zoom 0.96
-    easein 0.08 alpha 0.85 zoom 1.02
-    easeout 0.35 alpha 0.0 zoom 1.06
+    alpha 0.0
+    easein 0.06 alpha 0.35
+    easeout 0.22 alpha 0.0
 
-screen silk_pick_flash(y):
+screen silk_pick_flash(rect):
     zorder 31
-    timer 0.5 action Hide("silk_pick_flash")
-    add silk("flat", "#FFFDFB", 32) xalign 0.5 ypos y xysize (936, 99) at silk_pick_glow
+    timer 0.29 action Hide("silk_pick_flash")
+    add silk("flat", "#FFFDFB", 20) pos (rect[0], rect[1]) xysize (rect[2], rect[3]) at silk_pick_glow
 
 # ── 엔딩 카드 ─────────────────────────────────────────────────
 transform silk_end_veil:
