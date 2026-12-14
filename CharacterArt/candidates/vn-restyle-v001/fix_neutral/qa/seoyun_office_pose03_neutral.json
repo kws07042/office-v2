@@ -1,0 +1,46 @@
+{
+ "file": "fix_neutral/seoyun_office_pose03_neutral.png",
+ "size": [
+  1024,
+  1536
+ ],
+ "holes": [
+  {
+   "x": 507,
+   "y": 1019,
+   "w": 22,
+   "h": 263,
+   "area": 3845,
+   "kind": "큰틈(확인)",
+   "ring_rgb": [
+    26,
+    22,
+    24
+   ]
+  },
+  {
+   "x": 503,
+   "y": 778,
+   "w": 17,
+   "h": 179,
+   "area": 1860,
+   "kind": "큰틈(확인)",
+   "ring_rgb": [
+    44,
+    31,
+    31
+   ]
+  }
+ ],
+ "semi_inside_px": 0,
+ "fragments": [],
+ "edge_px": 4797,
+ "hard_edge_ratio": 0.025,
+ "fringe": {
+  "green": 0.0,
+  "blue": 0.0,
+  "purple": 0.0,
+  "pink": 0.0
+ },
+ "white_rim": 0.0012
+}

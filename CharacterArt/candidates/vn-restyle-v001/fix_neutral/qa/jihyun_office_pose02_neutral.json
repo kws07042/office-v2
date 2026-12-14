@@ -1,0 +1,19 @@
+{
+ "file": "fix_neutral/jihyun_office_pose02_neutral.png",
+ "size": [
+  1024,
+  1536
+ ],
+ "holes": [],
+ "semi_inside_px": 1,
+ "fragments": [],
+ "edge_px": 3457,
+ "hard_edge_ratio": 0.0,
+ "fringe": {
+  "green": 0.0,
+  "blue": 0.0,
+  "purple": 0.0,
+  "pink": 0.0
+ },
+ "white_rim": 0.0
+}

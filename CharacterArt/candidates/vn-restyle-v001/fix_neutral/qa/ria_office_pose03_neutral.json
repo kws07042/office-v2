@@ -1,0 +1,46 @@
+{
+ "file": "fix_neutral/ria_office_pose03_neutral.png",
+ "size": [
+  1024,
+  1536
+ ],
+ "holes": [
+  {
+   "x": 641,
+   "y": 254,
+   "w": 41,
+   "h": 92,
+   "area": 1415,
+   "kind": "결함의심",
+   "ring_rgb": [
+    209,
+    170,
+    152
+   ]
+  },
+  {
+   "x": 465,
+   "y": 257,
+   "w": 21,
+   "h": 59,
+   "area": 758,
+   "kind": "결함의심",
+   "ring_rgb": [
+    131,
+    97,
+    90
+   ]
+  }
+ ],
+ "semi_inside_px": 0,
+ "fragments": [],
+ "edge_px": 5143,
+ "hard_edge_ratio": 0.0,
+ "fringe": {
+  "green": 0.0,
+  "blue": 0.0007,
+  "purple": 0.0,
+  "pink": 0.0
+ },
+ "white_rim": 0.0
+}

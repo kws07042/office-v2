@@ -1,0 +1,46 @@
+{
+ "file": "fix_neutral/ria_office_pose02_neutral.png",
+ "size": [
+  1024,
+  1536
+ ],
+ "holes": [
+  {
+   "x": 641,
+   "y": 254,
+   "w": 52,
+   "h": 88,
+   "area": 1827,
+   "kind": "큰틈(확인)",
+   "ring_rgb": [
+    211,
+    172,
+    154
+   ]
+  },
+  {
+   "x": 465,
+   "y": 257,
+   "w": 21,
+   "h": 45,
+   "area": 637,
+   "kind": "결함의심",
+   "ring_rgb": [
+    136,
+    96,
+    87
+   ]
+  }
+ ],
+ "semi_inside_px": 0,
+ "fragments": [],
+ "edge_px": 5724,
+ "hard_edge_ratio": 0.0,
+ "fringe": {
+  "green": 0.0,
+  "blue": 0.0023,
+  "purple": 0.0,
+  "pink": 0.0
+ },
+ "white_rim": 0.0059
+}

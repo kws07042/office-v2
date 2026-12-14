@@ -1,0 +1,59 @@
+{
+ "file": "fix_neutral/jihyun_office_pose01_neutral.png",
+ "size": [
+  1024,
+  1536
+ ],
+ "holes": [
+  {
+   "x": 540,
+   "y": 1202,
+   "w": 9,
+   "h": 108,
+   "area": 689,
+   "kind": "결함의심",
+   "ring_rgb": [
+    34,
+    27,
+    29
+   ]
+  },
+  {
+   "x": 521,
+   "y": 841,
+   "w": 10,
+   "h": 69,
+   "area": 396,
+   "kind": "결함의심",
+   "ring_rgb": [
+    35,
+    28,
+    29
+   ]
+  },
+  {
+   "x": 534,
+   "y": 1069,
+   "w": 9,
+   "h": 49,
+   "area": 267,
+   "kind": "결함의심",
+   "ring_rgb": [
+    23,
+    18,
+    20
+   ]
+  }
+ ],
+ "semi_inside_px": 4,
+ "fragments": [],
+ "edge_px": 3964,
+ "hard_edge_ratio": 0.0,
+ "fringe": {
+  "green": 0.0,
+  "blue": 0.0,
+  "purple": 0.0,
+  "pink": 0.0
+ },
+ "white_rim": 0.0
+}

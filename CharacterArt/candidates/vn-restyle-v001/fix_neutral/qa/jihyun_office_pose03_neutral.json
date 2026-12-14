@@ -1,0 +1,33 @@
+{
+ "file": "fix_neutral/jihyun_office_pose03_neutral.png",
+ "size": [
+  1024,
+  1536
+ ],
+ "holes": [
+  {
+   "x": 537,
+   "y": 842,
+   "w": 10,
+   "h": 144,
+   "area": 987,
+   "kind": "결함의심",
+   "ring_rgb": [
+    43,
+    32,
+    33
+   ]
+  }
+ ],
+ "semi_inside_px": 3,
+ "fragments": [],
+ "edge_px": 4648,
+ "hard_edge_ratio": 0.008,
+ "fringe": {
+  "green": 0.0,
+  "blue": 0.0,
+  "purple": 0.0,
+  "pink": 0.0
+ },
+ "white_rim": 0.0
+}

@@ -1,0 +1,59 @@
+{
+ "file": "fix_neutral/ria_office_pose01_neutral.png",
+ "size": [
+  1024,
+  1536
+ ],
+ "holes": [
+  {
+   "x": 488,
+   "y": 839,
+   "w": 58,
+   "h": 592,
+   "area": 17629,
+   "kind": "큰틈(확인)",
+   "ring_rgb": [
+    14,
+    11,
+    13
+   ]
+  },
+  {
+   "x": 465,
+   "y": 258,
+   "w": 22,
+   "h": 72,
+   "area": 988,
+   "kind": "결함의심",
+   "ring_rgb": [
+    139,
+    108,
+    99
+   ]
+  },
+  {
+   "x": 735,
+   "y": 786,
+   "w": 18,
+   "h": 17,
+   "area": 191,
+   "kind": "결함의심",
+   "ring_rgb": [
+    160,
+    103,
+    100
+   ]
+  }
+ ],
+ "semi_inside_px": 4,
+ "fragments": [],
+ "edge_px": 6135,
+ "hard_edge_ratio": 0.029,
+ "fringe": {
+  "green": 0.0,
+  "blue": 0.003,
+  "purple": 0.0,
+  "pink": 0.0
+ },
+ "white_rim": 0.0
+}
