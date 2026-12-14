@@ -86,7 +86,7 @@ prompt = ("masterpiece, best quality, newest, safe, 1girl, solo, full body, stan
           "smooth fabric, clean crisp lineart, consistent line weight, detailed hands, five fingers, simple background, "
           + ("green background, chroma key green" if GREEN else "white background"))
 neg = ("worst quality, low quality, blurry, jpeg artifacts, noise, grain, rough texture, sketch, extra fingers, missing fingers, "
-       "fused fingers, bad hands, extra limbs, text, watermark, signature, multiple views, cropped, green clothes, green skin")
+       "fused fingers, bad hands, extra limbs, text, watermark, signature, multiple views, cropped, green clothes, green skin" + (", " + opt["neg"] if opt.get("neg") else ""))
 turbo = "turbo" in opt.get("unet", "")
 wf = {
     "1": {"class_type": "UNETLoader", "inputs": {"unet_name": opt.get("unet", "anima-turbo-v1.1.safetensors"), "weight_dtype": "default"}},
@@ -113,11 +113,17 @@ r["27"].convert("RGB").save(pre + "_line.png")
 # 원래 실루엣에서 --bgclip px보다 먼 곳(배경에 그려진 잡것)은 배경색으로
 clip = int(opt.get("bgclip", 14))
 near = cv2.dilate((a[..., 3] > 8).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * clip + 1, 2 * clip + 1)))
-soft = cv2.GaussianBlur(near.astype(np.float32), (0, 0), 3)[..., None]
+soft = cv2.GaussianBlur(near.astype(np.float32), (0, 0), float(opt.get("bgsoft", 3)))[..., None]
 raw = raw * soft + BG * (1 - soft)
 # 얼굴 상자: 현재 얼굴(같은 배경색 위)을 누끼 전에 얹는다 → 얼굴 둘레 머리 외곽도 한 번에 키잉
 if keepface:
     raw = raw * (1 - fm) + base.astype(np.float32) * fm
+else:
+    km = np.zeros((H, W), np.float32)
+    for kb in [a_[7:] for a_ in sys.argv[1:] if a_.startswith("--keep=")]:
+        k0, k1, k2, k3 = (int(v) for v in kb.split(",")); km[k1:k3, k0:k2] = 1
+    km = cv2.GaussianBlur(km, (0, 0), 2)[..., None]
+    raw = raw * (1 - km) + base.astype(np.float32) * km
 Image.fromarray(raw.round().clip(0, 255).astype(np.uint8)).save(pre + "_raw.png")
 
 # 3) 누끼
