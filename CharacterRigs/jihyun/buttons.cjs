@@ -59,7 +59,22 @@ module.exports=function shirtButtons(g,i){
   // Only the collar stand and cuffs are exposed above and below the folder.
   fold('M242 87 Q228 106 246 150 Q232 107 242 87Z','#bc6b7775')
   fold('M304 95 Q311 121 320 138 Q309 122 304 95Z','#cd798674')
-  pearl(g,244,105.6,7.02,.79,.18)
+  // Cover the baked-in stud with the local fabric gradient before sewing the slit.
+  const cloth=g.createLinearGradient(242,98,247,114)
+  cloth.addColorStop(0,'#5e243c')
+  cloth.addColorStop(1,'#632c3f')
+  g.fillStyle=cloth
+  g.beginPath()
+  g.ellipse(244.2,105.7,6.4,8.7,.08,0,Math.PI*2)
+  g.fill()
+  g.save()
+  g.translate(245,106)
+  g.rotate(.28)
+  fold('M-1.7 -7 Q-1 -8.7 1.55 -7.5 L1.85 7.1 Q0 8.7 -1.7 7Z','#411629')
+  fold('M1 -7.2 Q1.9 -5 1.7 6.8 L-1.4 7.25 L-1.6 8 Q.5 8.55 2.1 7.75 Q2.85 -1 1 -7.2Z','#b56873')
+  fold('M-.95 -6.25 Q.2 -7.4 .85 -6.3 L1 6.3 Q-.4 7.5 -1 5.8Z','#190917')
+  fold('M-2.1 -7.8 L2 -7.8 L1.8 -6.9 L-2 -7Z M-2 6.7 L2 6.7 L1.9 7.5 L-2 7.6Z','#93465a')
+  g.restore()
   pearl(g,306.1,108.3,6.8,.68,-.35)
   pearl(g,245,449,6.25,.84,-.12)
   pearl(g,236,618,5.65,.87,.27)
