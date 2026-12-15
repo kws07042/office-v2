@@ -56,15 +56,19 @@ blinkSpeed는 스튜디오의 깜빡임 재생 속도입니다. 외부 게임에
 ZIP 안의 parts/layout.json은 2080 × 3120 원본 좌상단을 기준으로 각 레이어를 놓을 위치를 기록합니다.
 
 1. 의상과 포즈에 맞는 *_base.png를 (460, 0)에 놓습니다.
-2. expressions 폴더에서 full_로 시작하는 통합 표정 하나를 얹거나, 홍조·눈·눈썹·입을 따로 골라 겹칩니다. 모든 얼굴 파츠의 공통 크기는 330 × 270입니다. 가디건는 (940, 240), 오피스 1·2는 (949, 231), 오피스 3은 (950, 231)에 놓습니다.
+2. expressions 폴더에서 full_로 시작하는 통합 표정 하나를 얹거나, 홍조·눈·눈썹·입을 따로 골라 겹칩니다. 모든 얼굴 파츠의 공통 크기는 330 × 270입니다. 가디건 1·2는 각각 (897, 261), (893, 253)에 놓습니다. 오피스 1·2·3은 각각 (893, 240), (893, 241), (895, 240)에 놓습니다.
 3. 같은 포즈의 *_fringe.png를 (890, 120)에 얹습니다.
 
 *_head와 *_body는 원본 경계에서 맞물리는 보조 분할본입니다. 원화에 가려진 목 뒤까지 그린 독립 회전용 레이어가 아니므로, 애니메이션은 전체 베이스에 목과 어깨 가중치를 적용합니다. 긴 머리카락은 몸과 맞닿은 부위를 유지한 채 메시에서 움직이며 앞머리는 별도 레이어로 움직입니다. 극단적인 각도에서는 턱선과 손끝, 머리 경계가 일부 늘어날 수 있습니다.
 
 원화 다섯 장의 얼굴 위치에 맞춰 오피스 3 원화의 눈, 속눈썹, 홍채, 입술 질감을 공통으로 사용했습니다. 각 포즈의 흑청색 머리와 눈 아래 점을 살렸습니다. 가디건 1은 고개를 기울일 때 턱에 댄 손끝이 따라갑니다. 눈썹은 원래 형태를 따라 별도로 그렸고 쌍꺼풀은 눈꺼풀과 함께 움직입니다. 머리카락에 남아 있던 눈썹 선은 레이어 분리 전에 지웠습니다. source_ 파일은 리그를 만드는 데 쓰는 원본 크기의 중간 파츠입니다. ZIP에서 PNG를 재생성할 때는 Node.js와 @napi-rs/canvas, sharp를 준비하고 Windows에서 seoyun 폴더의 상위 폴더에서 node seoyun/build.cjs, node seoyun/atlas.cjs, node seoyun/export.cjs 순서로 실행합니다.
 
+## V3 보정
+
+원화 파일은 그대로 보존했습니다. build.cjs가 턱과 발의 위치를 유지하며 어깨선을 포즈별로 20~29픽셀 올립니다. 가디건 1은 정수리를 낮추고 양옆의 머리 폭을 줄였습니다. 오피스 1~3은 머리카락 사이로 배경이 비치는 곳에 뒷머리 층을 추가했습니다. 오피스 3은 목 앞의 손을 원화에 맞춰 imagegen으로 다시 그렸으며, office03-hand.cjs에 저장한 보정 부분을 빌드 시 원화와 합성합니다. 손은 상체와 함께 움직입니다.
+
 ## 배경 제작
 
-노을 배경만 내장 imagegen으로 제작했습니다. 다음은 사용한 프롬프트입니다.
+노을 배경은 내장 imagegen으로 제작했습니다. 다음은 배경 제작에 사용한 프롬프트입니다.
 
 Use case: illustration-story. Asset type: background art for an interactive Korean romance visual novel. Wide 16:10 landscape, full bleed. Intimate quiet modern high-rise Seoul office meeting room at late golden hour, seen at standing eye level. Floor to ceiling window with slim dark vertical mullions at left and right, softly glowing layered lavender-blue city skyline in atmospheric perspective across a peach pink sunset sky, small distant Namsan tower towards the left third and an elegant band of glowing apricot clouds. Subtle horizontal bands of warm light from venetian blinds along the upper left, a soft silhouette of a leafy indoor tree and a piece of the meeting table with an empty chair low at bottom left. Warm wood panel with an amber sconce at far right. Refined hand-painted anime background with delicate cel shaded edges and cinematic soft focus, luminous, slightly dreamy. Middle 50% is uncluttered luminous pale peach negative space for a character to be composited later. No people, no character, no text, no marks, no interface, no frame.

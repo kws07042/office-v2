@@ -20,27 +20,31 @@ const profiles=[
  [[518,333,463],[608,158,634],[721,110,724],[920,61,907],[1010,58,906],[1110,130,797],[1250,116,652]]
 ]
 function binding(x,y,i){
+ // Sample body weights at the original shoulder height after fitting the neck.
+ const bodyY=y+[20,23,27,29,28][i]*smooth(504,566,y)*(1-smooth(760,1340,y))
  let profile=profiles[i],l=profile[0][1],r=profile[0][2]
  for(let j=1;j<profile.length;j++){
-  let [Y,L,R]=profile[j],a=smooth(profile[j-1][0],Y,y)
+  let [Y,L,R]=profile[j],a=smooth(profile[j-1][0],Y,bodyY)
   l+=a*(L-l);r+=a*(R-r)
  }
  const a=x-395,b=y-492,side=x<395?-1:1
  let loose=Math.max(smooth(l+5,l-55,x),smooth(r-5,r+55,x))
  // Office 03 has a bent elbow crossing the right curtain.
- if(i===4&&x>480)loose=Math.max(loose,smooth(606,689,x)*smooth(840,941,y)*smooth(1125,1004,y)*smooth(819,735,x))
- const hand=i===0?smooth(91,26,Math.abs(x-(407+(y-490)*.45)))*smooth(681,512,y):0
+ if(i===4&&x>480)loose=Math.max(loose,smooth(606,689,x)*smooth(840,941,bodyY)*smooth(1125,1004,bodyY)*smooth(819,735,x))
+ const hand=i===0?smooth(91,26,Math.abs(x-(407+(y-490)*.45)))*smooth(665,512,y):0
  const head=(1-smooth(476,601,y))*smooth(260,136,Math.abs(a))
  const outline=1-smooth(387,601,y)
- const root=Math.max(hand,head,outline)
+ // The upper edge of the raised hand belongs to the torso even when nodding.
+ const knuckles=i===4?smooth(116,62,Math.abs(x-366))*smooth(505,554,y):0
+ const root=Math.max(hand,head,outline)*(1-knuckles)
  const upper=1-smooth(720,1860,y)
  const ribs=Math.exp(-((y-735)**2)/162000)
- const jaw=smooth(413,492,y)*smooth(571,514,y)*smooth(124,33,Math.abs(a))
+ const jaw=smooth(413,492,y)*smooth(i===4?554:571,514,y)*smooth(124,33,Math.abs(a))
  const temple=smooth(254,438,y)*(1-smooth(447,615,y))*smooth(138,207,Math.abs(a))
- const tips=loose*smooth(538,896,y)*(1-smooth(1260,1330,y))
- const lower=smooth(850,1210,y)
- const lockX=side<0?(i<2?281:263)-smooth(600,826,y)*110:541+.26*(y-451)
- const strand=smooth(359,545,y)*smooth(side<0?933:655,side<0?825:537,y)*smooth(54,12,Math.abs(x-lockX))
+ const tips=loose*smooth(538,896,bodyY)*(1-smooth(1260,1330,y))
+ const lower=smooth(850,1210,bodyY)
+ const lockX=side<0?(i<2?281:263)-smooth(600,826,bodyY)*110:541+.26*(bodyY-451)
+ const strand=smooth(359,545,y)*smooth(side<0?933:655,side<0?825:537,bodyY)*smooth(54,12,Math.abs(x-lockX))
  const frontL=1-smooth(304,350,x),frontR=smooth(358,414,x)
  return {x,y,a,b,root,upper,ribs,jaw,side,temple,tips,strand,lower,frontL,frontR}
 }
