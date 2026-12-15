@@ -9,6 +9,7 @@ hand_redraw.py는 네모 상자를 통째로 다시 그려 옷 색·머리카락
      --exclude=x0,y0,x1,y1 (여러 번) : 살색이지만 손이 아닌 곳(얼굴·목 등)을 마스크에서 뺀다.
      --vmin=225 : 그늘진 목처럼 손보다 어두운 살색을 빼고 싶을 때 밝기 하한을 올린다.
      --poly=x,y;x,y;... : 살색으로 가를 수 없는 손은 다각형으로 직접 지정한다(전체 그림 좌표).
+     --preblur=11 : 다시 그리기 전에 마스크 안 원본 선을 중간값 흐림으로 지운다(옛 손가락 잔상 방지).
      --maskonly=1 : 다시 그리지 않고 마스크 겹친 미리보기만 <out.png>에 저장한다.
      --model=anima-turbo-v1.1.safetensors --steps=10 --cfg=1 : 터보 모델(빠름, 다른 그림결)
 강도: 결만 살릴 때 0.4, 손가락이 붙거나 구조가 틀린 손을 고칠 때 0.6(씨앗 여러 개 중 고름). 0.75는 손가락이 새로 생김.
@@ -99,13 +100,18 @@ ky, kx = np.nonzero(known)
 lut = np.zeros((labels.max() + 1, 3), np.float32)
 lut[labels[ky, kx]] = crop[ky, kx, :3]
 fill = np.where(known[..., None] > 0, crop[..., :3], lut[labels])
+if "preblur" in opt:  # 원본 손의 선(잘못된 손가락 윤곽)을 미리 지워, 다시 그린 뒤 잔상으로 남지 않게 한다
+    k = int(opt["preblur"]) | 1
+    med = cv2.medianBlur(fill.clip(0, 255).astype(np.uint8), k).astype(np.float32)
+    mb = cv2.GaussianBlur(mask.astype(np.float32), (0, 0), 2)[..., None]
+    fill = med * mb + fill * (1 - mb)
 S = 1024
 big = Image.fromarray(fill.clip(0, 255).astype(np.uint8)).resize((S, S), Image.LANCZOS).convert("RGBA")
 mbig = cv2.resize(cv2.dilate(mask, np.ones((5, 5), np.uint8)) * 255, (S, S), interpolation=cv2.INTER_NEAREST)
 big.putalpha(Image.fromarray(255 - mbig))
 nm = upload("handd_%s.png" % uuid.uuid4().hex[:6], big)
 prompt = ("masterpiece, best quality, newest, safe, " + tags + ", detailed hand, well-defined fingers, fingernails, knuckles, anime coloring, clean lineart")
-neg = "worst quality, low quality, blurry, jpeg artifacts, text, watermark, extra fingers, fused fingers, missing fingers, deformed hand, bad anatomy, ring, jewelry"
+neg = "worst quality, low quality, blurry, jpeg artifacts, text, watermark, extra fingers, fused fingers, missing fingers, deformed hand, bad anatomy, ring, jewelry, lace, bra, underwear, blurry lines"
 wf = {
     "1": {"class_type": "UNETLoader", "inputs": {"unet_name": model, "weight_dtype": "default"}},
     "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": "qwen_3_06b_base.safetensors", "type": "stable_diffusion", "device": "default"}},
