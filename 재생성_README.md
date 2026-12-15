@@ -10,7 +10,7 @@
 - 도구: Google Gemini API `gemini-3-pro-image` (사용자 승인 2026-12-15, 사용자 크레딧). 입력은 기존 1662 세트(제미나이 별 워터마크 제거 후 초록 배경).
 - 1) 2K(1696×2528)로 전신을 다시 그림 → 2) 몸을 900px 정사각 3조각으로 나눠 각각 2K로 다시 그림 → 3) ECC 정렬 후 겹침 구간을 섞어 3392×5056으로 합침(전신과 어긋나는 부분은 자동으로 전신 쪽 사용) → 4) 얼굴 1000px 영역을 한 번 더 편집해 눈·목 앞 머리카락과 눈 밑 주름 제거 → 5) 초록 배경 누끼(가장자리 초록 번짐 제거) → 6) premultiplied Lanczos로 2080×3120.
 - 제미나이 4K 모드는 바깥쪽 타일이 뭉개져서 쓰지 않았다.
-- 얼굴 통일(크레딧 없이 로컬 처리): 히로인마다 업무복 포즈1을 기준으로, 두 눈 영역을 회전·크기 맞춤 템플릿 매칭으로 찾아 다른 4개 포즈에 옮겨 붙임(서윤은 눈 밑 점 포함).
+- 얼굴 통일: 히로인마다 기준 얼굴(백지현·강리아·차유진 업무복 포즈3, 한서윤 업무복 포즈2)을 정하고, 기준 얼굴 사진과 대상 얼굴 1000px 영역을 함께 넣어 얼굴형·눈·눈썹·피부색·안경(유진)·점(서윤)을 맞춰 다시 그린 뒤 되붙임(사용자 승인 2026-12-15). 앞서 시도한 로컬 눈 붙이기는 이음새가 생겨 폐기.
 - 개별 수정: 백지현 사복 포즈1 코트 깃 펴기·목 앞 머리카락 제거, 차유진 전 포즈 얼굴 점 제거(편집 중 생긴 것), 한서윤 업무복 포즈1 오른쪽(화면 기준) 눈 밑 매력점 복원.
 
 ## 남은 확인
@@ -21,23 +21,23 @@
 
 | 파일 | 크기 | 전신 높이(px) | SHA-256 앞 16자 |
 |---|---|---|---|
-| `2080x3120_재생성/강리아/사복_포즈1_ria_casual_pose01_neutral.png` | 2080×3120 | 2917 | `329c3001063fb9d1` |
-| `2080x3120_재생성/강리아/사복_포즈2_ria_casual_pose02_neutral.png` | 2080×3120 | 2918 | `4c2a86c5f017bc9a` |
-| `2080x3120_재생성/강리아/업무복_포즈1_ria_office_pose01_neutral.png` | 2080×3120 | 3012 | `22fa026f78005e24` |
-| `2080x3120_재생성/강리아/업무복_포즈2_ria_office_pose02_neutral.png` | 2080×3120 | 3015 | `37639ee30edee22a` |
-| `2080x3120_재생성/강리아/업무복_포즈3_ria_office_pose03_neutral.png` | 2080×3120 | 3014 | `dbc9ad33a188a928` |
-| `2080x3120_재생성/백지현/사복_포즈1_jihyun_casual_pose01_neutral.png` | 2080×3120 | 2995 | `4c542d4fc715f42d` |
-| `2080x3120_재생성/백지현/사복_포즈2_jihyun_casual_pose02_neutral.png` | 2080×3120 | 2993 | `c2aea0aedd1bc42b` |
-| `2080x3120_재생성/백지현/업무복_포즈1_jihyun_office_pose01_neutral.png` | 2080×3120 | 3009 | `c006aad6562cb8c5` |
-| `2080x3120_재생성/백지현/업무복_포즈2_jihyun_office_pose02_neutral.png` | 2080×3120 | 3007 | `16faed6ffb54e361` |
-| `2080x3120_재생성/백지현/업무복_포즈3_jihyun_office_pose03_neutral.png` | 2080×3120 | 3009 | `8d1ec87c0d2281fc` |
-| `2080x3120_재생성/차유진/사복_포즈1_yujin_casual_pose01_neutral.png` | 2080×3120 | 3008 | `4f015d34f8b85ce9` |
-| `2080x3120_재생성/차유진/사복_포즈2_yujin_casual_pose02_neutral.png` | 2080×3120 | 3007 | `c48e0bf27e69c3e0` |
-| `2080x3120_재생성/차유진/업무복_포즈1_yujin_office_pose01_neutral.png` | 2080×3120 | 3012 | `fbe8e5b6f1a0dafa` |
-| `2080x3120_재생성/차유진/업무복_포즈2_yujin_office_pose02_neutral.png` | 2080×3120 | 3011 | `031d7513e666685f` |
-| `2080x3120_재생성/차유진/업무복_포즈3_yujin_office_pose03_neutral.png` | 2080×3120 | 3010 | `65c03501e7a21079` |
-| `2080x3120_재생성/한서윤/사복_포즈1_seoyun_casual_pose01_neutral.png` | 2080×3120 | 2978 | `b59f6d25bea69b7a` |
-| `2080x3120_재생성/한서윤/사복_포즈2_seoyun_casual_pose02_neutral.png` | 2080×3120 | 2972 | `acd76d7c445d6381` |
-| `2080x3120_재생성/한서윤/업무복_포즈1_seoyun_office_pose01_neutral.png` | 2080×3120 | 2993 | `95668cf4ff92b2a5` |
-| `2080x3120_재생성/한서윤/업무복_포즈2_seoyun_office_pose02_neutral.png` | 2080×3120 | 2997 | `595edb67fb3eee89` |
-| `2080x3120_재생성/한서윤/업무복_포즈3_seoyun_office_pose03_neutral.png` | 2080×3120 | 3006 | `89310ba6c56da17b` |
+| `2080x3120_재생성/강리아/사복_포즈1_ria_casual_pose01_neutral.png` | 2080×3120 | 2917 | `5f885d12eee7037b` |
+| `2080x3120_재생성/강리아/사복_포즈2_ria_casual_pose02_neutral.png` | 2080×3120 | 2918 | `44d96672506eac23` |
+| `2080x3120_재생성/강리아/업무복_포즈1_ria_office_pose01_neutral.png` | 2080×3120 | 3012 | `6a00ee7dfe85fca6` |
+| `2080x3120_재생성/강리아/업무복_포즈2_ria_office_pose02_neutral.png` | 2080×3120 | 3015 | `4762c6ee33ab0924` |
+| `2080x3120_재생성/강리아/업무복_포즈3_ria_office_pose03_neutral.png` | 2080×3120 | 3014 | `48a6211dc76833a0` |
+| `2080x3120_재생성/백지현/사복_포즈1_jihyun_casual_pose01_neutral.png` | 2080×3120 | 2995 | `d1a02758684fd5b8` |
+| `2080x3120_재생성/백지현/사복_포즈2_jihyun_casual_pose02_neutral.png` | 2080×3120 | 2993 | `6f18617f6d9db01a` |
+| `2080x3120_재생성/백지현/업무복_포즈1_jihyun_office_pose01_neutral.png` | 2080×3120 | 3009 | `3752bae952b7c2bd` |
+| `2080x3120_재생성/백지현/업무복_포즈2_jihyun_office_pose02_neutral.png` | 2080×3120 | 3007 | `6d1abfeac09e5811` |
+| `2080x3120_재생성/백지현/업무복_포즈3_jihyun_office_pose03_neutral.png` | 2080×3120 | 3009 | `2432751a1b6490cf` |
+| `2080x3120_재생성/차유진/사복_포즈1_yujin_casual_pose01_neutral.png` | 2080×3120 | 3008 | `4db8cbc12023280b` |
+| `2080x3120_재생성/차유진/사복_포즈2_yujin_casual_pose02_neutral.png` | 2080×3120 | 3007 | `ad4f0a4ff1ec8b8b` |
+| `2080x3120_재생성/차유진/업무복_포즈1_yujin_office_pose01_neutral.png` | 2080×3120 | 3012 | `e66e985061d2e4bf` |
+| `2080x3120_재생성/차유진/업무복_포즈2_yujin_office_pose02_neutral.png` | 2080×3120 | 3011 | `a6a0e3e590035c4e` |
+| `2080x3120_재생성/차유진/업무복_포즈3_yujin_office_pose03_neutral.png` | 2080×3120 | 3010 | `eb9c2cfcb2b332bf` |
+| `2080x3120_재생성/한서윤/사복_포즈1_seoyun_casual_pose01_neutral.png` | 2080×3120 | 2978 | `a3a0bf2119a5661b` |
+| `2080x3120_재생성/한서윤/사복_포즈2_seoyun_casual_pose02_neutral.png` | 2080×3120 | 2972 | `c031c412f9b03425` |
+| `2080x3120_재생성/한서윤/업무복_포즈1_seoyun_office_pose01_neutral.png` | 2080×3120 | 2993 | `f5567165e936151e` |
+| `2080x3120_재생성/한서윤/업무복_포즈2_seoyun_office_pose02_neutral.png` | 2080×3120 | 2997 | `b47e362183682bdb` |
+| `2080x3120_재생성/한서윤/업무복_포즈3_seoyun_office_pose03_neutral.png` | 2080×3120 | 3006 | `a890ba4ae50cbd6c` |
