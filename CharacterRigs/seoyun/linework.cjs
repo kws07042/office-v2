@@ -12,9 +12,30 @@ function linework(g,i){
   g.restore()
  }
  if(i===4){
+  // Office 03: retain the supplied finger silhouette. Local coordinates
+  // use the 4x detail view, with the fitted chest at (500,520).
+  local(500,520)
+  g.scale(.5,.5)
+  function wash(path,from,to,stops){
+   const shade=g.createLinearGradient(...from,...to)
+   for(const [at,color] of stops)shade.addColorStop(at,color)
+   g.fillStyle=shade
+   g.fill(new Path2D(path))
+  }
+  // Feather the cast shadow below the neck, leaving both collar edges intact.
+  wash('M153 64 Q365 27 588 68 Q612 115 643 141 Q633 225 576 347 L483 353 L456 295 Q442 253 415 230 L341 150 Q312 126 280 147 L139 257 Q111 198 99 142 Q132 111 153 64Z',
+   [0,65],[0,336],[[0,'#da999600'],[.29,'#e4aaa5fc'],[.56,'#f8ccc4'],[.82,'#ffe2d9'],[1,'#ffe2d900']])
+  // Keep a softer palm tone under the curled fingers.
+  wash('M169 577 L197 530 Q215 551 220 584 Q235 639 269 602 L314 553 L317 532 L348 518 L361 504 L396 485 Q410 478 412 408 Q440 366 484 353 Q544 336 554 370 Q532 414 476 470 Q414 517 376 581 Q331 662 289 721 Q259 759 170 805 L155 821 Q171 727 169 577Z',
+   [190,529],[323,724],[[0,'#edb1a600'],[.28,'#f4bbaf99'],[.66,'#ffcec1'],[1,'#f2b6acfe']])
+  // Cover the old nail crease with the local skin tone and close the contour once.
+  wash('M406 263 Q420 259 430 263 C443 285 472 315 480 340 Q483 351 465 354 Q427 352 406 334Z',
+   [411,308],[478,311],[[0,'#ffdfd8'],[.67,'#ffded4'],[1,'#f5bdb2']])
+  stroke('M144 263 L282 153 Q311 129 342 155 C375 198 423 217 443 272 Q456 298 474 330 Q486 350 465 351 Q434 353 407 331',6.3,edge)
+  g.restore()
   local(400,500)
-  stroke('M121 494 Q127 478 132 457 Q135 442 149 434 L168 414 C181 355 199 299 212 237 Q214 199 233 199 Q234 171 252 172 L272 172 L340 119 Q355 103 370 118 Q386 137 402 149 Q421 163 426 185 L441 210 L435 216 Q461 204 474 216 Q487 225 473 246 C456 275 418 305 395 335 Q370 376 346 405 Q329 424 282 451 Q276 461 260 480',3.4,edge)
-  stroke('M272 172 Q294 169 319 175 L345 175 Q363 174 391 175 Q406 177 404 201 Q401 245 401 262 Q401 282 374 291 M404 201 Q409 214 430 214 M403 244 Q417 223 435 216 M337 174 L351 163 L366 174',2.7,crease)
+  stroke('M121 494 Q127 478 132 457 Q135 442 149 434 L168 414 C181 355 199 299 212 237 Q214 199 233 199 Q234 171 252 172 L272 172 M346 405 Q329 424 282 451 Q276 461 260 480',3.4,edge)
+  stroke('M272 172 Q294 169 319 175 L345 175 Q363 174 391 175 Q406 177 404 201 Q401 245 401 262 Q401 282 374 291 M337 174 L351 163 L366 174',2.7,crease)
   stroke('M281 207 Q310 205 364 210 Q386 210 382 234 L373 292 Q368 302 355 309 M275 246 Q308 244 343 244 Q365 245 358 279 L354 308 Q351 316 341 321 L324 345 Q307 342 314 309 L318 291 Q292 297 274 288 M314 310 L321 294 L329 305 M371 294 L381 319 M199 495 Q238 505 269 469',2.7,crease)
   g.restore()
   local(610,1030)
