@@ -77,21 +77,18 @@ function sealHair(g,limit=135){
 }
 // Bake the rest-pose mesh into the base so PNG and WebGL have matching
 // proportions. Keep the face anchors and shoe positions fixed in all poses.
-function fitPose(c,i,fringe=false){
- const g=c.getContext('2d'),w=c.width,h=fringe?c.height:1370
+function fitPose(c,i){
+ const g=c.getContext('2d'),w=c.width,h=1370
  const tile=g.getImageData(0,0,w,h),d=tile.data,src=d.slice()
  const step=t=>t<0?0:t>1?1:t*t*(3-2*t)
  const lift=[20,23,27,29,28][i],chin=[524,514,504,504,504][i]
- const ox=fringe?890:460,oy=fringe?120:0
+ const ox=460
  for(let row=0;row<h;row++){
-  let y=oy+row
+  let y=row
   let z=lift*Math.min(1,Math.max(0,(y-chin)/(589-lift-chin)))*(1-step((y-760)/580))
-  let crown=i===0?22*(1-step((y-93)/195)):0
-  let taper=i===0?12*(1-step((y-218)/355)):0
-  if(!z&&!crown&&!taper)continue
+  if(!z)continue
   for(let col=0;col<w;col++){
    let x=ox+col
-   let side=step((Math.abs(x-1057)-127)/60)
    let shift=z
    if(i===0&&z){
     // Preserve the contact between the index finger and chin.
@@ -103,13 +100,13 @@ function fitPose(c,i,fringe=false){
     const tip=1-step((Math.abs(x-1042)-35)/45)
     shift+=tip*(lift-z)*step((y-chin)/50)*(1-step((y-560)/24))
    }
-   let u=Math.max(0,Math.min(w-1.001,col+Math.sign(x-1057)*side*taper))
-   let v=Math.max(0,Math.min(h-1.001,row+shift-crown))
-   const a=Math.floor(u),b=Math.floor(v),j=4*(row*w+col),k=4*(b*w+a),dx=u-a,dy=v-b
-   const weights=[(1-dx)*(1-dy),dx*(1-dy),(1-dx)*dy,dx*dy]
+   const u=col
+   let v=Math.max(0,Math.min(h-1.001,row+shift))
+   const a=Math.floor(u),b=Math.floor(v),j=4*(row*w+col),k=4*(b*w+a),dy=v-b
+   const weights=[1-dy,dy]
    let r=0,s=0,t=0,alpha=0
-   for(let q=0;q<4;q++){
-    const l=k+4*((q&1)+(q>>1)*w),m=weights[q]*src[l+3]
+   for(let q=0;q<2;q++){
+    const l=k+4*q*w,m=weights[q]*src[l+3]
     r+=m*src[l];s+=m*src[l+1];t+=m*src[l+2];alpha+=m
    }
    if(alpha){d[j]=r/alpha;d[j+1]=s/alpha;d[j+2]=t/alpha}
@@ -118,18 +115,148 @@ function fitPose(c,i,fringe=false){
  }
  g.putImageData(tile,0,0)
 }
-// Use only the center of the registered repair. Keep the original wrist,
- // chin and outer shirt and feather across a narrow strip of matching color.
-async function handPatch(g){
- const image=await sharp(Buffer.from(require('./office03-hand.cjs'),'base64')).resize(300,300).removeAlpha().raw().toBuffer()
- const tile=g.getImageData(403,500,300,300),p=tile.data
- for(let y=0;y<300;y++)for(let x=0;x<300;x++){
-  const k=y*300+x
-  const t=Math.max(0,Math.min(1,(x-45)/22,(277-x)/26,(y-36)/22,(285-y)/32))
-  let a=t*t*(3-2*t)
-  for(let z=0;z<3;z++)p[4*k+z]+=a*(image[3*k+z]-p[4*k+z])
+// Preserve the actual hand pixels. The source has two overlapping exposures
+// on the index finger. Remove the rear trace using nearby clean neck texels.
+function restoreHand(g){
+ const tile=g.getImageData(403,500,300,300),d=tile.data,src=d.slice()
+ const clamp=t=>Math.min(1,Math.max(0,t))
+ const at=(x,y,c)=>src[4*(300*y+x)+c]
+ const knots=[[132,111],[140,103],[151,90],[160,79],[165,75],[168,73.8],[171,73.6],[174,74.5],[177,76],[186,81],[199,89],[206,94],[213,101],[218,106],[220,110]]
+ for(let x=132;x<=226;x++){
+  let j=1
+  while(j<knots.length-1&&x>knots[j][0])j++
+  const [u,a]=knots[j-1],[v,b]=knots[j]
+  const edge=a+(b-a)*(x-u)/(v-u)
+  for(let y=62;y<=114;y++){
+   const z=y-edge,exposure=clamp((x-132)/9)*clamp((222-x)/3)
+   let lower=x<164?111-(x-132)*.17:x<178?106-(x-164)*.53:98+(x-178)*.45
+   for(let c=0;c<3;c++){
+    const k=4*(y*300+x)+c
+    const neck=at(x,58,c)+(y-58)*.08
+    // The trailing diagonal belongs to the duplicate, not the knuckle.
+    if(x>=198&&y>70&&y<114&&z<0){
+     let t=clamp((x-199)/7)*clamp((y-70)/7)*clamp((226-x)/2)
+     if(x<220)t*=clamp(-z+.1)
+     d[k]+=(neck-d[k])*t
+    }
+    if(x>219||z< -2||y>lower)continue
+    const lit=at(159,118,c)
+    const t=clamp((z-1)/4)*clamp((lower-y)/3)*exposure
+    const color=src[k]+(lit-src[k])*(.52*t)
+    const ink=Math.min(at(195,110,c),at(142,112,c),at(210,115,c),at(181,105,c))
+    const line=clamp((Math.abs(z)-.25)/1.45)
+    d[k]=color+(Math.min(ink,color)-color)*exposure*(1-line)*.93
+   }
+  }
+ }
+ // Suppress just the pale diagonal crossing the lower fingers.
+ for(let y=131;y<=171;y++){
+  const x0=Math.round(141+(y-131)*.48)
+  if(Math.abs(y-151)<1)continue
+  for(let x=x0-3;x<=x0+3;x++)for(let c=0;c<3;c++){
+   let k=4*(300*y+x)+c
+   if(src[4*(300*y+x)+1]<159)continue
+   const avg=(at(x0-4,y,c)+at(x0+4,y,c))/2
+   d[k]+=(avg-d[k])*.85
+  }
  }
  g.putImageData(tile,403,500)
+}
+// Only the small protrusion on the left edge of the folded hand is masked.
+// Reuse neck color and extend the lit collarbone edge beneath the contour.
+function cleanFold(g){
+ const tile=g.getImageData(565,480,150,145),d=tile.data,copy=d.slice()
+ const clip=t=>Math.min(1,Math.max(0,t))
+ const at=(x,y,z)=>copy[(y*150+x)*4+z]
+ for(let y=93;y<=129;y++){
+  const edge=y<=103?36.5:y<=105?36.5-.91*(y-103):29.18+.155*(125-y)+.006*(125-y)**2
+  for(let x=10;x<37;x++){
+   let t=clip((x-10)/3)*clip((y-93)/4)*clip((130-y)/3)*clip(edge-x)
+   if(t<=0)continue
+   let light=clip(y-(124.4-.91*x+.012*x*x)+.6)
+   for(let z=0;z<3;z++){
+    let neck=at(x,92,z)+(y-92)*[.02,-.19,-.18][z]
+    const fill=neck+(at(17,126,z)-neck)*light
+    const k=4*(y*150+x)+z
+    d[k]+=(fill-d[k])*t
+   }
+  }
+ }
+ g.putImageData(tile,565,480)
+}
+// Register both cardigan poses to one head, preserving the raised finger
+// on top of the chin. The two sleeves still use their own body geometry.
+let cardigan
+function shareCardigan(c,h,i){
+ if(i===1){cardigan={base:c,fringe:h};return}
+ if(i!==0)return
+ const g=c.getContext('2d'),w=c.width
+ const tile=g.getImageData(0,0,w,1320),data=tile.data
+ const ref=cardigan.base.getContext('2d').getImageData(0,0,w,1320).data
+ const mask=createCanvas(w,1320),m=mask.getContext('2d')
+ m.translate(-460,0)
+ m.fillStyle='#fff'
+ // Follow the original index fingertip until it reaches the neck shadow.
+ m.fill(new Path2D('M1062 502 C1060 481 1069 479 1073 489 L1081 508 L1095 529 L1110 570 L1084 570 L1066 517 Z'))
+ const finger=m.getImageData(0,0,w,1320).data
+ const ramp=n=>n<=0?0:n>=1?1:n*n*(3-2*n)
+ for(let y=0;y<1320;y++)for(let u=0;u<w;u++){
+  const x=u+460,j=4*(y*w+u)
+  const neck=ramp((y-525)/21)
+  const transition=ramp((y-531)/28)
+  const weight=ramp((Math.abs(x-1058)-48)/34)
+  let keep=Math.max(finger[j+3]/255,neck+(transition-neck)*weight)
+  if(y>=525){
+   // Switch at a seam inside the two locks rather than across a sleeve.
+   // Below the forearm, retain pose 01 just inside the cardigan outline.
+   const left=966-60*ramp((y-625)/124)-24*ramp((y-746)/140)
+   const right=1225+112*ramp((y-552)/102)+29*ramp((y-708)/130)-40*ramp((y-1010)/90)
+   const useLeft=ramp((x-left+7)/16)
+   const outer=ramp((right-x+6)/12)
+   keep*=useLeft*outer
+   if(y>693&&x<990){
+    const line=779-26*ramp((y-858)/90)-47*ramp((y-1010)/216)
+    let arm=ramp((x-line+28)/28)
+    if((data[j+3]<250||ref[j+3]<250)&&x<780)arm=0
+    if(y>1230&&x>702&&data[j]>90&&data[j]-data[j+2]>12)arm=1
+    if(y>=1280)arm=1
+    const lock=ramp((x-797)/13)*(1-ramp((x-884)/21))*(1-ramp((y-888)/44))
+    const fade=ramp((y-693)/104)
+    keep+=(arm*(1-lock)-keep)*fade
+   }
+   if(y>575&&x>1300&&(data[j+3]<230||ref[j+3]<230))keep=0
+  }
+  for(let z=0;z<4;z++)data[j+z]=ref[j+z]+(data[j+z]-ref[j+z])*keep
+ }
+ g.putImageData(tile,0,0)
+ cleanFold(g)
+ const k=h.getContext('2d')
+ k.clearRect(0,0,h.width,h.height)
+ k.drawImage(cardigan.fringe,0,0)
+}
+// Hair-only tone curve measured on cardigan 02. Preserve ink and value
+// variation, keeping the highlights cooler than the shadowed lengths.
+function toneHair(canvas,i,fringe=false){
+ const w=canvas.width,h=Math.min(canvas.height,1320)
+ const g=canvas.getContext('2d'),tile=g.getImageData(0,0,w,h),d=tile.data
+ const ramp=x=>Math.max(0,Math.min(1,x))
+ for(let row=0;row<h;row++)for(let col=0;col<w;col++){
+  let j=(row*w+col)*4
+  if(!d[j+3])continue
+  const x=col+(fringe?890:460),y=row+(fringe?120:0)
+  const r=d[j],v=d[j+1],b=d[j+2]
+  if(r>b+3||b<v||v>145)continue
+  const back=y>570&&(x<(i===4?705:750)||x>(i===4?1515:1396))
+  const locks=x<965&&x>765&&y<905||x>1150&&x<1290&&y<595
+  if(!fringe&&y>507&&!back&&!locks)continue
+  if(y>520&&!back&&v>90||i===4&&x>1360&&y>631&&y<1040)continue
+  let length=ramp((y-450)/310),high=ramp((v-75)/35)
+  const light=v+ramp(v/22)*(1-high)*([2,0,2.3,2.4,4][i]+length*[6,0,5,4,6][i])
+  const pigment=[light+2.5-8*high,light,light+13+6*ramp(v/62)+24*high-5*length]
+  let weight=ramp((v-6)/17)*ramp((144-v)/32)*.86
+  for(let z=0;z<3;z++)d[j+z]+=(pigment[z]-d[j+z])*weight
+ }
+ g.putImageData(tile,0,0)
 }
 async function build(i){
  const img=await loadImage(src+poses[i]),c=createCanvas(1280,3120),g=c.getContext('2d'),n=poses[i].replace(/seoyun_|_neutral.png/g,'')
@@ -183,8 +310,8 @@ async function build(i){
   let cheek=Math.exp(-(((x<450?382:543)-x)**2/2000+(y-381)**2/1800))
   let shade=Math.min(1,Math.max(0,(338-y)/70))*Math.min(1,Math.max(0,(496-x)/55))
   let skin=[255-6*shade,223-24*cheek-24*shade,218-18*cheek-19*shade]
-  if(y>412)skin=i===2?[255,218,214]:[255,223,219]
-    if(y>412)q*=Math.min(1,(y-426)/6,(459-y)/5)
+  if(y>412)skin=i===2?[255,218,214]:i===1?[255,222,218]:[255,223,219]
+    if(y>412)q*=Math.max(0,Math.min(1,(y-426)/6,(459-y)/5,(x-415)/7,(497-x)/6))
   for(let z=0;z<3;z++)data[j+z]+=(skin[z]-data[j+z])*q
  }
  // Feather cheek edges with skin samples only.
@@ -203,11 +330,12 @@ async function build(i){
   }
  }
  g.putImageData(patch,430+dx,240+dy)
- if(i===4)await handPatch(g)
+ if(i===4)restoreHand(g)
  hairBacking(g,i)
  fitPose(c,i)
  if(i>=2)sealHair(g,180)
- if(i===0)fitPose(h,i,true)
+ toneHair(c,i);toneHair(h,i,true)
+ shareCardigan(c,h,i)
  g.translate(200,0)
  await save(h,n+'_fringe','f'+i,100)
  await save(c,n+'_base','b'+i)
@@ -224,7 +352,7 @@ async function build(i){
  await save(split,n+'_body')
 }
 ;(async()=>{
- for(let i=0;i<5;i++)await build(i)
+ for(let i of [1,0,2,3,4])await build(i)
  files.bg='data:image/webp;base64,'+(await sharp('seoyun/sunset.png').webp({quality:92}).toBuffer()).toString('base64')
  fs.writeFileSync(out+'textures.js','const textures='+JSON.stringify(files)+';')
  console.log(Object.entries(files).map(([k,v])=>[k,v.length]))

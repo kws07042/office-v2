@@ -1,10 +1,10 @@
 'use strict';
 // All coordinates are in the pose's drawing space. Parameters are continuous.
-const eyes={normal:[1,1,0,0],soft:[.7,.7,.17,0],wide:[1.2,1.2,0,0],happy:[0,0,1,0],wink:[0,.94,1,0],shut:[0,0,0,0],down:[.64,.64,0,4]}
+const eyes={relaxed:[.82,.80,0,-.6],normal:[1,1,0,0],soft:[.7,.7,.17,0],wide:[1.2,1.2,0,0],happy:[0,0,1,0],wink:[0,.94,1,0],shut:[0,0,0,0],down:[.64,.64,0,4]}
 const brows={calm:[0,0,0],up:[-9,1,0],sad:[-3,-9,0],stern:[2,9,0],one:[-4,2,-6]}
 const lips={smile:[1,0,1],plain:[0,0,.81],laugh:[1,.69,1.08],oh:[0,.67,.43],sad:[-.68,0,.78],small:[.3,.21,.8]}
 const moods={
- calm:['normal','calm','smile',0,0,0],
+ calm:['relaxed','calm','smile',0,0,0],
  joy:['happy','up','laugh',.6,-3,1],
  shy:['down','sad','smile',1,4,-4],
  curious:['wide','one','small',0,7,2],
@@ -19,7 +19,7 @@ function features([e,b,m,blush=0,tilt=0,look=0]){
 }
 
 // Reference pose is office 03. The atlas origin is (890,240) on the original.
-const offsets=[[2,21],[-2,13],[-2,0],[-2,1],[0,0]]
+const offsets=[[-2,13],[-2,13],[-2,0],[-2,1],[0,0]]
 const contour=[
  [[339,340,340],[361,341,341],[366,340,345],[372,337,352],[381,334,355],[390,333,356],[400,333,356],[410,335,356],[417,338,355],[423,343,352],[430,349,349],[433,351,351]],
  [[493,357,357],[500,353,356],[507,349,363],[514,346,364],[521,345,366],[531,345,368],[539,346,369],[547,349,370],[554,352,367],[560,356,363],[564,359,359],[587,360,360]]
@@ -88,8 +88,8 @@ function art(canvas,img){
    const side=s?'R':'L',param=key=>p[key+side]||0
    const lift=param('lid'),squint=param('lower'),corner=param('corner')
    const [ix,iy,rx,ry]=irisCenters[s]
-   const scale=p.iris??1,shine=p.shine??1
-   const mx=ix+p.look+param('gazeX'),my=iy+p.dy+(p.lookY||0)+param('gazeY')+.065*(mx-ix)
+   const scale=(p.iris??1)*.96,shine=p.shine??1
+   const mx=ix+(s?-1.2:1.3)+p.look+param('gazeX'),my=iy+p.dy+(p.lookY||0)+param('gazeY')+.065*(mx-ix)
    if(use('blush')&&p.blush>.01){
     ctx.save();ctx.translate(cx,cy+33);ctx.rotate(.065);ctx.scale(1,.62)
     ctx.globalAlpha*=p.blush
@@ -128,10 +128,10 @@ function art(canvas,img){
    }
    ctx.fill();ctx.restore()
    for(let {x,top,base,bell,span} of columns[s]){
-    let seam=(s?356:347)+.07*(x-cx)+bell*(9-17*curve)
+    let seam=(s?356:347)+.09*(x-cx)+bell*(9-17*curve)
     let limit=seam-top
     let outer=Math.min(1,Math.max(0,((x-cx)*(s?1:-1)+10)/48))
-    let bend=corner*outer*outer*(3-2*outer)
+    let bend=(corner-(s?3.3:.8)*open)*outer*outer*(3-2*outer)
     let a=top+close*limit-bend-eyelidShift*bell
     let b=base+close*(limit-span)-bend-squint*bell*Math.min(1,open)
     b=Math.max(a,b)
@@ -141,10 +141,17 @@ function art(canvas,img){
       let v=top+(y-a)/ht
       if(v<(s?327:315))continue
       put(x,y,x,v,1-Math.max(0,close)*Math.max(0,1-(a-y)))
+      const k=4*(x-290+(y-240)*300)
+      if(out[k+3]){out[k]+=7;out[k+1]*=.79;out[k+2]*=.6}
      }else if(y>=b){
       let v=base+(y-b)
       if(span<2)put(x,y,x,v,1-Math.max(0,close))
       else put(x,y,x,v,Math.min(1,open*2.2))
+      const k=4*(x-290+(y-240)*300)
+      if(span>=2&&out[k+3]){
+       out[k]=out[k]*.45+114;out[k+1]=out[k+1]*.48+57;out[k+2]=out[k+2]*.41+52
+       out[k+3]*=.9
+      }
      }else{
       const u=ix+(x-mx)/scale,v=iy+(y-my)/scale
       const radius=((u-ix)/rx)**2+((v-iy)/ry)**2
@@ -154,12 +161,22 @@ function art(canvas,img){
       const lock=Math.min(1,Math.max(0,(y-a)*.95),Math.max(0,(b-y)*.6),span*.21)
       // The whites stay attached to the socket. Lash shadow follows the upper lid.
       const shade=Math.max(0,Math.min(1,(9.4-y+a)*.54))
-      const white=[255-27*shade,248-65*shade,246-58*shade]
+      const white=[250-45*shade,240-70*shade,238-70*shade]
       if(iris>0){
        put(x,y,u,v,1,globe)
-       if(shine!==1&&Math.abs(u-ix)<11&&Math.abs(v-iy)<14){
-        let glint=Math.min(1,Math.max(0,(out[j+1]-45)/75))
-        for(let z=0;z<3;z++)out[j+z]+=(shine-1)*glint*(out[j+z]-[48,44,78][z])
+       // Keep the source iris grain, with one moving catchlight and a blue-grey base.
+       const dx=u-ix,dy=v-iy
+       const t=Math.max(0,Math.min(1,(dy+6)/13))
+       const rim=Math.max(0,Math.min(1,(radius-.69)*4))
+       const pupil=Math.min(1,Math.max(0,2-((dx-1)/3.7)**2-((dy+.5)/5.6)**2))
+       const glint=Math.max(0,Math.min(1,(10-(dx-.7)**2-(dy+4.6)**2)/5))*shine
+       const color=[65+75*t,64+83*t,89+106*t]
+       for(let z=0;z<3;z++){
+        const original=Math.min(out[j+z],color[z]+26)
+        let value=color[z]*.72+original*.28
+        value+=([54,43,60][z]-value)*rim
+        value+=([19,12,19][z]-value)*pupil
+        out[j+z]=value+(255-value)*glint
        }
       }
       const r=white[0]+(out[j]-white[0])*iris,g=white[1]+(out[j+1]-white[1])*iris,bl=white[2]+(out[j+2]-white[2])*iris

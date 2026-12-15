@@ -22,7 +22,7 @@ eval(fs.readFileSync('seoyun/face.js','utf8')+';globalThis.library={features,moo
  for(let i=1;i<=4;i++)write('mouth_talk'+i,{open:i*.22,smile:.54,width:.91},'mouth')
  write('blush',{blush:1},'blush')
  for(let k of Object.keys(moods))write('full_'+k,features(moods[k]),'all')
- const origins={casual_pose01:[897,261],casual_pose02:[893,253],office_pose01:[893,240],office_pose02:[893,241],office_pose03:[895,240]}
+ const origins={casual_pose01:[893,253],casual_pose02:[893,253],office_pose01:[893,240],office_pose02:[893,241],office_pose03:[895,240]}
  fs.writeFileSync(path+'layout.json',JSON.stringify({canvas:[2080,3120],layers:['base','blush','eye_L','eye_R','brows','mouth','fringe'],base:[460,0],head:[740,0],body:[460,0],fringe:[890,120],expressions:origins,records},null,2))
  console.log('expressions',Object.keys(records).length)
 })()

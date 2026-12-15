@@ -16,13 +16,13 @@ const stage=$('stage'),guide=$('guide'),ctx=guide.getContext('2d'),actor=$('acto
 stage.style.setProperty('--sky','url('+textures.bg+')')
 const rig=(()=>{try{return new SeoyunRig(actor)}catch(e){$('error').hidden=false;$('error').textContent=e.message;throw e}})()
 let neutralHold=false
-let play=!matchMedia('(prefers-reduced-motion: reduce)').matches,auto=play,speak=false,pins=false,mesh=false
+let play=!matchMedia('(prefers-reduced-motion: reduce)').matches,auto=false,speak=false,pins=false,mesh=false
 let clock=0,manualBlink=10,zoom=1,cam=954,pose=4,selected='calm',parts=[...moods.calm]
 const switches={breathing:true,blinking:true,gaze:true,gesture:true,flow:true}
 const config={power:.84,speed:1}
 let hotKey='',target={...rest},current={...rest},view,drag=null,handles=[]
 const sequence=[[0,'calm'],[2.1,'curious'],[4.65,'wow'],[5.85,'shy'],[8.6,'joy'],[10.4,'calm'],[12.4,'worry'],[14.65,'curious'],[16.05,'wink'],[17,'calm']]
-const moodNames=['미소','활짝','수줍음','궁금','놀람','걱정','진지','윙크']
+const moodNames=['기본','활짝','수줍음','궁금','놀람','걱정','진지','윙크']
 const poseNames=['가디건 1','가디건 2','오피스 1','오피스 2','오피스 3']
 const buttons=(id,labels,click)=>labels.map((name,i)=>{
  let b=document.createElement('button');b.textContent=name;b.onclick=()=>click(i,b);$(id).append(b);return b
@@ -83,7 +83,7 @@ function slider(parent,key,name,min,max,step=1,state=null){
  controls.push(update);update()
 }
 const categories=[eyes,brows,lips]
-const labels=[['기본','나른','크게','웃음','윙크','감기','아래로'],['기본','올림','처짐','모음','한쪽만'],['미소','무표정','웃음','오','시무룩','살짝']]
+const labels=[['기본','또렷','나른','크게','웃음','윙크','감기','아래로'],['기본','올림','처짐','모음','한쪽만'],['미소','무표정','웃음','오','시무룩','살짝']]
 ;['눈','눈썹','입'].forEach((name,k)=>{
  let id='part'+k;$('pieces').insertAdjacentHTML('beforeend','<h2>'+name+'</h2><div class="box" id="'+id+'"></div>')
  buttons(id,labels[k],i=>{
@@ -148,7 +148,7 @@ function clearGroup(values){
  setAuto(false);selected=''
  Object.assign(target,values);sync()
 }
-$('clearEyes').onclick=()=>{parts[0]='normal';parts[1]='calm';clearGroup({...eyeParams,left:1,right:1,look:0,dy:0,arc:0,rise:0,slope:0,asym:0})}
+$('clearEyes').onclick=()=>{parts[0]='relaxed';parts[1]='calm';clearGroup({...eyeParams,left:rest.left,right:rest.right,look:0,dy:rest.dy,arc:0,rise:0,slope:0,asym:0})}
 $('clearHair').onclick=()=>clearGroup({...hairParams,hair:0})
 slider('intensity','power','움직임 강도',0,1.4,.01,config);slider('intensity','speed','재생 속도',.35,1.7,.05,config)
 buttons('motion',['호흡','깜빡임','시선','고개','머리카락'],i=>{let key=Object.keys(switches)[i];switches[key]=!switches[key];sync()})
@@ -165,12 +165,12 @@ $('mesh').onclick=()=>{mesh=!mesh;pins=true;sync()}
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():stage.requestFullscreen()
 $('bg').onclick=()=>toggle('bg',stage.classList.toggle('clear'))
 $('play').onclick=()=>{play=!play;if(play)neutralHold=false;sync()}
-$('auto').onclick=()=>{setAuto(!auto);if(auto){play=true;selected='';tab(0)}sync()}
+$('auto').onclick=()=>{setAuto(!auto);if(auto){play=true;clock=0;selected='';tab(0)}sync()}
 $('speak').onclick=()=>{speak=!speak;if(speak)play=true;sync()}
 $('blink').onclick=()=>manualBlink=0
 $('zero').onclick=()=>{setAuto(false);play=false;neutralHold=true;speak=false;target={...rest};mood('calm');sync()}
 $('reset').onclick=()=>{
- clock=0;neutralHold=false;play=true;auto=true;speak=false;target={...rest};config.power=.84;config.speed=1
+ clock=0;neutralHold=false;play=true;auto=false;speak=false;target={...rest};config.power=.84;config.speed=1
  for(let k in switches)switches[k]=true
  mood('calm');tab(0);setPose(4);$('zoom').children[1].click();stage.classList.remove('clear');toggle('bg',false)
 }
@@ -268,7 +268,7 @@ function skeleton(){
   for(let s of ['L','R']){
    const left=s==='L',x=(left?396:531)+ox,y=(left?346:355)+oy,prefix=left?'왼쪽 ':'오른쪽 '
    const [ix,iy]=irisCenters[left?0:1]
-   pin('look',ix+ox+last.look+last['gazeX'+s],iy+oy+last.dy+last.lookY+last['gazeY'+s],0,'시선 좌우 · 상하')
+   pin('look',ix+ox+(left?1.3:-1.2)+last.look+last['gazeX'+s],iy+oy+last.dy+last.lookY+last['gazeY'+s],0,'시선 좌우 · 상하')
    let close=1-last[left?'left':'right']
    pin('lid'+s,x,y-24-last['lid'+s]+close*15,0,prefix+'윗눈꺼풀',true)
    pin('lower'+s,x,y+25-last['lower'+s],0,prefix+'아랫눈꺼풀',true)
