@@ -10,7 +10,7 @@ async function save(c,name,key,quality=98){
 }
 // The portrait is registered to office 03. All paths below use x = original x - 600.
 const offsets=[[2,21],[-2,13],[-2,0],[-2,1],[0,0]]
-const curtain='M315 220 L321 148 L527 148 L514 213 Q504 322 454 346 Q477 325 484 290 Q465 332 432 342 Q447 329 454 317 Q434 333 411 336 Q401 334 404 323 Q421 293 429 258 Q420 301 382 332 Q394 303 399 278 Q382 316 356 336 Q360 309 360 296 Q357 323 345 341 L323 337 Z'
+const curtain='M315 220 L321 148 L527 148 L514 213 Q504 322 454 346 Q477 325 484 290 Q465 332 432 342 Q447 329 454 317 Q431 334 392 341 C407 323 423 291 429 258 Q420 301 382 332 Q394 303 399 278 Q382 316 356 336 Q360 309 360 296 Q358 324 342 350 Q330 332 324 297 Z'
 // Paint only behind the office hair. The alpha boundary outside the curls
 // stays open, while a darker underlayer moves with the same mesh as the locks.
 function hairBacking(g,i){
@@ -211,32 +211,6 @@ function toneHair(canvas,i,fringe=false){
  }
  g.putImageData(tile,0,0)
 }
-// Office 03. Registered local repaints in the fitted body coordinate system.
-// Retain the wrist, sleeve, collar, original outer fingers and skirt perimeter.
-async function separateFingers(g){
- const art=require('./office-hands.cjs')
- const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x)
- async function blend(key,left,top,w,h,mask){
-  const patch=await sharp(Buffer.from(art[key],'base64')).removeAlpha().raw().toBuffer()
-  if(patch.length!==3*w*h)throw Error('Unexpected hand patch bounds')
-  const tile=g.getImageData(left,top,w,h),d=tile.data
-  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
-   let a=smooth(mask(x,y)),p=y*w+x
-   for(let z=0;z<3;z++)d[4*p+z]+=(patch[3*p+z]-d[4*p+z])*a
-  }
-  g.putImageData(tile,left,top)
- }
- await blend('raised',426,484,256,256,(x,y)=>Math.min((x-53)/20,(215-x)/13,(y-48)/11,(218-y)/20,(y+.83*x-155)/16,(283-x-.48*y)/14))
- // Preserve the index and foreground fingers. The thumb rises from the
- // thenar pad behind the curled fingers, ending just below the index.
- await blend('thumb',520,585,124,128,(x,y)=>{
-  const u=x+94,v=y+101
-  const pad=Math.min((u-96)/14,(v-143)/12,(v+u*.58-209)/11,(228-v)/15,(204-u)/16,(351-u-v)/12)
-  const tip=Math.min((v-103)/3,(217-u)/5,(u+v*.73-253)/10,(360-u-v)/10,(182-v)/10)
-  return Math.max(pad,tip)
- })
- await blend('waist',625,1060,240,180,(x,y)=>Math.min((x-8)/12,(115-x)/26,(y-110)/18,(178-y)/8,(y+.48*x-141)/11,(208-y-.55*x)/15))
-}
 // The original office 01 supplies the silhouette, face, temples, long curls,
 // and fringe for all office poses. The shoulder and arm mattes are relative
 // to (650,450) in the original art. Composite before the mesh is split.
@@ -320,8 +294,60 @@ function shareOffice(c,h,i){
  k.clearRect(0,0,h.width,h.height)
  k.drawImage(office.h,0,0)
 }
+// Registered local artwork on the fitted body, feathered into the original.
+async function insertDetail(g,file,left,top,size,path){
+ const tile=createCanvas(size,size),m=tile.getContext('2d')
+ m.fillStyle='white';m.fill(new Path2D(path))
+ const mask=await sharp(tile.toBuffer('image/png')).extractChannel('alpha').blur(4).raw().toBuffer()
+ const rgb=await sharp(out+file).resize(size,size).removeAlpha().raw().toBuffer()
+ const frame=g.getImageData(left,top,size,size),d=frame.data
+ for(let i=0;i<mask.length;i++)if(mask[i]){
+  for(let k=0;k<3;k++)d[4*i+k]+=(rgb[3*i+k]-d[4*i+k])*mask[i]/255
+ }
+ g.putImageData(frame,left,top)
+}
+// Keep the supplied fist in front of the fitted Office 02-style placket.
+// Local origin (860,528) in the reference, after lifting the shoulder by 28 px.
+function restoreHand(g,hand){
+ const ctx=hand.getContext('2d')
+ ctx.globalCompositeOperation='destination-in'
+ const fade=ctx.createLinearGradient(0,22,0,53)
+ fade.addColorStop(0,'transparent');fade.addColorStop(1,'black')
+ ctx.fillStyle=fade;ctx.fillRect(0,0,350,350)
+ g.save()
+ g.translate(400,500)
+ g.clip(new Path2D('M121 28 L141 17 L247 23 L258 54 Q255 83 241 113 Q233 125 227 133 C203 152 194 182 169 207 L143 225 L121 262 L98 317 L77 350 L0 350 L0 284 L55 262 L54 215 L76 182 L95 132 L106 104 Q106 99 116 98 Q118 83 135 85Z'))
+ g.drawImage(hand,0,0)
+ g.restore()
+}
+// Replace both legs below the skirt using Office 01. Its hanging hand
+// overlaps the outer left thigh until y=1648, so retain that narrow edge.
+function shareLegs(g){
+ const w=1280,start=1480,height=3120-start
+ const ref=office.c.getContext('2d').getImageData(0,start,w,height)
+ const original=g.getImageData(0,start,w,220).data,d=ref.data
+ const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
+ for(let y=start;y<1700;y++)for(let x=0;x<w;x++){
+  const j=4*((y-start)*w+x)
+  // Transition inside the thigh, independently of its silhouette.
+  const edge=324+0.35*(y-1650)
+  const a=Math.max(ease((y-1648)/16),ease((y-1480)/48)*Math.max(ease((x-edge)/58),ease((y-1560)/88)*ease((x-edge+6)/12)))
+  if(y>=1664||y>=1648&&x<317){
+   if(x<317)d.fill(0,j,j+4)
+   continue
+  }
+  // Narrow the outer contour by five pixels where the donor hand ends.
+  const offset=5.6*ease((y-1580)/68)*(1-ease((x-320)/32))
+  const u=j-4*Math.floor(offset),frac=offset%1
+  for(let k=0;k<4;k++){
+   const v=original[u+k]*(1-frac)+original[u+k-4]*frac
+   d[j+k]=v+a*(d[j+k]-v)
+  }
+ }
+ g.putImageData(ref,0,start)
+}
 async function build(i){
- const img=await loadImage(src+poses[i]),c=createCanvas(1280,3120),g=c.getContext('2d'),n=poses[i].replace(/seoyun_|_neutral.png/g,'')
+ const img=await loadImage(i===4?out+'office03-reference.png':src+poses[i]),c=createCanvas(1280,3120),g=c.getContext('2d'),n=poses[i].replace(/seoyun_|_neutral.png/g,'')
  g.drawImage(img,-460,0)
  const [dx,dy]=offsets[i]
  const bangShape=i<2?curtain:curtain.replace('429 258','424 281').replace('399 278','394 296')
@@ -355,7 +381,7 @@ async function build(i){
   'M409 252 Q402 302 382 332 Q405 299 409 252Z',
   'M428 256 Q422 306 401 331 Q425 304 428 256Z',
   'M433 261 Q431 302 405 332 Q433 303 433 261Z',
-  'M402 332 Q437 331 468 296 Q440 332 404 335Z'
+  'M392 341 Q441 323 468 296 Q443 326 392 341Z'
  ])k.fill(new Path2D(line))
  k.restore()
  // Rebuild skin behind the moving layers. Keep the nose and the two beauty marks.
@@ -397,9 +423,35 @@ async function build(i){
  if(i>=2)sealHair(g,180)
  toneHair(c,i);toneHair(h,i,true)
  shareCardigan(c,h,i)
- if(i===4)await separateFingers(g)
+
  shareOffice(c,h,i)
- g.translate(200,0)
+ g.resetTransform()
+
+ // Cover the narrow gap between the temple locks, including the old brow.
+ g.save()
+ g.fillStyle='#211e31'
+ g.fill(new Path2D(i<2?
+  'M692 297 C699 318 711 350 723 372 L730 362 Q710 326 693 299Z':
+  'M691 289 Q707 325 721 356 L726 351 Q709 320 691 289Z'))
+ g.restore()
+ // Match the Office 02 placket and collar. Leave the badge and sleeve edges on the original pose.
+ // Freeze the shared hair source before changing the first shirt.
+ if(i===2){
+  const source=createCanvas(c.width,c.height)
+  source.getContext('2d').drawImage(c,0,0)
+  office.c=source
+ }
+ if(i===2)await insertDetail(g,'shirt01.png',320,480,560,
+  'M154 64 L199 25 L340 30 L420 93 L471 114 L461 194 L427 251 L394 308 L350 372 L302 397 L213 397 L131 339 L117 215 L166 154Z')
+ if(i===4){
+  const hand=createCanvas(350,350)
+  hand.getContext('2d').drawImage(c,-400,-500)
+  await insertDetail(g,'shirt03.png',320,480,560,
+  'M155 73 L211 27 L332 30 L396 85 L483 124 L500 244 L432 346 L322 390 L274 420 L228 419 L155 378 L125 306 L142 198Z')
+  restoreHand(g,hand)
+  shareLegs(g)
+ }
+ require('./linework.cjs')(g,i)
  await save(h,n+'_fringe','f'+i,100)
  await save(c,n+'_base','b'+i)
  // Standalone coordinate-matched head and torso masks for game engines.

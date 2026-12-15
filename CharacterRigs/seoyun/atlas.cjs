@@ -29,6 +29,10 @@ for(const [key,path] of Object.entries({
   let alpha=1
   if(key.startsWith('eye')){
    if(d[j]>d[j+2]+9&&d[j+1]>107&&d[j+1]<228)alpha=Math.max(0,Math.min(1,(194-d[j+1])/85))
+   // Exclude the reddish skin caught between the two outer lash points.
+   if(key==='eye_R'&&x>=554&&y<=343&&d[j]>d[j+2]+24)alpha=0
+   // Remove the detached two-pixel lash tip above the right outer corner.
+   if(key==='eye_R'&&x>=569&&y<=341)alpha=0
    if(key==='eye_L'&&x>396&&y<325+.35*(x-396))alpha=0
    if(key==='eye_R'&&x<529&&y<336+.014*(x-530)**2)alpha=0
   }else alpha=Math.max(0,Math.min(1,(222-d[j+1])/23))

@@ -31,12 +31,18 @@ function binding(x,y,i){
  let loose=Math.max(smooth(l+5,l-55,x),smooth(r-5,r+55,x))
  // Office 03 has a bent elbow crossing the right curtain.
  if(i===4&&x>480)loose=Math.max(loose,smooth(606,689,x)*smooth(840,941,bodyY)*smooth(1125,1004,bodyY)*smooth(819,735,x))
- const hand=i===0?smooth(91,26,Math.abs(x-(407+(y-490)*.45)))*smooth(665,512,y):0
  const head=(1-smooth(476,601,y))*smooth(260,136,Math.abs(a))
  const outline=1-smooth(387,601,y)
  // The upper edge of the raised hand belongs to the torso even when nodding.
  const knuckles=i===4?smooth(116,62,Math.abs(x-366))*smooth(505,554,y):0
- const root=Math.max(hand,head,outline)*(1-knuckles)
+ // Stop rotating the neck below the jaw. Its top follows the contact
+ // point, while its lower edge stays registered to the collar and shoulders.
+ const chin=i<2?516:505
+ const jawY=chin-.49*Math.abs(a)
+ const neck=smooth(119,72,Math.abs(a))*smooth(jawY-6,jawY+14,y)
+ const baseY=i<2?568:550
+ const root=Math.max(head,outline)*(1-knuckles)*(1-neck*smooth(jawY,baseY,y))
+ const neckOffset=neck*Math.max(0,y-jawY)
  const upper=1-smooth(720,1860,y)
  const ribs=Math.exp(-((y-735)**2)/162000)
  const jaw=smooth(413,492,y)*smooth(i===4?554:571,514,y)*smooth(124,33,Math.abs(a))
@@ -46,16 +52,29 @@ function binding(x,y,i){
  const lockX=side<0?(i<2?281:263)-smooth(600,826,bodyY)*110:541+.26*(bodyY-451)
  const strand=smooth(359,545,y)*smooth(side<0?933:655,side<0?825:537,bodyY)*smooth(54,12,Math.abs(x-lockX))
  const frontL=1-smooth(304,350,x),frontR=smooth(358,414,x)
- return {x,y,a,b,root,upper,ribs,jaw,side,temple,tips,strand,lower,frontL,frontR}
+ // Keep all vertices inside the finger silhouette on one rigid transform.
+ function capsule(x1,y1,x2,y2,r){
+  const dx=x2-x1,dy=y2-y1,t=clamp(((x-x1)*dx+(y-y1)*dy)/(dx*dx+dy*dy))
+  return smooth(r+85,r,Math.hypot(x-x1-t*dx,y-y1-t*dy))
+ }
+ const grip=i===0&&y>510&&y<900?smooth(510,543,y)*Math.max(
+  capsule(406,486,454,591,28),
+  capsule(415,607,495,606,48),
+  capsule(447,630,509,666,55)
+ ):0
+ // Both Office 03 hands travel with their respective torso anchors.
+ const fist=i===4&&y>500&&y<900?Math.max(capsule(374,615,357,677,78),capsule(321,675,296,742,51))*smooth(507,545,y):0
+ const hip=i===4&&y>940&&y<1410?capsule(508,1184,633,1180,95):0
+ return {contact:i===0,fist,hip,grip,x,y,a,b,neckOffset,root,upper,ribs,jaw,side,temple,tips,strand,lower,frontL,frontR}
 }
 // Three weighted bang sections and one chain per side (temple, length and tip).
 // The locks over the shoulders respond sooner than the hair behind the arms.
 class Hair{
- constructor(){this.x=new Float32Array(11);this.v=new Float32Array(11);this.goals=new Float32Array(11)}
+ constructor(){this.x=new Float32Array(14);this.v=new Float32Array(14);this.goals=new Float32Array(14)}
  step(dt,p,wind){
   const n=Math.ceil(dt*120)
   if(n<1)return
-  const d=dt/n,x=this.x,v=this.v,g=this.goals,w=[16,14,17,12,8.3,6.4,11,7.9,6,10.2,10.8]
+  const d=dt/n,x=this.x,v=this.v,g=this.goals,w=[16,14,17,12,8.3,6.4,11,7.9,6,10.2,10.8,10.6,9.1,11.8]
   const stiff=clamp(p.spring??1,.6,1.6),damp=clamp(p.damping??.78,.52,1.2)
   const a=p.tilt,t=p.hair||0,f=wind*(p.wind??1),bias=p.nod*.08
   for(let j=0;j<n;j++){
@@ -70,7 +89,12 @@ class Hair{
     g[k+2]=clamp(x[k+1]*.93+f*.78+dir*bias*2+p['tip'+side],-37,37)
     g[9+s]=clamp(x[k]*.69+f*.33+p['lock'+side],-17,17)
    }
-   for(let k=0;k<11;k++){
+   // A lighter second joint per lock trails the driven upper section.
+   for(let k=0;k<3;k++){
+    const follow=x[k]-v[k]*.028
+    g[11+k]=clamp(follow*1.18+f*(.38+.09*k)-bias*.36,-11,11)
+   }
+   for(let k=0;k<14;k++){
     const speed=w[k]*stiff
     v[k]+=((g[k]-x[k])*speed*speed-2*damp*speed*v[k])*d
     x[k]+=v[k]*d
@@ -80,14 +104,34 @@ class Hair{
 }
 function transform(p,h){
  const cos=Math.cos(p.tilt*rad),sin=Math.sin(p.tilt*rad)
- return ({x,y,a,b,root,upper,ribs,jaw,side,temple,tips,strand,lower,frontL,frontR},out,j=0,fringe=0)=>{
+ // Cardigan 01 rotates behind a stationary fingertip at (407,487).
+ return ({contact,fist,hip,grip,x,y,a,b,neckOffset,root,upper,ribs,jaw,side,temple,tips,strand,lower,frontL,frontR},out,j=0,fringe=0)=>{
   const k=side<0?3:6
   const mid=h[k+1]+(h[k+2]-h[k+1])*lower
   const flow=h[k]*temple+tips*mid+strand*h[side<0?9:10]
-  const bang=fringe*(h[1]+(h[0]-h[1])*frontL+(h[2]-h[1])*frontR)
+  let bang=0,lift=0
+  if(fringe){
+   const upperBang=h[1]+(h[0]-h[1])*frontL+(h[2]-h[1])*frontR
+   const tip=h[12]+(h[11]-h[12])*frontL+(h[13]-h[12])*frontR
+   const arc=smooth(266,344,y)
+   bang=fringe*(upperBang+(tip-upperBang)*arc)
+   lift=bang*bang/244+fringe*arc*(tip-upperBang)*.22
+  }
   const nod=p.nod*root
-  out[j]=x+root*(a*(cos-1)-b*sin)+p.sway*upper+p.breath*ribs*a*.009+flow+bang
-  out[j+1]=y+root*(a*sin+b*(cos-1))+nod-7*p.breath*upper+3.5*p.open*jaw+side*flow*.105-Math.abs(bang)*.15
+  const rx=contact?x-407:a,ry=(contact?y-487:b)-neckOffset
+  out[j]=x+root*(rx*(cos-1)-ry*sin)+p.sway*upper+p.breath*ribs*a*.009+flow+bang
+  out[j+1]=y+root*(rx*sin+ry*(cos-1))+nod-7*p.breath*upper+3.5*p.open*jaw+side*flow*.105-lift
+  if(fist||hip){
+   const weight=fist||hip, anchorX=fist?360:570,anchorY=fist?650:1180
+   const u=1-smooth(720,1860,anchorY)
+   const dx=p.sway*u+p.breath*(anchorX-395)*.009*Math.exp(-((anchorY-735)**2)/162000)
+   out[j]+=weight*(x+dx-out[j])
+   out[j+1]+=weight*(y-7*p.breath*u-out[j+1])
+  }
+  if(grip){
+   out[j]+=grip*(x+p.sway+.08*p.breath-out[j])
+   out[j+1]+=grip*(y-7*p.breath-out[j+1])
+  }
   return out
  }
 }
@@ -123,7 +167,7 @@ class SeoyunRig{
   for(let v=0;v<=m;v++)for(let u=0;u<=n;u++){
    let id=weights.length,xx=x+w*u/n,yy=y+h*v/m
    let bone=binding(xx,yy,this.i)
-   bone.fringe=fringe?smooth(235,345,yy)*smooth(268,300,xx):0
+   bone.fringe=fringe?smooth(215,343,yy)*smooth(264,300,xx):0
    weights.push(bone)
    vertices[id*4+2]=u/n;vertices[id*4+3]=v/m
    if(v<m&&u<n)indices.push(id,id+1,id+n+1,id+1,id+n+2,id+n+1)
@@ -135,13 +179,44 @@ class SeoyunRig{
  async pose(i){
   if(i===this.i&&this.request===i)return
   this.request=i
-  const imgs=await Promise.all(['b','f','atlas'].map(k=>{let img=new Image();img.src=textures[k==='atlas'?k:k+i];return img.decode().then(()=>img)}))
+  const keys=['b'+i,'f'+i,'atlas']
+  if(i===0)keys.push('b1')
+  const imgs=await Promise.all(keys.map(k=>{let img=new Image();img.src=textures[k];return img.decode().then(()=>img)}))
   if(this.request!==i)return
   let gl=this.gl
   if(this.layers)for(let t of this.layers){gl.deleteTexture(t.texture);gl.deleteBuffer(t.buffer)}
   this.i=i
   this.drawFace=art((w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),imgs[2])
+  // Cardigan 02 is registered to the same head. Use its clean jaw behind
+  // the finger, without disturbing the original thumbnail or resting art.
+  let tip
+  if(i===0){
+   const canvas=(width,height)=>Object.assign(document.createElement('canvas'),{width,height})
+   const base=canvas(1280,3120),b=base.getContext('2d')
+   b.drawImage(imgs[0],0,0)
+   tip=canvas(100,100)
+   const f=tip.getContext('2d')
+   f.clip(new Path2D('M21 26 C20 3 31 4 36 19 L40 30 L65 73 L78 97 L50 97 L31 55 Q23 40 22 26Z'))
+   f.drawImage(imgs[0],-580,-475)
+   const clean=canvas(100,100),ctx=clean.getContext('2d')
+   ctx.drawImage(imgs[3],-580,-475)
+   const fade=ctx.createLinearGradient(0,60,0,80)
+   fade.addColorStop(0,'black');fade.addColorStop(1,'transparent')
+   ctx.globalCompositeOperation='destination-in'
+   ctx.fillStyle=fade;ctx.fillRect(0,0,100,100)
+   const sides=ctx.createLinearGradient(0,0,100,0)
+   sides.addColorStop(0,'transparent');sides.addColorStop(.2,'black')
+   sides.addColorStop(.66,'black');sides.addColorStop(1,'transparent')
+   ctx.fillStyle=sides;ctx.fillRect(0,0,100,100)
+   b.drawImage(clean,580,475)
+   imgs[0]=base
+  }
   this.layers=[this.mesh(-200,0,1280,3120,80,195,imgs[0]),this.mesh(230,220,360,280,24,20,this.sheet),this.mesh(230,120,320,280,48,36,imgs[1],true)]
+  if(tip){
+   const finger=this.mesh(380,475,100,100,1,1,tip)
+   for(const bone of finger.weights)bone.grip=1
+   this.layers.push(finger)
+  }
  }
  render(p,dt,wind,view){
   if(!this.layers)return
