@@ -115,53 +115,6 @@ function fitPose(c,i){
  }
  g.putImageData(tile,0,0)
 }
-// Preserve the actual hand pixels. The source has two overlapping exposures
-// on the index finger. Remove the rear trace using nearby clean neck texels.
-function restoreHand(g){
- const tile=g.getImageData(403,500,300,300),d=tile.data,src=d.slice()
- const clamp=t=>Math.min(1,Math.max(0,t))
- const at=(x,y,c)=>src[4*(300*y+x)+c]
- const knots=[[132,111],[140,103],[151,90],[160,79],[165,75],[168,73.8],[171,73.6],[174,74.5],[177,76],[186,81],[199,89],[206,94],[213,101],[218,106],[220,110]]
- for(let x=132;x<=226;x++){
-  let j=1
-  while(j<knots.length-1&&x>knots[j][0])j++
-  const [u,a]=knots[j-1],[v,b]=knots[j]
-  const edge=a+(b-a)*(x-u)/(v-u)
-  for(let y=62;y<=114;y++){
-   const z=y-edge,exposure=clamp((x-132)/9)*clamp((222-x)/3)
-   let lower=x<164?111-(x-132)*.17:x<178?106-(x-164)*.53:98+(x-178)*.45
-   for(let c=0;c<3;c++){
-    const k=4*(y*300+x)+c
-    const neck=at(x,58,c)+(y-58)*.08
-    // The trailing diagonal belongs to the duplicate, not the knuckle.
-    if(x>=198&&y>70&&y<114&&z<0){
-     let t=clamp((x-199)/7)*clamp((y-70)/7)*clamp((226-x)/2)
-     if(x<220)t*=clamp(-z+.1)
-     d[k]+=(neck-d[k])*t
-    }
-    if(x>219||z< -2||y>lower)continue
-    const lit=at(159,118,c)
-    const t=clamp((z-1)/4)*clamp((lower-y)/3)*exposure
-    const color=src[k]+(lit-src[k])*(.52*t)
-    const ink=Math.min(at(195,110,c),at(142,112,c),at(210,115,c),at(181,105,c))
-    const line=clamp((Math.abs(z)-.25)/1.45)
-    d[k]=color+(Math.min(ink,color)-color)*exposure*(1-line)*.93
-   }
-  }
- }
- // Suppress just the pale diagonal crossing the lower fingers.
- for(let y=131;y<=171;y++){
-  const x0=Math.round(141+(y-131)*.48)
-  if(Math.abs(y-151)<1)continue
-  for(let x=x0-3;x<=x0+3;x++)for(let c=0;c<3;c++){
-   let k=4*(300*y+x)+c
-   if(src[4*(300*y+x)+1]<159)continue
-   const avg=(at(x0-4,y,c)+at(x0+4,y,c))/2
-   d[k]+=(avg-d[k])*.85
-  }
- }
- g.putImageData(tile,403,500)
-}
 // Only the small protrusion on the left edge of the folded hand is masked.
 // Reuse neck color and extend the lit collarbone edge beneath the contour.
 function cleanFold(g){
@@ -258,6 +211,107 @@ function toneHair(canvas,i,fringe=false){
  }
  g.putImageData(tile,0,0)
 }
+// Office 03. Registered local repaints in the fitted body coordinate system.
+// Retain the wrist, sleeve, collar, original outer fingers and skirt perimeter.
+async function separateFingers(g){
+ const art=require('./office-hands.cjs')
+ const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x)
+ async function blend(key,left,top,w,h,mask){
+  const patch=await sharp(Buffer.from(art[key],'base64')).removeAlpha().raw().toBuffer()
+  if(patch.length!==3*w*h)throw Error('Unexpected hand patch bounds')
+  const tile=g.getImageData(left,top,w,h),d=tile.data
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   let a=smooth(mask(x,y)),p=y*w+x
+   for(let z=0;z<3;z++)d[4*p+z]+=(patch[3*p+z]-d[4*p+z])*a
+  }
+  g.putImageData(tile,left,top)
+ }
+ await blend('raised',426,484,256,256,(x,y)=>Math.min((x-53)/20,(215-x)/13,(y-48)/11,(218-y)/20,(y+.83*x-155)/16,(283-x-.48*y)/14))
+ await blend('waist',625,1060,240,180,(x,y)=>Math.min((x-8)/12,(115-x)/26,(y-110)/18,(178-y)/8,(y+.48*x-141)/11,(208-y-.55*x)/15))
+}
+// The original office 01 supplies the silhouette, face, temples, long curls,
+// and fringe for all office poses. The shoulder and arm mattes are relative
+// to (650,450) in the original art. Composite before the mesh is split.
+let office
+function shareOffice(c,h,i){
+ if(i<2)return
+ if(i===2){office={c,h};return}
+ const w=c.width,height=1340,buf=createCanvas(w,height),s=buf.getContext('2d')
+ s.drawImage(office.c,0,0)
+ s.translate(190,450)
+ const third=i===4
+ // Extend the hair behind the old sleeve where the new pose exposes it.
+ s.save()
+ s.globalCompositeOperation='source-atop'
+ const fill=s.createLinearGradient(46,380,168,650)
+ fill.addColorStop(0,'#171725');fill.addColorStop(.48,'#343241');fill.addColorStop(1,'#222131')
+ s.fillStyle=fill
+ s.fill(new Path2D('M121 291 L172 340 L239 533 L173 779 L104 847 L57 757 L60 631 L95 470Z'))
+ const right=s.createLinearGradient(676,314,762,607)
+ right.addColorStop(0,'#1e1e2d');right.addColorStop(.55,'#343345');right.addColorStop(1,'#434051')
+ s.fillStyle=right
+ s.fill(new Path2D('M641 155 L677 180 L743 339 L766 519 L682 631 L636 653 L521 598Z'))
+ s.restore()
+ // Blend from the jaw down to the individual neck shading.
+ const torso=third?
+  'M308 43 L481 43 L500 95 Q516 102 540 125 Q573 154 617 128 L626 127 Q646 128 663 142 L694 147 L741 155 L1000 357 L1000 568 L903 612 L855 617 L804 641 L731 715 L700 746 L667 782 L641 789 L616 795 L634 848 L710 869 L710 900 L100 900 L124 728 L93 662 L83 637 L45 520 L86 430 L112 389 L120 301 L180 287 L203 279 L253 236 L289 208 L295 150 L301 103Z':
+  'M308 43 L481 43 L500 95 Q516 102 540 125 Q573 154 617 128 L626 127 Q646 128 663 142 L670 168 L672 215 L683 269 L717 498 L711 586 L638 674 L583 682 L603 751 L684 884 L691 901 L31 901 L55 782 L74 685 L67 622 L76 540 L90 466 L111 352 L127 285 L173 276 L219 252 L283 221 L296 176 L301 99Z'
+ s.save();s.clip(new Path2D(torso))
+ s.drawImage(c,-190,-450)
+ s.restore()
+ // Restore the first pose's forward lock above the left shoulder.
+ s.save()
+ s.clip(new Path2D(third?
+  'M131 246 L283 139 Q282 203 256 237 Q213 263 198 284 Q163 332 183 410 L172 422 L142 426 L115 388 L119 310Z':
+  'M128 240 L284 152 L245 245 Q158 288 183 375 L207 367 Q200 391 183 411 L188 439 Q173 434 181 455 L138 441 L123 391 L121 310Z'))
+ s.drawImage(office.c,-190,-450)
+ s.restore()
+ const g=c.getContext('2d'),tile=s.getImageData(0,0,w,height)
+ // Fade to the native shoulder as it emerges from below the curl.
+ const src=g.getImageData(0,0,w,height).data
+ const ramp=t=>t<0?0:t>1?1:t*t*(3-2*t)
+ for(let y=89;y<164;y++)for(let x=486;x<676;x++){
+  const j=4*((450+y)*w+x+190)
+  const u=Math.max(0,x-630)
+  const t=ramp((y-117-u*.06)/22)*ramp((x-607)/38)*ramp((676-x)/16)
+  if(src[j+3]===255&&tile.data[j+3]===255)for(let k=j;k<j+3;k++)tile.data[k]+=(src[k]-tile.data[k])*t
+ }
+ // Only pose 03 reveals the underside of the hair behind the absent
+ // left forearm. Preserve its inner return curl where 01 has no hair pixels.
+ if(third){
+  const curl=office.c.getContext('2d').getImageData(190,450+725,60,165).data
+  for(let y=595;y<890;y++)for(let x=23;x<196;x++){
+   const j=4*((450+y)*w+x+190)
+   const mix=ramp((y-595)/48)*ramp((x-26)/32)
+   for(let k=j;k<j+4;k++)tile.data[k]+=(src[k]-tile.data[k])*mix
+   if(y>=725&&x<60){
+    const q=((y-725)*60+x)*4
+    const seam=y>814?ramp((x-57+.83*(y-814))/2):ramp((x-49)/11)
+    for(let z=0;z<4;z++)tile.data[j+z]=curl[q+z]+(src[j+z]-curl[q+z])*seam
+   }
+   if(y>=740&&y<770&&x>137&&x<166&&tile.data[j+1]>43&&tile.data[j+3]>0){
+    // Remove a few semitransparent source specks on the interior lock.
+    tile.data.set([34,33,51,255],j)
+   }
+   if(y>=838&&y<=862&&x<128.3-.35*(y-838))tile.data[j+3]=0
+  }
+ }
+ const orig=office.c.getContext('2d').getImageData(0,0,w,530).data
+ for(let y=0;y<530;y++)for(let x=0;x<w;x++){
+  const j=4*(y*w+x),t=Math.min(1,Math.max(0,(530-y)/26))
+  // Match the two neck contours below the jaw before blending the tones.
+  const delta=(third?4:1)*t*ramp((y-496)/8)*ramp((x-505)/20)*ramp((680-x)/18)
+  const k=j+4*Math.floor(delta),a=delta%1
+  for(let z=0;z<4;z++){
+   const v=tile.data[k+z]+((tile.data[k+z+4]||0)-tile.data[k+z])*a
+   tile.data[j+z]=v+(orig[j+z]-v)*t
+  }
+ }
+ g.putImageData(tile,0,0)
+ const k=h.getContext('2d')
+ k.clearRect(0,0,h.width,h.height)
+ k.drawImage(office.h,0,0)
+}
 async function build(i){
  const img=await loadImage(src+poses[i]),c=createCanvas(1280,3120),g=c.getContext('2d'),n=poses[i].replace(/seoyun_|_neutral.png/g,'')
  g.drawImage(img,-460,0)
@@ -330,12 +384,13 @@ async function build(i){
   }
  }
  g.putImageData(patch,430+dx,240+dy)
- if(i===4)restoreHand(g)
  hairBacking(g,i)
  fitPose(c,i)
  if(i>=2)sealHair(g,180)
  toneHair(c,i);toneHair(h,i,true)
  shareCardigan(c,h,i)
+ if(i===4)await separateFingers(g)
+ shareOffice(c,h,i)
  g.translate(200,0)
  await save(h,n+'_fringe','f'+i,100)
  await save(c,n+'_base','b'+i)
