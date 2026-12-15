@@ -1,5 +1,5 @@
 const fs=require('fs'),{createCanvas,loadImage,Path2D}=require('@napi-rs/canvas'),sharp=require('sharp')
-const out='Jihyun/', parts=out+'parts/'
+const out='jihyun/', parts=out+'parts/'
 fs.mkdirSync(parts,{recursive:true})
 const src='jihyun/poses/',poses=fs.readdirSync(src).sort()
 const files={}
@@ -240,6 +240,7 @@ async function build(i){
   }
  }
  g.resetTransform();g.putImageData(tile,500+dx,250+dy)
+ if(i>=2)require('./buttons.cjs')(g,i)
  await save(h,n+'_fringe','f'+i,100)
  await save(c,n+'_base','b'+i)
  // Standalone coordinate-matched head and torso masks for game engines.

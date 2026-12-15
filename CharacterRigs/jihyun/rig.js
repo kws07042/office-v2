@@ -25,6 +25,7 @@ function binding(x,y,i){
   let [Y,L,R]=profile[j],a=smooth(profile[j-1][0],Y,y)
   l+=a*(L-l);r+=a*(R-r)
  }
+ // Suit 01 pivots under the actual chin at x=475, just above the hand.
  const a=x-456,b=y-485,side=x<450?-1:1
  // The first coat has hair between a bent arm and the torso. Bind that
  // window to the left length while the hand and elbow remain on the torso.
@@ -35,10 +36,23 @@ function binding(x,y,i){
  }
  if(i===1&&x<400)loose=Math.max(loose,smooth(160,84,x)*smooth(730,941,y)*smooth(1150,990,y))
  if(i<2&&x>650)loose=Math.max(loose,smooth(721,807,x)*smooth(745,903,y)*smooth(1120,984,y))
- const hand=i===2?smooth(155,45,Math.abs(x-390))*smooth(690,480,y):0
+
  const head=(1-smooth(462,607,y))*smooth(270,145,Math.abs(a))
  const outline=1-smooth(367,594,y)
- const root=Math.max(hand,head,outline)
+ // Suit 01: the jawline is a rigid part of the head. The index is drawn
+ // separately in front. Only skin below the jaw may interpolate to the
+ // hand, which starts at y=533 below the chin.
+ let root=Math.max(head,outline),palm=0
+ if(i===2){
+  const jawEdge=Math.min(512,490+.40*(x-400),512-.99*(x-485))
+  const hold=smooth(305,370,x)*smooth(632,568,x)
+  const follow=1-smooth(jawEdge,jawEdge+84,y)
+  root+=hold*(follow-root)
+  const wrist=smooth(260,348,x)*smooth(586,512,x)*smooth(795,690,y)
+  // A linear fade here avoids pinching the narrowest part of the neck.
+  palm=wrist*clamp((y-jawEdge)/(532-jawEdge))
+  root+=wrist*(1-smooth(532,565,y))*(1-root)
+ }
  const upper=1-smooth(720,1860,y)
  const ribs=Math.exp(-((y-708)**2)/162000)
  const jaw=smooth(390,485,y)*smooth(548,491,y)*smooth(126,39,Math.abs(x-468))
@@ -49,7 +63,7 @@ function binding(x,y,i){
  const lockX=x<450?(i>=2?304-.17*(y-508):283):613+.24*(y-470)
  const strand=smooth(348,538,y)*smooth(i===3||i<2?673:817,567,y)*smooth(61,15,Math.abs(x-lockX))
  const frontL=1-smooth(376,414,x),frontR=smooth(421,458,x)
- return {x,y,a,b,root,upper,ribs,jaw,side,temple,tips,strand,lower,frontL,frontR}
+ return {suit1:i===2,x,y,a,b,palm,root,upper,ribs,jaw,side,temple,tips,strand,lower,frontL,frontR}
 }
 // Three weighted bang sections and one chain per side (temple, length and tip).
 // The locks over the shoulders respond sooner than the hair behind the arms.
@@ -83,16 +97,47 @@ class Hair{
 }
 function transform(p,h){
  const cos=Math.cos(p.tilt*rad),sin=Math.sin(p.tilt*rad)
- return ({x,y,a,b,root,upper,ribs,jaw,side,temple,tips,strand,lower,frontL,frontR},out,j=0,fringe=0)=>{
+ return ({suit1,x,y,a,b,palm,root,upper,ribs,jaw,side,temple,tips,strand,lower,frontL,frontR},out,j=0,fringe=0)=>{
   const k=side<0?3:6
   const mid=h[k+1]+(h[k+2]-h[k+1])*lower
   const flow=h[k]*temple+tips*mid+strand*h[side<0?9:10]
   const bang=fringe*(h[1]+(h[0]-h[1])*frontL+(h[2]-h[1])*frontR)
-  const nod=p.nod*root
-  out[j]=x+root*(a*(cos-1)-b*sin)+p.sway*upper+p.breath*ribs*a*.009+flow+bang
-  out[j+1]=y+root*(a*sin+b*(cos-1))+nod-7*p.breath*upper+3.5*p.open*jaw+side*flow*.105-Math.abs(bang)*.15
+  // Manual nod can be combined with idle offsets. Ease the extra travel
+  // at the bottom of that range so the chin never folds into the finger.
+  const nod=(suit1&&p.nod>8?8+1.6*Math.tanh((p.nod-8)/1.6):p.nod)*root
+  const rx=suit1?a-19:a
+  out[j]=x+root*(rx*(cos-1)-b*sin)+p.sway*upper+p.breath*ribs*a*.009+flow+bang
+  out[j+1]=y+root*(rx*sin+b*(cos-1))+nod-7*p.breath*upper+3.5*p.open*jaw+side*flow*.105-Math.abs(bang)*.15
+  if(palm){
+   out[j]+=palm*(x+p.sway-.48*p.breath-out[j])
+   out[j+1]+=palm*(y-7*p.breath-out[j+1])
+  }
   return out
  }
+}
+// Suit 01. Cut out the part of the index that overlaps the cheek and
+// restore the jaw underneath from the registered suit 02 portrait.
+function separateIndex(pose,cleanJaw){
+ const make=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
+ const base=make(1280,3120),g=base.getContext('2d')
+ g.drawImage(pose,0,0)
+ const finger=make(60,114),f=finger.getContext('2d')
+ // (370,444) in the rig, (570,444) in the base texture.
+ const silhouette=new Path2D('M15 112 Q22 92 21 66 Q21 39 17 13 Q16.6 10 20 11.6 C28 14 32 21 37 35 Q43 58 40 85 L35 112 Z')
+ f.clip(silhouette)
+ f.drawImage(pose,-570,-444)
+ const patch=make(60,114),m=patch.getContext('2d')
+ m.drawImage(cleanJaw,-570,-444)
+ m.globalCompositeOperation='destination-in'
+ function feather(x,y,stops){
+  const gradient=m.createLinearGradient(0,0,x,y)
+  for(const [t,v] of stops)gradient.addColorStop(t,'rgba(0,0,0,'+v+')')
+  m.fillStyle=gradient;m.fillRect(0,0,60,114)
+ }
+ feather(60,0,[[0,0],[.21,1],[.76,1],[1,0]])
+ feather(0,114,[[0,0],[.075,1],[.73,1],[.90,0]])
+ g.drawImage(patch,570,444)
+ return {base,finger}
 }
 class JihyunRig{
  constructor(canvas){
@@ -122,13 +167,28 @@ class JihyunRig{
   for(let key of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,key,gl.CLAMP_TO_EDGE)
   for(let key of [gl.TEXTURE_MAG_FILTER,gl.TEXTURE_MIN_FILTER])gl.texParameteri(gl.TEXTURE_2D,key,gl.LINEAR)
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image)
+  // Subdivide just the contact region. Keep the original UVs at every
+  // existing vertex and add rows that land exactly on the hand boundary.
+  const detail=this.i===2&&w===1280
+  function axis(start,size,count,from,to){
+   const positions=[]
+   for(let i=0;i<count;i++){
+    const value=start+size*i/count
+    positions.push(value)
+    if(detail&&value>=from&&value<to)positions.push(value+4,value+8,value+12)
+   }
+   positions.push(start+size)
+   return positions
+  }
+  const xs=axis(x,w,n,312,600),ys=axis(y,h,m,432,576)
+  n=xs.length-1;m=ys.length-1
   let indices=[],weights=[],vertices=new Float32Array((n+1)*(m+1)*4)
   for(let v=0;v<=m;v++)for(let u=0;u<=n;u++){
-   let id=weights.length,xx=x+w*u/n,yy=y+h*v/m
+   let id=weights.length,xx=xs[u],yy=ys[v]
    let bone=binding(xx,yy,this.i)
    bone.fringe=fringe?smooth(239,367,yy)*(1+.33*smooth(490,535,xx)):0
    weights.push(bone)
-   vertices[id*4+2]=u/n;vertices[id*4+3]=v/m
+   vertices[id*4+2]=(xx-x)/w;vertices[id*4+3]=(yy-y)/h
    if(v<m&&u<n)indices.push(id,id+1,id+n+1,id+1,id+n+2,id+n+1)
   }
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,buffer)
@@ -138,13 +198,22 @@ class JihyunRig{
  async pose(i){
   if(i===this.i&&this.request===i)return
   this.request=i
-  const imgs=await Promise.all(['b','f','atlas'].map(k=>{let img=new Image();img.src=textures[k==='atlas'?k:k+i];return img.decode().then(()=>img)}))
+  const keys=['b'+i,'f'+i,'atlas']
+  if(i===2)keys.push('b3')
+  const imgs=await Promise.all(keys.map(k=>{let img=new Image();img.src=textures[k];return img.decode().then(()=>img)}))
   if(this.request!==i)return
   let gl=this.gl
   if(this.layers)for(let t of this.layers){gl.deleteTexture(t.texture);gl.deleteBuffer(t.buffer)}
   this.i=i
   this.drawFace=art((w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),imgs[2])
+  const split=i===2?separateIndex(imgs[0],imgs[3]):null
+  if(split)imgs[0]=split.base
   this.layers=[this.mesh(-200,0,1280,3120,80,195,imgs[0]),this.mesh(270,200,360,280,24,20,this.sheet),this.mesh(290,120,320,280,48,36,imgs[1],true)]
+  if(split){
+   const layer=this.mesh(370,444,60,114,1,1,split.finger)
+   for(const bone of layer.weights)bone.palm=1
+   this.layers.push(layer)
+  }
  }
  render(p,dt,wind,view){
   if(!this.layers)return

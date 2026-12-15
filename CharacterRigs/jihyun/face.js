@@ -54,6 +54,55 @@ function prepareIrises(pixels){
  })
  return globe
 }
+// Construct the round and worried mouths in the same tilted frame as the
+// face. The corners, lower lip and opening share one axis and one center.
+function drawLipCurve(ctx,p,amount,round){
+ const w=34*p.width*(1-.17*round-.052*Math.max(0,-p.smile)),h=24*p.open*(1+.09*round)
+ const curve=(1-round)*(-6.6+(1-p.smile)*7.65)
+ const lift=h*(.35+.15*round)
+ const top=-lift,base=h-lift
+ const y0=457.9+1.6*p.smile
+ ctx.save()
+ ctx.translate(458.4,y0);ctx.rotate(-.189)
+ ctx.globalAlpha*=amount
+ function arc(lower,reverse=false){
+  const edge=curve,mid=lower?base:top
+  const x=reverse?-w:w
+  const span=.28*(1-round),height=mid+(edge-mid)*(.36+.10*round),t=.34+.21*round
+  ctx.bezierCurveTo(-x*(1-span),height,-x*t,mid,0,mid)
+  ctx.bezierCurveTo(x*t,mid,x*(1-span),height,x,edge)
+ }
+ function pigment(y1,y2,c1,c2){
+  let grad=ctx.createLinearGradient(0,y1,0,y2)
+  grad.addColorStop(0,c1);grad.addColorStop(1,c2);return grad
+ }
+ // Soft reflected pink, narrowed at both corners.
+ ctx.beginPath();ctx.moveTo(-w,curve);arc(false)
+ ctx.bezierCurveTo(w*.46,top-5.8,-w*.46,top-5.8,-w,curve)
+ ctx.fillStyle=pigment(top-6,top+2,'#ff93851a','#d54d62a0');ctx.fill()
+ ctx.beginPath();ctx.moveTo(-w,curve);arc(true)
+ ctx.bezierCurveTo(w*.53,base+10-round*2,-w*.53,base+10-round*2,-w,curve)
+ ctx.fillStyle=pigment(base-1,base+10,'#e56b7687','#ff999865');ctx.fill()
+ if(h>.01){
+  ctx.save()
+  ctx.beginPath();ctx.moveTo(-w,curve);arc(false);arc(true,true);ctx.closePath()
+  ctx.fillStyle=pigment(top,base,'#48122b','#b53d52');ctx.fill();ctx.clip()
+  ctx.fillStyle=pigment(top+h*.6,base,'#df6477','#ff9791')
+  ctx.beginPath();ctx.ellipse(0,base+.18*h,w*.84,.47*h,0,0,Math.PI*2);ctx.fill()
+  ctx.restore()
+  ctx.beginPath();ctx.moveTo(-w,curve);arc(true)
+  ctx.lineWidth=.8;ctx.strokeStyle='#8b2c42a0';ctx.stroke()
+ }
+ const line=ctx.createLinearGradient(-w,0,w,0)
+ for(const [t,c] of [[0,'#481025'],[.26,'#773040'],[.5,'#a34b53'],[.74,'#773040'],[1,'#481025']])line.addColorStop(t,c)
+ ctx.beginPath();ctx.moveTo(-w,curve);arc(false)
+ ctx.lineCap='round';ctx.lineWidth=1.36;ctx.strokeStyle=line;ctx.stroke()
+ ctx.fillStyle='#fff5eaba'
+ for(const [x,r] of [[.12,.10],[.32,.045]]){
+  ctx.beginPath();ctx.ellipse(w*x,base+4.1-round+.13*curve,w*r,.56,.02,0,Math.PI*2);ctx.fill()
+ }
+ ctx.restore()
+}
 function art(canvas,img){
  const src=canvas(300,240),input=src.getContext('2d')
  input.drawImage(img,0,0)
@@ -197,7 +246,10 @@ function art(canvas,img){
     }
    }
   }
-  if(use('mouth')){
+  const ease=n=>n<=0?0:n>=1?1:n*n*(3-2*n)
+  const round=ease((.69-p.width)/.20)
+  const aligned=use('mouth')?Math.max(round,ease(-p.smile/.55)):0
+  if(use('mouth')&&aligned<1){
    let w=p.width,h=24*p.open
    // Preserve the original gloss, shading and tapered line at every expression.
    for(let x=405;x<510;x++){
@@ -222,9 +274,12 @@ function art(canvas,img){
     }
    }
   }
+  if(aligned>0&&aligned<1){
+   for(let y=429;y<508;y++)for(let x=405;x<510;x++)out[4*(x-290+300*(y-240))+3]*=1-aligned
+  }
   g.putImageData(frame,0,0);ctx.drawImage(sheet,290,240)
-  if(use('mouth')&&p.open>.025){
-   ctx.save();ctx.globalAlpha*=Math.min(1,p.open*8)
+  if(use('mouth')&&p.open>.025&&aligned<1){
+   ctx.save();ctx.globalAlpha*=Math.min(1,p.open*8)*(1-aligned)
    function edge(lower){
     ctx.beginPath()
     for(let j=-33;j<=33;j++){
@@ -237,6 +292,7 @@ function art(canvas,img){
    }
    edge(0);edge(1);ctx.restore()
   }
+  if(aligned>0)drawLipCurve(ctx,p,aligned,round)
   ctx.restore()
  }
 }
