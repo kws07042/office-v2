@@ -227,6 +227,14 @@ async function separateFingers(g){
   g.putImageData(tile,left,top)
  }
  await blend('raised',426,484,256,256,(x,y)=>Math.min((x-53)/20,(215-x)/13,(y-48)/11,(218-y)/20,(y+.83*x-155)/16,(283-x-.48*y)/14))
+ // Preserve the index and foreground fingers. The thumb rises from the
+ // thenar pad behind the curled fingers, ending just below the index.
+ await blend('thumb',520,585,124,128,(x,y)=>{
+  const u=x+94,v=y+101
+  const pad=Math.min((u-96)/14,(v-143)/12,(v+u*.58-209)/11,(228-v)/15,(204-u)/16,(351-u-v)/12)
+  const tip=Math.min((v-103)/3,(217-u)/5,(u+v*.73-253)/10,(360-u-v)/10,(182-v)/10)
+  return Math.max(pad,tip)
+ })
  await blend('waist',625,1060,240,180,(x,y)=>Math.min((x-8)/12,(115-x)/26,(y-110)/18,(178-y)/8,(y+.48*x-141)/11,(208-y-.55*x)/15))
 }
 // The original office 01 supplies the silhouette, face, temples, long curls,
