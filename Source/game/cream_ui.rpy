@@ -48,6 +48,7 @@ init -10 python:
         return palette.get(name, ("#fff8f2", "#864940"))[1 if history else 0]
 
     def cream_note_speaker(person, event, **kwargs):
+        heroine_speaking_callback(person, event)
         if event == "begin" and person not in ("dohyun", "narrator"):
             renpy.store.cream_focus = person
             if person in HEROINES:
