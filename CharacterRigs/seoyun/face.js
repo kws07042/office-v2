@@ -1,0 +1,220 @@
+'use strict';
+// All coordinates are in the pose's drawing space. Parameters are continuous.
+const eyes={normal:[1,1,0,0],soft:[.7,.7,.17,0],wide:[1.2,1.2,0,0],happy:[0,0,1,0],wink:[0,.94,1,0],shut:[0,0,0,0],down:[.64,.64,0,4]}
+const brows={calm:[0,0,0],up:[-9,1,0],sad:[-3,-9,0],stern:[2,9,0],one:[-4,2,-6]}
+const lips={smile:[1,0,1],plain:[0,0,.81],laugh:[1,.69,1.08],oh:[0,.67,.43],sad:[-.68,0,.78],small:[.3,.21,.8]}
+const moods={
+ calm:['normal','calm','smile',0,0,0],
+ joy:['happy','up','laugh',.6,-3,1],
+ shy:['down','sad','smile',1,4,-4],
+ curious:['wide','one','small',0,7,2],
+ wow:['wide','up','oh',.1,4,0],
+ worry:['soft','sad','sad',.18,-2,-3],
+ stern:['normal','stern','plain',0,2,0],
+ wink:['wink','one','smile',.55,-4,2]
+}
+function features([e,b,m,blush=0,tilt=0,look=0]){
+ const [left,right,arc,dy]=eyes[e],[rise,slope,asym]=brows[b],[smile,open,width]=lips[m]
+ return {left,right,arc,dy,rise,slope,asym,smile,open,width,blush,tilt,look}
+}
+
+// Reference pose is office 03. The atlas origin is (890,240) on the original.
+const offsets=[[2,21],[-2,13],[-2,0],[-2,1],[0,0]]
+const contour=[
+ [[339,340,340],[361,341,341],[366,340,345],[372,337,352],[381,334,355],[390,333,356],[400,333,356],[410,335,356],[417,338,355],[423,343,352],[430,349,349],[433,351,351]],
+ [[493,357,357],[500,353,356],[507,349,363],[514,346,364],[521,345,366],[531,345,368],[539,346,369],[547,349,370],[554,352,367],[560,356,363],[564,359,359],[587,360,360]]
+]
+function pathY(set,x,k){
+ for(let j=1;j<set.length;j++){
+  let a=set[j-1],b=set[j]
+  if(x<=b[0])return a[k]+(b[k]-a[k])*(x-a[0])/(b[0]-a[0])
+ }
+ return set[set.length-1][k]
+}
+// Extend the portion of each iris behind the eyelid. The real highlights and
+// texture stay on the iris as the lids cross it, instead of stretching with the lid.
+const irisCenters=[[399.5,345,19.2,19.4],[527.2,354,19.3,19.8]]
+function prepareIrises(pixels){
+ const globe=pixels.slice()
+ irisCenters.forEach(([cx,cy,rx,ry],s)=>{
+  for(let y=Math.floor(cy)-34;y<=cy+34;y++)for(let x=Math.floor(cx)-32;x<=cx+32;x++){
+   let j=((y-240)*300+x-290)*4,dx=(x-cx)/rx,dy=(y-cy)/ry
+   let top=pathY(contour[s],x,1),base=pathY(contour[s],x,2)
+   let fade=Math.min(1,Math.max(0,top+.6-y,y-base+1))
+   if(!fade)continue
+   const radius=Math.sqrt(dx*dx+dy*dy)
+   const edge=Math.min(1,Math.max(0,(radius-.83)*7))
+   const glow=Math.max(0,Math.min(1,dy+.15))
+   const color=[49+112*glow,47+107*glow,79+121*glow]
+   for(let z=0;z<3;z++){
+    let v=color[z]+([49,43,72][z]-color[z])*edge
+    globe[j+z]=pixels[j+z]+(v-pixels[j+z])*fade
+   }
+   globe[j+3]=255
+  }
+ })
+ return globe
+}
+function art(canvas,img){
+ const src=canvas(300,240),input=src.getContext('2d')
+ input.drawImage(img,0,0)
+ const pixels=input.getImageData(0,0,300,240).data
+ const globe=prepareIrises(pixels)
+ const sheet=canvas(300,270),g=sheet.getContext('2d'),frame=g.createImageData(300,270),out=frame.data
+ function put(x,y,u,v,alpha=1,pixelsIn=pixels){
+  const pixels=pixelsIn
+  const a=Math.floor(u),b=Math.floor(v),k=4*(a-290+(b-240)*300),j=4*(x-290+(y-240)*300),f=u-a,t=v-b
+  let m=pixels[k+3]*(1-f)*(1-t),n=pixels[k+7]*f*(1-t),o=pixels[k+1203]*(1-f)*t,r=pixels[k+1207]*f*t,q=m+n+o+r
+  if(q>0){
+   out[j+3]=q*alpha
+   for(let z=0;z<3;z++)out[j+z]=(pixels[k+z]*m+pixels[k+4+z]*n+pixels[k+1200+z]*o+pixels[k+1204+z]*r)/q
+  }
+ }
+ const columns=contour.map((table,i)=>{
+  const list=[]
+  for(let x=table[0][0];x<=table[table.length-1][0];x++){
+   let top=pathY(table,x,1),base=pathY(table,x,2),c=i?531:396
+   let bell=Math.max(0,1-((x-c)/37)**2)
+   list.push({x,top,base,bell,span:base-top})
+  }
+  return list
+ })
+ return function face(ctx,p,i,layer='all'){
+  const use=name=>layer==='all'||name===layer
+  out.fill(0)
+  ctx.save();ctx.translate(offsets[i][0]-60,offsets[i][1])
+  for(let s=0;s<2;s++){
+   const cx=s?531:396,cy=s?355:346
+   const side=s?'R':'L',param=key=>p[key+side]||0
+   const lift=param('lid'),squint=param('lower'),corner=param('corner')
+   const [ix,iy,rx,ry]=irisCenters[s]
+   const scale=p.iris??1,shine=p.shine??1
+   const mx=ix+p.look+param('gazeX'),my=iy+p.dy+(p.lookY||0)+param('gazeY')+.065*(mx-ix)
+   if(use('blush')&&p.blush>.01){
+    ctx.save();ctx.translate(cx,cy+33);ctx.rotate(.065);ctx.scale(1,.62)
+    ctx.globalAlpha*=p.blush
+    let grad=ctx.createRadialGradient(0,0,0,0,0,48)
+    grad.addColorStop(0,'#ff4d627a');grad.addColorStop(.65,'#f9536637');grad.addColorStop(1,'#ff627800')
+    ctx.fillStyle=grad;ctx.fillRect(-48,-48,96,96);ctx.restore()
+   }
+   if(use('brows')){
+    const dir=s?-1:1
+    ctx.save()
+    ctx.beginPath();ctx.moveTo(347,265);ctx.lineTo(545,265)
+    ctx.lineTo(567,330);ctx.lineTo(346,334);ctx.closePath();ctx.clip()
+    ctx.translate(cx,cy-47+p.rise+dir*p.asym-param('brow'));ctx.rotate((p.slope+param('arch'))*dir*.019);ctx.translate(-cx,47-cy)
+    const x=s?488:347,y=s?297:284
+    ctx.drawImage(src,x-290,y-240,94,26,x,y,94,26)
+    ctx.restore()
+   }
+   if(!use(s?'eye_R':'eye_L'))continue
+   const open=s?p.right:p.left,close=1-open
+   const eyelidShift=lift*Math.min(1,open),curve=Math.max(0,Math.min(1,p.arc+param('curve')))
+   // A tapered eyelid fold follows the lid with less travel than the lash.
+   // It softens into the skin in a blink without ever moving the brow.
+   ctx.save()
+   ctx.globalAlpha*=Math.min(1,.15+.86*open)*(p.foldOpacity??1)
+   ctx.translate(cx,cy+close*(12-7*curve)-eyelidShift*.83-param('fold'))
+   ctx.rotate((s?-1:1)*corner*.012);ctx.translate(-cx,-cy)
+   let crease=ctx.createLinearGradient(s?493:365,0,s?560:430,0)
+   crease.addColorStop(0,'#973e5525');crease.addColorStop(.4,'#924254c0');crease.addColorStop(1,'#9c405618')
+   ctx.fillStyle=crease;ctx.beginPath()
+   if(s){
+    ctx.moveTo(495,340);ctx.bezierCurveTo(509,321,541,323,562,336)
+    ctx.bezierCurveTo(542,328,513,325,495,340)
+   }else{
+    ctx.moveTo(364,329);ctx.bezierCurveTo(377,316,414,315,430,335)
+    ctx.bezierCurveTo(415,320,383,316,364,329)
+   }
+   ctx.fill();ctx.restore()
+   for(let {x,top,base,bell,span} of columns[s]){
+    let seam=(s?356:347)+.07*(x-cx)+bell*(9-17*curve)
+    let limit=seam-top
+    let outer=Math.min(1,Math.max(0,((x-cx)*(s?1:-1)+10)/48))
+    let bend=corner*outer*outer*(3-2*outer)
+    let a=top+close*limit-bend-eyelidShift*bell
+    let b=base+close*(limit-span)-bend-squint*bell*Math.min(1,open)
+    b=Math.max(a,b)
+    let ht=1-.24*Math.max(0,close)
+    for(let y=Math.floor(a-25);y<=b+9;y++){
+     if(y<a){
+      let v=top+(y-a)/ht
+      if(v<(s?327:315))continue
+      put(x,y,x,v,1-Math.max(0,close)*Math.max(0,1-(a-y)))
+     }else if(y>=b){
+      let v=base+(y-b)
+      if(span<2)put(x,y,x,v,1-Math.max(0,close))
+      else put(x,y,x,v,Math.min(1,open*2.2))
+     }else{
+      const u=ix+(x-mx)/scale,v=iy+(y-my)/scale
+      const radius=((u-ix)/rx)**2+((v-iy)/ry)**2
+      const edge=top+(y-a)*span/(b-a)
+      const iris=Math.min(1,Math.max(0,(1.055-radius)*9))
+      const j=4*(x-290+(y-240)*300)
+      const lock=Math.min(1,Math.max(0,(y-a)*.95),Math.max(0,(b-y)*.6),span*.21)
+      // The whites stay attached to the socket. Lash shadow follows the upper lid.
+      const shade=Math.max(0,Math.min(1,(9.4-y+a)*.54))
+      const white=[255-27*shade,248-65*shade,246-58*shade]
+      if(iris>0){
+       put(x,y,u,v,1,globe)
+       if(shine!==1&&Math.abs(u-ix)<11&&Math.abs(v-iy)<14){
+        let glint=Math.min(1,Math.max(0,(out[j+1]-45)/75))
+        for(let z=0;z<3;z++)out[j+z]+=(shine-1)*glint*(out[j+z]-[48,44,78][z])
+       }
+      }
+      const r=white[0]+(out[j]-white[0])*iris,g=white[1]+(out[j+1]-white[1])*iris,bl=white[2]+(out[j+2]-white[2])*iris
+      if(lock<1){
+       put(x,y,x,edge)
+       if(y-a<1.1&&Math.abs(x-ix)<9&&out[j+1]>80){out[j]=37;out[j+1]=30;out[j+2]=53}
+      }
+      out[j]=r*lock+out[j]*(1-lock)
+      out[j+1]=g*lock+out[j+1]*(1-lock)
+      out[j+2]=bl*lock+out[j+2]*(1-lock)
+      out[j+3]=(255*lock+out[j+3]*(1-lock))*Math.min(1,open*9)
+     }
+    }
+   }
+  }
+  if(use('mouth')){
+   let w=p.width,h=24*p.open
+   // Preserve the original gloss, shading and tapered line at every expression.
+   for(let x=405;x<510;x++){
+    let u=(x-456)/w+456,z=(u-456)/34
+    if(Math.abs(z)>1.18)continue
+    let line=437.8+.06*(u-456)-1.5*z*z
+    let lift=(1-p.smile)*(6*z*z-1.5)+.06*(x-u)
+    let gap=h*Math.max(0,1-z*z)**(w<.65?.6:1)
+    let a=line+lift-gap*(w<.65?.6:.32),b=a+gap
+    for(let y=Math.floor(a-7);y<Math.min(507,b+18);y++){
+     if(y<a+.5||y>b)put(x,y,u,line+y-(y<a+.5?a:b))
+     else{
+      let j=4*(x-290+300*(y-240)),t=(y-a)/gap
+      let teeth=w>.66?Math.max(0,Math.min(1,(gap*.21-(y-a))*1.35))*Math.min(1,Math.max(0,(gap-6)/6)):0
+      let tongue=Math.max(0,Math.min(1,(t-.63-z*z*.2)*10))
+      let lip=Math.min(1,b-y)
+      out[j]=76+88*t+61*tongue+teeth*149
+      out[j+1]=17+25*t+63*tongue+teeth*202
+      out[j+2]=38+34*t+56*tongue+teeth*186
+      out[j+3]=208+47*lip
+     }
+    }
+   }
+  }
+  g.putImageData(frame,0,0);ctx.drawImage(sheet,290,240)
+  if(use('mouth')&&p.open>.025){
+   ctx.save();ctx.globalAlpha*=Math.min(1,p.open*8)
+   function edge(lower){
+    ctx.beginPath()
+    for(let j=-33;j<=33;j++){
+     let z=j/34,x=456+j*p.width
+     let y=437.8+.06*(x-456)-1.5*z*z+(1-p.smile)*(6*z*z-1.5)
+     let gap=24*p.open*Math.max(0,1-z*z)**(p.width<.65?.6:1)
+     ctx.lineTo(x+.5,y+.58+gap*(lower-(p.width<.65?.6:.32)))
+    }
+    ctx.strokeStyle=lower?'#b5425090':'#602037';ctx.lineWidth=lower?.78:1.2;ctx.stroke()
+   }
+   edge(0);edge(1);ctx.restore()
+  }
+  ctx.restore()
+ }
+}
