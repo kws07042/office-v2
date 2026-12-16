@@ -33,7 +33,8 @@ for(const [key,path] of Object.entries({
    if(key==='eye_L'&&x<327&&y<383)alpha=0
    if(key==='eye_R'&&x>536&&y<326&&d[j+1]>70)alpha=0
    // Creases are drawn on the live lid. Keep the lash tips in the texture.
-   if(key==='eye_L'&&x>=339&&y<356.8+.010*(x-366)**2&&!(x<358&&x>=348&&y>=357))alpha=0
+   // The detached ink above the left lash (row 357) belongs to the old fold.
+   if(key==='eye_L'&&x>=339&&y<356.8+.010*(x-366)**2&&!(x<358&&x>=348&&y>=358))alpha=0
    if(key==='eye_R'&&x<505&&y<324+.011*(x-507)**2)alpha=0
    if(key==='eye_R'&&x>=505&&x<510&&y<326-(x-505)*1.52)alpha=0
    if(key==='eye_L'&&x>377&&y<355+(x-377)*.51)alpha=0

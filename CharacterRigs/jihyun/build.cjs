@@ -1,4 +1,5 @@
 const fs=require('fs'),{createCanvas,loadImage,Path2D}=require('@napi-rs/canvas'),sharp=require('sharp')
+const hairline=require('./hairline.cjs')
 const out='jihyun/', parts=out+'parts/'
 fs.mkdirSync(parts,{recursive:true})
 const src='jihyun/poses/',poses=fs.readdirSync(src).sort()
@@ -211,7 +212,35 @@ function placeBadge(g,i){
  g.drawImage(cardFace,2,2,114,156)
  g.restore()
 }
-async function build(i){
+// Use the finished office 02 ear in face-local coordinates, before WebP
+// compression. Keep the rim sharp and feather only into skin and hair.
+function matchEar(g,dx,dy,reference,jawOffset){
+ const x0=538,y0=310,w=76,h=120
+ const tile=g.getImageData(200+dx+x0,dy+y0,w,h)
+ if(!reference)return tile
+ const d=tile.data,s=reference.data
+ const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
+ for(let row=0;row<h;row++){
+  const y=row+y0
+  // The jaw below the lobe sits 1 px farther right in 01, 2 px in 03.
+  const shift=jawOffset*ease((y-389)/19)
+  const left=546-7*ease((y-378)/30)
+  const right=597+7*ease((y-321)/23)-32*ease((y-369)/47)
+  for(let col=0;col<w;col++){
+   const x=col+x0
+   const top=321-7*ease((x-560)/16)
+   const weight=ease((y-top)/6)*ease((429-y)/13)*ease((x-left)/9)*ease((right+9-x)/9)
+   if(!weight)continue
+   const j=4*(row*w+col),k=j-4*Math.ceil(shift),t=Math.ceil(shift)-shift
+   for(let z=0;z<3;z++){
+    const pigment=s[k+z]+t*(s[k+4+z]-s[k+z])
+    d[j+z]+=weight*(pigment-d[j+z])
+   }
+  }
+ }
+ g.putImageData(tile,200+dx+x0,dy+y0)
+}
+async function build(i,officeEar){
  const img=await loadImage(src+poses[i]),c=createCanvas(1280,3120),g=c.getContext('2d'),n=poses[i].replace(/jihyun_|_neutral.png/g,'')
  g.drawImage(img,-460,0)
  g.translate(200,0)
@@ -228,6 +257,7 @@ async function build(i){
   let a=m.data,x=(j/4)%320+290,y=Math.floor(j/1280)+120
   if(a[j+1]>128 && y>240)a[j+3]=0
  }
+ hairline.fringe(m,i,dx,dy)
  k.save();k.resetTransform();k.putImageData(m,0,0);k.restore()
  if(i===3){
   k.save();k.clip(new Path2D('M534 254 Q562 337 544 410 Q573 342 549 253Z'))
@@ -243,20 +273,21 @@ async function build(i){
   fill(path,a)
  }
  skinArea('M330 365 Q338 327 356 286 L371 259 L444 263 L457 359 L435 379 L412 380 L407 403 Q368 420 339 405 L329 389 Z',374,414)
- skinArea('M425 357 L445 260 L467 263 Q516 315 556 329 L559 345 L545 375 L491 383 L461 383 Z',525,386)
+ skinArea('M425 357 L445 260 L454 246 L467 263 Q516 315 556 329 L559 345 L545 375 L491 383 L461 383 Z',525,386)
  // Reconstruct the fine edges where eyelashes had overlapped dark hair.
  fill('M316 386 L316 379 L323 374 L329 364 L331 365 L325 387 L319 389Z','#552231')
  fill('M318 387 Q321 369 333 350 Q322 380 331 402 Q321 380 318 387Z','#341222')
  fill('M325 383 Q329 369 335 349 Q327 379 334 400 L328 390Z','#d48581')
  fill('M330 374 L334 363 L345 363 L351 402 L336 402 L331 394 L329 383Z','#ffc6c4')
- fill('M541 321 L558 322 L565 324 L559 340 L552 334Z','#461725')
- fill('M528 315 Q542 324 556 330 L558 345 L545 350 L535 340Z',skin)
+ // Blend the swept hair into the sideburn without a notch at the lash.
+ const sideburn=[566,563,559,563,559][i]
+ fill(`M539 315 Q548 321 562 323 L${sideburn+1} 345 Q554 329 539 323Z`,'#461725')
  // Repaint thin old brow line in the skin and in the fringe shadow.
  fill('M459 299 Q476 288 499 291 L517 302 L520 307 L466 321 L452 323Z',skin)
 
  fill('M344 324 L371 309 L387 340 L334 349Z',skin)
  fill('M334 342 L345 314 L358 295 L344 341 L334 355Z','#f9b7b3')
- fill('M520 308 Q540 321 554 327 L549 337 L532 331Z',skin)
+ fill(`M511 298 Q531 314 554 325 Q${sideburn-1} 332 ${sideburn} 346 L548 346 L528 323Z`,skin)
  // The pointed lock on suit 2 belongs only to the animated fringe.
  if(i===3)skinArea('M534 372 L551 357 L555 363 L547 397 L538 422 L529 410Z',525,386)
  fill('M405 352 L454 345 L459 374 L420 378Z',skin)
@@ -287,7 +318,11 @@ async function build(i){
    if(total){d[j+1]=v/total;d[j+2]=w/total}
   }
  }
+ hairline.temple(tile,i)
  g.resetTransform();g.putImageData(tile,500+dx,250+dy)
+ hairline.partingShadow(g,i,dx,dy)
+ if(i===3)officeEar=matchEar(g,dx,dy)
+ if(i===2||i===4)matchEar(g,dx,dy,officeEar,i===2?1:2)
  if(i>=2)require('./buttons.cjs')(g,i)
  // The tablet completely hides the badge in office 02.
  if(i>=2)placeBadge(g,i)
@@ -304,9 +339,15 @@ async function build(i){
  s.clearRect(-200,0,1280,3120);s.drawImage(c,-200,0)
  s.globalCompositeOperation='destination-out';s.fill(head)
  await save(split,n+'_body')
+ return officeEar
 }
 ;(async()=>{
- for(let i=0;i<5;i++)await build(i)
+ // Office 02 supplies the ear. Office 01 still supplies the badge for 03.
+ await build(0)
+ await build(1)
+ const officeEar=await build(3)
+ await build(2,officeEar)
+ await build(4,officeEar)
  files.bg='data:image/webp;base64,'+(await sharp('jihyun/sunset.png').webp({quality:92}).toBuffer()).toString('base64')
  fs.writeFileSync(out+'textures.js','const textures='+JSON.stringify(files)+';')
  console.log(Object.entries(files).map(([k,v])=>[k,v.length]))
