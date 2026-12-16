@@ -33,6 +33,12 @@ function pathY(set,x,k){
 // Extend the portion of each iris behind the eyelid. The real highlights and
 // texture stay on the iris as the lids cross it, instead of stretching with the lid.
 const irisCenters=[[374,379,20.7,23.6],[504.7,346.2,20.8,24.3]]
+// Work in iris UVs, not screen space. The arc moves with the real grain
+// and is occluded by the existing lid mask. Keep bright catchlights intact.
+function feather(t){
+ t=Math.max(0,Math.min(1,t))
+ return t*t*(3-2*t)
+}
 function prepareIrises(pixels){
  const globe=pixels.slice()
  irisCenters.forEach(([cx,cy,rx,ry],s)=>{
@@ -40,16 +46,31 @@ function prepareIrises(pixels){
    let j=((y-240)*300+x-290)*4,dx=(x-cx)/rx,dy=(y-cy)/ry
    let top=pathY(contour[s],x,1),base=pathY(contour[s],x,2)
    let fade=Math.min(1,Math.max(0,top+.6-y,y-base+1))
-   if(!fade)continue
    const radius=Math.sqrt(dx*dx+dy*dy)
-   const edge=Math.min(1,Math.max(0,(radius-.83)*7))
-   const glow=Math.max(0,Math.min(1,dy+.15))
-   const color=[57+176*glow,18+80*glow,43+72*glow]
-   for(let z=0;z<3;z++){
-    let v=color[z]+([50,11,29][z]-color[z])*edge
-    globe[j+z]=pixels[j+z]+(v-pixels[j+z])*fade
+   if(radius>1.17)continue
+   if(fade){
+    const edge=Math.min(1,Math.max(0,(radius-.83)*7))
+    const glow=Math.max(0,Math.min(1,dy+.15))
+    const color=[57+176*glow,18+80*glow,43+72*glow]
+    for(let z=0;z<3;z++){
+     let v=color[z]+([50,11,29][z]-color[z])*edge
+     globe[j+z]=pixels[j+z]+(v-pixels[j+z])*fade
+    }
+    globe[j+3]=255
    }
-   globe[j+3]=255
+   if(radius>=1||!globe[j+3])continue
+   const light=feather((Math.min(globe[j],globe[j+1],globe[j+2])-162)/47)
+   const ring=feather((radius-.78)/.12)*(1-feather((radius-.95)/.05))
+   const core=1-feather((Math.hypot(dx,dy-.05)-.15)/.22)
+   const shade=(1-light)*(.055*core+.068*ring)
+   const band=dy-(.615-.43*dx*dx-.145*dx)
+   const arc=(1-feather(Math.abs(band)/.14))*(1-feather((Math.abs(dx)-.37)/.39))
+   const reflect=.22*arc*(1-light)*(1-core)
+   const tint=[255,176,183]
+   for(let z=0;z<3;z++){
+    const baseTone=globe[j+z]*(1-shade)
+    globe[j+z]=baseTone+(tint[z]-baseTone)*reflect
+   }
   }
  })
  return globe
@@ -77,12 +98,14 @@ function drawLipCurve(ctx,p,amount,round){
   grad.addColorStop(0,c1);grad.addColorStop(1,c2);return grad
  }
  // Soft reflected pink, narrowed at both corners.
+ ctx.save();ctx.globalAlpha*=.65
  ctx.beginPath();ctx.moveTo(-w,curve);arc(false)
  ctx.bezierCurveTo(w*.46,top-5.8,-w*.46,top-5.8,-w,curve)
  ctx.fillStyle=pigment(top-6,top+2,'#ff93851a','#d54d62a0');ctx.fill()
  ctx.beginPath();ctx.moveTo(-w,curve);arc(true)
  ctx.bezierCurveTo(w*.53,base+10-round*2,-w*.53,base+10-round*2,-w,curve)
  ctx.fillStyle=pigment(base-1,base+10,'#e56b7687','#ff999865');ctx.fill()
+ ctx.restore()
  if(h>.01){
   ctx.save()
   ctx.beginPath();ctx.moveTo(-w,curve);arc(false);arc(true,true);ctx.closePath()
@@ -97,7 +120,12 @@ function drawLipCurve(ctx,p,amount,round){
  for(const [t,c] of [[0,'#481025'],[.26,'#773040'],[.5,'#a34b53'],[.74,'#773040'],[1,'#481025']])line.addColorStop(t,c)
  ctx.beginPath();ctx.moveTo(-w,curve);arc(false)
  ctx.lineCap='round';ctx.lineWidth=1.36;ctx.strokeStyle=line;ctx.stroke()
- ctx.fillStyle='#fff5eaba'
+ if(p.open>0||p.smile>0){
+  ctx.save();ctx.globalAlpha*=.65*Math.min(1,p.open*8+Math.max(0,p.smile))
+  ctx.lineWidth=.86;ctx.strokeStyle='#4a2328';ctx.stroke()
+  ctx.restore()
+ }
+ ctx.fillStyle='#fff5ea79'
  for(const [x,r] of [[.12,.10],[.32,.045]]){
   ctx.beginPath();ctx.ellipse(w*x,base+4.1-round+.13*curve,w*r,.56,.02,0,Math.PI*2);ctx.fill()
  }
@@ -224,7 +252,7 @@ function art(canvas,img){
       const j=4*(x-290+(y-240)*300)
       const lock=Math.min(1,Math.max(0,(y-a)*.95),Math.max(0,(b-y)*.6),span*.21)
       // The whites stay attached to the socket. Lash shadow follows the upper lid.
-      const shade=Math.max(0,Math.min(1,(9.4-y+a)*.54))
+      const shade=1-feather((y-a-4.8)/5.4)
       const white=[255-27*shade,248-65*shade,246-58*shade]
       if(iris>0){
        put(x,y,u,v,1,globe)
@@ -241,6 +269,14 @@ function art(canvas,img){
       out[j]=r*lock+out[j]*(1-lock)
       out[j+1]=g*lock+out[j+1]*(1-lock)
       out[j+2]=bl*lock+out[j+2]*(1-lock)
+      // A short contact shadow follows the upper lash and fades on closure.
+      const contact=.14*lock*feather(open/.65)*(1-feather((y-a)/5.2))
+      if(contact>0){
+       const shadow=contact*(1-feather((out[j+1]-163)/49)*iris)
+       out[j]+=(47-out[j])*shadow
+       out[j+1]+=(15-out[j+1])*shadow
+       out[j+2]+=(33-out[j+2])*shadow
+      }
       out[j+3]=(255*lock+out[j+3]*(1-lock))*Math.min(1,open*9)
      }
     }
@@ -251,7 +287,7 @@ function art(canvas,img){
   const aligned=use('mouth')?Math.max(round,ease(-p.smile/.55)):0
   if(use('mouth')&&aligned<1){
    let w=p.width,h=24*p.open
-   // Preserve the original gloss, shading and tapered line at every expression.
+   // Fade the reflected pink away from the seam, leaving the ink in place.
    for(let x=405;x<510;x++){
     let u=(x-458)/w+458,z=(u-458)/34
     if(Math.abs(z)>1.18)continue
@@ -260,7 +296,10 @@ function art(canvas,img){
     let gap=h*Math.max(0,1-z*z)**(w<.65?.6:1)
     let a=line+lift-gap*(w<.65?.6:.32),b=a+gap
     for(let y=Math.floor(a-7);y<Math.min(507,b+15);y++){
-     if(y<a+.5||y>b)put(x,y,u,line+y-(y<a+.5?a:b))
+     if(y<a+.5||y>b){
+      const d=y-(y<a+.5?a:b)
+      put(x,y,u,line+d,1-.35*feather((Math.abs(d)-.65)/1.5))
+     }
      else{
       let j=4*(x-290+300*(y-240)),t=(y-a)/gap
       let teeth=w>.66?Math.max(0,Math.min(1,(gap*.21-(y-a))*1.35))*Math.min(1,Math.max(0,(gap-6)/6)):0
@@ -278,8 +317,9 @@ function art(canvas,img){
    for(let y=429;y<508;y++)for(let x=405;x<510;x++)out[4*(x-290+300*(y-240))+3]*=1-aligned
   }
   g.putImageData(frame,0,0);ctx.drawImage(sheet,290,240)
-  if(use('mouth')&&p.open>.025&&aligned<1){
-   ctx.save();ctx.globalAlpha*=Math.min(1,p.open*8)*(1-aligned)
+  if(use('mouth')&&(p.open>0||p.smile>0)&&aligned<1){
+   ctx.save();ctx.globalAlpha*=1-aligned
+   const opening=Math.min(1,p.open*8)
    function edge(lower){
     ctx.beginPath()
     for(let j=-33;j<=33;j++){
@@ -288,9 +328,13 @@ function art(canvas,img){
      let gap=24*p.open*Math.max(0,1-z*z)**(p.width<.65?.6:1)
      ctx.lineTo(x+.5,y+.58+gap*(lower-(p.width<.65?.6:.32)))
     }
-    ctx.strokeStyle=lower?'#b5425090':'#602037';ctx.lineWidth=lower?.78:1.2;ctx.stroke()
+    ctx.save()
+    ctx.globalAlpha*=lower?opening:Math.max(opening,.58*Math.max(0,p.smile))
+    ctx.strokeStyle=lower?'#b5425090':'#4a2328'
+    ctx.lineWidth=lower?.78:.82+.18*opening
+    ctx.lineCap='round';ctx.stroke();ctx.restore()
    }
-   edge(0);edge(1);ctx.restore()
+   edge(0);if(opening>0)edge(1);ctx.restore()
   }
   if(aligned>0)drawLipCurve(ctx,p,aligned,round)
   ctx.restore()

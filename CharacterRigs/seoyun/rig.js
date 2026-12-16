@@ -19,6 +19,46 @@ const profiles=[
  [[520,332,453],[612,160,643],[760,112,675],[950,84,700],[1030,71,693],[1140,72,598],[1300,50,617]],
  [[518,333,463],[608,158,634],[721,110,724],[920,61,907],[1010,58,906],[1110,130,797],[1250,116,652]]
 ]
+// Office 03, screen right. Trace the sleeve and the exposed forearm in
+// mesh space. The margin covers the vertices of the 16 px boundary cells.
+const sleeve03=[
+ [560,591],[594,565],[644,586],[721,681],[741,683],[755,713],
+ [837,798],[888,855],[906,895],[907,955],[903,996],[858,1052],
+ [645,1250],[593,1172],[636,1153],[698,1080],[750,995],[740,978],
+ [763,937],[736,880],[698,880],[675,849],[596,791],[587,741],[563,674]
+]
+function sleeveWeight03(x,y){
+ if(x<456||x>1012||y<461||y>1354)return 0
+ let inside=false,distance2=104*104
+ let [ax,ay]=sleeve03[sleeve03.length-1]
+ for(const [bx,by] of sleeve03){
+  const dx=bx-ax,dy=by-ay
+  if((ay>y)!==(by>y)&&x<ax+(y-ay)*dx/dy)inside=!inside
+  const u=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy))
+  distance2=Math.min(distance2,(x-ax-u*dx)**2+(y-ay-u*dy)**2)
+  ax=bx;ay=by
+ }
+ return inside?1:1-smooth(20,104,Math.sqrt(distance2))
+}
+function anchorMotion(p,x,y){
+ const u=1-smooth(720,1860,y)
+ return [p.sway*u+p.breath*(x-395)*.009*Math.exp(-((y-735)**2)/162000),-7*p.breath*u]
+}
+// Solve the elbow as the outward intersection of two circles. Both bones
+// rotate around that joint, so breathing never scales the sleeve or wrist.
+function solveArm03(p,hipMotion){
+ const sx=613,sy=646,ex=831,ey=929,wx=636,wy=1180
+ const [mx,my]=anchorMotion(p,sx,sy)
+ const dx=wx+hipMotion[0]-sx-mx,dy=wy+hipMotion[1]-sy-my
+ const len=Math.hypot(dx,dy)
+ const upper2=(ex-sx)**2+(ey-sy)**2,lower2=(wx-ex)**2+(wy-ey)**2
+ const along=(upper2-lower2+len*len)/(2*len)
+ const across=Math.sqrt(Math.max(0,upper2-along*along))
+ const ax=(along*dx+across*dy)/len,ay=(along*dy-across*dx)/len
+ const upper=Math.atan2(ay,ax)-Math.atan2(ey-sy,ex-sx)
+ const lower=Math.atan2(dy-ay,dx-ax)-Math.atan2(wy-ey,wx-ex)
+ return {ex,ey,x:sx+mx+ax,y:sy+my+ay,uc:Math.cos(upper),us:Math.sin(upper),lc:Math.cos(lower),ls:Math.sin(lower)}
+}
 function binding(x,y,i){
  // Sample body weights at the original shoulder height after fitting the neck.
  const bodyY=y+[20,23,27,29,28][i]*smooth(504,566,y)*(1-smooth(760,1340,y))
@@ -65,7 +105,9 @@ function binding(x,y,i){
  // Both Office 03 hands travel with their respective torso anchors.
  const fist=i===4&&y>500&&y<900?Math.max(capsule(374,615,357,677,78),capsule(321,675,296,742,51))*smooth(507,545,y):0
  const hip=i===4&&y>940&&y<1410?capsule(508,1184,633,1180,95):0
- return {contact:i===0,fist,hip,grip,x,y,a,b,neckOffset,root,upper,ribs,jaw,side,temple,tips,strand,lower,frontL,frontR}
+ const sleeve=i===4?sleeveWeight03(x,y):0
+ const elbow=sleeve?smooth(879,978,y):0
+ return {contact:i===0,sleeve,elbow,fist,hip,grip,x,y,a,b,neckOffset,root,upper,ribs,jaw,side,temple,tips,strand,lower,frontL,frontR}
 }
 // Three weighted bang sections and one chain per side (temple, length and tip).
 // The locks over the shoulders respond sooner than the hair behind the arms.
@@ -105,7 +147,9 @@ class Hair{
 function transform(p,h){
  const cos=Math.cos(p.tilt*rad),sin=Math.sin(p.tilt*rad)
  // Cardigan 01 rotates behind a stationary fingertip at (407,487).
- return ({contact,fist,hip,grip,x,y,a,b,neckOffset,root,upper,ribs,jaw,side,temple,tips,strand,lower,frontL,frontR},out,j=0,fringe=0)=>{
+ const hipMotion=anchorMotion(p,570,1180),fistMotion=anchorMotion(p,360,650)
+ let arm
+ return ({contact,sleeve,elbow,fist,hip,grip,x,y,a,b,neckOffset,root,upper,ribs,jaw,side,temple,tips,strand,lower,frontL,frontR},out,j=0,fringe=0)=>{
   const k=side<0?3:6
   const mid=h[k+1]+(h[k+2]-h[k+1])*lower
   const flow=h[k]*temple+tips*mid+strand*h[side<0?9:10]
@@ -121,12 +165,17 @@ function transform(p,h){
   const rx=contact?x-407:a,ry=(contact?y-487:b)-neckOffset
   out[j]=x+root*(rx*(cos-1)-ry*sin)+p.sway*upper+p.breath*ribs*a*.009+flow+bang
   out[j+1]=y+root*(rx*sin+ry*(cos-1))+nod-7*p.breath*upper+3.5*p.open*jaw+side*flow*.105-lift
+  if(sleeve){
+   if(!arm)arm=solveArm03(p,hipMotion)
+   const c=arm.uc+elbow*(arm.lc-arm.uc),s=arm.us+elbow*(arm.ls-arm.us)
+   const u=x-arm.ex,v=y-arm.ey
+   out[j]+=sleeve*(arm.x+c*u-s*v-out[j])
+   out[j+1]+=sleeve*(arm.y+s*u+c*v-out[j+1])
+  }
   if(fist||hip){
-   const weight=fist||hip, anchorX=fist?360:570,anchorY=fist?650:1180
-   const u=1-smooth(720,1860,anchorY)
-   const dx=p.sway*u+p.breath*(anchorX-395)*.009*Math.exp(-((anchorY-735)**2)/162000)
-   out[j]+=weight*(x+dx-out[j])
-   out[j+1]+=weight*(y-7*p.breath*u-out[j+1])
+   const weight=fist||hip,motion=fist?fistMotion:hipMotion
+   out[j]+=weight*(x+motion[0]-out[j])
+   out[j+1]+=weight*(y+motion[1]-out[j+1])
   }
   if(grip){
    out[j]+=grip*(x+p.sway+.08*p.breath-out[j])

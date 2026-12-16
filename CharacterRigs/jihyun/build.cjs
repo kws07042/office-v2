@@ -163,6 +163,54 @@ function trimTemple(g){
  g.fill(new Path2D('M263 217 Q250 258 253.2 325 L254.6 352 Q252.8 270 263 217Z'))
  g.restore()
 }
+// Limit ink correction to the name inside the cropped office 01 card.
+function softenBadgeInk(g,box){
+ const [x,y,w,h]=box
+ const tile=g.getImageData(x,y,w,h),out=tile.data,src=out.slice()
+ // Normalized 3-tap Gaussian, sigma 0.43 px on the source grid.
+ const side=Math.exp(-.5/(.43*.43)),norm=(1+2*side)**2
+ for(let row=1;row<h-1;row++)for(let col=1;col<w-1;col++){
+  const p=4*(row*w+col),stride=w*4
+  for(let k=p;k<p+3;k++){
+   const axial=src[k-4]+src[k+4]+src[k-stride]+src[k+stride]
+   const diag=src[k-stride-4]+src[k-stride+4]+src[k+stride-4]+src[k+stride+4]
+   const soft=(src[k]+side*(axial+side*diag))/norm
+   // Pull the ink 6% toward the card stock. White pixels retain the paper grain.
+   out[k]=soft+.06*Math.max(0,239-soft)
+  }
+ }
+ g.putImageData(tile,x,y)
+}
+// Use the original office 01 card face, including its painted lettering.
+// Capture before compositing; the pose build order puts office 01 first.
+let cardFace
+function placeBadge(g,i){
+ const position=[[661,861],null,[661,818]][i-2]
+ if(!position)return
+ if(i===2){
+  const print=g.getImageData(606,864,110,142)
+  cardFace=createCanvas(print.width,print.height)
+  const ink=cardFace.getContext('2d')
+  ink.putImageData(print,0,0)
+  softenBadgeInk(ink,[11,51,87,54])
+ }
+ const [cx,y]=position
+ g.save()
+ g.translate(cx-59,y)
+ g.beginPath()
+ g.roundRect(0,0,118,160,8)
+ g.shadowColor='rgba(28,12,34,.32)'
+ g.shadowOffsetY=2
+ g.shadowBlur=4
+ g.fillStyle='#191426'
+ g.fill()
+ g.shadowColor='transparent'
+ g.beginPath()
+ g.roundRect(2.25,2.25,113.5,155.5,6.5)
+ g.clip()
+ g.drawImage(cardFace,2,2,114,156)
+ g.restore()
+}
 async function build(i){
  const img=await loadImage(src+poses[i]),c=createCanvas(1280,3120),g=c.getContext('2d'),n=poses[i].replace(/jihyun_|_neutral.png/g,'')
  g.drawImage(img,-460,0)
@@ -241,6 +289,8 @@ async function build(i){
  }
  g.resetTransform();g.putImageData(tile,500+dx,250+dy)
  if(i>=2)require('./buttons.cjs')(g,i)
+ // The tablet completely hides the badge in office 02.
+ if(i>=2)placeBadge(g,i)
  await save(h,n+'_fringe','f'+i,100)
  await save(c,n+'_base','b'+i)
  // Standalone coordinate-matched head and torso masks for game engines.

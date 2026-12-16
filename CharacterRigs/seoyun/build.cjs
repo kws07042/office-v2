@@ -346,6 +346,85 @@ function shareLegs(g){
  }
  g.putImageData(ref,0,start)
 }
+// Limit ink correction to the name inside the cropped office 01 card.
+function softenBadgeInk(g,box){
+ const [x,y,w,h]=box
+ const tile=g.getImageData(x,y,w,h),out=tile.data,src=out.slice()
+ // Normalized 3-tap Gaussian, sigma 0.43 px on the source grid.
+ const side=Math.exp(-.5/(.43*.43)),norm=(1+2*side)**2
+ for(let row=1;row<h-1;row++)for(let col=1;col<w-1;col++){
+  const p=4*(row*w+col),stride=w*4
+  for(let k=p;k<p+3;k++){
+   const axial=src[k-4]+src[k+4]+src[k-stride]+src[k+stride]
+   const diag=src[k-stride-4]+src[k-stride+4]+src[k+stride-4]+src[k+stride+4]
+   const soft=(src[k]+side*(axial+side*diag))/norm
+   // Pull the ink 6% toward the card stock. White pixels retain the paper grain.
+   out[k]=soft+.06*Math.max(0,239-soft)
+  }
+ }
+ g.putImageData(tile,x,y)
+}
+// The left stocking is in cast shadow. Retain the scallops, embroidered
+// pattern and silhouette while bringing up the nearly black thread and mesh.
+function balanceLace(g,i){
+ const left=310,top=1644,w=266,h=155
+ const tile=g.getImageData(left,top,w,h),d=tile.data
+ const fade=t=>t<=0?0:t>=1?1:t*t*(3-2*t)
+ for(let row=0;row<h;row++){
+  const y=top+row
+  for(let col=2;col<w-2;col++){
+   const j=4*(row*w+col),x=left+col
+   if(!d[j+3]||d[j]>122)continue
+   const edge=Math.min(d[j-5],d[j+3],d[j+11])/255
+   const bottom=1795.5-.00163*(x-(i===3?434:440))**2
+   const clip=fade((bottom+2-y)/7)*fade((y-1644)/19)
+   // Preserve the strap and clasp through the top scallop.
+   const clasp=(1-fade((Math.abs(x-(i===3?440:442))-14)/10))*(1-fade((y-1664)/28))
+   const light=(d[j]*.3+d[j+1]*.55+d[j+2]*.15)
+   const weight=edge*clip*(1-clasp)*(1-fade((light-52)/43))
+   const lift=(16+17*fade(light/39))*weight
+   d[j]+=lift
+   d[j+1]+=lift*.73
+   d[j+2]+=lift*.78
+  }
+ }
+ g.putImageData(tile,left,top)
+}
+// Use the original office 01 card face, including its painted lettering.
+// Capture before compositing; the pose build order puts office 01 first.
+let cardFace
+function placeBadge(g,i){
+ const position=[[589,885],[571,872],[572,887]][i-2]
+ if(!position)return
+ if(i===2){
+  const print=g.getImageData(534,889,109,152)
+  cardFace=createCanvas(print.width,print.height)
+  const ink=cardFace.getContext('2d')
+  ink.putImageData(print,0,0)
+  softenBadgeInk(ink,[6,57,96,55])
+ }
+ const [cx,y]=position
+ g.save()
+ g.translate(cx-59,y)
+ g.beginPath()
+ g.roundRect(0,0,118,160,8)
+ g.shadowColor='rgba(28,12,34,.32)'
+ g.shadowOffsetY=2
+ g.shadowBlur=4
+ g.fillStyle='#191426'
+ g.fill()
+ g.shadowColor='transparent'
+ g.beginPath()
+ g.roundRect(2.25,2.25,113.5,155.5,6.5)
+ g.clip()
+ g.drawImage(cardFace,2,2,114,156)
+ if(i===4){
+  // Keep the long clip connected to the slot on the taller card.
+  g.fillStyle='#211b30'
+  g.fillRect(55,0,8,14)
+ }
+ g.restore()
+}
 async function build(i){
  const img=await loadImage(i===4?out+'office03-reference.png':src+poses[i]),c=createCanvas(1280,3120),g=c.getContext('2d'),n=poses[i].replace(/seoyun_|_neutral.png/g,'')
  g.drawImage(img,-460,0)
@@ -452,6 +531,10 @@ async function build(i){
   shareLegs(g)
  }
  require('./linework.cjs')(g,i)
+ if(i>=2){
+  placeBadge(g,i)
+  balanceLace(g,i)
+ }
  await save(h,n+'_fringe','f'+i,100)
  await save(c,n+'_base','b'+i)
  // Standalone coordinate-matched head and torso masks for game engines.
