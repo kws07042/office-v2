@@ -45,12 +45,59 @@ module.exports=function shirtButtons(g,i){
  g.save()
  g.translate(400,492)
  const fold=(d,color)=>{g.fillStyle=color;g.fill(new Path2D(d))}
+ const buttonhole=(x,y,angle,scale=1)=>{
+  g.save()
+  g.translate(x,y)
+  g.rotate(angle)
+  g.scale(scale,scale)
+  fold('M-1.7 -7 Q-1 -8.7 1.55 -7.5 L1.85 7.1 Q0 8.7 -1.7 7Z','#411629')
+  fold('M1 -7.2 Q1.9 -5 1.7 6.8 L-1.4 7.25 L-1.6 8 Q.5 8.55 2.1 7.75 Q2.85 -1 1 -7.2Z','#b56873')
+  fold('M-.95 -6.25 Q.2 -7.4 .85 -6.3 L1 6.3 Q-.4 7.5 -1 5.8Z','#190917')
+  fold('M-2.1 -7.8 L2 -7.8 L1.8 -6.9 L-2 -7Z M-2 6.7 L2 6.7 L1.9 7.5 L-2 7.6Z','#93465a')
+  g.restore()
+ }
+ // A tapered warm half-tone under the collar, in the shirt mesh's coordinates.
+ // Clip to the actual neckline so the shade cannot cross onto the placket.
+ const neckline=(outline,x,y,width,height)=>{
+  g.save()
+  g.clip(new Path2D(outline))
+  g.translate(x,y)
+  g.scale(width,height)
+  // Both the penumbra and the tapered ink line share one vertical axis.
+  const tone=(stops)=>{
+   const gradient=g.createLinearGradient(0,-59,0,0)
+   for(const [at,color] of stops)gradient.addColorStop(at,color)
+   return gradient
+  }
+  g.save()
+  g.scale(1,1.78)
+  const warmth=g.createRadialGradient(0,-6,0,0,-6,27)
+  // Softer skin shadows. Keep the V7 contours and the vertical taper.
+  warmth.addColorStop(0,'#a35057c9')
+  warmth.addColorStop(.38,'#d886817a')
+  warmth.addColorStop(.76,'#ecada11e')
+  warmth.addColorStop(1,'#efb6af00')
+  g.globalAlpha*=.78
+  g.fillStyle=warmth
+  g.fillRect(-28,-34,56,44)
+  g.restore()
+  const opacity=g.globalAlpha
+  g.globalAlpha=opacity*.78
+  fold('M-7 4 Q-4 -37 0 -59 Q4 -37 7 4Z',
+    tone([[0,'#e1a89d00'],[.45,'#d8908953'],[1,'#ae5b5b97']]))
+  g.globalAlpha=opacity*.8
+  fold('M-1.62 4 L-.98 -34 L0 -59 L.98 -34 L1.62 4Z',
+    tone([[0,'#b46f6800'],[.22,'#a457589a'],[.5,'#8f4448ea'],[1,'#6c323b']]))
+  g.restore()
+ }
  if(i===2){
   // The raised hand covers the collar. The blue strap crosses the closure.
   fold('M330 155 Q320 161 300 174 L302 180 Q314 171 330 155Z','#44122783')
   fold('M334 177 Q328 206 303 232 Q326 203 334 177Z','#c1657194')
   fold('M225 177 Q227 210 237 227 Q224 210 225 177Z','#a658695e')
-  fold('M221 196 L224 209 Q226 212 226 208Z','#1a0917')
+  buttonhole(231.8,194,-.25)
+  buttonhole(241,265,-.38,.93)
+  neckline('M240 233 L304 233 C289 252 270 300 265 323 L263 320 Q256 278 241 246Z',265,319,1.04,1.29)
   pearl(g,316,184,7.6,.91,.21)
   pearl(g,296.5,265,6.55,.8,.45)
   pearl(g,118.5,300,7.8,.94,-.48)
@@ -67,22 +114,25 @@ module.exports=function shirtButtons(g,i){
   g.beginPath()
   g.ellipse(244.2,105.7,6.4,8.7,.08,0,Math.PI*2)
   g.fill()
-  g.save()
-  g.translate(245,106)
-  g.rotate(.28)
-  fold('M-1.7 -7 Q-1 -8.7 1.55 -7.5 L1.85 7.1 Q0 8.7 -1.7 7Z','#411629')
-  fold('M1 -7.2 Q1.9 -5 1.7 6.8 L-1.4 7.25 L-1.6 8 Q.5 8.55 2.1 7.75 Q2.85 -1 1 -7.2Z','#b56873')
-  fold('M-.95 -6.25 Q.2 -7.4 .85 -6.3 L1 6.3 Q-.4 7.5 -1 5.8Z','#190917')
-  fold('M-2.1 -7.8 L2 -7.8 L1.8 -6.9 L-2 -7Z M-2 6.7 L2 6.7 L1.9 7.5 L-2 7.6Z','#93465a')
-  g.restore()
+  buttonhole(245,106,.28)
+  neckline('M244 130 L291 130 L291 150 C281 163 270 184 259 195 L256 195 Q243 179 243 148Z',258.5,195,.96,.86)
   pearl(g,306.1,108.3,6.8,.68,-.35)
   pearl(g,245,449,6.25,.84,-.12)
   pearl(g,236,618,5.65,.87,.27)
  }else if(i===4){
   fold('M303 109 Q329 147 312 183 Q326 148 303 109Z','#b466727f')
   fold('M260 244 Q284 267 304 224 Q285 264 260 244Z','#3c112340')
-  fold('M252 115 Q251 119 245 128 Q242 131 243 128Z','#21081cab')
-  fold('M234 177 L240 188 Q242 191 242 187Z','#240c1faa')
+  buttonhole(246,122,.35)
+  buttonhole(232.5,183,-.47,1.02)
+  // Match the original skin ramp beneath the angled line in pose 3.
+  const skin=g.createLinearGradient(0,174,0,224)
+  skin.addColorStop(0,'#fedbd700')
+  skin.addColorStop(.17,'#fedbd7')
+  skin.addColorStop(.62,'#ffddd7')
+  skin.addColorStop(.84,'#ffc5c0')
+  skin.addColorStop(1,'#ff9797')
+  fold('M259 174 L284.4 174 L282 196 L270 221 L266 221 L260 210Z',skin)
+  neckline('M241 161 L291 161 L290 178 L268 225 L241 180Z',268,225,1.02,1.02)
   pearl(g,304,112,6.9,.78,-.35)
   pearl(g,316.5,182.4,7.45,.91,.29)
   pearl(g,273.1,253.3,7.15,.93,-.31)
