@@ -261,7 +261,19 @@ init -4 python:
             return Null(), None
         who = renpy.store.cream_focus
         path = heroine_sprite_path(who)
-        zoom, dy = heroine_sprite_fit(path, who, path.split("/")[-1].split("_")[1])
+        _, outfit, pose, expression = path.split("/")[-1][:-4].split("_")
+        if face_parts_ready(who, outfit, pose):
+            # 표정 파츠가 있으면 neutral 몸 입상 위에 얼굴만 겹친다(몸·머리·포즈는 그대로).
+            wanted = heroine_face(who)
+            parts = face_parts_expressions(who, outfit, pose)
+            seen = set()
+            while wanted not in parts and wanted not in seen:
+                seen.add(wanted)
+                wanted = next((alt for alt in SPRITE_FALLBACK.get(wanted, ()) if alt in parts), "neutral")
+            base = "images/characters/%s/%s_%s_%s_neutral.png" % (who, who, outfit, pose)
+            zoom, dy = heroine_sprite_fit(base, who, outfit)
+            return Transform(heroine_face_composite(who, outfit, pose, wanted if wanted in parts else "neutral"), zoom=zoom, yoffset=dy), None
+        zoom, dy = heroine_sprite_fit(path, who, outfit)
         return Transform(path, zoom=zoom, yoffset=dy), None
 
 image heroine stage sprite = DynamicDisplayable(heroine_sprite_display)
