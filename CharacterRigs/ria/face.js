@@ -1,11 +1,11 @@
 'use strict';
 // All coordinates are in the pose's drawing space. Parameters are continuous.
-const eyes={relaxed:[1,1,0,0],normal:[1.08,1.08,0,-.5],soft:[.7,.7,.17,0],wide:[1.11,1.11,0,0],happy:[0,0,1,0],wink:[0,.94,1,0],shut:[0,0,0,0],down:[.64,.64,0,4]}
-const brows={calm:[0,0,0],up:[-9,1,0],sad:[-3,-9,0],stern:[2,9,0],one:[-4,2,-6]}
+const eyes={relaxed:[1,1,0,0],normal:[1.08,1.08,0,-.5],soft:[.7,.7,.17,0],wide:[1.11,1.11,0,0],happy:[0,0,.73,0],wink:[0,.94,1,0],shut:[0,0,0,0],down:[.64,.64,0,4]}
+const brows={calm:[0,0,0],up:[-9,1,0],sad:[-3,-9,0],stern:[2,9,0],one:[-4,2,-6],gentle:[-3,0,0]}
 const lips={smile:[1,0,1],plain:[0,0,.81],laugh:[1,.69,1.08],oh:[0,.67,.43],sad:[-.68,0,.78],small:[.3,.21,.8]}
 const moods={
  calm:['relaxed','calm','smile',0,0,0],
- joy:['happy','up','laugh',.6,-3,1],
+ joy:['happy','gentle','laugh',.6,-3,1],
  shy:['down','sad','smile',1,4,-4],
  curious:['wide','one','small',0,7,2],
  wow:['wide','up','oh',.1,4,0],
@@ -15,12 +15,13 @@ const moods={
 }
 function features([e,b,m,blush=0,tilt=0,look=0]){
  const [left,right,arc,dy]=eyes[e],[rise,slope,asym]=brows[b],[smile,open,width]=lips[m]
- return {left,right,arc,dy,rise,slope,asym,smile,open,width,blush,tilt,look}
+ return {left,right,arc,dy,foldScale:e==='happy'?.42:1,rise,slope,asym,smile,open,width,blush,tilt,look}
 }
 
 const Y=false
 const offsets=[[-2,15],[-2,15],[0,2],[0,1],[0,0]]
 const irisCenters=[[203,250,21,25],[336,224,22,26]]
+const eyeScaleX=.91,eyeScaleY=.84
 // Each column stores x, the underside of the upper lash, and the lower waterline.
 const contours=[
  [[139,256,256],[151,256,256],[163,252,252],[165,248,256],[169,242,261],[175,235,267],[181,231,270],[188,228,272],[196,227,273],[202,228,273],[208,230,271],[214,233,269],[219,239,265],[222,246,261],[224,252,254],[226,244,244],[235,245,245]],
@@ -236,7 +237,7 @@ function eyeRig(canvas,atlas,parts){
   if((s||travel)&&p.foldOpacity){
    g.save()
    const cx=s?330:194,cy=s?187:209
-   g.globalAlpha=(s?1:travel)*p.foldOpacity*(.26+.62*clamp(opening))
+   g.globalAlpha=(s?1:travel)*p.foldOpacity*(p.foldScale??1)*(.26+.62*clamp(opening))
    g.translate(cx,cy+close*(16-6*curve)-.73*lid-fold)
    g.rotate((s?-1:1)*corner*.011)
    const color=g.createLinearGradient(-31,0,31,0)
@@ -287,24 +288,25 @@ function mouthRig(canvas,source){
 }
 // Keep the same tapered brow pigment at rest and in motion.
 // The two hand-fitted curves follow Ria's original asymmetric brow ridges.
+const browDrop=6,browTint=.30
 function browPigment(canvas,s){
  const x=s?270:130,y=s?125:145,w=s?104:82,h=s?48:62
  const sheet=canvas(w*4,h*4),g=sheet.getContext('2d')
  g.scale(4,4);g.translate(-x,-y)
  const shape=new Path2D(s?
- 'M278 149 C291 136 308 134 326 138 C341 141 354 149 365 156 Q346 146 324 143 C305 140 292 144 278 149Z':
+ 'M272 151 C289 136 308 134 326 138 C341 141 354 149 365 156 Q346 146 324 143 C305 140 290 144 272 151Z':
  'M138 195 C152 176 170 162 186 157 Q196 155 204 161 C195 159 188 162 182 165 Q157 175 138 195Z')
- const stain=g.createLinearGradient(s?278:204,0,s?365:138,0)
+ const stain=g.createLinearGradient(s?272:204,0,s?365:138,0)
  for(const [p,c] of [[0,'#883d41bd'],[.15,'#834040eb'],[.45,'#884540f2'],[.72,'#9a5448d6'],[1,'#7430325c']])stain.addColorStop(p,c)
  g.save();g.translate(0,1.25);g.fillStyle='#bd56502c';g.fill(shape);g.restore()
  g.fillStyle=stain;g.fill(shape)
- const edge=g.createLinearGradient(s?278:204,0,s?365:138,0)
+ const edge=g.createLinearGradient(s?272:204,0,s?365:138,0)
  edge.addColorStop(0,'#68263893');edge.addColorStop(.28,'#4d2333d2');edge.addColorStop(.8,'#643038aa');edge.addColorStop(1,'#6c353638')
  g.lineJoin='round';g.lineWidth=.88;g.strokeStyle=edge;g.stroke(shape)
  g.clip(shape)
  // Fine tapered strokes follow the arch and stay on the moving brow.
  const hairs=s?[
-  'M279 149 Q292 138 304 138 Q292 140 279 149',
+  'M273 151 Q290 138 304 138 Q291 140 273 151',
   'M285 147 Q301 136 320 139 Q302 138 285 147',
   'M302 141 Q320 136 353 150 Q323 139 302 141',
   'M309 136 Q334 138 361 155 Q336 141 309 136'
@@ -365,6 +367,8 @@ function art(canvas,atlas){
    }
    if(show('eye_'+side)){
     g.save()
+    // Scale lids, lashes, crease and iris together around the resting gaze.
+    g.translate(ix,iy);g.scale(eyeScaleX,eyeScaleY);g.translate(-ix,-iy)
     // Keep the outer lash under the cheek-side hair throughout a blink.
     g.clip(new Path2D(s?'M275 142 H370 Q383 202 378 282 H275Z':'M142 162 H248 V304 H162 Q134 259 142 162Z'))
     eye(g,p,s,q)
@@ -373,7 +377,7 @@ function art(canvas,atlas){
    if(show('brows')){
     const {x,y,w,h,sheet}=browsInk[s],px=s?319:175,py=s?141:166
     const shift=clamp(p.rise+dir*p.asym-q('brow'),-19,16),angle=dir*(p.slope+q('arch'))*.019
-    g.save();g.translate(px,py+shift);g.rotate(angle);g.translate(-px,-py)
+    g.save();g.translate(px,py+browDrop+shift);g.rotate(angle);g.translate(-px,-py)
     g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high'
     g.drawImage(sheet,x,y,w,h)
     g.restore()

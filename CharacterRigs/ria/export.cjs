@@ -1,7 +1,7 @@
 const fs=require('fs'),sharp=require('sharp'),{createCanvas,loadImage,Path2D}=require('@napi-rs/canvas')
 process.chdir(__dirname)
 const read=n=>fs.readFileSync(n,'utf8')
-const {art,rest,offsets,poses,moods,eyes,brows,lips,features}=new Function('Path2D',read('face.js')+'\n'+read('rig.js')+'\nreturn {art,rest,offsets,poses,moods,eyes,brows,lips,features}')(Path2D)
+const {art,rest,offsets,poses,moods,eyes,brows,lips,features,browTint}=new Function('Path2D',read('face.js')+'\n'+read('rig.js')+'\nreturn {art,rest,offsets,poses,moods,eyes,brows,lips,features,browTint}')(Path2D)
 const root='parts/',records={},layout={}
 async function render(i){
  const key=poses[i],stem='ria_'+key,[dx,dy]=offsets[i],x=800+dx,y=200+dy
@@ -24,7 +24,7 @@ async function render(i){
  for(let k of Object.keys(moods))layer('full_'+k,features(moods[k]),'all')
  layout[key]={base,atlas,expressionFolder:dir,fringeFile:fringe,expressions:[x,y],fringe:[x,y-100]}
  const tint=createCanvas(480,400),ctx=tint.getContext('2d')
- ctx.translate(-140-dx,-200-dy);ctx.globalAlpha=.22;face(ctx,rest,i,'brows')
+ ctx.translate(-140-dx,-200-dy);ctx.globalAlpha=browTint;face(ctx,rest,i,'brows')
  await sharp(root+base).composite([{input:out+'full_calm.png',left:x,top:y},
   {input:root+fringe,left:x,top:y-100},{input:tint.toBuffer('image/png'),left:x,top:y}]).png().toFile('renders/'+stem+'.png')
 }

@@ -224,7 +224,7 @@ class PortraitRig{
   const bg=this.browPen
   bg.setTransform(1,0,0,1,-140,-200);bg.clearRect(140,200,480,400)
   // A faint brow tint through the pale hair keeps expression readable.
-  bg.globalAlpha=.22
+  bg.globalAlpha=browTint
   this.drawFace(bg,p,this.i,'brows')
   this.drawFace(g,p,this.i)
   gl.viewport(0,0,this.canvas.width,this.canvas.height)

@@ -43,7 +43,10 @@ async function thumbs(){
    let c=canvas(192,mood?165:189),g=c.getContext('2d')
    let s=mood?.39:.205
    g.scale(s,s);g.translate(96/s-395,mood?(Y?-145:-225):-44)
-   g.drawImage(img,-660,0);g.drawImage(hair,140+offsets[i][0],100+offsets[i][1]);f(g,{...rest,...p},i)
+   const state={...rest,...p}
+   g.drawImage(img,-660,0);f(g,state,i)
+   g.drawImage(hair,140+offsets[i][0],100+offsets[i][1],480,440)
+   g.save();g.globalAlpha=browTint;f(g,state,i,'brows');g.restore()
 
 
    button.querySelector('canvas')?.remove()
@@ -91,13 +94,13 @@ function slider(parent,key,name,min,max,step=1,state=null){
  controls.push(update);update()
 }
 const categories=[eyes,brows,lips]
-const labels=[['기본','또렷','나른','크게','웃음','윙크','감기','아래로'],['기본','올림','처짐','모음','한쪽만'],['미소','무표정','웃음','오','시무룩','살짝']]
+const labels=[['기본','또렷','나른','크게','웃음','윙크','감기','아래로'],['기본','올림','처짐','모음','한쪽만','살짝 올림'],['미소','무표정','웃음','오','시무룩','살짝']]
 ;['눈','눈썹','입'].forEach((name,k)=>{
  let id='part'+k;$('pieces').insertAdjacentHTML('beforeend','<h2>'+name+'</h2><div class="box" id="'+id+'"></div>')
  buttons(id,labels[k],i=>{
   setAuto(false);selected='';parts[k]=Object.keys(categories[k])[i]
   const data=features(parts)
-  for(let key of [['left','right','arc','dy'],['rise','slope','asym'],['smile','open','width']][k])target[key]=data[key]
+  for(let key of [['left','right','arc','dy','foldScale'],['rise','slope','asym'],['smile','open','width']][k])target[key]=data[key]
   if(k===2)speak=false
   sync()
  })
@@ -156,7 +159,7 @@ function clearGroup(values){
  setAuto(false);selected=''
  Object.assign(target,values);sync()
 }
-$('clearEyes').onclick=()=>{parts[0]='relaxed';parts[1]='calm';clearGroup({...eyeParams,left:rest.left,right:rest.right,look:0,dy:rest.dy,arc:0,rise:0,slope:0,asym:0})}
+$('clearEyes').onclick=()=>{parts[0]='relaxed';parts[1]='calm';clearGroup({...eyeParams,left:rest.left,right:rest.right,look:0,dy:rest.dy,arc:0,foldScale:1,rise:0,slope:0,asym:0})}
 $('clearHair').onclick=()=>clearGroup({...hairParams,hair:0})
 slider('intensity','power','움직임 강도',0,1.4,.01,config);slider('intensity','speed','재생 속도',.35,1.7,.05,config)
 buttons('motion',['호흡','깜빡임','시선','고개','머리카락'],i=>{let key=Object.keys(switches)[i];switches[key]=!switches[key];sync()})
@@ -276,13 +279,13 @@ function skeleton(){
   const ox=offsets[pose][0]+140,oy=offsets[pose][1]+200
   for(let s of ['L','R']){
    const left=s==='L',x=irisCenters[left?0:1][0]+ox,y=irisCenters[left?0:1][1]+oy,prefix=left?'왼쪽 ':'오른쪽 '
-   const [ix,iy]=irisCenters[left?0:1]
-   pin('look',ix+ox+(left?1.3:-1.2)+last.look+last['gazeX'+s],iy+oy+last.dy+last.lookY+last['gazeY'+s],0,'시선 좌우 · 상하')
+   const eyePin=(key,u,v,label,vertical=false)=>pin(key,x+eyeScaleX*u,y+eyeScaleY*v,0,label,vertical)
+   eyePin('look',(left?1.3:-1.2)+last.look+last['gazeX'+s],last.dy+last.lookY+last['gazeY'+s],'시선 좌우 · 상하')
    let close=1-last[left?'left':'right']
-   pin('lid'+s,x,y-24-last['lid'+s]+close*15,0,prefix+'윗눈꺼풀',true)
-   pin('lower'+s,x,y+25-last['lower'+s],0,prefix+'아랫눈꺼풀',true)
-   pin('corner'+s,x+(left?-45:42),y+(left?-5:4)-last['corner'+s],0,prefix+'눈꼬리',true)
-   pin('brow'+s,x+(left?-28:-17),y-(left?84:83)+last.rise+(left?1:-1)*last.asym+(left?1:-1)*last.asym-last['brow'+s],0,prefix+'눈썹',true)
+   eyePin('lid'+s,0,-24-last['lid'+s]+close*15,prefix+'윗눈꺼풀',true)
+   eyePin('lower'+s,0,25-last['lower'+s],prefix+'아랫눈꺼풀',true)
+   eyePin('corner'+s,left?-45:42,(left?-5:4)-last['corner'+s],prefix+'눈꼬리',true)
+   pin('brow'+s,x+(left?-28:-17),y-(left?84:83)+browDrop+clamp(last.rise+(left?1:-1)*last.asym-last['brow'+s],-19,16),0,prefix+'눈썹',true)
   }
  }else if(detail===2){
   for(let [name,x,y,label] of [['bangL',Y?304:315,Y?318:392,'왼쪽 앞머리'],['bangC',Y?345:375,Y?302:365,'가운데 앞머리'],['bangR',Y?411:463,Y?313:377,'오른쪽 앞머리']]){
