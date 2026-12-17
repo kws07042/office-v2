@@ -291,16 +291,20 @@ label jihyun_r04:
     $ cream_focus = "jihyun"
     "지현이 도현을 보고 휴대폰을 가방에 넣었다. 도현은 맞은편에 앉아 준비해 온 말을 속으로 한 번 더 굴렸다."
     dn "준비한 말은 세 문장이었다. 첫 문장부터 목이 말랐다."
+    $ closeup("close")
     j "오늘은 네가 할 말 있다고 했지. 나도 질문 안 할게. 해."
     while not dating and not memory.get("jihyun_relationship_declined"):
         $ progression_enter("jihyun_r04.choice01")
         $ progression_checkpoint("jihyun_r04.choice01")
         menu:
             "좋아한다고 고백한다.":
+                $ bgm("silence")
                 d "토요일에 헤어지고 나서도 서점 앞을 괜히 한 번 더 지나갔어요. 그냥… 지현 씨랑 조금이라도 더 같이 있고 싶어서요. 저랑 사귀실래요?"
                 $ cg("jihyun_r04")
+                $ silk_sfx("cup_down")
                 "지현은 무의식중에 물컵에서 손을 떼고, 도현을 똑바로 바라봤다. 늘 신중하던 평소와 달리 대답은 망설임이 없었다."
-                j "응. 나도 좋아해. …잠깐, 너무 빨리 대답했나. 원래는 좀 고민하는 척이라도 해야 되는데."
+                $ bgm("confession")
+                j "응.{w=0.3} 나도 좋아해. …잠깐, 너무 빨리 대답했나. 원래는 좀 고민하는 척이라도 해야 되는데."
                 d "기다리셨다는 뜻으로 알아들어도 되죠?"
                 j "…맞아. 사실 나도 네 입에서 그 말 나오길 기다렸어."
                 $ dating = True
@@ -328,7 +332,9 @@ label jihyun_r04:
                     "결정을 무른다.":
                         pass
                     "지현이 원하는 걸 먼저 듣는다.":
+                        $ face("jihyun", "blush")
                         j "난 너랑 사귀고 싶어. 넌 어때? 네 얘기도 다시 듣고 싶어."
+                        $ face("jihyun")
     if not jihyun_prepared:
         d "저 연애는 처음이에요. 고백하는 것까진 연습해 왔는데, 그다음이 더 떨리네요."
         j "난 네가 말하기 전에 눈치챌 줄 알았어. 막상 앉으니까 아무것도 모르겠더라."
@@ -361,7 +367,9 @@ label jihyun_r04:
     j "기다려 줄게. 대신 아까 그 말, 한 번만 더 해."
     d "좋아해요, 지현 씨."
     "지현이 컵 손잡이를 놓고 도현을 똑바로 보았다."
-    j "응. 이번엔 안 서두르고 대답했어."
+    j "응.{w=0.25} 이번엔 안 서두르고 대답했어."
+    $ silk_sfx("coat_rustle")
+    "카페 문을 나설 때 지현의 손끝이 도현의 코트 소매를 짧게 스쳤다가 떨어졌다. 돌아보니 지현은 귀끝만 붉어진 채 정면을 보고 있었다."
     $ remember("jihyun_r04_complete")
     $ remember("jihyun_first_kiss_plan", "R05에서 교제 후 선택 가능, 현재는 발생하지 않음")
     $ progression_note_ending()

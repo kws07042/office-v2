@@ -107,12 +107,12 @@ init -3 python:
         return CG_DIR + st.scene_cg + ".jpg"
 
     def art_stage_display(st_time, at):
-        cg_path = art_cg_path()
-        # 배경·CG 그림은 1280x720이라 1920x1080 화면에 맞춰 키운다.
-        if cg_path:
-            return Transform(cg_path, xysize=(config.screen_width, config.screen_height)), None
         bg = art_bg_path()
+        cg_path = art_cg_path()
+        # 배경 그림을 깔아 두어 장면 CG가 부드럽게 디졸브되어 올라올 때 빈틈이 보이지 않게 한다.
         if not bg:
+            if cg_path:
+                return Transform(cg_path, xysize=(config.screen_width, config.screen_height)), None
             return Null(), None
         time = art_time()
         layers = [Transform(bg, xysize=(config.screen_width, config.screen_height))]

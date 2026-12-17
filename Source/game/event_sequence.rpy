@@ -102,7 +102,9 @@ screen event_cut(event_id, variant, cursor):
         $ outfit_name = COSTUME_NAMES.get(memory.get(event_id.split("_")[0] + "_r15_costume"), outfit_name)
     if page["kind"] == "intro" and cursor == 2 and not event_intro_expression_ready:
         timer 0.65 action Function(event_show_intro_expression, event_id, variant, cursor)
-    add Solid("#292326")
+    add Solid("#18131d")
+    add Solid("#2a1b2a55") xysize (1920, 220)
+    add Solid("#0c080c66") xysize (1920, 260) ypos 820
     if page["kind"] == "main" and not event_resolve_cg(event_id, variant, page["asset_id"])["path"]:
         $ backdrop = event_after_path(event_id, variant) or event_intro_asset(event_id, variant)["path"]
         if backdrop:
@@ -130,10 +132,12 @@ screen event_cut(event_id, variant, cursor):
         use event_main_panel(event_id, variant, page)
     if mlines:
         $ kind, value = mlines[line_i]
+        $ accent = "#f3a7bb" if kind == "heroine" else ("#a9c8f0" if kind != "narration" else "#d8b48a")
+        add Solid(accent + "cc") xpos 90 ypos 645 xysize (6, 225)
         frame:
             id "event_main_line"
-            xpos 90 ypos 645 xsize 1740 ysize 225 padding (42, 24)
-            background Solid("#120c10e0")
+            xpos 96 ypos 645 xsize 1734 ysize 225 padding (42, 24)
+            background Solid("#18131de8")
             vbox:
                 spacing 12
                 if kind == "narration":
@@ -143,9 +147,11 @@ screen event_cut(event_id, variant, cursor):
                     text event_line_text(value) size 39 color "#FFFFFF" substitute False
             text (str(line_i + 1) + " / " + str(len(mlines))) size 24 color "#b9a5aa" xalign 1.0 yalign 1.0
     if beat:
+        if not full_art:
+            add Solid("#d8b48a88") xpos 90 ypos 261 xysize (1740, 2)
         frame:
             xpos 90 ypos (681 if full_art else 261) xsize 1740 ysize (219 if full_art else 608)
-            background (None if full_art else Solid("#382e34")) padding ((0, 0) if full_art else (45, 38))
+            background (None if full_art else Solid("#231a26ee")) padding ((0, 0) if full_art else (45, 38))
             vbox:
                 spacing (9 if full_art else 23)
                 if not full_art:

@@ -240,7 +240,7 @@ default pc_chat_test_hold = False
 
 label pc_chat(contact, rows, when="오후"):
     $ pc_chat_n = 1
-    $ silk_sfx("phone")
+    $ silk_sfx("gy_receive" if renpy.loadable("audio/sfx/gy_receive.ogg") else "phone")
     call screen pc_chat_screen(contact, rows, when)
     return
 

@@ -8,6 +8,10 @@ init python:
     ]
     extra_fixture = {}
 
+    def choice_phone_waiting():
+        scr = renpy.get_screen("office_phone")
+        return bool(scr and scr.scope.get("replies"))
+
 label test_extra_entry:
     $ test_manual_extra_reply = True
     $ active_route = extra_cases[extra_fixture["index"]][0]

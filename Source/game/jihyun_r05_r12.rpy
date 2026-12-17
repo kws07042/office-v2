@@ -58,14 +58,20 @@ label jihyun_r05:
             $ remember("jihyun_personal_slot", "일요일 계획 없이 쉬기")
             $ remember("jihyun_shared_slot", "월요일 퇴근 후 여섯 시 반 저녁")
     "카페를 나와 강변을 조금 걸었다. 지현이 발걸음을 늦추고 도현 쪽으로 몸을 돌렸다."
+    $ closeup("close")
     j "아까부터 물어보려던 건데. 키스해도 돼?"
     $ progression_enter("jihyun_r05.choice02")
     $ progression_checkpoint("jihyun_r05.choice02")
     menu:
         "나도라고 답하고 다가간다.":
             d "네, 저도요. 그 말씀 하실 때 벌써 다가가고 싶었어요."
+            $ silk_sfx("phone_desk")
+            $ closeup("intimate")
             "입술이 닿기 직전 휴대폰이 울렸다. 지현은 ‘본부장’이 뜬 화면을 보고 전화를 끊더니 도현 쪽으로 손을 뻗어 옷깃을 당겼다."
+            $ silk_sfx("coat_rustle")
+            $ face("jihyun", "blush")
             j "...회사 전화 처음 씹어 봤어. 표정 관리 안 되네."
+            $ face("jihyun")
             $ first_kiss = True
             $ remember("jihyun_first_kiss", "R05")
             $ remember("jihyun_first_kiss_plan", "R05에서 실제 입맞춤")
@@ -104,6 +110,9 @@ label jihyun_r06:
     d "[ri('...나야 모르지.', '...저야 모르죠.')]"
     r "[ri('그치? 모르겠지? 흐응.', '그쵸? 모르겠죠? 흐응.')]"
     dn "리아 씨가 저 소리를 내면 대개 이미 안다. 얼굴에 다 적혀 있었나."
+    if not renpy.is_in_test() or getattr(store, "dopamine_choices_in_test", False):
+        "자리로 돌아와 앉자마자 모니터 구석에 사내 메신저 알림이 조용히 떴다."
+        call pc_chat("jihyun", [("jihyun", "방금 리아한테 뭐라고 했어."), ("dohyun", "아무것도 모른다고 했습니다."), ("jihyun", "…다행이네. 나 아까 서류 거꾸로 들고 있었거든. 이따 퇴근할 때 따로 나와.")], when="월요일 오전")
     $ location = "월요일 퇴근길 · 지현의 단골 부품 가게"
     "월요일 퇴근길, 지현이 메시지 한 줄로 도현을 불러냈다. ‘부품 사러 가는데, 따라올래? 오 분이면 돼.’"
     dn "오 분만 보자더니 가게 앞에서 걸음이 빨라졌다. 나도 좀 빨리 걸을까."
@@ -246,6 +255,7 @@ label jihyun_r07:
             $ remember("x_jihyun_r07_slot", "empty")
     dn "주말 칸을 비워 뒀다는 말이 자꾸 생각났다. 메뉴는 아직 못 정했는데 빨리 보고 싶다."
     $ location = "금요일 오후 · GY브랜딩 회의실"
+    $ silk_sfx("pen_down")
     "도현은 주말 운영안의 첫 장을 띄웠다. 입구를 두 곳으로 열면 줄이 짧아진다는 계산이었다. 지현이 인력표를 보고 펜을 내려놓았다."
     dn "펜을 내려놓자 다음 장을 넘기려던 내 손도 먼저 멈췄다."
     j "잠깐. 두 번째 입구는 누가 봐요?"
@@ -494,6 +504,7 @@ label jihyun_r09:
     $ location = "수요일 오후 · 검토 회의 직전"
     "검토까지 이십 분. 현장팀에서 장비가 들어오는 시각을 확인해 줬다. 도현은 자기 안과 지현의 안을 다시 펼쳤다. 두 장 모두 같은 시간에 같은 사람을 다른 곳에 세우고 있었다."
     "회의방에 메시지가 올라왔다. 주말 스태프가 오늘 안으로 출근 시각을 받아야 한다고 했다. 회의가 끝나면 방금 본 표가 그대로 나갈 참이었다."
+    $ silk_sfx("chair_move")
     "지현은 회의실 앞에서 자신이 올린 자료를 열고 있었다. 도현을 보고 옆자리 의자를 조금 빼 줬다. 주말에 소파 자리를 내어 주던 때와 같은 손이었다."
     if memory.get("jihyun_r08_extra_reply") == "secret":
         call pc_chat("jihyun", [("jihyun", "안건 하나 추가."), ("dohyun", "어느 페이지에 넣을까요?"), ("jihyun", "저녁에 네 옆에 앉는 건."), ("jihyun", "왜 웃어. 안건 맞잖아.")], when="수요일 오후")
@@ -683,7 +694,9 @@ label jihyun_r11:
     s "지현 씨 요즘 너무 늦게 가. 주말에도 나오는 눈치고."
     d "피칭 준비 때문 아닐까요."
     s "피칭이야 다 같이 준비하지. 저건 혼자 뭘 막아 보려는 얼굴이야. 내가 좀 알거든."
+    $ silk_sfx("elevator_arrive")
     "엘리베이터가 일 층에 닿았다. 서윤이 내리면서 도현 어깨를 가볍게 쳤다."
+    $ silk_sfx("elevator_open")
     s "옆에 있는 네가 좀 물어봐. 누가 안 물으면 그 사람 평생 입 안 열어~"
     dn "옆에 있는 사람. 서윤 씨는 그 말을 아무렇지 않게 했고, 난 부정하지 못했다."
     $ location = "일요일 저녁 · 지현의 집"

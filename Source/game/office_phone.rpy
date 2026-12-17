@@ -271,7 +271,13 @@ screen office_phone_contents(replies, waiting, archive):
                                                 if phone_media_ready(media):
                                                     add Transform(PHONE_MEDIA[media]["path"], xysize=(312, 174), fit="contain")
                                                 else:
-                                                    text "사진 준비 중 · 눌러서 확대" size 20 color "#B3123F"
+                                                    hbox:
+                                                        spacing 10 yalign 0.5
+                                                        add silk("icon", "album", "#A53858", size=(24, 24)) yalign 0.5
+                                                        vbox:
+                                                            spacing 2
+                                                            text PHONE_MEDIA[media]["title"] size 20 color "#2B2F38"
+                                                            text "첨부 사진 · 눌러서 보기" size 17 color "#915168"
                     if waiting and selected == phone_active_contact and not archive:
                         hbox:
                             spacing 11
@@ -401,7 +407,8 @@ label phone_deliver(mid, sender, body, media=None, important=False, contact="ria
     if important and persistent.phone_typing_enabled and not getattr(_preferences, "reduced_motion", False) and not renpy.is_skipping():
         call screen office_phone(waiting=True)
     $ phone_add(mid, sender, body, media, contact)
-    $ silk_sfx("phone")
+    $ _dm_sfx = "dm_send" if sender in ("dohyun", "ria_shared") else "dm_receive"
+    $ silk_sfx(_dm_sfx if renpy.loadable("audio/sfx/%s.ogg" % _dm_sfx) else "phone")
     $ silk_phone_fresh_now = silk_phone_fresh()
     call screen office_phone
     $ silk_phone_mark()
@@ -426,6 +433,7 @@ label ria_r08_phone_conversation:
     $ progression_checkpoint("ria_r08_phone_conversation.choice01")
     call screen office_phone(replies=[("miss", "보고 싶다고 짧게 답한다."), ("evening", "오늘 할 일을 나누고 저녁 연락을 제안한다."), ("small_memory", "어제 좋았던 작은 순간을 하나 골라 보낸다.")])
     $ remember("ria_r08_reply", _return)
+    $ bond_moment("ria", 2, "리아와 아침 인사를 나눴어요.")
     $ phone_context = "r08_response"
     if memory["ria_r08_reply"] == "miss":
         call phone_deliver("r08_reply", "dohyun", ri("기록 정리 중인데, 벌써 보고 싶네.", "기록 정리 중인데, 벌써 보고 싶네요."))
