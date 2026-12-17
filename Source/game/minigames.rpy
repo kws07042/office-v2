@@ -188,6 +188,7 @@ init -2 python:
         def __init__(self, drag):
             self.drag = drag
         def __call__(self):
+            silk_sfx("photo_shutter")
             return photo_view_cell(self.drag)
 
     def photo_crop(spot, cell):

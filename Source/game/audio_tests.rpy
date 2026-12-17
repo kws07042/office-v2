@@ -163,3 +163,6 @@ testsuite audio_checks:
         advance
         pause 2.0
         assert eval audio_file() == "audio/bgm/daily/bgm_night_out.ogg"
+
+    teardown:
+        exit

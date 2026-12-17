@@ -102,13 +102,26 @@ init -1 python:
 
     config.start_interact_callbacks.append(bond_watch)
 
+    def bond_moment(who, amount=1, note=None):
+        """기존 호감도 정수(affinity)를 바꾸지 않고 마음 점수/신뢰 상승 순간에 하트·효과음·토스트 피드백을 띄운다."""
+        st = renpy.store
+        if st.main_menu or getattr(st, "event_cut_active", False) or renpy.is_in_test() or renpy.is_skipping():
+            return
+        silk_sfx("heart")
+        if silk_motion_on():
+            renpy.show_screen("silk_heart_burst", _tag="silk_heart_burst")
+            if who in SILK_GAIN_NAMES and amount > 0:
+                renpy.show_screen("silk_gain", who=who, amount=amount, _tag="silk_gain")
+        if note:
+            renpy.show_screen("bond_flash", kind="rise", custom_note=note, _tag="bond_flash")
+
 default bond_last_trust = {}
 
-screen bond_flash(kind):
+screen bond_flash(kind, custom_note=None):
     zorder 40
-    timer 1.6 action Hide("bond_flash")
+    timer 1.8 action Hide("bond_flash")
     if not main_menu and not event_cut_active:
-        use gx_toast_note(gx_bond_message(kind))
+        use gx_toast_note(custom_note or gx_bond_message(kind))
 
 transform bond_shake:
     xoffset 0

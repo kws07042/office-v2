@@ -72,6 +72,7 @@ label c02:
     $ progression_checkpoint("c02")
     $ chapter = "C02 · 결론보다 근거"
     $ location = "첫날 오후 · 회의 공간"
+    $ silk_sfx("badge_gate")
     "사무실로 돌아오자 리아가 회의실 문을 가볍게 두드렸다."
     r "지현 팀장님, 현장 정리한 내용 가져왔어요. 오늘 합류한 도현 씨예요."
     j "백지현이야. TF 팀장. 연말 피칭에 이 팀이 걸렸어. 첫날부터 이런 얘기라 미안해."
@@ -240,6 +241,7 @@ label c04:
     "서윤이 컵을 들고 일어나다 말고, 어깨 너머로 고개만 돌려 느긋하게 웃었다."
     $ sd_cut_end()
     s "그건 아껴 둬. 첫날부터 다 써 버리면 다음이 심심하잖아."
+    $ silk_sfx("phone_desk")
     "돌아서는 서윤의 휴대폰이 짧게 울렸다. 서윤은 화면을 보지 않고 무음으로 돌렸다. 웃는 얼굴은 그대로였는데, 손만 조금 빨랐다."
     dn "뭐가 왔냐고 물으려다 말았다."
     $ award_once("C04","seoyun",10)
@@ -745,7 +747,9 @@ label c08:
     $ persistent.common_seen = True
     $ remember("c08_route",active_route)
     if active_route in ("ria", "jihyun", "yujin", "seoyun"):
+        $ silk_sfx("keyboard_short")
         dn "회사 메신저 입력창에 문장을 반쯤 쳤다가 지웠다. 이건 회사 메신저로 할 말이 아니었다."
+        $ silk_sfx("heels_lobby")
         $ location = "퇴근 직후 · 퇴근길에서"
         "퇴근 시간이 되자마자 회사를 나왔다. 횡단보도 앞에서 휴대폰을 꺼냈다."
     if active_route == "ria":
