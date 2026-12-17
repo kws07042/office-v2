@@ -9,6 +9,6 @@
 | shadow.png, lenses.png, frame.png | 아래부터 그림자, 렌즈 반사, 안경테 순서로 놓으면 all.png 구성이 됩니다. |
 | arms.png, pads.png, bridge.png, rims.png | 안경다리, 코받침, 브리지, 양쪽 테입니다. frame.png를 세부 조정할 때 이 네 파일을 순서대로 합칩니다. |
 
-가디건 2와 오피스 2는 각각 parts/fingers_1.png 및 parts/fingers_3.png를 왼쪽 위 (820, 270)에 올려 손끝을 안경 앞에 표시합니다. overlay.png를 쓸 때는 이 과정이 필요 없습니다.
+기본 안경은 골드 타원입니다. 가디건 2와 오피스 2는 각각 parts/fingers_1.png 및 parts/fingers_3.png를 왼쪽 위 (540, 300)에 올려 손과 소맷단을 안경 앞에 표시합니다. 완성된 _off.png에는 이미 손이 포함되어 있습니다.
 
 원화는 한 장으로 합쳐져 있어 가려진 눈 주변과 관자놀이를 보완했고, 안경은 원본 윤곽에 맞춰 다시 구성했습니다. 손이 닿는 두 포즈에서는 안경을 벗겨도 원래 손동작이 유지됩니다.

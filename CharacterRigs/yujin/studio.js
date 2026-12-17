@@ -36,16 +36,18 @@ async function thumbs(){
  const token=++thumbRequest
  const f=art(canvas,await image(textures.atlas))
  for(let i of [4,0,1,2,3]){
-  let [img,hair]=await Promise.all([image(textures['b'+i]),image(textures.fringe)])
+  let [img,hair,head]=await Promise.all([image(textures['b'+i]),image(textures.fringe),image(textures['head'+headIndex(i)])])
   const hand=textures['hand'+i]?await image(textures['hand'+i]):null
   if(token!==thumbRequest)return
   function draw(button,p,mood){
    let c=canvas(192,mood?165:189),g=c.getContext('2d')
    let s=mood?.39:.205
    g.scale(s,s);g.translate(96/s-395,mood?(Y?-145:-225):-44)
-   g.drawImage(img,-660,0);f(g,{...rest,...p},i);g.drawImage(hair,140+offsets[i][0],100+offsets[i][1])
-   drawSpecs(g,target,i)
-   if(hand)g.drawImage(hand,160,270)
+   g.drawImage(img,-660,0);g.save();fitContext(g,i);g.drawImage(head,100,0)
+   f(g,{...rest,...p},i);g.drawImage(hair,140+offsets[i][0],100+offsets[i][1])
+   f(g,{...rest,...p},i,'browVeil')
+   drawSpecs(g,target,i);g.restore()
+   if(hand)g.drawImage(hand,-120,300)
    button.querySelector('canvas')?.remove()
    button.prepend(c)
   }
@@ -108,6 +110,8 @@ slider('pieces','smile','입꼬리',-1,1,.01)
 slider('pieces','width','입 너비',.4,1.1,.01)
 const baseSliders=[['tilt','고개 기울기',-8,11,.1],['nod','끄덕임',-9,9,.1],['sway','상체 이동',-36,36],['breath','호흡',-1,1,.01],['hair','머리카락 전체',-21,21],['left','왼쪽 눈',0,1.24,.01],['right','오른쪽 눈',0,1.24,.01],['open','입 벌림',0,1,.01],['rise','눈썹 높이',-11,8,.1],['slope','눈썹 각도',-10,10,.1]]
 for(const a of baseSliders)slider('controls',...a)
+slider('controls','neck','목 좌우',-12,12,.1)
+slider('controls','wrist','손목 회전',-4,4,.1)
 const detailedEyes=[
  ['lid','윗눈꺼풀',-8,5,.1],['lower','아랫눈꺼풀',-3,7,.1],['corner','눈꼬리 높이',-6,6,.1],['curve','감은 눈 곡률',-1,1,.01],
  ['fold','쌍꺼풀 높이',-3,4,.1],['brow','눈썹 높이',-7,7,.1],['arch','눈썹 각도',-8,8,.1],['gazeX','시선 좌우 보정',-3,3,.1],['gazeY','시선 상하 보정',-2,2,.1]
@@ -130,6 +134,9 @@ if(Y){
   thumbs()
  }
  $('wear').children[0].onclick=()=>wear(true)
+ buttons('frames',['기존 라운드','골드 타원','차콜 사각','무테'],n=>{
+  current.frameStyle=target.frameStyle=n;wear(true)
+ })
  $('wear').children[1].onclick=()=>wear(false)
  $('resetSpecs').onclick=()=>{Object.assign(target,optical);Object.assign(current,optical);wear(true)}
  $('saveSpecs').onclick=()=>{
@@ -182,6 +189,7 @@ $('clearHair').onclick=()=>clearGroup({...hairParams,hair:0})
 slider('intensity','power','움직임 강도',0,1.4,.01,config);slider('intensity','speed','재생 속도',.35,1.7,.05,config)
 buttons('motion',['호흡','깜빡임','시선','고개','머리카락'],i=>{let key=Object.keys(switches)[i];switches[key]=!switches[key];sync()})
 function sync(){
+ select('frames',target.glasses>.5?target.frameStyle:-1)
  if(Y)select('wear',target.glasses>.5?0:1)
  $('play').innerHTML=icon(play?'pause':'play')
  for(let [k,v] of Object.entries({pins,mesh,auto,speak}))toggle(k,v)
@@ -226,6 +234,7 @@ $('file').onchange=async e=>{
    if(!Number.isFinite(value)||Math.abs(value)>50)throw Error()
    next[key]=slider?clamp(value,+slider.min,+slider.max):value
   }
+  current.frameStyle=next.frameStyle=clamp(Math.round(next.frameStyle),0,3)
   setAuto(false);setPose(d.pose);selected='';parts=d.parts;target=next;if(Y)thumbs();speak=!!d.speak
   for(let key in switches)switches[key]=!!d.switches[key]
   config.speed=clamp(d.config.speed,.35,1.7);config.power=clamp(d.config.power,0,1.4);sync()
@@ -246,6 +255,10 @@ function performancePose(t,dt){
  for(let k in target)current[k]+=(target[k]-current[k])*(auto?1:1-Math.exp(-dt*(['tilt','sway','nod'].includes(k)?10:19)))
  let p={...current},a=neutralHold&&!play?0:config.power,f=t*Math.PI/9
  if(switches.breathing)p.breath+=a*(.78*Math.sin(4*f-.6)+.19*Math.sin(8*f)+.13*Math.sin(5*f))
+ if(switches.gesture){
+  p.neck+=a*1.6*Math.sin(2*f-.38)
+  p.wrist+=a*(contact(pose)?.38:.23)*Math.sin(4*f-.84)
+ }
  if(switches.gesture){p.tilt+=a*(1.72*Math.sin(2*f)+.66*Math.sin(5*f));p.nod+=a*(2.2*Math.sin(4*f)+1.3*Math.cos(7*f));p.sway+=a*8*Math.sin(2*f-.6)}
  if(switches.gaze)p.look+=a*(2.4*(smooth(1,1.12,t)-smooth(2,2.15,t))-3*(smooth(6.1,6.19,t)-smooth(8,8.2,t))+1.6*(smooth(12,12.1,t)-smooth(14,14.1,t)))
  if(switches.gaze){
@@ -279,15 +292,15 @@ function skeleton(){
   ctx.strokeStyle=col;ctx.lineWidth=d*w/scale;ctx.stroke()
  }
  if(mesh){
-  let {vertices:v}=rig.layers[0]
-  for(let j=5;j<=94;j++)for(let i=23;i<111;i++){
-   let k=(j*131+i)*4,x=i*16-660,y=j*16
-   if(y<510&&Math.hypot((x-395)/211,(y-300)/222)>1||y>=510&&Math.abs(x-395)>303)continue
-   path([0,4,524,0].map(o=>[v[k+o],v[k+o+1]]),'#ffdfbe6b',.65)
+  let {vertices:v,weights,cols,rows}=rig.layers[0]
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const id=j*(cols+1)+i,k=id*4,{x,y,pinch}=weights[id]
+   if(y>1580||(!pinch&&(y<510?Math.hypot((x-395)/225,(y-300)/237)>1:Math.abs(x-395)>345)))continue
+   path([0,4,4*(cols+1),0].map(o=>[v[k+o],v[k+o+1]]),'#ffdfbe6b',.65)
   }
  }
  function pin(k,x,y,f=0,label='',vertical=false){
-  let pt=rig.point(x,y,f)
+  let pt=rig.point(x,y,f,k!=='wrist'&&k!=='neck'&&y<535)
   handles.push({k,p:pt,label,vertical})
   return pt
  }
@@ -307,25 +320,34 @@ function skeleton(){
   }
  }else if(detail===2){
   for(let [name,x,y,label] of [['bangL',Y?304:315,Y?318:392,'왼쪽 앞머리'],['bangC',Y?345:375,Y?302:365,'가운데 앞머리'],['bangR',Y?411:463,Y?313:377,'오른쪽 앞머리']]){
-   lines.push([rig.point(x,221),pin(name,x,y,smooth(235,345,y),label)])
+   lines.push([rig.point(x,221,0,true),pin(name,x,y,smooth(235,345,y),label)])
   }
   for(let s of ['L','R']){
    let l=s==='L',name=l?'왼쪽 ':'오른쪽 '
    let temple=pin('temple'+s,l?222:565,Y?408:472,0,name+'관자놀이')
    let lock=pin('lock'+s,l?(Y?228:263):(Y?540:514),Y?492:621,0,name+'어깨 옆머리')
    let mid=pin('length'+s,l?(Y?211:260):(Y?603:697),Y?438:(l?656:846),0,name+'단발 중간')
-   let tail=pin('tip'+s,l?(Y?259:251):(Y?561:762),Y?539:(l?720:1085),0,name+'단발 끝')
-   lines.push([rig.point(l?260:540,199),temple,mid,tail],[temple,lock])
+   const cut=cuts[pose]
+   let tail=pin('tip'+s,cut[l?1:3],cut[l?2:4],0,name+'단발 끝')
+   lines.push([rig.point(l?260:540,199,0,true),temple,mid,tail],[temple,lock])
   }
  }else{
-  let neck=rig.point(Y?395:421,chinY(pose)),body=pin('sway',395,694,0,'상체 이동'),head=pin('tilt',395,148,0,'고개 기울기')
+  let neck=rig.point(395,pose<2?507:512,0,true),body=pin('sway',395,694,0,'상체 이동'),head=pin('tilt',395,148,0,'고개 기울기')
   lines.push([head,neck,body,rig.point(395,1050)],[rig.point(181,613),body,rig.point(610,610)])
+  lines.push([neck,pin('neck',395,533,0,'목 좌우'),body])
+  if(contact(pose)){
+   const [shoulder,elbow,cuff,tip]=armJoints[pose]
+   lines.push([rig.point(...shoulder),rig.point(...elbow),pin('wrist',...cuff,0,'손목 회전'),rig.point(...tip)])
+  }else{
+   const [wx,wy]=cuts[pose].slice(5)
+   lines.push([pin('wrist',wx,wy,0,'손목 회전'),pose===4?rig.point(433,1482):rig.point(332,692)])
+  }
   for(let s of [-1,1]){
-   const chain=[head,rig.point(395+s*173,254),pin('hair',395+s*190,447,0,'머리카락 전체')]
+   const chain=[head,rig.point(395+s*173,254,0,true),pin('hair',395+s*190,447,0,'머리카락 전체')]
    if(!Y&&s===1)chain.push(rig.point(712,841),pin('hair',776,1100,0,'머리카락 전체'))
    lines.push(chain)
   }
-  pin('open',(Y?400:418)+offsets[pose][0],(Y?441:528)+offsets[pose][1],0,'입 벌림',true);pin('look',395,Y?355:435,0,'시선 좌우 · 상하');pin('nod',Y?395:421,chinY(pose),0,'끄덕임',true)
+  pin('open',400+offsets[pose][0],441+offsets[pose][1],0,'입 벌림',true);pin('look',395,355,0,'시선 좌우 · 상하');pin('nod',395,pose<2?507:512,0,'끄덕임',true)
  }
  for(let l of lines){path(l,'#2a0c28a8',3.3);path(l,'#ffe1bd',1.4)}
  const unit=d/scale
@@ -365,7 +387,7 @@ guide.onpointermove=e=>{
  let {k,value,x,y,s,hit}=drag
  let input=document.querySelector('[data-key="'+k+'"] input')
  if(!input)return
- let factor=({tilt:.19,nod:.46,sway:.7,hair:.42,open:.026,look:.42})[k]??(hit?.vertical?-.68:.9)
+ let factor=({tilt:.19,nod:.46,sway:.7,hair:.42,neck:.55,wrist:.09,open:.026,look:.42})[k]??(hit?.vertical?-.68:.9)
  setValue(k,clamp(value+(hit?.vertical?e.clientY-y:e.clientX-x)*factor*s,+input.min,+input.max))
  if(k==='look')target.lookY=clamp(drag.vertical+(e.clientY-y)*s*.42,-5,5)
  tooltip(e,hit);sync()

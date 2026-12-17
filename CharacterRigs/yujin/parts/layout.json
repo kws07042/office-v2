@@ -5,12 +5,14 @@
   ],
   "layers": [
     "base",
+    "head",
     "blush",
     "eye_L",
     "eye_R",
     "brows",
     "mouth",
     "fringe",
+    "browVeil",
     "shadow",
     "lenses",
     "frame",
@@ -19,14 +21,21 @@
   "layout": {
     "casual_pose01": {
       "base": "yujin_casual_pose01_base.png",
+      "head": [
+        "head_0.png",
+        748.2,
+        9.72
+      ],
+      "headScale": 1.04,
       "expressions": [
-        798,
-        204
+        787.72,
+        221.88
       ],
       "fringe": [
-        798,
-        104
+        787.72,
+        117.88
       ],
+      "frameStyle": 1,
       "glasses": "glasses/casual_pose01/",
       "glassesOrigin": [
         0,
@@ -35,14 +44,21 @@
     },
     "casual_pose02": {
       "base": "yujin_casual_pose02_base.png",
+      "head": [
+        "head_0.png",
+        748.2,
+        9.72
+      ],
+      "headScale": 1.04,
       "expressions": [
-        799,
-        204
+        787.72,
+        221.88
       ],
       "fringe": [
-        799,
-        104
+        787.72,
+        117.88
       ],
+      "frameStyle": 1,
       "glasses": "glasses/casual_pose02/",
       "glassesOrigin": [
         0,
@@ -50,20 +66,27 @@
       ],
       "fingers": [
         "fingers_1.png",
-        820,
-        270
+        540,
+        300
       ]
     },
     "office_pose01": {
       "base": "yujin_office_pose01_base.png",
+      "head": [
+        "head_2.png",
+        760,
+        25
+      ],
+      "headScale": 1,
       "expressions": [
         800,
-        200
+        225
       ],
       "fringe": [
         800,
-        100
+        125
       ],
+      "frameStyle": 1,
       "glasses": "glasses/office_pose01/",
       "glassesOrigin": [
         0,
@@ -72,14 +95,21 @@
     },
     "office_pose02": {
       "base": "yujin_office_pose02_base.png",
+      "head": [
+        "head_2.png",
+        760,
+        25
+      ],
+      "headScale": 1,
       "expressions": [
         800,
-        200
+        225
       ],
       "fringe": [
         800,
-        100
+        125
       ],
+      "frameStyle": 1,
       "glasses": "glasses/office_pose02/",
       "glassesOrigin": [
         0,
@@ -87,20 +117,27 @@
       ],
       "fingers": [
         "fingers_3.png",
-        820,
-        270
+        540,
+        300
       ]
     },
     "office_pose03": {
       "base": "yujin_office_pose03_base.png",
+      "head": [
+        "head_4.png",
+        760,
+        25
+      ],
+      "headScale": 1,
       "expressions": [
         800,
-        200
+        225
       ],
       "fringe": [
         800,
-        100
+        125
       ],
+      "frameStyle": 1,
       "glasses": "glasses/office_pose03/",
       "glassesOrigin": [
         0,
@@ -143,8 +180,8 @@
     },
     "eye_L_normal": {
       "part": "eye_L",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": 0,
@@ -159,8 +196,8 @@
     },
     "eye_R_normal": {
       "part": "eye_R",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": 0,
@@ -207,8 +244,8 @@
     },
     "eye_L_wide": {
       "part": "eye_L",
-      "left": 1.2,
-      "right": 1.2,
+      "left": 1.11,
+      "right": 1.11,
       "arc": 0,
       "dy": 0,
       "rise": 0,
@@ -223,8 +260,8 @@
     },
     "eye_R_wide": {
       "part": "eye_R",
-      "left": 1.2,
-      "right": 1.2,
+      "left": 1.11,
+      "right": 1.11,
       "arc": 0,
       "dy": 0,
       "rise": 0,
@@ -241,7 +278,7 @@
       "part": "eye_L",
       "left": 0,
       "right": 0,
-      "arc": 1,
+      "arc": 0.79,
       "dy": 0,
       "rise": 0,
       "slope": 0,
@@ -257,7 +294,7 @@
       "part": "eye_R",
       "left": 0,
       "right": 0,
-      "arc": 1,
+      "arc": 0.79,
       "dy": 0,
       "rise": 0,
       "slope": 0,
@@ -273,7 +310,7 @@
       "part": "eye_L",
       "left": 0,
       "right": 0.94,
-      "arc": 1,
+      "arc": 0.88,
       "dy": 0,
       "rise": 0,
       "slope": 0,
@@ -289,7 +326,7 @@
       "part": "eye_R",
       "left": 0,
       "right": 0.94,
-      "arc": 1,
+      "arc": 0.88,
       "dy": 0,
       "rise": 0,
       "slope": 0,
@@ -367,8 +404,8 @@
     },
     "brows_calm": {
       "part": "brows",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": 0,
@@ -383,8 +420,8 @@
     },
     "brows_up": {
       "part": "brows",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": -9,
@@ -399,8 +436,8 @@
     },
     "brows_sad": {
       "part": "brows",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": -3,
@@ -415,8 +452,8 @@
     },
     "brows_stern": {
       "part": "brows",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": 2,
@@ -431,8 +468,88 @@
     },
     "brows_one": {
       "part": "brows",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
+      "arc": 0,
+      "dy": -0.5,
+      "rise": -4,
+      "slope": 2,
+      "asym": -6,
+      "smile": 1,
+      "open": 0,
+      "width": 1,
+      "blush": 0,
+      "tilt": 0,
+      "look": 0
+    },
+    "browVeil_calm": {
+      "part": "browVeil",
+      "left": 1.05,
+      "right": 1.05,
+      "arc": 0,
+      "dy": -0.5,
+      "rise": 0,
+      "slope": 0,
+      "asym": 0,
+      "smile": 1,
+      "open": 0,
+      "width": 1,
+      "blush": 0,
+      "tilt": 0,
+      "look": 0
+    },
+    "browVeil_up": {
+      "part": "browVeil",
+      "left": 1.05,
+      "right": 1.05,
+      "arc": 0,
+      "dy": -0.5,
+      "rise": -9,
+      "slope": 1,
+      "asym": 0,
+      "smile": 1,
+      "open": 0,
+      "width": 1,
+      "blush": 0,
+      "tilt": 0,
+      "look": 0
+    },
+    "browVeil_sad": {
+      "part": "browVeil",
+      "left": 1.05,
+      "right": 1.05,
+      "arc": 0,
+      "dy": -0.5,
+      "rise": -3,
+      "slope": -9,
+      "asym": 0,
+      "smile": 1,
+      "open": 0,
+      "width": 1,
+      "blush": 0,
+      "tilt": 0,
+      "look": 0
+    },
+    "browVeil_stern": {
+      "part": "browVeil",
+      "left": 1.05,
+      "right": 1.05,
+      "arc": 0,
+      "dy": -0.5,
+      "rise": 2,
+      "slope": 9,
+      "asym": 0,
+      "smile": 1,
+      "open": 0,
+      "width": 1,
+      "blush": 0,
+      "tilt": 0,
+      "look": 0
+    },
+    "browVeil_one": {
+      "part": "browVeil",
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": -4,
@@ -447,8 +564,8 @@
     },
     "mouth_smile": {
       "part": "mouth",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": 0,
@@ -463,8 +580,8 @@
     },
     "mouth_plain": {
       "part": "mouth",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": 0,
@@ -479,8 +596,8 @@
     },
     "mouth_laugh": {
       "part": "mouth",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": 0,
@@ -495,8 +612,8 @@
     },
     "mouth_oh": {
       "part": "mouth",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": 0,
@@ -511,8 +628,8 @@
     },
     "mouth_sad": {
       "part": "mouth",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": 0,
@@ -527,8 +644,8 @@
     },
     "mouth_small": {
       "part": "mouth",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": 0,
@@ -619,7 +736,7 @@
       "part": "all",
       "left": 0,
       "right": 0,
-      "arc": 1,
+      "arc": 0.79,
       "dy": 0,
       "rise": -9,
       "slope": 1,
@@ -649,8 +766,8 @@
     },
     "full_curious": {
       "part": "all",
-      "left": 1.2,
-      "right": 1.2,
+      "left": 1.11,
+      "right": 1.11,
       "arc": 0,
       "dy": 0,
       "rise": -4,
@@ -665,8 +782,8 @@
     },
     "full_wow": {
       "part": "all",
-      "left": 1.2,
-      "right": 1.2,
+      "left": 1.11,
+      "right": 1.11,
       "arc": 0,
       "dy": 0,
       "rise": -9,
@@ -697,8 +814,8 @@
     },
     "full_stern": {
       "part": "all",
-      "left": 1.08,
-      "right": 1.08,
+      "left": 1.05,
+      "right": 1.05,
       "arc": 0,
       "dy": -0.5,
       "rise": 2,
@@ -715,7 +832,7 @@
       "part": "all",
       "left": 0,
       "right": 0.94,
-      "arc": 1,
+      "arc": 0.88,
       "dy": 0,
       "rise": -4,
       "slope": 2,
