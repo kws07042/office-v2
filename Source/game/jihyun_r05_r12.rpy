@@ -495,7 +495,12 @@ label jihyun_r09:
     "검토까지 이십 분. 현장팀에서 장비가 들어오는 시각을 확인해 줬다. 도현은 자기 안과 지현의 안을 다시 펼쳤다. 두 장 모두 같은 시간에 같은 사람을 다른 곳에 세우고 있었다."
     "회의방에 메시지가 올라왔다. 주말 스태프가 오늘 안으로 출근 시각을 받아야 한다고 했다. 회의가 끝나면 방금 본 표가 그대로 나갈 참이었다."
     "지현은 회의실 앞에서 자신이 올린 자료를 열고 있었다. 도현을 보고 옆자리 의자를 조금 빼 줬다. 주말에 소파 자리를 내어 주던 때와 같은 손이었다."
-    call pc_chat("jihyun", [("jihyun", "회의 시작 전에 내 쪽 너무 쳐다보지 마. 서윤 씨 아까부터 웃고 있어."), ("dohyun", "팀장님이 의자 빼 주실 때 눈 마주쳐서요."), ("jihyun", "…표정 관리해. 끝나고 저녁 먹을 때 실컷 봐.")], when="수요일 오후")
+    if memory.get("jihyun_r08_extra_reply") == "secret":
+        call pc_chat("jihyun", [("jihyun", "안건 하나 추가."), ("dohyun", "어느 페이지에 넣을까요?"), ("jihyun", "저녁에 네 옆에 앉는 건."), ("jihyun", "왜 웃어. 안건 맞잖아.")], when="수요일 오후")
+    elif memory.get("jihyun_o01_activity") == "우산 쓰고 정류장까지 걷기":
+        call pc_chat("jihyun", [("jihyun", "오늘 비 예보 있던데. 우산 있어?"), ("dohyun", "네. 두 개 챙길까요?"), ("jihyun", "지난번에 하나로 됐잖아.")], when="수요일 오후")
+    else:
+        call pc_chat("jihyun", [("jihyun", "회의 시작 전에 내 쪽 너무 쳐다보지 마. 서윤 씨 아까부터 웃고 있어."), ("dohyun", "팀장님이 의자 빼 주실 때 눈 마주쳐서요."), ("jihyun", "…표정 관리해. 끝나고 저녁 먹을 때 실컷 봐.")], when="수요일 오후")
     $ progression_enter("jihyun_r09.choice01")
     $ progression_checkpoint("jihyun_r09.choice01")
     menu:

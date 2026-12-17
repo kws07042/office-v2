@@ -2,7 +2,7 @@ init python:
     seoyun_fixture = {"case":0,"decline_done":False,"common":False,"epilogue":0}
     def seoyun_test_done():
         v=renpy.get_screen("choice")
-        return bool(v and any(x.caption=="검사 종료" or "수록 구간을 마쳤습니다" in x.caption for x in v.scope["items"]))
+        return bool(v and any(x.caption=="검사 종료" or "이야기를 마쳤습니다" in x.caption for x in v.scope["items"]))
     def seoyun_test_caption():
         caps=[renpy.substitute(x.caption) for x in renpy.get_screen("choice").scope["items"]]
         c=seoyun_fixture["case"]
@@ -10,7 +10,7 @@ init python:
             return caps[1 if seoyun_fixture.get("after_discussion_exit") else 0]
         if chapter.startswith("C"):
             if chapter.startswith("C08"):
-                return next(x for x in caps if x.startswith("한서윤과"))
+                return pc_test_target("seoyun")
             if any(x.startswith("서윤에게") for x in caps):
                 return next(x for x in caps if x.startswith("서윤에게"))
             if any(x.startswith("서윤과 확인") for x in caps):
@@ -3088,7 +3088,8 @@ testsuite seoyun_checks:
                 assert eval bool(memory.get("seoyun_epilogue_completed"))==(case!=13)
                 if eval case!=13:
                     assert eval memory["seoyun_cohabitation_status"]=="결혼·동거 확약 없음, 주변 공개는 둘이 정한 때에"
-                assert eval affinity["seoyun"]==69+(0 if case==13 else 8)+(6 if case%3==0 and case!=12 else 0)
+                assert eval completed.count("sy_r08_phone_bonus") == 1 and memory["seoyun_r08_extra_reply"] == "tease"
+                assert eval affinity["seoyun"]==(69 + 2)+(0 if case==13 else 8)+(6 if case%3==0 and case!=12 else 0)
                 assert eval all(memory["seoyun_o0"+str(n)+"_status"]==("skipped" if case==12 else ["completed","skipped","brief"][case%3]) for n in range(1,4))
                 if eval case==11:
                     assert eval memory["seoyun_continuation_reconfirmed"]

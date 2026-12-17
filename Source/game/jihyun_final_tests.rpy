@@ -1773,7 +1773,8 @@ testsuite jihyun_final_checks:
                 assert eval memory["jihyun_booklet_state"] == "이후 직접 촬영·글 정리를 마친 인쇄 기록집 완성"
             if eval case==11:
                 assert eval memory["jihyun_continuation_reconfirmed"]
-            assert eval affinity["jihyun"] == 69 + (0 if case==13 else 8) + (6 if case%3==0 and case!=12 else 0)
+            assert eval completed.count("jh_r08_phone_bonus") == 1 and memory["jihyun_r08_extra_reply"] == "tease"
+            assert eval affinity["jihyun"] == (69 + 2) + (0 if case==13 else 8) + (6 if case%3==0 and case!=12 else 0)
             assert eval all(memory["jihyun_o0"+str(n)+"_status"] == ("skipped" if case==12 else ["completed","skipped","brief"][case%3]) for n in range(1,4))
             if eval case==0:
                 screenshot "jihyun-epilogue-cohabitation.png"
