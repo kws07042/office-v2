@@ -32,6 +32,11 @@ init -4 python:
             m = _hs_re.match(r"images/characters/(ria|jihyun|yujin|seoyun)/(?:ria|jihyun|yujin|seoyun)_(office|casual|home|winter|special)_(pose\d\d)_([a-z]+)\.png$", path)
             if m:
                 found.setdefault((m.group(1), m.group(2), m.group(3)), set()).add(m.group(4))
+        # 리깅 파츠가 있는 포즈는 모든 표정을 얼굴 파츠로 바꿀 수 있다.
+        for key in RIG_PARTS:
+            who, outfit, pose = key.split("_")
+            if rig_ready(who, outfit, pose):
+                found.setdefault((who, outfit, pose), set()).update(rig_expressions(who, outfit, pose))
         return found
     SPRITE_SET = _hs_scan_sprites()
 
@@ -242,7 +247,11 @@ init -4 python:
             return False
         if any(word in _hs_place() for word in HIDDEN_PLACE_WORDS):
             return False
-        return renpy.loadable(heroine_sprite_path(who))
+        path = heroine_sprite_path(who)
+        if renpy.loadable(path):
+            return True
+        _, outfit, pose, _ = path.split("/")[-1][:-4].split("_")
+        return rig_ready(who, outfit, pose)
 
     def heroine_note_line(who):
         # 말풍선이 열리기 직전에 불린다. 이번 대사 내용으로 자동 표정을 정한다.
@@ -278,6 +287,10 @@ init -4 python:
             SPRITE_METRICS = _sp_json.load(_sp_file)
     except Exception:
         SPRITE_METRICS = {}
+    # 리깅 몸 입상의 머리끝·발끝도 같은 방식으로 맞춘다.
+    for _rig_key, _rig_rec in RIG_PARTS.items():
+        if _rig_rec.get("metrics"):
+            SPRITE_METRICS[rig_body_path(*_rig_key.split("_"))] = _rig_rec["metrics"]
     SPRITE_BASE_HEIGHT = 960 * SPRITE_ZOOM * LAYOUT_SCALE          # 기준 키(화면 px): 지금까지 평균 크기
     SPRITE_FEET_Y = SPRITE_YPOS + (27 + 960) * SPRITE_ZOOM * LAYOUT_SCALE
     HEROINE_HEIGHT = {"seoyun": 1.0, "jihyun": 0.985, "ria": 0.97, "yujin": 0.955}
@@ -297,17 +310,12 @@ init -4 python:
         who = renpy.store.cream_focus
         path = heroine_sprite_path(who)
         _, outfit, pose, expression = path.split("/")[-1][:-4].split("_")
-        if face_parts_ready(who, outfit, pose):
-            # 표정 파츠가 있으면 neutral 몸 입상 위에 얼굴만 겹친다(몸·머리·포즈는 그대로).
-            wanted = heroine_face(who)
-            parts = face_parts_expressions(who, outfit, pose)
-            seen = set()
-            while wanted not in parts and wanted not in seen:
-                seen.add(wanted)
-                wanted = next((alt for alt in SPRITE_FALLBACK.get(wanted, ()) if alt in parts), "neutral")
-            base = "images/characters/%s/%s_%s_%s_neutral.png" % (who, who, outfit, pose)
-            zoom, dy = heroine_sprite_fit(base, who, outfit)
-            return Transform(heroine_face_composite(who, outfit, pose, wanted if wanted in parts else "neutral"), zoom=zoom, yoffset=dy), None
+        if rig_ready(who, outfit, pose):
+            # 리깅이 있으면 몸 입상 위에 대사에 맞는 얼굴 파츠를 겹치고, 깜빡임·입 모양을 움직인다.
+            body = rig_body_path(who, outfit, pose)
+            zoom, dy = heroine_sprite_fit(body, who, outfit)
+            return Transform(heroine_rig_composite(who, outfit, pose, expression), zoom=zoom, yoffset=dy), None
+        # 리깅이 없는 의상·포즈는 표정별 정지 입상을 그대로 쓴다.
         zoom, dy = heroine_sprite_fit(path, who, outfit)
         return Transform(path, zoom=zoom, yoffset=dy), None
 
