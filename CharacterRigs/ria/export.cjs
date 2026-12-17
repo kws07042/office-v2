@@ -23,12 +23,15 @@ async function render(i){
  layer('blush',{blush:1},'blush')
  for(let k of Object.keys(moods))layer('full_'+k,features(moods[k]),'all')
  layout[key]={base,atlas,expressionFolder:dir,fringeFile:fringe,expressions:[x,y],fringe:[x,y-100]}
- await sharp(root+base).composite([{input:root+fringe,left:x,top:y-100},{input:out+'full_calm.png',left:x,top:y}]).png().toFile('renders/'+stem+'.png')
+ const tint=createCanvas(480,400),ctx=tint.getContext('2d')
+ ctx.translate(-140-dx,-200-dy);ctx.globalAlpha=.22;face(ctx,rest,i,'brows')
+ await sharp(root+base).composite([{input:out+'full_calm.png',left:x,top:y},
+  {input:root+fringe,left:x,top:y-100},{input:tint.toBuffer('image/png'),left:x,top:y}]).png().toFile('renders/'+stem+'.png')
 }
 ;(async()=>{
  fs.mkdirSync('renders',{recursive:true})
  for(let i=0;i<poses.length;i++)await render(i)
- const layers=['base','fringe','blush','eye_L','eye_R','brows','mouth']
+ const layers=['base','blush','eye_L','eye_R','brows','mouth','fringe']
  fs.writeFileSync(root+'layout.json',JSON.stringify({canvas:[2080,3120],layers,layout,records},null,2))
  console.log(poses.length,Object.keys(records).length)
 })()

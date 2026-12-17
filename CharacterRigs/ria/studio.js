@@ -286,15 +286,17 @@ function skeleton(){
   }
  }else if(detail===2){
   for(let [name,x,y,label] of [['bangL',Y?304:315,Y?318:392,'왼쪽 앞머리'],['bangC',Y?345:375,Y?302:365,'가운데 앞머리'],['bangR',Y?411:463,Y?313:377,'오른쪽 앞머리']]){
-   lines.push([rig.point(x,221),pin(name,x,y,smooth(235,345,y),label)])
+   lines.push([rig.point(x,221),pin(name,x,y,fringeWeight(x,y,pose),label)])
   }
   for(let s of ['L','R']){
    let l=s==='L',name=l?'왼쪽 ':'오른쪽 '
    let temple=pin('temple'+s,l?222:565,Y?408:472,0,name+'관자놀이')
-   let lock=pin('lock'+s,l?(Y?228:263):(Y?540:514),Y?492:621,0,name+'어깨 옆머리')
+   const rail=curls[pose][l?0:1]
+   let lock=pin('lock'+s,interp(rail,621,1),621,0,name+'어깨 옆머리')
    let mid=pin('length'+s,l?(Y?211:260):(Y?603:(pose===3?775:756)),Y?438:(l?656:pose===3?722:845),0,name+'옆머리 중간')
    let tail=pin('tip'+s,l?(Y?259:251):(Y?561:(pose===3?646:786)),Y?539:(l?747:pose===3?1030:1085),0,name+'옆머리 끝')
-   lines.push([rig.point(l?260:540,199),temple,mid,tail],[temple,lock])
+   lines.push([rig.point(l?260:540,199),temple,mid,tail],
+    [temple,lock,...rail.filter(([y])=>y>621).map(([y,x])=>rig.point(x,y))])
   }
  }else{
   let neck=rig.point(Y?395:421,chinY(pose)),body=pin('sway',395,694,0,'상체 이동'),head=pin('tilt',395,148,0,'고개 기울기')

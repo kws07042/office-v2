@@ -24,11 +24,32 @@ const cut=[
  'M208 62 L246 62 L246 128 L271 126 Q311 76 327 74 L428 60 L473 67 L475 137 L493 162 L530 208 L552 304 L538 354 L540 441 L526 476 L455 571 L432 587 L384 593 L373 572 H256 L248 583 L190 562 L161 520 L126 422 L130 376 L151 314 L155 235 L200 158 Z',
  'M204 65 L240 65 L242 129 L275 127 L336 74 L471 59 L487 135 L524 161 L530 235 L499 324 L514 376 L502 426 L452 493 L423 506 L393 557 L384 596 L352 598 L343 552 H228 L209 540 L195 523 L146 471 L103 417 L102 347 L137 252 L146 183 L193 148 Z'
 ]
+// Repair the open placket once in material space before the three pose fits.
+async function shirtMaterial(){
+ const source=await require('@napi-rs/canvas').loadImage('shirt-material.png')
+ const c=createCanvas(source.width,source.height),g=c.getContext('2d')
+ g.drawImage(source,0,0)
+ g.scale(source.width/1343,source.height/1171)
+ const fold=new Path2D('M452 261 L474 297 Q471 353 483 391 L507 446 Q491 422 475 435 L436 287 Z')
+ const under=g.createLinearGradient(442,325,457,409)
+ under.addColorStop(0,'#7f869f');under.addColorStop(.54,'#9ea4bb');under.addColorStop(1,'#d1d3e4')
+ g.fillStyle=under
+ g.fill(new Path2D('M458 324 L475 420 L437 382 L441 358 L450 328Z'))
+ const satin=g.createLinearGradient(442,337,480,327)
+ for(const [t,color] of [[0,'#939bb5'],[.37,'#e3e6f4'],[.64,'#fafaff'],[1,'#c9cce0']])satin.addColorStop(t,color)
+ g.fillStyle=satin;g.fill(fold)
+ g.strokeStyle='#393350';g.lineWidth=1.5
+ g.stroke(new Path2D('M452 261 L436 287 L475 436'))
+ g.stroke(new Path2D('M452 261 L474 297 Q471 353 483 391'))
+ g.strokeStyle='#ffffffbf';g.lineWidth=1
+ g.stroke(new Path2D('M439 289 L477 432'))
+ return sharp(c.toBuffer('image/png')).ensureAlpha().raw().toBuffer({resolveWithObject:true})
+}
 let donor
 async function uniform(buf,i){
  if(i<2)return
  const id=i-2
- if(!donor)donor=await sharp('shirt-material.png').ensureAlpha().raw().toBuffer({resolveWithObject:true})
+ if(!donor)donor=await shirtMaterial()
  const {width,height}=donor.info,src=donor.data
  const mask=createCanvas(860,750).getContext('2d')
  mask.fillStyle='white';mask.fill(new Path2D(cut[id]))

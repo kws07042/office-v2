@@ -5,12 +5,12 @@
   ],
   "layers": [
     "base",
-    "fringe",
     "blush",
     "eye_L",
     "eye_R",
     "brows",
-    "mouth"
+    "mouth",
+    "fringe"
   ],
   "layout": {
     "casual_pose01": {
@@ -20,11 +20,11 @@
       "fringeFile": "fringe_casual_pose01.png",
       "expressions": [
         798,
-        216
+        215
       ],
       "fringe": [
         798,
-        116
+        115
       ]
     },
     "casual_pose02": {
@@ -183,8 +183,8 @@
     },
     "eye_L_wide": {
       "part": "eye_L",
-      "left": 1.2,
-      "right": 1.2,
+      "left": 1.11,
+      "right": 1.11,
       "arc": 0,
       "dy": 0,
       "rise": 0,
@@ -199,8 +199,8 @@
     },
     "eye_R_wide": {
       "part": "eye_R",
-      "left": 1.2,
-      "right": 1.2,
+      "left": 1.11,
+      "right": 1.11,
       "arc": 0,
       "dy": 0,
       "rise": 0,
@@ -625,8 +625,8 @@
     },
     "full_curious": {
       "part": "all",
-      "left": 1.2,
-      "right": 1.2,
+      "left": 1.11,
+      "right": 1.11,
       "arc": 0,
       "dy": 0,
       "rise": -4,
@@ -641,8 +641,8 @@
     },
     "full_wow": {
       "part": "all",
-      "left": 1.2,
-      "right": 1.2,
+      "left": 1.11,
+      "right": 1.11,
       "arc": 0,
       "dy": 0,
       "rise": -9,
