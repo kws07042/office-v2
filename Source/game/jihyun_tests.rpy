@@ -5,7 +5,7 @@ init python:
     def jihyun_test_common_caption():
         captions=[renpy.substitute(i.caption) for i in renpy.get_screen("choice").scope["items"]]
         if chapter.startswith("C08"):
-            return next(c for c in captions if c.startswith("백지현과"))
+            return pc_test_target("jihyun")
         return captions[0]
 
 label test_jihyun04_entry:

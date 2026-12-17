@@ -10,13 +10,15 @@ init python:
 
     def ria16_final_menu():
         screen = renpy.get_screen("choice")
-        return bool(screen and any("수록 구간을 마쳤습니다" in i.caption for i in screen.scope["items"]))
+        return bool(screen and any("이야기를 마쳤습니다" in i.caption for i in screen.scope["items"]))
 
     def ria16_flow_caption(route):
         items = renpy.get_screen("choice").scope["items"]
         captions = [renpy.substitute(i.caption) for i in items]
         if chapter.startswith("C08") and route == "colleague" and len(items) == 5:
             return captions[-1]
+        if pc_choice_open():
+            return pc_test_target("ria")
         if chapter.startswith("리아 R04") and route == "decline" and len(items) == 3:
             return captions[-1]
         if route == "close" and chapter.startswith("리아 R14") and any("연애를 마치자고 한다 — 관계 종료 대화로 이어짐." in c for c in captions):
@@ -66,6 +68,8 @@ init python:
         screen = renpy.get_screen("choice")
         if not screen:
             return True
+        if screen.scope.get("pc") and ria16_fixture.get("last_pick") == pc_test_target("ria"):
+            return False
         return ria16_fixture.get("last_pick") not in [renpy.substitute(i.caption) for i in screen.scope["items"]]
 
 label test_ria16_entry:
@@ -2075,7 +2079,7 @@ testsuite ria16_flow:
                 assert eval memory["ria_r13_response"] == "cover"
                 assert eval memory["ria_r14_understanding_confirmed"] is True
                 assert eval first_kiss is False
-                assert eval speech_informal is False
+                assert eval speech_informal is True  # C01의 세 갈래 모두 말을 놓는다.
             assert eval not any(k in memory for k in ("ria_r09_intimacy", "ria_r11_intimacy", "ria_e01_intimacy"))
             if eval route == "deferred":
                 assert eval event_presentations == {}

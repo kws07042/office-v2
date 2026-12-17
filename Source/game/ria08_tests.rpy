@@ -6,6 +6,8 @@ init python:
         items = renpy.get_screen("choice").scope["items"]
         if chapter.startswith("C08") and route == "colleague" and len(items) == 5:
             return renpy.substitute(items[-1].caption)
+        if pc_choice_open():
+            return pc_test_target("ria")
         if chapter.startswith("리아 R04") and route == "decline" and len(items) == 3:
             return renpy.substitute(items[-1].caption)
         return renpy.substitute(items[0].caption)

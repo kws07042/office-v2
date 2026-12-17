@@ -166,6 +166,34 @@ transform silk_bust_idle:
     on hide:
         easeout 0.2 alpha 0.0
 
+# ── 카메라 거리(리깅·파츠 합성 좌표와 무관하게 무대 전체를 눈높이 기준으로 당긴다) ──
+transform silk_stage_normal:
+    anchor (0.5, 0.22) pos (960, 238)
+    easeout 0.36 zoom 1.0 yoffset 0
+
+transform silk_stage_close:
+    anchor (0.5, 0.22) pos (960, 238)
+    easein 0.42 zoom 1.15 yoffset 18
+
+transform silk_stage_intimate:
+    anchor (0.5, 0.22) pos (960, 238)
+    easein 0.48 zoom 1.28 yoffset 36
+
+# ── 장면 CG · SD 컷 연출 ───────────────────────────────────────
+transform silk_cg_kenburns:
+    anchor (0.5, 0.42) pos (960, 454)
+    alpha 0.0 zoom 1.005
+    easein 0.32 alpha 1.0
+    block:
+        ease 13.0 zoom 1.032
+        ease 13.0 zoom 1.006
+        repeat
+
+transform silk_sd_pop:
+    anchor (0.5, 0.5) pos (960, 540)
+    alpha 0.0 zoom 0.96
+    easein_back 0.24 alpha 1.0 zoom 1.0
+
 # ── 메뉴 창 ────────────────────────────────────────────────────
 transform silk_menu_panel:
     on show:

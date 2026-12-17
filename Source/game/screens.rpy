@@ -38,14 +38,16 @@ style cream_quick_button_text is button_text:
 style event_text is default:
     color "#eef0f5"
 style event_button is button:
-    background Solid("#303a53")
-    hover_background Solid("#4c5676")
-    selected_background Solid("#4c5676")
-    insensitive_background Solid("#252c40")
+    background Solid("#2a1f2be6")
+    hover_background Solid("#5b3a4cf0")
+    selected_background Solid("#5b3a4cf0")
+    insensitive_background Solid("#1c161d99")
+    padding (30, 12)
 style event_button_text is button_text:
-    color "#eef0f5"
-    hover_color "#fff3d9"
-    selected_color "#fff3d9"
+    color "#f3e6dc"
+    hover_color "#ffd9c2"
+    selected_color "#ffd9c2"
+    insensitive_color "#8f7f86"
 
 # 선택지(목업 02 왼쪽): 히로인은 가운데 그대로 두고, 번호가 붙은 선택지를 화면 가운데에 세운다.
 init python:
@@ -59,10 +61,15 @@ screen cream_stage():
             add "art stage"
         else:
             add ("gui/cream/stage_" + cream_stage_mode() + ".svg") xysize (1920, 1080)
-        if art_cg_path():
-            pass
+        $ _cg_now = art_cg_path()
+        if _cg_now:
+            add Transform(_cg_now, xysize=(1920, 1080)) id ("stage_cg_" + (scene_cg or "cg")) at (((silk_sd_pop if "_sd_" in (scene_cg or "") else silk_cg_kenburns)) if (silk_motion_on() and not renpy.is_in_test()) else silk_still)
         elif heroine_sprite_visible():
-            add "heroine stage sprite" xalign 0.5 ypos SPRITE_YPOS at (silk_bust_idle if silk_motion_on() else silk_still)
+            $ _closeup = current_closeup()
+            fixed:
+                xysize (1920, 1080)
+                at ((silk_stage_intimate if _closeup == "intimate" else (silk_stage_close if _closeup == "close" else silk_stage_normal)) if (silk_motion_on() and not renpy.is_in_test()) else silk_still)
+                add "heroine stage sprite" xalign 0.5 ypos SPRITE_YPOS at (silk_bust_idle if silk_motion_on() else silk_still)
         elif cream_ria_visible():
             add "ria ui bust" xalign 0.5 ypos 42 at (silk_bust_idle if silk_motion_on() else silk_still)
         elif cream_yujin_visible():

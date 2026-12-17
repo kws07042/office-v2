@@ -38,7 +38,12 @@ label yujin_r09:
     "검토를 앞두고 유진이 시안의 마지막 장에 이름을 적었다. 도현은 옆에서 연결한 자료 화면을 확인했다."
     y "오늘은 제가 끝까지 말해 볼게요. 질문이 한꺼번에 오면... 그때만 순서 좀 잡아 주실래요?"
     d "네. 자료는 여기까지 띄워 뒀어요."
-    call pc_chat("yujin", [("dohyun", "손 떨리지? 물 한 모금 마시고 시작해. 내가 옆에서 자료 딱딱 맞춰 줄게."), ("yujin", "앗, 옆에 계시면서 톡 보내시면 제가 웃음을 못 참잖아요…"), ("yujin", "근데 덕분에 덜 떨려요. 끝나고 탕비실에서 따뜻한 거 뽑아 드릴게요.")], when="오후")
+    if memory.get("yujin_r08_extra_reply") == "sweet":
+        call pc_chat("yujin", [("yujin", "도현 씨, 제 수첩 좀 가려 주세요…"), ("dohyun", "어디요? 이쪽이요?"), ("yujin", "네. 거기 오늘 날짜 보이죠?"), ("yujin", "저녁 약속에 그린 게 이렇게 큰 줄 몰랐어요.")], when="오후")
+    elif memory.get("yujin_o01_impression") == "quiet_room":
+        call pc_chat("yujin", [("yujin", "잠깐만 노트 좀 넘겨 주실래요?"), ("dohyun", "벤치에서 얘기한 그 소리요?"), ("yujin", "네. 이상하게 그날 생각하면 손이 덜 떨려요.")], when="오후")
+    else:
+        call pc_chat("yujin", [("dohyun", "손 떨리지? 물 한 모금 마시고 시작해. 내가 옆에서 자료 딱딱 맞춰 줄게."), ("yujin", "앗, 옆에 계시면서 톡 보내시면 제가 웃음을 못 참잖아요…"), ("yujin", "근데 덕분에 덜 떨려요. 끝나고 탕비실에서 따뜻한 거 뽑아 드릴게요.")], when="오후")
     "검토가 시작되자 두 질문이 한꺼번에 나왔다. 유진이 첫 장을 다시 열었다."
     $ progression_enter("yujin_r09.choice01")
     $ progression_checkpoint("yujin_r09.choice01")

@@ -11,7 +11,7 @@ init python:
     def yujin_test_common_choice():
         captions = [renpy.substitute(x.caption) for x in renpy.get_screen("choice").scope["items"]]
         if chapter.startswith("C08"):
-            return next(x for x in captions if x.startswith("차유진과"))
+            return pc_test_target("yujin")
         if "친밀한 장면" in captions[0] and len(captions) > 1:
             return captions[1]
         return captions[0]

@@ -85,8 +85,19 @@ label work_mini_coda(stage):
             d "자주 오라는 뜻으로 들을게요."
             "서윤은 웃기만 하고, 대답은 엘리베이터 문이 열릴 때까지 미뤘다."
     elif dating:
+        if not renpy.is_in_test() or getattr(store, "dopamine_choices_in_test", False):
+            if active_route == "ria":
+                call pc_chat("ria", [("ria", ri("먼저 내려가지 마. 다음 엘리베이터 타자~", "먼저 내려가지 마세요. 다음 엘리베이터 타요~")), ("dohyun", ri("알았어. 물병 챙기는 척할게.", "알았어요. 자료 챙기는 척할게요."))], when="퇴근 직전")
+            elif active_route == "jihyun":
+                call pc_chat("jihyun", [("jihyun", "다들 먼저 내려보내. 1분 뒤에 나와."), ("dohyun", "네, 팀장님.")], when="퇴근 직전")
+            elif active_route == "yujin":
+                call pc_chat("yujin", [("yujin", "도현 씨, 가방 천천히 싸실래요…? 다음 엘리베이터 타요."), ("dohyun", "좋아요. 지금 노트북 닫는 중이에요.")], when="퇴근 직전")
+            else:
+                call pc_chat("seoyun", [("seoyun", "이번 엘리베이터 만원이네~ 우리 다음 거 타자."), ("dohyun", "네. 아직 세 자리 남았는데요?"), ("seoyun", "만원이야. 조용히 해~")], when="퇴근 직전")
         $ location = "같은 날 업무를 마친 뒤 · 엘리베이터 안"
+        $ silk_sfx("elevator_open")
         "다른 동료들이 먼저 내려간 뒤, 둘만 남아 다음 엘리베이터에 탔다."
+        $ closeup("close")
         if active_route == "ria":
             r "[ri('아까는 업무 얘기라 참았어. 좀 멋있었거든.', '아까는 업무 얘기라 참았어요. 조금 멋있었거든요.')]"
             d "[ri('그럼 지금은 안 참아도 되네.', '그럼 지금은 안 참으셔도 되네요.')]"
@@ -103,6 +114,7 @@ label work_mini_coda(stage):
             d "네. 뭔데요?"
             y "아뇨. 오늘 제 쪽 보시고 웃으신 건... 저 때문에 웃으신 거 맞죠?"
             d "네. 유진 씨가 웃길래 저도 따라 웃었어요."
+            $ silk_sfx("elevator_arrive")
             y "알아요. ...앗, 리아 씨 타요! 표정 관리 하세요!"
         else:
             s "일 끝났네. 이제 나 보고 웃어도 돼."
@@ -111,6 +123,7 @@ label work_mini_coda(stage):
             d "지금은 보고 있어서요."
             "문이 열리자 지현이 서 있었다. 서윤은 태연하게 층 버튼을 누르고, 도현은 괜히 천장만 봤다."
             s "어머, 팀장님. 내려가세요? 저희도요~"
+        $ bond_moment(active_route, 1)
     $ progression_note_ending()
     return
 

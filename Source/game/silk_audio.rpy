@@ -26,8 +26,9 @@ style silk_choice_button:
 # 대본에서 bgm("id")로 지정한 곡. 다음 장면 라벨에 들어가거나 bgm_auto()를 부르면 풀린다.
 default bgm_cue = None
 default bgm_cue_manual = False
-# 환경음(빗소리 등) 이름. None이면 끈다. 파일: audio/ambience/<이름>.ogg
+# 환경음(빗소리 등) 이름. 수동 지정이 없으면 장소 문구에 맞춰 자동으로 잔잔하게 깐다.
 default bgm_ambience = None
+default bgm_ambience_manual = False
 
 init -6 python:
     import re
@@ -193,8 +194,33 @@ init -6 python:
         renpy.play(path, channel="audio")
 
 init -5 python:
-    # 환경음 채널. 음량은 효과음 막대를 따른다. 배경음과 따로 겹쳐 재생된다.
+    # 환경음 채널. 음량은 효과음 막대를 따르되 대사와 배경음을 가리지 않게 30%로 낮춰 깐다.
     renpy.music.register_channel("ambience", mixer="sfx", loop=True)
+    renpy.music.set_volume(0.30, channel="ambience")
+
+    AMBIENCE_NIGHT_WORDS = ("밤", "야근", "자정", "열한 시", "열 시", "아홉 시", "깊은")
+
+    def silk_auto_ambience(location):
+        loc = location or ""
+        if not loc or any(w in loc for w in ("메시지", "연락", "전화")):
+            return None
+        if any(w in loc for w in ("지하철", "기차")):
+            return "subway_car"
+        if any(w in loc for w in ("비 ", "비가", "비 오", "빗소리", "우산")):
+            if any(w in loc for w in ("집", "작업실", "방", "거실")):
+                return "rain_glass"
+            return "rain_awning"
+        if any(w in loc for w in ("횡단보도", "정류장", "회사 앞", "역 앞", "퇴근길", "출근길")):
+            return "crosswalk"
+        if any(w in loc for w in ("카페", "북카페", "찻집")):
+            return "cafe_room"
+        if any(w in loc for w in ("집", "작업실")) and any(w in loc for w in ("저녁",) + AMBIENCE_NIGHT_WORDS):
+            return "room_evening"
+        if any(w in loc for w in ("사무실", "회의", "디자인 작업 공간", "공용 테이블", "탕비실", "휴게 라운지", "GY브랜딩")):
+            if any(w in loc for w in AMBIENCE_NIGHT_WORDS):
+                return "office_late"
+            return "office_day"
+        return None
 
 init 8 python:
     def bgm(bgm_id):
@@ -206,14 +232,21 @@ init 8 python:
             return
         renpy.store.bgm_cue = bgm_id
         renpy.store.bgm_cue_manual = True
+        silk_audio_check()
 
     def bgm_auto():
         renpy.store.bgm_cue = None
         renpy.store.bgm_cue_manual = False
+        silk_audio_check()
 
     def amb(name=None):
-        """환경음을 켜거나(name) 끈다(None). 파일이 없으면 조용히 건너뛴다."""
-        renpy.store.bgm_ambience = name
+        """환경음을 직접 켜거나("rain_glass"), 무음으로 끄거나("silence"), 자동(None)으로 돌린다."""
+        if name is None:
+            renpy.store.bgm_ambience = None
+            renpy.store.bgm_ambience_manual = False
+        else:
+            renpy.store.bgm_ambience = None if name in ("silence", "off", "") else name
+            renpy.store.bgm_ambience_manual = True
         bgm_ambience_check()
 
     def bgm_target():
@@ -249,7 +282,11 @@ init 8 python:
         return bgm_resolve(SILK_MOOD_TO_BGM[mood], SILK_BGM[mood])
 
     def bgm_ambience_check():
-        name = renpy.store.bgm_ambience
+        st = renpy.store
+        if getattr(st, "bgm_ambience_manual", False):
+            name = st.bgm_ambience
+        else:
+            name = None if getattr(st, "ending", "") in SILK_ENDINGS else silk_auto_ambience(getattr(st, "location", ""))
         path = "audio/ambience/%s.ogg" % name if name else None
         playing = renpy.music.get_playing("ambience")
         if path and renpy.loadable(path):
@@ -265,16 +302,16 @@ init 8 python:
         target = bgm_target()
         if target == "":
             if renpy.music.get_playing("music"):
-                renpy.music.stop("music", fadeout=2.0)
+                renpy.music.stop("music", fadeout=1.4)
         elif target:
             playing = renpy.music.get_playing("music")
             looping = renpy.music.get_loop("music") or []
             if playing != target:
-                renpy.music.play(target, channel="music", loop=True, fadeout=1.5, fadein=2.0, if_changed=True)
+                renpy.music.play(target, channel="music", loop=True, fadeout=1.5, fadein=1.6, if_changed=True)
             elif looping and target not in looping:
                 # 페이드아웃 중인 같은 곡 뒤에 다른 곡(예: 메인 메뉴 곡)이 대기 중이면
                 # get_playing만으로는 같아 보인다. 대기열까지 보고 다시 맞춘다(불러오기 직후).
-                renpy.music.play(target, channel="music", loop=True, fadeout=1.5, fadein=2.0)
+                renpy.music.play(target, channel="music", loop=True, fadeout=1.5, fadein=1.6)
         bgm_ambience_check()
 
     config.start_interact_callbacks.append(silk_audio_check)
@@ -284,6 +321,8 @@ init 8 python:
         if name in BGM_SCENE_CUES or BGM_SCENE_RE.match(name):
             renpy.store.bgm_cue = BGM_SCENE_CUES.get(name)
             renpy.store.bgm_cue_manual = False
+            renpy.store.bgm_ambience = None
+            renpy.store.bgm_ambience_manual = False
 
     config.label_callbacks.append(bgm_label_callback)
 
