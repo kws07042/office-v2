@@ -114,7 +114,7 @@ testsuite common_romance:
         assert eval affinity[second] == (4 if person == second else 2)
         assert eval dating is False
         assert eval set(completed) == {"C06", "C07"}
-        click "강리아와 다음 약속 잡기 — 친구 같은 동갑, 장난 속에서 특별해지는 연애." until not screen "choice"
+        click id "pc_pick_ria" until not screen "choice"
         advance until screen "choice"
         assert eval active_route == "ria"
         assert eval memory["c08_route"] == "ria"
@@ -174,11 +174,11 @@ testsuite common_romance:
         assert eval len(_history_list) > 10
         pause 0.2
         $ history_vp = renpy.get_displayable("history", "history_viewport")
-        assert eval history_vp.xadjustment.page > 700  # evening-threshold history panel is 766 px wide
+        assert eval history_vp.xadjustment.page > 700  # history panel is wider than 700 px
         screenshot "romance-c07-history.png"
         click "돌아가기" until not screen "history"
         run FileSave("3", confirm=False)
-        click "강리아와 다음 약속 잡기 — 친구 같은 동갑, 장난 속에서 특별해지는 연애." until not screen "choice"
+        click id "pc_pick_ria" until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("W_COORD01")
         assert eval work_style == "coordinate"

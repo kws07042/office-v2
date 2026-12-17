@@ -15,8 +15,10 @@ init -10 python:
         def render(self, width, height, st, at):
             width, height = max(1, int(width)), max(1, int(height))
             # A single SVG sized to the complete widget avoids frame tile joins.
-            radius = min(self.radius, max(0, (height - 2) / 2.0))
-            markup = '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d"><rect x="1" y="1" width="%d" height="%d" rx="%s" fill="%s" stroke="%s" stroke-width="2"/></svg>' % (width, height, max(0,width-2), max(0,height-2), radius, self.fill, self.edge)
+            # 720p 기준 크기로 짜고 viewBox로 키운다(테두리·모서리도 1.5배).
+            lw, lh = max(1, int(round(width / LAYOUT_SCALE))), max(1, int(round(height / LAYOUT_SCALE)))
+            radius = min(self.radius, max(0, (lh - 2) / 2.0))
+            markup = '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" preserveAspectRatio="none"><rect x="1" y="1" width="%d" height="%d" rx="%s" fill="%s" stroke="%s" stroke-width="2"/></svg>' % (width, height, lw, lh, max(0,lw-2), max(0,lh-2), radius, self.fill, self.edge)
             picture = renpy.display.im.Data(markup.encode("utf-8"), "cream-panel-%d-%d.svg" % (width, height))
             child = renpy.render(picture, width, height, st, at)
             result = renpy.Render(width, height)
@@ -46,6 +48,7 @@ init -10 python:
         return palette.get(name, ("#fff8f2", "#864940"))[1 if history else 0]
 
     def cream_note_speaker(person, event, **kwargs):
+        heroine_speaking_callback(person, event)
         if event == "begin" and person not in ("dohyun", "narrator"):
             renpy.store.cream_focus = person
             if person in HEROINES:
@@ -94,10 +97,10 @@ init -10 python:
         return "알아가는 중"
 
     def cream_menu_open():
-        return any(renpy.get_screen(name) for name in ("save", "load", "history", "preferences", "progression_hub", "progression_cg_view", "mg_sign", "mg_cards", "mg_photo", "mg_photo_result", "mg_trim", "mg_spot", "minigame_hub", "mg_offer", "gallery", "gallery_view"))
+        return any(renpy.get_screen(name) for name in ("save", "load", "history", "preferences", "progression_hub", "progression_cg_view", "mg_sign", "mg_cards", "mg_photo", "mg_photo_result", "mg_result_card", "mg_trim", "mg_spot", "minigame_hub", "mg_offer", "gallery", "gallery_view"))
 
 image ria ui bust = DynamicDisplayable(ria_portrait_display)
-image yujin ui bust = (Transform(Crop((230, 0, 570, 850), "images/characters/yujin/ui_temp_v001.png"), zoom=1.0) if renpy.loadable("images/characters/yujin/ui_temp_v001.png") else Null())
+image yujin ui bust = (Transform(Crop((230, 0, 570, 850), "images/characters/yujin/ui_temp_v001.png"), zoom=LAYOUT_SCALE) if renpy.loadable("images/characters/yujin/ui_temp_v001.png") else Null())
 
 label cream_preview_start:
     $ cream_preview_active = True

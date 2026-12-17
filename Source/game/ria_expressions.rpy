@@ -5,7 +5,7 @@ init -5 python:
     RIA_FACE_ORIGIN = (340, 110)
     RIA_FACE_SIZE = (320, 320)
     RIA_PORTRAIT_CROP = (190, 40, 630, 850)
-    RIA_PORTRAIT_ZOOM = 0.95
+    RIA_PORTRAIT_ZOOM = 0.95 * LAYOUT_SCALE
 
     def ria_expression_full(expression):
         # Only the small face mask can replace pixels. The master body is shared.

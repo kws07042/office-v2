@@ -64,7 +64,7 @@ label start:
     scene bg plain
     call player_name_card
     if config.developer:
-        "대본 개발판 · 공통 C01~C08, 네 히로인의 개인 대본을 읽을 수 있습니다."
+        "퇴근 후, 우리 · 새로운 팀에서의 첫 출근이 시작됩니다."
         "최종 배경·표정·이벤트 CG·영상·음성은 제작 중입니다. 실제 플레이 길이와 대사의 통합 편집도 남아 있습니다."
     call prologue
     call c01
@@ -114,8 +114,8 @@ label start:
                             call ria_e01
                         "본편 결말에서 마치기 — 후일담은 이번에 읽지 않음":
                             $ remember("ria_epilogue_skipped")
-            $ chapter = "리아 · 수록 구간 종료"
-            "이번 개발판의 리아 이야기는 여기까지입니다. 유진·지현·서윤 대본도 수록되어 있으며, 최종 그림·음성·UI와 전체 읽기 편집은 준비 중입니다."
+            $ chapter = "리아 · 이야기 완료"
+            "리아와의 이야기를 모두 마쳤습니다. 다른 히로인의 이야기도 이어서 만나 보실 수 있습니다."
     elif active_route == "yujin":
         call yujin_early_route(full_route=True)
     elif active_route == "jihyun":
@@ -128,7 +128,7 @@ label start:
         $ ending = "prototype_route_selected"
         "선택한 개인 루트는 아직 수록되지 않았습니다. 이 회차의 공통 만남 기록은 저장할 수 있습니다."
     menu:
-        "수록 구간을 마쳤습니다. 처음 화면으로 돌아가기.":
+        "이야기를 마쳤습니다. 처음 화면으로 돌아가기.":
             return
 
 label end_common:

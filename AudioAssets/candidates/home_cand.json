@@ -1,0 +1,11 @@
+{
+  "bgm_id": "home",
+  "source": "AudioAssets/originals/home_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/home_01.m4a (44100 Hz, 2 ch)",
+    "trim 0.77s",
+    "loop 13.862-91.695 xfade 1.50s"
+  ],
+  "loop_start_s": 13.861931972789117,
+  "output": "AudioAssets/candidates/home_cand.wav"
+}

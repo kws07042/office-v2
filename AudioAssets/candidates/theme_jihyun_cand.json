@@ -1,0 +1,11 @@
+{
+  "bgm_id": "theme_jihyun",
+  "source": "AudioAssets/originals/theme_jihyun_02.m4a",
+  "steps": [
+    "decode AudioAssets/originals/theme_jihyun_02.m4a (44100 Hz, 2 ch)",
+    "trim 1.37s",
+    "loop 33.621-67.523 xfade 1.50s"
+  ],
+  "loop_start_s": 33.62073015873016,
+  "output": "AudioAssets/candidates/theme_jihyun_cand.wav"
+}

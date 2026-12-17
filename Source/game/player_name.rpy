@@ -126,74 +126,49 @@ screen employee_card():
     zorder 120
     $ ready = bool((mc_name_input or "").strip())
     add Solid("#17111C")
-    add silk("glow", "#B3123F", size=(900, 700)) xalign 0.5 yalign 0.55
-    text "첫 출근" font "fonts/Jua-Regular.ttf" size 30 color "#F4ECEF" xpos 64 ypos 56
-    text "오늘부터 쓸 사원증에 이름을 적어 주세요." style "mc_card_text" size 17 color "#CDBFC6" xpos 64 ypos 100
+    add silk("glow", "#B3123F", size=(1350, 1050)) xalign 0.5 yalign 0.55
+    text "첫 출근" font "fonts/Jua-Regular.ttf" size 45 color "#F4ECEF" xpos 96 ypos 84
+    text "오늘부터 쓸 사원증에 이름을 적어 주세요." style "mc_card_text" size 26 color "#CDBFC6" xpos 96 ypos 150
 
-    # 목걸이 줄과 금속 클립
-    add Solid("#22325F") xysize (26, 64) xalign 0.5 ypos 0
-    add silk("glass", "#C9CED8", 1.0, 5, "#8A909C") xysize (40, 24) xalign 0.5 ypos 58
+    # 사원증: C 묶음 gui_id_card + 사진 칸·바코드 SVG(custom_gui.rpy의 gx_id_card).
+    # 글자 좌표는 옛 156×327 그림 기준: (x, y) → 화면 (630 + 4.2x, -304 + 4.2y). 새 그림을 그 자리에 맞춰 둔다.
+    # 목걸이 줄 위쪽은 화면 밖으로 나간다.
+    add gx_id_card xpos 630 ypos -304
+    text "GY브랜딩" font "fonts/Jua-Regular.ttf" size 42 color "#FFFFFF" xpos 735 ypos 232
+    text "G Y   B R A N D I N G" style "mc_card_text" size 16 color "#C9CCD4" xpos 737 ypos 284
+    # 이름
+    text "NAME" style "mc_card_text" size 16 color "#A0969C" xpos 737 ypos 618
+    frame:
+        id "mc_name_field"
+        xpos 727 ypos 640 xysize (470, 84) padding (8, 4)
+        background None
+        input:
+            id "mc_name_input_box"
+            value VariableInputValue("mc_name_input")
+            length MC_MAX_LEN
+            font "fonts/GowunDodum-Regular.ttf" size 54 color "#1E1820"
+            xalign 0.0 yalign 0.5
+            # 기본 커서는 글꼴의 줄 높이 맨 위에서 시작해 글자보다 높게 보인다. 글자 높이에 맞춘 커서를 쓴다.
+            caret Transform(Solid("#B3123F"), xysize=(3, 46), yoffset=14)
+        if not mc_name_input:
+            text "이름 입력" font "fonts/GowunDodum-Regular.ttf" size 44 color "#CFC7CC" xalign 0.0 yalign 0.5
+    add Solid(("#B3123F" if ready else "#D9D2D6")) xysize (380, 3) xpos 735 ypos 728
+    text "기획팀  ·  연말 피칭 TF" style "mc_card_text" size 22 color "#6E6470" xpos 737 ypos 748
+    # 바코드 오른쪽: 사번·발급일
+    vbox:
+        xpos 987 ypos 824 spacing 2
+        text "EMPLOYEE NO." style "mc_card_text" size 14 color "#A0969C"
+        text mc_card_number() style "mc_card_text" size 21 color "#3A3036"
+        text ("발급 " + mc_card_today()) style "mc_card_text" size 16 color "#8A8086"
 
-    fixed:
-        xalign 0.5 ypos 92 xysize (384, 592)
-        # 그림자와 카드 몸체
-        add silk("glass", "#000000", 0.35, 20) xysize (384, 592) xpos 6 ypos 10
-        add silk("glass", "#FBFAF7", 1.0, 20) xysize (384, 592)
-        add silk("cardtop", size=(384, 150))
-        add silk("flat", "#17111C", 6) xysize (64, 12) xalign 0.5 ypos 16
-        vbox:
-            xalign 0.5 ypos 40 spacing 0
-            text "GY브랜딩" font "fonts/Jua-Regular.ttf" size 30 color "#FFFFFF" xalign 0.5
-            text "G Y   B R A N D I N G" style "mc_card_text" size 11 color "#F6D9E1" xalign 0.5
-        # 사진: 가운데, 띠 위에 걸쳐 놓는다
-        frame:
-            xalign 0.5 ypos 104 xysize (196, 240) padding (7, 7)
-            background silk("glass", "#FFFFFF", 1.0, 10, "#D9D2D6")
-            fixed:
-                add Solid("#DCE2EC")
-                add silk("flat", "#AEB8C8", 50) xysize (92, 92) xalign 0.5 ypos 38
-                add silk("bust", "#AEB8C8") xysize (150, 90) xalign 0.5 ypos 136
-        # 이름
-        text "NAME" style "mc_card_text" size 11 color "#A0969C" xalign 0.5 ypos 362
-        frame:
-            id "mc_name_field"
-            xalign 0.5 ypos 380 xysize (300, 58) padding (12, 4)
-            background None
-            input:
-                id "mc_name_input_box"
-                value VariableInputValue("mc_name_input")
-                length MC_MAX_LEN
-                font "fonts/GowunDodum-Regular.ttf" size 38 color "#1E1820"
-                xalign 0.5 yalign 0.5
-                # 기본 커서는 글꼴의 줄 높이 맨 위에서 시작해 글자보다 높게 보인다. 글자 높이에 맞춘 커서를 쓴다.
-                caret Transform(Solid("#B3123F"), xysize=(2, 32), yoffset=10)
-            if not mc_name_input:
-                text "이름 입력" font "fonts/GowunDodum-Regular.ttf" size 30 color "#CFC7CC" xalign 0.5 yalign 0.5
-        add Solid(("#B3123F" if ready else "#D9D2D6")) xysize (240, 2) xalign 0.5 ypos 440
-        text "기획팀  ·  연말 피칭 TF" style "mc_card_text" size 15 color "#6E6470" xalign 0.5 ypos 456
-        # 아래 띠: 사번, 홀로그램, 바코드
-        add silk("glass", "#F0ECEE", 1.0, 20) xysize (384, 96) ypos 496
-        add Solid("#F0ECEE") xysize (384, 40) ypos 496
-        add silk("flat", "#B3123F", 0) xysize (384, 4) ypos 496
-        vbox:
-            xpos 26 ypos 516 spacing 2
-            text "EMPLOYEE NO." style "mc_card_text" size 10 color "#A0969C"
-            text mc_card_number() style "mc_card_text" size 15 color "#3A3036"
-            text ("발급 " + mc_card_today()) style "mc_card_text" size 11 color "#8A8086"
-        add silk("glass", "#E2C46A", 1.0, 4, "#B8963A") xysize (34, 26) xpos 186 ypos 524
-        hbox:
-            xpos 238 ypos 520 spacing 2
-            for wbar in MC_BARCODE:
-                add Solid("#2B2226") xysize (wbar, 44)
-
-    text mc_card_message style "mc_card_text" size 16 color "#FF8FA8" xpos 1216 xanchor 1.0 ypos 556 text_align 1.0 xmaximum 330
+    text mc_card_message style "mc_card_text" size 24 color "#FF8FA8" xpos 1824 xanchor 1.0 ypos 834 text_align 1.0 xmaximum 495
     textbutton "사원증 받기":
         id "mc_card_confirm"
-        xpos 1216 xanchor 1.0 ypos 664 yanchor 1.0
-        padding (34, 14)
+        xpos 1824 xanchor 1.0 ypos 996 yanchor 1.0
+        padding (51, 21)
         background silk("glass", ("#B3123F" if ready else "#4A3E46"), 1.0, 10)
         hover_background silk("glass", ("#8E0E32" if ready else "#4A3E46"), 1.0, 10)
-        text_style "mc_card_text" text_color ("#FFFFFF" if ready else "#9A8E95") text_size 21
+        text_style "mc_card_text" text_color ("#FFFFFF" if ready else "#9A8E95") text_size 32
         action Function(_mc_try_confirm)
     key "K_RETURN" action Function(_mc_try_confirm)
     key "K_KP_ENTER" action Function(_mc_try_confirm)

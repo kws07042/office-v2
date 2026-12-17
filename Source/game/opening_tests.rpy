@@ -31,7 +31,7 @@ init python:
         row={"chapter": chapter,"caption":caps[idx]}
         if not opening_fixture["decisions"] or opening_fixture["decisions"][-1] != row:
             opening_fixture["decisions"].append(row)
-        return caps[idx]
+        return pc_test_target(route) if pc_choice_open() else caps[idx]
     def opening_dump():
         import os,json
         out=os.path.join(config.basedir,"opening-traces")

@@ -1,0 +1,10 @@
+{
+  "bgm_id": "credits",
+  "source": "AudioAssets/originals/credits_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/credits_01.m4a (44100 Hz, 2 ch)",
+    "trim 0.60s"
+  ],
+  "loop_start_s": null,
+  "output": "AudioAssets/candidates/credits_cand.wav"
+}

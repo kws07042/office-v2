@@ -26,29 +26,29 @@ transform silk_still:
 # 대화창: 장면이 바뀌거나 선택지·메뉴에서 돌아올 때 아래에서 올라온다.
 transform silk_panel_in:
     on show:
-        yoffset 26 alpha 0.0
+        yoffset 39 alpha 0.0
         easein 0.28 yoffset 0 alpha 1.0
     on hide:
-        easeout 0.16 yoffset 16 alpha 0.0
+        easeout 0.16 yoffset 24 alpha 0.0
 
 # 이름표: 처음엔 왼쪽에서 들어오고, 말하는 사람이 이어지면 살짝만 튄다.
 transform silk_tag_in:
     on show:
-        xoffset -26 alpha 0.0
+        xoffset -39 alpha 0.0
         easein 0.22 xoffset 0 alpha 1.0
     on replace:
-        yoffset 5 alpha 0.85
+        yoffset 8 alpha 0.85
         easein 0.14 yoffset 0 alpha 1.0
 
 transform silk_next_bob:
     yoffset 0 alpha 1.0
-    ease 0.55 yoffset 5 alpha 0.55
+    ease 0.55 yoffset 8 alpha 0.55
     ease 0.55 yoffset 0 alpha 1.0
     repeat
 
 # 선택지: 위에서부터 하나씩 떠오르고, 가리키면 오른쪽으로 비켜 선다.
 transform silk_choice_in(i=0):
-    alpha 0.0 yoffset 18
+    alpha 0.0 yoffset 27
     pause (0.04 + i * 0.07)
     easein 0.24 alpha 1.0 yoffset 0
 
@@ -63,7 +63,7 @@ transform silk_chip_glow:
     repeat
 
 # 상단 장 카드와 호감도 패널
-transform silk_header_in(dx=-40):
+transform silk_header_in(dx=-60):
     on show:
         xoffset dx alpha 0.0
         easein 0.36 xoffset 0 alpha 1.0
@@ -72,11 +72,11 @@ transform silk_quick_hover:
     on idle:
         ease 0.12 yoffset 0
     on hover:
-        ease 0.12 yoffset -3
+        ease 0.12 yoffset -5
 
 # 메인 메뉴 항목이 순서대로 미끄러져 들어온다.
 transform silk_menu_in(i=0):
-    alpha 0.0 xoffset -30
+    alpha 0.0 xoffset -45
     pause (0.15 + i * 0.08)
     easein 0.3 alpha 1.0 xoffset 0
 
@@ -87,10 +87,10 @@ transform silk_menu_hover:
         ease 0.15 zoom 1.04
 
 transform silk_gain_float:
-    alpha 0.0 yoffset 14
+    alpha 0.0 yoffset 21
     easein 0.25 alpha 1.0 yoffset 0
     pause 1.3
-    easeout 0.45 alpha 0.0 yoffset -12
+    easeout 0.45 alpha 0.0 yoffset -18
 
 transform silk_heart_pop:
     zoom 0.6
@@ -103,21 +103,21 @@ screen silk_gain(who, amount):
     if not main_menu and not event_cut_active:
         frame:
             at (silk_gain_float if silk_motion_on() else silk_still)
-            xanchor 1.0 xpos 1248 ypos 112
-            padding (16, 7, 20, 11)
+            xanchor 1.0 xpos 1872 ypos 168
+            padding (24, 11, 30, 17)
             background silk("flat", "#3B0B22", 18)
             hbox:
-                spacing 8
-                add silk("heart", True, size=(18, 18)) yalign 0.5 at (silk_heart_pop if silk_motion_on() else silk_still)
-                text SILK_GAIN_NAMES[who] font "fonts/Jua-Regular.ttf" size 17 color "#FFFDFB" outlines [] yalign 0.5
-                text ("+" + str(amount)) font "fonts/Jua-Regular.ttf" size 19 color "#FFFDFB" outlines [] yalign 0.5
+                spacing 12
+                add silk("heart", True, size=(27, 27)) yalign 0.5 at (silk_heart_pop if silk_motion_on() else silk_still)
+                text SILK_GAIN_NAMES[who] font "fonts/Jua-Regular.ttf" size 26 color "#FFFDFB" outlines [] yalign 0.5
+                text ("+" + str(amount)) font "fonts/Jua-Regular.ttf" size 29 color "#FFFDFB" outlines [] yalign 0.5
 
 # 타이틀 메뉴: 마우스를 올리면 금색 막대가 나타나고 글자가 살짝 오른쪽으로.
 transform silk_title_hover:
     on idle:
         ease 0.16 xoffset 0
     on hover, selected_hover:
-        ease 0.16 xoffset 6
+        ease 0.16 xoffset 9
 
 transform silk_title_mark:
     on idle:

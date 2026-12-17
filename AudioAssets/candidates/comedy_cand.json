@@ -1,0 +1,11 @@
+{
+  "bgm_id": "comedy",
+  "source": "AudioAssets/originals/comedy_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/comedy_01.m4a (44100 Hz, 2 ch)",
+    "trim 1.53s",
+    "loop 32.622-76.369 xfade 1.50s"
+  ],
+  "loop_start_s": 32.6222335600907,
+  "output": "AudioAssets/candidates/comedy_cand.wav"
+}

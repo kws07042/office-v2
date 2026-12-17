@@ -27,7 +27,7 @@ label yujin_o01:
     $ chapter = "유진 O01 · 전시가 끝난 뒤의 감상"
     $ location = "연인 첫 주말의 늦은 오후 · 공원 벤치"
     y "그 전시의 첫 그림요. 전 혼자 남은 방 같다고 했는데, 도현 씨는 누가 돌아올 것 같다고 하셨잖아요."
-    dn "전 돌아올 방이라 했고 유진 씨는 빈방이라 했다. 노트엔 둘 다 적혀 있다."
+    dn "나는 돌아올 방이라 했고 유진 씨는 빈방이라 했다. 노트엔 둘 다 적혀 있다."
     d "네. 의자가 좀 비뚤어져 있어서요. 유진 씨가 다르게 보신 것도 기억나요."
     y "오늘 보니까 어느 쪽이에요? 꼭 제 편일 필요는 없고요~"
     $ progression_enter("yujin_o01.choice01")
@@ -167,7 +167,7 @@ label yujin_o03:
         $ remember("yujin_o03_prepared", "기록집 후보였던 전시 입구 긴 의자에 다시 오기")
     elif memory.get("yujin_r10_page") == "one_sentence":
         $ location = "일요일 오후 · 조용한 동네 카페"
-        y "한 문장으로 한 페이지를 채우셨잖아요. 오늘도 쓰신다면 어디가 좋을까 봐 뒀어요. 또 쓰실래요?"
+        y "한 문장으로 한 페이지를 채우셨잖아요. 오늘도 쓰신다면 어디가 좋을지 봐 뒀어요. 또 쓰실래요?"
         $ remember("yujin_o03_prepared", "한 문장을 적을 수 있는 조용한 카페 자리")
     elif memory.get("yujin_r10_page") == "open_space":
         $ location = "일요일 오후 · 동네 산책길"

@@ -50,7 +50,7 @@ label yujin_r01:
     else:
         call phone_deliver("yujin_r01_reply", "dohyun", "가고 싶어요. 근데 왜 이 전시예요?", contact="yujin")
         if c06_person == "yujin" and c06_topic == "weekend":
-            call phone_deliver("yujin_r01_answer", "yujin", "지난번에 제목 보고 서로 다른 쪽 고르셨잖아요\n같은 그림 앞에서는 얼마나 다를지... 궁금해서요", contact="yujin")
+            call phone_deliver("yujin_r01_answer", "yujin", "지난번에 제목 보고 서로 다른 쪽 골랐잖아요\n같은 그림 앞에서는 얼마나 다를지... 궁금해서요", contact="yujin")
         else:
             call phone_deliver("yujin_r01_answer", "yujin", "같은 그림인데 도현 씨는 어디쯤에서 멈추실까요\n그걸 옆에서 보고 싶어서요", contact="yujin")
     if memory["yujin_r01_reply"] != "time":
@@ -146,7 +146,7 @@ label yujin_r02:
             y "그러네요. ...이제 이 그림에서 나가기가 더 싫어졌어요."
             "그림을 한 번 더 보고서야 문 쪽으로 몸을 돌렸다."
     "다음 공간으로 가려던 유진이 손을 가방 끈에서 놓았다."
-    y "다음 방까지 같이 손잡고 갈래요? 방금부터 묻고 싶었어요."
+    y "다음 방까지 같이 손 잡고 갈래요? 방금부터 묻고 싶었어요."
     $ progression_enter("yujin_r02.choice02")
     $ progression_checkpoint("yujin_r02.choice02")
     menu:
@@ -209,7 +209,7 @@ label yujin_r03:
         d "문구는 읽히고 제품도 너무 작아지지 않았네요."
         y "네. 뭘 포기할지 말고, 둘 다 살릴 방법부터 찾았어요."
     else:
-        y "이번엔 제가 설명하기 전에 질문부터 받아 볼래요. 어디에 눈이 제일 먼저 가세요?"
+        y "이번엔 제가 설명하기 전에 질문부터 드려 볼래요. 어디에 눈이 제일 먼저 가세요?"
         d "안내 문구, 그다음에 입구 방향이 보여요. 읽는 순서를 잡으신 거예요?"
         y "네, 그 순서예요. 문구 읽고 옆으로 눈을 옮기면 바로 입구가 보이게 했어요."
     $ progression_enter("yujin_r03.choice01")
@@ -240,7 +240,7 @@ label yujin_r03:
     if not memory.get("booklet_known_yujin"):
         d "동네 사진이랑 짧은 글을 작은 기록집으로 묶어 보려고요. 아직 제목도 자주 바뀌어요."
         $ remember("booklet_known_yujin")
-    y "제목부터 여쭤보면 오래 계실 거예요?"
+    y "제목부터 여쭤보면 오래 걸릴 거예요?"
     d "‘한 번 더 돌아본 골목’이요. 실제로 돌아갔거든요."
     "유진이 사진을 보다가 고개를 들어 도현을 봤다."
     y "두 사진이 거의 같은데요. 다시 찍으신 거예요?"
@@ -272,16 +272,18 @@ label yujin_r04:
     y "오늘은 제가 할 말 있다고 했잖아요. 좀 길어져도... 끝까지 들어 주실래요?"
     d "네. 오늘은 제가 질문을 잠깐 아낄게요."
     y "전시 끝나고 집에 가기가 아까웠어요. 다음엔 꼭 전시가 있어야만 보는 건 싫고요."
-    "유진이 손가락으로 메뉴판 모서리를 만지다가 손을 내려놓았다."
-    y "도현 씨랑 연인으로 만나고 싶어요. ...이건 노트에 안 적고 왔어요."
-    dn "답을 기다리는 눈을 보자 준비한 농담이 사라졌다. 다행히 하고 싶은 대답은 짧았다."
+    $ bgm("silence")
+    "유진이 메뉴판 모서리를 만지작거리던 손을 떼고, 눈을 피하지 않은 채 똑바로 도현을 바라봤다."
+    y "저…{w=0.4} 도현 씨랑 연인으로 만나고 싶어요. 이번엔 노트에 한 줄도 안 적고, 그냥 제 마음대로 말한 거예요."
+    dn "조금 떨리지만 단단한 눈빛이었다. 준비해 온 가벼운 농담이 싹 사라지고, 하고 싶은 대답 딱 하나만 남았다."
     while not dating and not memory.get("yujin_relationship_declined"):
         $ progression_enter("yujin_r04.choice01")
         $ progression_checkpoint("yujin_r04.choice01")
         menu:
             "나도 좋아한다고 답한다.":
-                d "저도 좋아해요. 그날은 또 불러 주셨으면 했는데, 다음엔 제가 먼저 만나자고 할래요."
-                y "그럼 우리... 사귀는 거죠? 아, 고백은 제가 해 놓고."
+                d "저도 많이 좋아해요. 전시 끝나고 또 불러 주시길 기다렸는데, 이제는 제가 먼저 보고 싶다고 말해도 되죠?"
+                $ bgm("confession")
+                y "그럼 우리…{w=0.3} 진짜 사귀는 거죠? 아, 고백은 제가 해 놓고 왜 제가 더 떨리죠…"
                 d "네. 저랑 사귀어요, 유진 씨."
                 $ dating = True
                 $ remember("yujin_confession_accepted")
@@ -292,7 +294,7 @@ label yujin_r04:
                 y "저도 처음이에요. 인사부터 순서만 적어 왔는데, 인사도 건너뛰었네요."
                 d "그 노트 보고 시험 치는 줄 알았으면 긴장했겠네요."
                 y "적어 온 건 전부 제 얘기라서요. 다음엔 도현 씨 얘기도 듣고 싶어요."
-                d "서툴러도 그날 말하고 싶어요. 오늘도 좋았다고요."
+                d "서툰 거 들키는 건 각오할게요. 일단 오늘 좋았어요."
                 y "저도요. 다음에 보고 싶으면 전시부터 안 찾을게요. 도현 씨 이름부터 누를래요."
                 $ yujin_prepared = True
                 $ remember("yujin_prepared_conversation")
@@ -324,7 +326,7 @@ label yujin_r04:
         "다음 데이트는 내가 정한다.":
             $ remember("yujin_next_date_plan", "dohyun_suggests")
             d "다음 토요일엔 제가 가 보고 싶은 데로 모실게요."
-            y "좋아요. 그날은 제가 처음 보는 사람으로 갈게요."
+            y "좋아요. 그날은 제가 처음 가 보는 사람처럼 갈게요."
         "가고 싶은 곳을 하나씩 가져오자고 한다.":
             $ remember("yujin_next_date_plan", "both_suggest")
             d "장소 하나씩 가져와 볼까요? 같이 보고 끌리는 쪽으로요."
@@ -334,7 +336,8 @@ label yujin_r04:
             d "유진 씨가 또 보여 주고 싶은 것도 듣고 싶어요. 이번엔 제 취향도 하나 보탤게요."
             y "좋아요. 집 가는 길에 찾아볼게요. ...사실 벌써 하나 떠올랐어요."
     $ remember("yujin_r04_next_appointment", "다음 토요일 후보, 장소와 시각은 후속 대화에서 확인")
-    "카페 앞에서 인사를 나눴다. 돌아서던 유진이 도현을 한 번 더 부르고, 대답을 듣고 나서야 걸어갔다."
+    $ silk_sfx("coat_rustle")
+    "카페 앞에서 인사를 나눴다. 돌아서던 유진이 도현의 코트 소매 끝을 살짝 잡았다 놓으며 이름을 한 번 더 부르고, 대답을 듣고 나서야 걸어갔다."
     $ remember("yujin_r04_complete")
     $ progression_note_ending()
     return

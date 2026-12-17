@@ -7,6 +7,8 @@ default date_outfit = set()
 default heroine_face_lock = {}
 default heroine_face_auto = {}
 default heroine_face_lock_location = {}
+default stage_closeup = None
+default stage_closeup_location = None
 # 히로인마다 마지막으로 보여 준 의상과 그때의 장소. 같은 장면 안에서 옷이 갑자기 바뀌지 않게 한다.
 default heroine_outfit_memory = {}
 
@@ -66,6 +68,18 @@ init -4 python:
         ("pout", ("흥", "치사", "몰라", "됐거든", "너무해", "삐졌", "반칙")),
         ("serious", ("확인", "일정", "마감", "자료", "보고", "검토", "결정", "문제", "위험", "설명", "이유", "솔직히", "진지", "결론")),
         ("smile", ("고마", "다행", "좋아", "좋네", "좋았", "재밌", "재미있", "ㅎㅎ", "후후", "맛있", "합격", "최고", "~", "♪", "!")),
+    )
+    # 갈등 장면이 아닐 때만 적용하는 은근한 설렘·유혹 표현(무표정 고백·첫밤 제안 방지).
+    ROMANTIC_BLUSH_WORDS = (
+        "사귀자", "사귀어", "사귀고 싶", "사귈래", "사귀는 거", "연인으로", "연애하고 싶",
+        "같이 밤", "밤 보내", "밤을 보내", "자고 가", "집에 가지 마", "그냥 가지 마",
+        "내일 아침까지", "얼굴이 너무 가까", "귀까지 새빨개", "얼굴 빨개", "볼이 붉",
+        "심장", "떨려", "떨리네", "떨리는데", "떨릴 줄", "잠깐 기대도", "기대고 싶", "손 잡고 싶",
+        "그 말에 약한", "탐나지만",
+    )
+    ROMANTIC_SMILE_WORDS = (
+        "더 있다", "조금만 더 있", "일찍 가자", "얼굴 한 번 더", "얼굴 보니까", "팔짱",
+        "기다렸어", "기다렸는데", "내 옆자리", "오래 볼 사람",
     )
     # 갈등·이별 장면(장 제목으로 판별)에서는 "!"·"~"만으로 웃지 않고, 크게 웃음·삐짐도 쓰지 않는다.
     TENSE_CHAPTER_MARKERS = ("R13 ·", "R14 ·", "재미없는 날의 대답", "결론부터 말할게", "제 말로 할게요", "농담 없이 하는 말")
@@ -156,6 +170,8 @@ init -4 python:
         tense = heroine_tense_scene(chapter)
         if any(word in text for word in STRONG_SAD_WORDS) and not text.rstrip().endswith("~"):
             return "sad"
+        if not tense and any(word in text for word in ROMANTIC_BLUSH_WORDS):
+            return "blush"
         for face, words in FACE_RULES:
             if tense and face == "smile":
                 words = tuple(word for word in words if word not in TENSE_IGNORED_MARKS)
@@ -163,6 +179,8 @@ init -4 python:
                 if tense and face in ("laugh", "pout"):
                     return "neutral"
                 return face
+        if not tense and any(word in text for word in ROMANTIC_SMILE_WORDS):
+            return "smile"
         return "neutral"
 
     def heroine_resolve_face(face, outfit, pose, who="ria"):
@@ -189,6 +207,23 @@ init -4 python:
             st.heroine_face_lock_location[who] = _hs_place()
         else:
             st.heroine_face_lock.pop(who, None)
+
+    def closeup(mode="close"):
+        """리깅·파츠 합성과 충돌하지 않는 무대 카메라 거리 조절('close' 반 걸음, 'intimate' 바스트업, None 기본)."""
+        st = renpy.store
+        if mode in ("close", "intimate"):
+            st.stage_closeup = mode
+            st.stage_closeup_location = _hs_place()
+        else:
+            st.stage_closeup = None
+            st.stage_closeup_location = None
+
+    def current_closeup():
+        st = renpy.store
+        mode = getattr(st, "stage_closeup", None)
+        if mode and getattr(st, "stage_closeup_location", None) == _hs_place():
+            return mode
+        return "normal"
 
     def heroine_sprite_path(who, place=None):
         outfit = heroine_outfit(who, place)
@@ -222,6 +257,7 @@ init -4 python:
     # 무대에 놓는 크기: 전신을 자르지 않고 그려 다리는 대화창 뒤·아래로 이어지게 한다.
     # 184장 중 손이 가장 낮은 그림(리아 생활복 pose02)의 손끝이 569px이라, 92%로 줄이고 ypos 2에 두면
     # 모든 히로인의 손이 대화창 윗선(536) 위에 보인다. 게임용 사본은 676×1014.
+    # (위 숫자는 1280x720 기준. 1920x1080 전환 뒤 화면 좌표는 LAYOUT_SCALE배: 대화창 윗선 804.)
     SPRITE_SIZE = (676, 1014)
 
     # 고해상도 입상(예: 1024×1536)은 같은 배치를 그대로 키운 그림이다. 픽셀 좌표로 자르는 곳은 이 배율을 곱한다.
@@ -231,7 +267,7 @@ init -4 python:
         except Exception:
             return 1.0
     SPRITE_ZOOM = 0.92
-    SPRITE_YPOS = 2
+    SPRITE_YPOS = 3
 
     # 입상 크기 맞추기: 그림마다 인물이 캔버스를 채우는 높이가 조금씩 달라(936~989px) 옷을 갈아입으면
     # 눈높이가 바뀌고, 네 명의 키도 모두 같아 보였다. 그림마다 실제 머리끝·발끝(SPRITE_METRICS.json)을 재서
@@ -242,15 +278,15 @@ init -4 python:
             SPRITE_METRICS = _sp_json.load(_sp_file)
     except Exception:
         SPRITE_METRICS = {}
-    SPRITE_BASE_HEIGHT = 960 * SPRITE_ZOOM          # 기준 키(화면 px): 지금까지 평균 크기
-    SPRITE_FEET_Y = SPRITE_YPOS + (27 + 960) * SPRITE_ZOOM
+    SPRITE_BASE_HEIGHT = 960 * SPRITE_ZOOM * LAYOUT_SCALE          # 기준 키(화면 px): 지금까지 평균 크기
+    SPRITE_FEET_Y = SPRITE_YPOS + (27 + 960) * SPRITE_ZOOM * LAYOUT_SCALE
     HEROINE_HEIGHT = {"seoyun": 1.0, "jihyun": 0.985, "ria": 0.97, "yujin": 0.955}
     OUTFIT_SHOE = {"home": 0.985}
 
     def heroine_sprite_fit(path, who, outfit):
         box = SPRITE_METRICS.get(path)
         if not box:
-            return SPRITE_ZOOM, 0
+            return SPRITE_ZOOM * LAYOUT_SCALE, 0
         top, bottom = box
         zoom = SPRITE_BASE_HEIGHT * HEROINE_HEIGHT.get(who, 1.0) * OUTFIT_SHOE.get(outfit, 1.0) / float(bottom - top)
         return zoom, int(round(SPRITE_FEET_Y - bottom * zoom - SPRITE_YPOS))
@@ -260,7 +296,19 @@ init -4 python:
             return Null(), None
         who = renpy.store.cream_focus
         path = heroine_sprite_path(who)
-        zoom, dy = heroine_sprite_fit(path, who, path.split("/")[-1].split("_")[1])
+        _, outfit, pose, expression = path.split("/")[-1][:-4].split("_")
+        if face_parts_ready(who, outfit, pose):
+            # 표정 파츠가 있으면 neutral 몸 입상 위에 얼굴만 겹친다(몸·머리·포즈는 그대로).
+            wanted = heroine_face(who)
+            parts = face_parts_expressions(who, outfit, pose)
+            seen = set()
+            while wanted not in parts and wanted not in seen:
+                seen.add(wanted)
+                wanted = next((alt for alt in SPRITE_FALLBACK.get(wanted, ()) if alt in parts), "neutral")
+            base = "images/characters/%s/%s_%s_%s_neutral.png" % (who, who, outfit, pose)
+            zoom, dy = heroine_sprite_fit(base, who, outfit)
+            return Transform(heroine_face_composite(who, outfit, pose, wanted if wanted in parts else "neutral"), zoom=zoom, yoffset=dy), None
+        zoom, dy = heroine_sprite_fit(path, who, outfit)
         return Transform(path, zoom=zoom, yoffset=dy), None
 
 image heroine stage sprite = DynamicDisplayable(heroine_sprite_display)

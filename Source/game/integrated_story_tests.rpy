@@ -7,7 +7,7 @@ init python:
     config.history_callbacks.append(integrated_record)
     def integrated_done():
         sc = renpy.get_screen("choice")
-        return bool(sc and any("수록 구간을 마쳤습니다" in i.caption for i in sc.scope["items"]))
+        return bool(sc and any("이야기를 마쳤습니다" in i.caption for i in sc.scope["items"]))
     def integrated_caption():
         caps = [renpy.substitute(i.caption) for i in renpy.get_screen("choice").scope["items"]]
         v = integrated_fixture["case"] % 2
@@ -37,7 +37,7 @@ init python:
         row = {"chapter": chapter, "caption": caps[i]}
         if not integrated_fixture["choices"] or integrated_fixture["choices"][-1] != row:
             integrated_fixture["choices"].append(row)
-        return caps[i]
+        return pc_test_target(route) if pc_choice_open() else caps[i]
     def integrated_dump():
         import os, json
         out = os.path.join(config.basedir, "review-output", "integrated-v1")

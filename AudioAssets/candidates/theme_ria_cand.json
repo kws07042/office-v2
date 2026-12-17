@@ -1,0 +1,11 @@
+{
+  "bgm_id": "theme_ria",
+  "source": "AudioAssets/originals/theme_ria_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/theme_ria_01.m4a (44100 Hz, 2 ch)",
+    "trim 0.45s",
+    "loop 6.479-108.369 xfade 1.50s"
+  ],
+  "loop_start_s": 6.47946485260771,
+  "output": "AudioAssets/candidates/theme_ria_cand.wav"
+}

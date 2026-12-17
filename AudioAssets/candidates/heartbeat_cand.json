@@ -1,0 +1,11 @@
+{
+  "bgm_id": "heartbeat",
+  "source": "AudioAssets/originals/heartbeat_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/heartbeat_01.m4a (44100 Hz, 2 ch)",
+    "trim 0.08s",
+    "loop 5.851-101.889 xfade 1.50s"
+  ],
+  "loop_start_s": 5.851,
+  "output": "AudioAssets/candidates/heartbeat_cand.wav"
+}

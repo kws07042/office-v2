@@ -1,0 +1,11 @@
+{
+  "bgm_id": "theme_seoyun",
+  "source": "AudioAssets/originals/theme_seoyun_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/theme_seoyun_01.m4a (44100 Hz, 2 ch)",
+    "trim 2.62s",
+    "loop 4.011-143.331 xfade 1.50s"
+  ],
+  "loop_start_s": 4.011349206349206,
+  "output": "AudioAssets/candidates/theme_seoyun_cand.wav"
+}

@@ -26,6 +26,13 @@ init -9 python:
         "qsave": '<path d="M10 2L4 10h5l-1 6 6-8H9z"/>',
         "qload": '<path d="M4.5 10a4.5 4.5 0 1 0 1.3-4.2M4 3v3.5h3.5"/>',
         "album": '<rect x="3" y="4" width="12" height="10" rx="1.5"/><path d="M3 12l4-3.5 3 2.5 2-1.5 3 2.5"/>',
+        "hide": '<path d="M2 9s2.6-4.8 7-4.8 7 4.8 7 4.8-2.6 4.8-7 4.8S2 9 2 9z"/><circle cx="9" cy="9" r="2.1"/><path d="M3.5 15L14.5 3"/>',
+        # 대화창 조작 줄(목업 스타일): 기록은 문서, 메뉴는 세 줄.
+        "log": '<rect x="4" y="2.5" width="10" height="13" rx="1.5"/><path d="M6.5 6.5h5M6.5 9.5h5M6.5 12.5h3"/>',
+        "burger": '<path d="M3 5h12M3 9h12M3 13h12"/>',
+        "calendar": '<rect x="3" y="4" width="12" height="11" rx="1.5"/><path d="M3 8h12M6.5 2.5v3M11.5 2.5v3"/>',
+        "pin": '<path d="M9 16s5-4.6 5-8.6A5 5 0 0 0 4 7.4C4 11.4 9 16 9 16z"/><circle cx="9" cy="7.5" r="1.8"/>',
+        "padlock": '<rect x="4" y="8" width="10" height="7.5" rx="1.5"/><path d="M6.2 8V6a2.8 2.8 0 0 1 5.6 0v2"/>',
     }
     SILK_ENGLISH = {"강리아": "Kang Ria", "백지현": "Baek Jihyun", "차유진": "Cha Yujin", "한서윤": "Han Seoyun"}
 
@@ -41,8 +48,11 @@ init -9 python:
             if self.fixed_size:
                 width, height = self.fixed_size
             width, height = max(1, int(width)), max(1, int(height))
-            body = self.builder(width, height, *self.args)
-            markup = '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d">%s</svg>' % (width, height, body)
+            # 그림 함수는 720p 기준 크기(실제의 1/LAYOUT_SCALE)로 SVG를 짜고, viewBox로 실제 크기에 맞춰 그린다.
+            # 테두리 두께·둥근 모서리·그림자 같은 그림 안 숫자가 화면 해상도와 함께 커진다.
+            lw, lh = max(1, int(round(width / LAYOUT_SCALE))), max(1, int(round(height / LAYOUT_SCALE)))
+            body = self.builder(lw, lh, *self.args)
+            markup = '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d" preserveAspectRatio="none">%s</svg>' % (width, height, lw, lh, body)
             data = markup.encode("utf-8")
             picture = renpy.display.im.Data(data, "silk-%s.svg" % hashlib.sha1(data).hexdigest())
             child = renpy.render(picture, width, height, st, at)
@@ -182,6 +192,21 @@ init -9 python:
             "card_empty": (paper, SILK["silk_c"], None, 4),
             "night": (SILK["night"], SILK["night"], wine, None),
         }
+        # 목업 스타일(UI 리디자인): 아이보리·흰 면 + 웜그레이 가는 선 + 부드러운 그림자, 고른 상태만 장미색.
+        # gx_soft는 custom_gui.rpy(init -8)에 있다. 밤 면(night)은 예전 그림 그대로.
+        soft = {
+            "panel": lambda: gx_soft(GX_IVORY, 0.97, "#E3DAD2", 1.5, r=30),
+            "button": lambda: gx_pill,
+            "hover": lambda: gx_pill_hover,
+            "selected": lambda: gx_filter_on,
+            "soft": lambda: gx_soft("#EFE9E3", 1.0, "#DCD2C9", 1.5, r=40, shadow=False),
+            "quiet": lambda: gx_soft("#FFFFFF", 0.92, "#E3DAD2", 1.5, r=40, shadow=False),
+            "card": lambda: gx_slot_card,
+            "card_on": lambda: gx_slot_card_hover,
+            "card_empty": lambda: gx_gallery_locked,
+        }
+        if kind in soft and "gx_soft" in globals():
+            return soft[kind]()
         fill, edge, shadow, radius = table[kind]
         return silk("pill", fill, edge, shadow, radius)
 
@@ -216,11 +241,12 @@ init -9 python:
         return SILK["ink"]
 
     # 대화창 종이 이름표 왼쪽 띠 색: 리아 금갈색, 지현 와인, 유진 은회색(머리색), 서윤 보라, 도현·그 밖의 인물 검정.
+    # 이름표 세로 막대의 히로인 시그니처 색: 지현 버건디, 유진 올리브, 리아 피치, 서윤 슬레이트블루.
     SILK_TAG_STRIPE = {
-        "강리아": "#765019", "리아": "#765019",
-        "백지현": "#923F44", "지현": "#923F44",
-        "차유진": "#A39FAD", "유진": "#A39FAD",
-        "한서윤": "#654B85", "서윤": "#654B85",
+        "강리아": "#F3A27F", "리아": "#F3A27F",
+        "백지현": "#8C2341", "지현": "#8C2341",
+        "차유진": "#7C8235", "유진": "#7C8235",
+        "한서윤": "#5B6E96", "서윤": "#5B6E96",
     }
 
     def silk_name_tag_color(who):
@@ -265,51 +291,63 @@ transform silk_tilt:
     rotate_pad False
     subpixel True
 
-image silk ground = SilkSVG(silk_b_ground, size=(1280, 720))
+image silk ground = SilkSVG(silk_b_ground, size=(1920, 1080))
 
+# 선택지 줄: gui/custom/choice_idle·choice_hover(9조각). 친밀한 장면으로 이어지는 줄은 choice_intimate.
 style silk_choice_button is button:
-    background silk("flat", "#FFF8F2EE", 14)
-    hover_background silk("flat", "#9A2144", 14)
-    selected_background silk("flat", "#9A2144", 14)
-    padding (28, 16, 30, 18)
-    yminimum 66
+    background gx_choice_idle
+    hover_background gx_choice_hover
+    selected_background gx_choice_hover
+    padding (30, 14, 24, 16)
+    yminimum 89
     xfill True
     keyboard_focus True
 style silk_choice_num is default:
     font "fonts/Pretendard-Regular.otf"
-    size 20
-    kerning 1.5
-    color "#8E1C3D"
-    hover_color "#E9C98E"
-    selected_color "#E9C98E"
+    size 26
+    kerning 1.0
+    color "#626977"
+    hover_underline True
+    selected_underline True
+    hover_color "#FFFFFF"
+    selected_color "#FFFFFF"
     outlines []
 style silk_choice_sub is default:
     font "fonts/Pretendard-Regular.otf"
-    size 15
+    size 23
     color "#6E4553"
-    hover_color "#F3E7EA"
-    selected_color "#F3E7EA"
+    hover_color "#FFFFFF"
+    selected_color "#FFFFFF"
     outlines []
 
 style silk_choice_text is default:
     font "fonts/Pretendard-Regular.otf"
-    size 20
-    color "#2A1420"
-    hover_color "#FFFDFB"
-    selected_color "#FFFDFB"
+    size 27
+    color "#2B2F38"
+    hover_color "#FFFFFF"
+    selected_color "#FFFFFF"
     outlines []
-    line_spacing 5
+    line_spacing 6
     yalign 0.5
+
+style silk_choice_num_on_pink is silk_choice_num:
+    color "#FFE3EA"
+    hover_color "#FFFFFF"
+    selected_color "#FFFFFF"
+style silk_choice_text_on_pink is silk_choice_text:
+    color "#FFFFFF"
+    hover_color "#FFFFFF"
+    selected_color "#FFFFFF"
 
 style silk_quick_button is button:
     background None
-    hover_background None
+    hover_background silk("flat", "#FFFFFF30", 12)
     insensitive_background None
-    padding (9, 6, 10, 6)
+    padding (0, 0)
 style silk_quick_text is default:
     font "fonts/Pretendard-Regular.otf"
-    size 13
-    kerning 0.8
+    size 20
+    kerning 1.2
     color "#FFF8F2A8"
     hover_color "#E9C98E"
     selected_color "#E9C98E"
@@ -321,12 +359,12 @@ style silk_menu_button is button:
     background silk_surface("quiet")
     hover_background silk_surface("selected")
     selected_background silk_surface("selected")
-    padding (10, 10, 14, 15)
-    xsize 224
-    ysize 77
+    padding (15, 15, 21, 23)
+    xsize 336
+    ysize 116
 style silk_menu_text is default:
     font "fonts/Jua-Regular.ttf"
-    size 24
+    size 36
     color "#3B0B22"
     hover_color "#FFFDFB"
     selected_color "#FFFDFB"
@@ -334,7 +372,7 @@ style silk_menu_text is default:
     xalign 0.5
 style silk_menu_caption is default:
     font "fonts/PlayfairDisplay-Italic.ttf"
-    size 13
+    size 20
     color "#6E4553"
     hover_color "#F6E4DC"
     selected_color "#F6E4DC"
@@ -344,36 +382,36 @@ style silk_menu_caption is default:
 style silk_small_button is button:
     background silk_surface("button")
     hover_background silk_surface("hover")
-    padding (16, 8, 20, 13)
+    padding (24, 12, 30, 20)
 style silk_small_button_text is button_text:
-    size 15
+    size 23
 
 # 타이틀 세로 메뉴
 style silk_title_button is button:
     background None
     hover_background None
-    padding (0, 6, 24, 6)
-    xminimum 330
+    padding (0, 9, 36, 9)
+    xminimum 495
 style silk_title_text is default:
     font "fonts/GowunDodum-Regular.ttf"
-    size 23
+    size 35
     color "#FFF8F2"
     hover_color "#E9C98E"
     selected_color "#E9C98E"
-    outlines [(1, "#1E0C1644", 0, 1)]
+    outlines [(2, "#1E0C1644", 0, 2)]
 style silk_title_caption is default:
     font "fonts/PlayfairDisplay-Italic.ttf"
-    size 14
+    size 21
     color "#E9C98EB0"
     hover_color "#E9C98E"
     outlines []
 style silk_title_small is button:
     background None
     hover_background None
-    padding (6, 4)
+    padding (9, 6)
 style silk_title_small_text is default:
     font "fonts/Pretendard-Regular.otf"
-    size 13
+    size 20
     color "#FFF8F2B0"
     hover_color "#E9C98E"
     outlines []

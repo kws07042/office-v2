@@ -1,0 +1,11 @@
+{
+  "bgm_id": "office_work",
+  "source": "AudioAssets/originals/office_work_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/office_work_01.m4a (44100 Hz, 2 ch)",
+    "trim 2.14s",
+    "loop 34.516-117.737 xfade 1.50s"
+  ],
+  "loop_start_s": 34.51585260770975,
+  "output": "AudioAssets/candidates/office_work_cand.wav"
+}

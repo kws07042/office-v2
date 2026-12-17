@@ -1,0 +1,11 @@
+{
+  "bgm_id": "late_night",
+  "source": "AudioAssets/originals/late_night_02.m4a",
+  "steps": [
+    "decode AudioAssets/originals/late_night_02.m4a (44100 Hz, 2 ch)",
+    "trim 2.13s",
+    "loop 16.604-147.843 xfade 1.50s"
+  ],
+  "loop_start_s": 16.603743764172336,
+  "output": "AudioAssets/candidates/late_night_cand.wav"
+}

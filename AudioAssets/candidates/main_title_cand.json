@@ -1,0 +1,11 @@
+{
+  "bgm_id": "main_title",
+  "source": "AudioAssets/originals/main_title_02.m4a",
+  "steps": [
+    "decode AudioAssets/originals/main_title_02.m4a (44100 Hz, 2 ch)",
+    "trim 2.52s",
+    "loop 39.226-109.815 xfade 1.50s"
+  ],
+  "loop_start_s": 39.22556689342404,
+  "output": "AudioAssets/candidates/main_title_cand.wav"
+}

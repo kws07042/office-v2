@@ -1,0 +1,11 @@
+{
+  "bgm_id": "ending_closed",
+  "source": "AudioAssets/originals/ending_closed_01.m4a",
+  "steps": [
+    "decode AudioAssets/originals/ending_closed_01.m4a (44100 Hz, 2 ch)",
+    "trim 0.99s",
+    "loop 14.806-88.367 xfade 1.50s"
+  ],
+  "loop_start_s": 14.805730158730158,
+  "output": "AudioAssets/candidates/ending_closed_cand.wav"
+}

@@ -35,23 +35,23 @@ style office_choice_button is button:
     background office_ui_surface("choice", radius=2)
     hover_background office_ui_surface("choice_hover", radius=2)
     selected_background office_ui_surface("choice_hover", radius=2)
-    padding (24, 11)
-    yminimum 52
+    padding (36, 17)
+    yminimum 78
     xfill True
     keyboard_focus True
 style office_choice_button_text is button_text:
     font "fonts/Pretendard-Regular.otf"
-    size 20
+    size 30
     color "#fff5ed"
     hover_color "#34272a"
     selected_color "#34272a"
     outlines []
     text_align 0.0
     xalign 0.0
-    line_spacing 4
+    line_spacing 6
 
 style office_scrollbar is vscrollbar:
-    xsize 6
+    xsize 9
     base_bar Solid("#e9dbd5")
     thumb Solid("#9b817a")
     unscrollable "hide"

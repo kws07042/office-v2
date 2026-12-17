@@ -1,0 +1,11 @@
+{
+  "bgm_id": "theme_yujin",
+  "source": "AudioAssets/originals/theme_yujin_02.m4a",
+  "steps": [
+    "decode AudioAssets/originals/theme_yujin_02.m4a (44100 Hz, 2 ch)",
+    "trim 0.92s",
+    "loop 20.379-97.191 xfade 1.50s"
+  ],
+  "loop_start_s": 20.379301587301587,
+  "output": "AudioAssets/candidates/theme_yujin_cand.wav"
+}
