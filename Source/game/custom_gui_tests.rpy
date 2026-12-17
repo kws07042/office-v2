@@ -78,8 +78,11 @@ testsuite custom_gui_checks:
     testcase dialogue_speakers_and_narration:
         run Start("test_silk_speakers")
         pause 0.9
-        assert eval gx_speaker_bar("강리아") == "#F3A27F" and gx_speaker_bar("지현") == "#8C2341"
-        assert eval gx_speaker_bar("유진") == "#7C8235" and gx_speaker_bar("한서윤") == "#5B6E96"
+        # 히로인 색 = 머리색(리아 금발, 지현 와인 레드, 유진 애쉬 그레이, 서윤 푸른 흑발). 도현은 흰 이름표 + 먹색 글자.
+        assert eval gx_speaker_bar("강리아") == "#D9A75B" and gx_speaker_bar("지현") == "#8E2433"
+        assert eval gx_speaker_bar("유진") == "#7F7A76" and gx_speaker_bar("한서윤") == "#323A58"
+        assert eval silk_name_text_color("강리아") == "#3F2A0C" and silk_name_text_color("서윤") == "#FFFFFF"
+        assert eval silk_name_text_color("도현") == SILK_TAG_INK and not silk_is_heroine_speaker("도현")
         advance
         pause 0.3
         screenshot "gx-dialogue-jihyun.png"
@@ -101,7 +104,7 @@ testsuite custom_gui_checks:
         assert screen "confirm" timeout 3.0
         pause 0.3
         screenshot "gx-confirm.png"
-        click "아니요" until not screen "confirm"
+        click "취소" until not screen "confirm"
         pause 0.5
         screenshot "gx-save-filled.png"
         click "돌아가기" until not screen "save"
@@ -110,12 +113,10 @@ testsuite custom_gui_checks:
         run Start("test_cream_long")
         pause 0.9
         click "설정" until screen "preferences"
-        click id "pref_tab_text"
+        # 폰 한 벌 설정: 화면·글자·소리·연출 묶음이 한 화면에 모두 보인다.
+        assert eval renpy.get_screen("preferences") is not None
         pause 0.3
         screenshot "gx-preferences-text.png"
-        click id "pref_tab_sound"
-        pause 0.3
-        screenshot "gx-preferences-sound.png"
 
     testcase progression_panel:
         run Start("test_cream_long")

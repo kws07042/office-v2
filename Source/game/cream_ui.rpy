@@ -38,11 +38,12 @@ init -10 python:
 
     def cream_speaker_color(who, history=False):
         # Light fills over artwork; darker companions on the cream history panel.
+        # 히로인 머리색 계열(silk_ui.rpy의 SILK_TAG_STRIPE와 같은 색상): 밝은 쪽, 짙은 쪽.
         palette = {
-            "강리아": ("#F4D298", "#765019"), "리아": ("#F4D298", "#765019"),
-            "백지현": ("#F2A89C", "#923F44"), "지현": ("#F2A89C", "#923F44"),
-            "차유진": ("#D7D3DB", "#5E5A69"), "유진": ("#D7D3DB", "#5E5A69"),
-            "한서윤": ("#D5C6F1", "#654B85"), "서윤": ("#D5C6F1", "#654B85"),
+            "강리아": ("#F2D49A", "#80591C"), "리아": ("#F2D49A", "#80591C"),
+            "백지현": ("#F0A0AA", "#8E2433"), "지현": ("#F0A0AA", "#8E2433"),
+            "차유진": ("#DAD6D2", "#66615D"), "유진": ("#DAD6D2", "#66615D"),
+            "한서윤": ("#B9C3E6", "#323A58"), "서윤": ("#B9C3E6", "#323A58"),
         }
         name = (who or "").split(" · ", 1)[0]
         return palette.get(name, ("#fff8f2", "#864940"))[1 if history else 0]

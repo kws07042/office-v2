@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>퇴근 후, 우리 — 대화창·선택지 4안 v001 (메신저 느낌 제거)</title>
+<!-- 오프라인 시안. 외부 CDN·원격 글꼴 없음. Ren'Py 미반영. -->
+<style>
+@font-face{font-family:"Pretendard";src:url("../Source/game/fonts/Pretendard-Regular.otf");font-weight:400}
+@font-face{font-family:"AW Sans";src:local("Noto Sans KR"),local("NotoSansKR-VF");font-weight:100 900}
+@font-face{font-family:"Playfair";src:url("../Source/game/fonts/PlayfairDisplay-Italic.ttf");font-style:italic}
+:root{--ui:"AW Sans","Pretendard",sans-serif;--pf:"Playfair",serif;--a:#F2B54A;--ad:#2E1F00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1b1d22;color:#ddd;font-family:var(--ui);padding:36px 40px 80px}
+.doc-head{max-width:1800px;margin:0 auto 26px}
+.doc-head h1{font:600 22px var(--ui);color:#fff}
+.doc-head p{font-size:14px;color:#9a9ca4;margin-top:6px;line-height:1.65}
+.set{max-width:1800px;margin:0 auto 46px}
+.set h2{font:600 19px var(--ui);color:#fff;margin-bottom:4px}.set h2 em{font-style:normal;color:#E0B067;margin-right:10px}
+.set p{font-size:13.5px;color:#9a9ca4;margin-bottom:12px;line-height:1.6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000}
+.frame{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font-family:var(--ui);-webkit-font-smoothing:antialiased;word-break:keep-all;color:#fff}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.sp{position:absolute;bottom:-330px;height:1340px}
+.abs{position:absolute}
+.qm{z-index:5;display:flex;gap:26px;font:500 17px var(--ui);letter-spacing:.04em}
+.qm span.on{color:var(--a)}
+
+/* 1 와이드 유리 띠 */
+.v1 .band{left:0;right:0;bottom:-2px;height:272px;background:linear-gradient(0deg,rgba(14,16,26,.86),rgba(14,16,26,.62));backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.16)}
+.v1 .nm{left:300px;bottom:206px;font:700 30px var(--ui);display:flex;align-items:baseline;gap:14px}
+.v1 .nm::before{content:"";position:absolute;left:-26px;top:8px;width:6px;height:28px;border-radius:3px;background:var(--hc)}
+.v1 .nm small{font:italic 22px var(--pf);color:#B9BCC6}
+.v1 .tx{left:300px;right:300px;bottom:96px;font:500 33px/1.6 var(--ui)}
+.v1 .tx.narr{color:#D9DBE2}
+.v1 .qm{right:300px;bottom:28px;color:#9EA1AC}
+.v1 .chs{left:0;right:0;top:250px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.v1 .chs div{width:960px;text-align:center;font:600 29px var(--ui);padding:22px;border-radius:12px;background:rgba(14,16,26,.62);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18)}
+.v1 .chs div.on{background:var(--a);color:var(--ad);border-color:var(--a)}
+
+/* 2 이름표 박스 */
+.v2 .box{left:250px;right:250px;bottom:40px;height:236px;background:rgba(253,251,247,.95);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.25);color:#2A2730;outline:2px solid rgba(255,255,255,.7);outline-offset:-10px}
+.v2 .plate{left:290px;bottom:252px;background:var(--hp,var(--hc));color:var(--ht,#fff);font:700 28px var(--ui);padding:10px 34px 11px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.v2 .tx{left:320px;right:320px;top:856px;font:500 32px/1.6 var(--ui);color:#2A2730}
+.v2 .tx.narr{color:#5E5A66}
+.v2 .nx{right:290px;bottom:62px;width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:14px solid var(--hc)}
+.v2 .qm{left:320px;bottom:58px;color:#A49FAA;font-size:16px}
+.v2 .chs{left:0;right:0;top:230px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.v2 .chs div{width:900px;font:600 29px var(--ui);padding:20px 30px 20px 40px;border-radius:12px;background:rgba(253,251,247,.95);color:#2A2730;box-shadow:0 8px 22px rgba(0,0,0,.2);position:relative}
+.v2 .chs div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;border-radius:12px 0 0 12px;background:#E1DCE4}
+.v2 .chs div.on{background:var(--hc);color:#fff}.v2 .chs div.on::before{background:rgba(255,255,255,.55)}
+
+/* 3 자막형 */
+.v3 .grad{position:absolute;left:0;right:0;bottom:0;height:470px;background:linear-gradient(0deg,rgba(10,12,22,.88) 20%,rgba(10,12,22,0))}
+.v3 .lgrad{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,22,.7),rgba(10,12,22,.25) 55%,rgba(10,12,22,0) 70%)}
+.v3 .nm{left:160px;bottom:236px;font:700 28px var(--ui);color:var(--hl);display:flex;align-items:center;gap:16px}
+.v3 .nm::after{content:"";width:70px;height:2px;background:var(--hl);opacity:.7}
+.v3 .tx{left:160px;right:560px;bottom:104px;font:500 38px/1.6 var(--ui);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.v3 .tx.narr{color:#D5D7DE;font-weight:400}
+.v3 .qm{left:160px;bottom:40px;color:#8E919C}
+.v3 .chs{left:160px;top:250px;display:flex;flex-direction:column;gap:30px}
+.v3 .chs div{font:500 34px var(--ui);color:#E4E5EA;display:flex;align-items:center;gap:22px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.v3 .chs div i{font:italic 26px var(--pf);color:#8E919C;width:26px}
+.v3 .chs div.on{color:var(--a);font-weight:700}
+.v3 .chs div.on i{color:var(--a)}
+.v3 .chs div.on::after{content:"";width:120px;height:2px;background:var(--a)}
+
+/* 4 사선 컷 */
+.v4 .box{left:130px;right:130px;bottom:44px;height:236px;background:rgba(20,22,34,.86);backdrop-filter:blur(12px);clip-path:polygon(2.4% 0,100% 0,97.6% 100%,0 100%)}
+.v4 .tag{left:210px;bottom:250px;background:var(--hc);transform:skewX(-14deg);padding:10px 40px;box-shadow:6px 6px 0 rgba(0,0,0,.25)}
+.v4 .tag b{display:block;transform:skewX(14deg);font:800 30px var(--ui)}
+.v4 .stripe{left:130px;right:130px;bottom:276px;height:4px;background:linear-gradient(90deg,var(--hc),transparent 60%);clip-path:polygon(0.8% 0,100% 0,100% 100%,0 100%)}
+.v4 .tx{left:250px;right:300px;bottom:108px;font:500 33px/1.6 var(--ui)}
+.v4 .tx.narr{color:#CFD2DA}
+.v4 .qm{right:260px;bottom:62px;color:#8E919C}
+.v4 .chs{left:0;right:0;top:220px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.v4 .chs div{width:900px;transform:skewX(-14deg);background:rgba(20,22,34,.84);border-left:8px solid rgba(255,255,255,.25);padding:20px 40px;box-shadow:6px 6px 0 rgba(0,0,0,.2)}
+.v4 .chs div:nth-child(2){margin-left:80px}.v4 .chs div:nth-child(3){margin-left:160px}
+.v4 .chs div span{display:block;transform:skewX(14deg);font:600 29px var(--ui)}
+.v4 .chs div.on{background:var(--a);border-left-color:var(--hc)}.v4 .chs div.on span{color:var(--ad);font-weight:800}
+
+/* 5 2안 + 캐릭터 가운데 */
+.v5 .chs{top:auto;bottom:322px}
+.v5 .chs div{width:860px;font-size:28px;padding:17px 30px 17px 40px}
+.v5 .spd{filter:brightness(.84)}
+.v5.me .plate{background:#fff;box-shadow:inset 0 0 0 2px #2A2730,0 6px 16px rgba(0,0,0,.15)}
+.dim2{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,12,22,.35),rgba(10,12,22,0) 70%)}
+.dim{position:absolute;inset:0;background:rgba(10,12,22,.32)}
+</style>
+</head>
+<body>
+<div class="doc-head">
+  <h1>퇴근 후, 우리 — 대화창·선택지 4안 v001</h1>
+  <p>폰 채팅×푸시 알림 한 벌에서 "평소 대화가 톡 같다"는 의견에 따라, 메신저 요소(얼굴 아이콘·"지금" 시각·말풍선·카톡 노랑)는 메신저 장면·타이틀에만 남기고 평소 대화창과 선택지는 게임 대화창으로 다시 만든 안. 고른 선택지 색은 카톡 노랑 대신 퇴근 시간 호박색.<br>
+  안마다 왼쪽 = 대사(리아), 오른쪽 = 지문 + 선택지. 장면·대사·선택지는 리아 R01 실제 대본. 1920×1080, Ren'Py 미반영.</p>
+</div>
+<div id="sets"></div>
+<script>
+const IMG='../Source/game/images/';
+const RIA={nm:'강리아',en:'Kang Ria',hc:'#E2894A',hl:'#F6B98A'};
+const LINE='몇 군데 생각은 했는데. 너는 어디 가고 싶어?', NARR='늘 리아가 먼저 정하길래 오늘도 그럴 줄 알았다.';
+const OPT=['조용한 데. 앉아서 얘기할 수 있는 곳.','일단 밥. 배고파.','네가 가고 싶었던 데.'];
+const scene=`<div class="bg" style="background-image:url('${IMG}bg/bg_company_front.jpg')"></div><img class="sp" style="left:1060px" src="${IMG}characters/ria/ria_office_pose01_smile.png" alt="">`;
+const QM=(on=-1)=>`<div class="abs qm">${['되감기','기록','자동','넘기기','저장','설정'].map((x,i)=>`<span${i===on?' class="on"':''}>${x}</span>`).join('')}</div>`;
+const chs=(f=o=>o)=>`<div class="abs chs">${OPT.map((o,i)=>`<div class="${i===1?'on':''}">${f(o,i)}</div>`).join('')}</div>`;
+const V=[
+{n:'와이드 유리 띠',d:'화면 아래 전체를 짙은 반투명 띠로. 이름 앞 짧은 세로 막대만 히로인 색, 영문 이름은 이탤릭으로 작게. 선택지는 가운데에 같은 재질의 넓은 판으로 쌓는다. 가장 정석이고 어느 장면에도 무난.',
+ g:()=>`${scene}<div class="abs band"></div><div class="abs nm">${RIA.nm}<small>${RIA.en}</small></div><div class="abs tx">${LINE}</div>${QM(2)}`,
+ c:()=>`${scene}<div class="dim"></div>${chs()}<div class="abs band"></div><div class="abs tx narr">${NARR}</div>${QM()}`},
+{n:'이름표 박스 (밝은 종이)',d:'밝은 미색 박스에 히로인 색 이름표가 위로 걸친다. 박스 안쪽 얇은 테두리로 인쇄물 같은 단정함. 선택지는 같은 미색 판, 고른 것만 히로인 색으로 채운다. 낮 장면 배경과 가장 잘 어울림.',
+ g:()=>`${scene}<div class="abs box"></div><div class="abs plate">${RIA.nm}</div><div class="abs tx">${LINE}</div><div class="abs nx"></div>${QM(2)}`,
+ c:()=>`${scene}<div class="dim"></div>${chs()}<div class="abs box"></div><div class="abs tx narr">${NARR}</div>${QM()}`},
+{n:'자막형 (상자 없음)',d:'상자 없이 아래쪽 그늘 위에 큰 글자만. 이름은 히로인 색 글자와 가는 선. 선택지도 상자 없이 왼쪽에 글줄로 쌓고, 고른 줄만 호박색 글자와 밑줄 선. 그림을 가장 적게 가린다.',
+ g:()=>`${scene}<div class="grad"></div><div class="abs nm">${RIA.nm}</div><div class="abs tx">${LINE}</div>${QM(2)}`,
+ c:()=>`${scene}<div class="lgrad"></div><div class="grad"></div>${chs((o,i)=>`<i>${i+1}</i>${o}`)}<div class="abs tx narr">${NARR}</div>${QM()}`},
+{n:'사선 컷',d:'대화창 양 끝을 비스듬히 자르고, 이름표는 기울어진 히로인 색 블록. 선택지도 같은 각도로 기울여 계단처럼 어긋나게 놓는다. 가장 게임스럽고 경쾌함.',
+ g:()=>`${scene}<div class="abs stripe"></div><div class="abs box"></div><div class="abs tag"><b>${RIA.nm}</b></div><div class="abs tx">${LINE}</div>${QM(2)}`,
+ c:()=>`${scene}<div class="dim"></div>${chs(o=>`<span>${o}</span>`)}<div class="abs stripe"></div><div class="abs box"></div><div class="abs tx narr">${NARR}</div>${QM()}`}
+];
+const sceneC=(cls='')=>`<div class="bg" style="background-image:url('${IMG}bg/bg_company_front.jpg')"></div><img class="sp ${cls}" style="left:514px" src="${IMG}characters/ria/ria_office_pose01_smile.png" alt="">`;
+V.push({n:'2안 + 캐릭터 가운데',cls:'v2 v5',d:'2안 대화창 그대로, 1:1 대화의 기본 위치인 화면 가운데에 리아를 세운다. 선택지는 얼굴 아래 가슴 높이, 대화창 바로 위에 폭을 줄여 쌓는다. 세 번째 장은 선택지가 뜰 때 인물만 살짝 어둡게 하는 안.',
+ g:()=>`${sceneC()}<div class="abs box"></div><div class="abs plate">${RIA.nm}</div><div class="abs tx">${LINE}</div><div class="abs nx"></div>${QM(2)}`,
+ c:()=>`${sceneC()}<div class="dim2"></div>${chs()}<div class="abs box"></div><div class="abs tx narr">${NARR}</div>${QM()}`,
+ d2:()=>`${sceneC('spd')}<div class="dim2"></div>${chs()}<div class="abs box"></div><div class="abs tx narr">${NARR}</div>${QM()}`});
+const root=document.getElementById('sets');
+V.forEach((v,i)=>{const id=i+1;const st=`--hc:${RIA.hc};--hl:${RIA.hl}`;
+ root.insertAdjacentHTML('beforeend',`<section class="set"><h2><em>${id}</em>${v.n}</h2><p>${v.d}</p><div class="row">
+ <div class="stage" data-id="v${id}-g"><div class="frame ${v.cls||'v'+id}" style="${st}">${v.g()}</div></div>
+ <div class="stage" data-id="v${id}-c"><div class="frame ${v.cls||'v'+id}" style="${st}">${v.c()}</div></div>${v.d2?`<div class="stage" data-id="v${id}-d"><div class="frame ${v.cls}" style="${st}">${v.d2()}</div></div>`:''}</div></section>`)});
+
+const HC={ria:{nm:'강리아',c:'#D9A75B',t:'#3F2A0C',bg:'bg_company_front',x:514,line:LINE},
+ jihyun:{nm:'백지현',c:'#8E2433',t:'#fff',bg:'bg_restaurant',x:508,line:'그래서. 궁금한 게 뭐야?'},
+ seoyun:{nm:'한서윤',c:'#323A58',t:'#fff',bg:'bg_cafe',x:512,line:'저번엔 오 분만 더 있자고 했지. 오늘은 오 분 말고 넉넉하게 빼 왔어.'},
+ yujin:{nm:'차유진',c:'#7F7A76',t:'#fff',bg:'bg_gallery',x:475,line:'오늘 한 번만 제 방식으로 봐 주세요. 다음 그림은 도현 씨 방식으로 할게요.'}};
+const sc=k=>`<div class="bg" style="background-image:url('${IMG}bg/${HC[k].bg}.jpg')"></div><img class="sp" style="left:${HC[k].x}px" src="${IMG}characters/${k}/${k}_office_pose01_smile.png" alt="">`;
+const say=(k,who,c,line,t='#fff',cls='',hp='')=>`<div class="frame v2 v5 ${cls}" style="--hc:${c};--ht:${t};${hp?'--hp:'+hp:''}">${sc(k)}<div class="abs box"></div><div class="abs plate">${who}</div><div class="abs tx">${line}</div><div class="abs nx"></div>${QM(2)}</div>`;
+const JOPT=['오늘 하루 어떠셨어요?','쉬는 날엔 뭐 하세요?','왜 저를 따로 부르셨어요?'];
+const F6=[
+ ['리아 — 꿀빛 금발',say('ria','강리아',HC.ria.c,HC.ria.line,HC.ria.t)],
+ ['지현 — 와인 레드',say('jihyun','백지현',HC.jihyun.c,HC.jihyun.line,HC.jihyun.t)],
+ ['서윤 — 푸른 흑발',say('seoyun','한서윤',HC.seoyun.c,HC.seoyun.line,HC.seoyun.t)],
+ ['유진 — 짙은 애쉬 그레이',say('yujin','차유진',HC.yujin.c,HC.yujin.line,HC.yujin.t,'',HC.yujin.hp)],
+ ['도현(나) — 테두리 이름표',say('ria','도현','#2A2730','어디 갈지는 정했어?','#2A2730','me')],
+ ['선택지도 대화 상대 색 (지현 장면)',`<div class="frame v2 v5" style="--hc:${HC.jihyun.c}">${sc('jihyun')}<div class="dim2"></div><div class="abs chs">${JOPT.map((o,i)=>`<div class="${i===2?'on':''}">${o}</div>`).join('')}</div><div class="abs box"></div><div class="abs tx narr">팀장님이 먼저 메뉴판을 내려놓았다.</div>${QM()}</div>`]];
+root.insertAdjacentHTML('beforeend',`<section class="set"><h2><em>6</em>대화 상대마다 이름표·넘김 표시 색 바꾸기 (머리색)</h2><p>이름표와 오른쪽 아래 넘김 표시(▼)가 말하는 히로인의 머리색으로 바뀐다. 입상 머리색을 기준으로 이름표에 맞게 채도·밝기만 조정. 밝은 색(리아 금발)은 이름 글자를 짙게. 유진은 은발 그림자색을 진하게 한 따뜻한 애쉬 그레이. 서윤 흑발과 겹치지 않게 도현은 색 없는 테두리 이름표. 선택지의 고른 칸도 그 장면 상대의 색.</p><div class="row" style="grid-template-columns:1fr 1fr 1fr">${F6.map((f,i)=>`<div><div style="font:600 14px var(--ui);color:#ccc;margin-bottom:6px">${f[0]}</div><div class="stage" data-id="v6-${i+1}">${f[1]}</div></div>`).join('')}</div></section>`);
+
+const YC=[['A · 짙은 애쉬 그레이','머리 그림자색을 진하게. 따뜻한 회색이라 꺼진 버튼처럼 보이지 않음','#7F7A76','#fff'],
+ ['B · 차콜 애쉬','더 짙은 회갈색. 차분하고 어른스러운 인상','#55504F','#fff'],
+ ['C · 메탈릭 실버','은발의 윤기를 그라데이션으로. 머리색에 가장 가까움','#9C9894','#2B2826','linear-gradient(160deg,#F1F0F2 0%,#C9C6C4 45%,#A3A09D 100%)'],
+ ['D · 로즈골드 (안경테)','안경테와 볼 색. 머리 대신 소품에서 가져온 색','#B57F74','#fff'],
+ ['E · 호박빛 갈색 (눈동자)','눈동자 색. 따뜻하지만 리아 금발과 거리 있음','#8C5A3C','#fff']];
+const sayY=(c,t,hp)=>`<div class="frame v2 v5" style="--hc:${c};--ht:${t};${hp?'--hp:'+hp:''}">${sc('yujin')}<div class="abs box"></div><div class="abs plate">차유진</div><div class="abs tx">${HC.yujin.line}</div><div class="abs nx"></div>${QM(2)}</div>`;
+root.insertAdjacentHTML('beforeend',`<section class="set"><h2><em>7</em>유진 이름표 색 후보</h2><p>은회색·라벤더가 약하다는 의견에 따라 방향이 다른 다섯 가지. 머리색 계열(A·B·C)과 소품·눈동자 색(D·E).</p><div class="row" style="grid-template-columns:1fr 1fr 1fr">${YC.map((y,i)=>`<div><div style="font:600 14px var(--ui);color:#ccc;margin-bottom:6px">${y[0]} — <span style="font-weight:400;color:#999">${y[1]}</span></div><div class="stage" data-id="v7-${i+1}">${sayY(y[2],y[3],y[4])}</div></div>`).join('')}</div></section>`);
+const one=/^#(v\d-[gcd1-6])$/.exec(location.hash);
+if(one){const s=document.querySelector(`[data-id="${one[1]}"]`);document.body.innerHTML='';document.body.style.padding='0';s.style.width='1920px';document.body.appendChild(s);}
+function fit(){document.querySelectorAll('.stage').forEach(s=>{s.querySelector('.frame').style.transform='scale('+(s.clientWidth/1920)+')'})}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
