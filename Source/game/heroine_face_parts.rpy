@@ -78,25 +78,35 @@ init -5 python:
     def _rig_layer(path):
         return renpy.displayable(path) if renpy.loadable(path) else None
 
+    # 깜빡임 일정은 입상 밖에 둔다. 입상은 다시 그릴 때마다 새로 만들어지므로(DynamicDisplayable),
+    # 일정을 입상 안에 두면 매번 처음부터 다시 세어 첫 깜빡임 뒤로는 깜빡이지 않았다.
+    _face_blink_next = {}
+    _face_blink_rng = {}
+    _face_blink_count = {}  # 검사용: 얼굴마다 깜빡임을 마친 횟수
+
     class _FaceBlink(renpy.Displayable):
         """정해진 간격으로 반쯤 감음 → 다 감음 → 반쯤 감음을 짧게 보여 준다. 간격은 매번 조금씩 다르다."""
         def __init__(self, half, closed, seed, **kwargs):
             super(_FaceBlink, self).__init__(**kwargs)
             self.half = half
             self.closed = closed
-            self.rng = _fp_random.Random(seed)
-            self.next_blink = self.rng.uniform(1.0, FACE_BLINK_GAP[1])
+            self.seed = seed
 
         def render(self, width, height, st, at):
             rv = renpy.Render(width, height)
-            t = st - self.next_blink
+            now = _fp_time.time()
+            rng = _face_blink_rng.setdefault(self.seed, _fp_random.Random(self.seed))
+            if self.seed not in _face_blink_next:
+                _face_blink_next[self.seed] = now + rng.uniform(1.0, FACE_BLINK_GAP[1])
+            t = now - _face_blink_next[self.seed]
             steps = (FACE_BLINK_HALF, FACE_BLINK_HALF + FACE_BLINK_CLOSED, 2 * FACE_BLINK_HALF + FACE_BLINK_CLOSED)
             if t < 0:
                 renpy.redraw(self, -t)
                 return rv
             if t >= steps[2]:
-                self.next_blink = st + self.rng.uniform(*FACE_BLINK_GAP)
-                renpy.redraw(self, self.next_blink - st)
+                _face_blink_count[self.seed] = _face_blink_count.get(self.seed, 0) + 1
+                _face_blink_next[self.seed] = now + rng.uniform(*FACE_BLINK_GAP)
+                renpy.redraw(self, _face_blink_next[self.seed] - now)
                 return rv
             child = self.closed if steps[0] <= t < steps[1] else (self.half or self.closed)
             if child is not None:

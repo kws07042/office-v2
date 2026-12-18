@@ -30,6 +30,19 @@ label rig_face_preview:
     $ rig_step = 7
     return
 
+default rig_gallery_rig = None
+
+screen live_rig_gallery_screen():
+    zorder 500
+    add Solid("#20242a")
+    if rig_gallery_rig is not None:
+        add Transform(rig_gallery_rig, zoom=1080.0 / 3120) xalign 0.5
+
+label live_rig_gallery:
+    show screen live_rig_gallery_screen
+    pause 600
+    return
+
 testsuite rig_face_checks:
     before testcase:
         if not screen "main_menu":
@@ -71,6 +84,79 @@ testsuite rig_face_checks:
         advance until eval rig_step == 6 and renpy.get_screen("say") timeout 10.0
         assert eval not heroine_talking("ria")
         $ renpy.set_physical_size((1920, 1080))
+
+    testcase rig_blink_and_live:
+        # 정지 파츠 입상도 첫 번 뒤로 계속 깜빡여야 한다(예전에는 입상이 다시 만들어질 때마다 일정이 처음으로 돌아갔다).
+        # 모든 리깅 포즈에 실시간 리그가 있으므로, 정지 파츠는 실시간 리그를 끈 상태로 확인한다.
+        $ renpy.set_physical_size((1920, 1080))
+        $ store.LIVE_RIG_ON = False
+        run Start("rig_face_preview")
+        advance until eval rig_step == 1 and renpy.get_screen("say") timeout 20.0
+        $ heroine_talk_stop()
+        $ rig_blink_key = "ria_office_%s%s" % (heroine_sprite_path("ria").split("_")[-2], heroine_face("ria"))
+        assert eval rig_ready("ria", "office", heroine_sprite_path("ria").split("_")[-2]) and not live_rig_ready("ria", "office", heroine_sprite_path("ria").split("_")[-2])
+        pause 13.0
+        assert eval _face_blink_count.get(rig_blink_key, 0) >= 2
+        # 실시간 리그: 호흡·고개·머리카락이 움직이고 계속 깜빡인다.
+        $ store.LIVE_RIG_ON = True
+        $ store.location = "화요일 오전 · 사무실"
+        pause 1.0
+        assert eval heroine_sprite_path("ria").split("_")[-2] == "pose01" and live_rig_ready("ria", "office", "pose01") and ("ria", "office_pose01") in _live_rigs
+        $ rig_live_blinks = _live_rigs[("ria", "office_pose01")].blinks
+        pause 12.0
+        assert eval _live_rigs[("ria", "office_pose01")].blinks >= rig_live_blinks + 2
+        assert eval max(abs(x) for x in _live_rigs[("ria", "office_pose01")].hair.x) > 0.1
+        screenshot "rig-live-ria-office-pose01.png"
+
+    testcase live_rig_all_poses:
+        # 정지 파츠가 있는 20포즈 모두 실시간 리그가 있고, 불러와 그릴 수 있어야 한다.
+        $ renpy.set_physical_size((1920, 1080))
+        run Start("live_rig_gallery")
+        pause 1.0
+        assert eval sorted(LIVE_RIG_FILES) == sorted((k.split("_", 1)[0], k.split("_", 1)[1]) for k in RIG_PARTS)
+        assert eval len(LIVE_RIG_FILES) == 20
+        $ store.rig_gallery_rig = live_rig_for("ria", "casual", "pose01", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("ria", "casual", "pose02", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("ria", "office", "pose01", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("ria", "office", "pose02", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("ria", "office", "pose03", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("jihyun", "casual", "pose01", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("jihyun", "casual", "pose02", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("jihyun", "office", "pose01", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("jihyun", "office", "pose02", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("jihyun", "office", "pose03", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("yujin", "casual", "pose01", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("yujin", "casual", "pose02", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("yujin", "office", "pose01", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("yujin", "office", "pose02", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("yujin", "office", "pose03", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("seoyun", "casual", "pose01", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("seoyun", "casual", "pose02", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("seoyun", "office", "pose01", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("seoyun", "office", "pose02", "smile"); renpy.restart_interaction()
+        pause 0.3
+        $ store.rig_gallery_rig = live_rig_for("seoyun", "office", "pose03", "smile"); renpy.restart_interaction()
+        pause 0.3
+        assert eval len(_live_rigs) == 20
+        screenshot "rig-live-gallery-last.png"
 
     teardown:
         exit
