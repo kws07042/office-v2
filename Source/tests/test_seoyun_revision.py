@@ -75,7 +75,7 @@ class SeoyunRevisionTests(unittest.TestCase):
     def test_actual_discussion_precedes_repair_and_no_forced_parent_role(self):
         source = self.parts["seoyun_r14"]
         self.assertLess(source.index('약속한 수요일'), source.index('remember("seoyun_repair_performed"'))
-        self.assertIn('피칭은 피칭으로만', source)
+        self.assertIn('피칭에선 일 얘기만', source)
         self.assertIn('다시 만나자는 연락', source)
         epilogue = self.parts["seoyun_e01"]
         for value in ("consider_introduction", "couple_time", "discuss_life"):
