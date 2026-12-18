@@ -42,7 +42,8 @@ testsuite silk_ui_checks:
         pause 0.9
         assert eval renpy.get_widget("say", "window").style.background is None
         assert eval renpy.get_widget("say", "what").style.color == Color("#2B2F38")
-        assert eval renpy.get_widget("say", "who").style.color == Color("#FFFFFF")
+        # 리아 이름표는 밝은 금발 판이라 이름 글자가 짙은 갈색이다.
+        assert eval renpy.get_widget("say", "who").style.color == Color("#3F2A0C")
         screenshot "silk-dialogue-long.png"
 
     testcase intimate_choice_look:
@@ -52,6 +53,10 @@ testsuite silk_ui_checks:
         assert eval len(renpy.get_screen("choice").scope["items"]) == 3
         assert eval silk_has_intimate(renpy.get_screen("choice").scope["items"]) is True
         screenshot "silk-choice-intimate.png"
+        # 보통 선택지에 마우스를 올리면 장면 상대(리아)의 머리색으로 채워진다.
+        move pos (960, 513)
+        pause 0.5
+        screenshot "silk-choice-hover.png"
         click "오늘은 차를 마시고 돌아가고 싶다고 말한다." until not screen "choice"
 
     testcase speaker_tags_look:

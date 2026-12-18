@@ -106,7 +106,8 @@ style desk_tiny is default:
     size 21
     color "#FFFFFFCC"
 
-screen main_menu():
+# 예전 타이틀(회사 PC 바탕화면). 지금 타이틀은 phone_ui.rpy의 잠금화면이다.
+screen main_menu_desktop():
     tag menu
     default start_open = False
     default show_preview_links = False

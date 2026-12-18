@@ -1,0 +1,314 @@
+{
+ "images/characters/ria/ria_office_pose01_neutral.png": {
+  "metric": [
+   42,
+   1511
+  ],
+  "x": [
+   210,
+   812
+  ],
+  "sha256": "3b9d7a506354d56940d86d35a2a41d37d71a72a6fd17b082d2564808b08699b0",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose01_neutral.png",
+  "source_sha256": "dc539a838dca8b0e308264d0cf98291bea760d25176da0b6370181894820b9c8"
+ },
+ "images/characters/ria/ria_office_pose01_smile.png": {
+  "metric": [
+   42,
+   1511
+  ],
+  "x": [
+   210,
+   812
+  ],
+  "sha256": "a98dcd8fbe86d2d7b12c1f3b810d9827424fec40f14dc15e277852b3856674ea",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose01_smile.png",
+  "source_sha256": "4b301400a42c37829bb8b93ef41c7929c8d821149916450276be8701e110d8cd"
+ },
+ "images/characters/ria/ria_office_pose01_laugh.png": {
+  "metric": [
+   42,
+   1511
+  ],
+  "x": [
+   210,
+   812
+  ],
+  "sha256": "349c1b2294493c32a99789f36e8628d008480681d4c9980cdbfba7ab0f98ca74",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose01_laugh.png",
+  "source_sha256": "3dbf77f08de93b743370ba680246abf2f21e8896bbe06459206f464f8e6d02fb"
+ },
+ "images/characters/ria/ria_office_pose01_surprise.png": {
+  "metric": [
+   42,
+   1511
+  ],
+  "x": [
+   210,
+   812
+  ],
+  "sha256": "c0ae3943dcd1834c4f6ae2bca11b5e417f3b1665c05d770a92451f4353ea4082",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose01_surprise.png",
+  "source_sha256": "6e37f76804f44c177b30985d937f33ef793901e481d8a0aaacd82af6826c9c23"
+ },
+ "images/characters/ria/ria_office_pose01_serious.png": {
+  "metric": [
+   42,
+   1511
+  ],
+  "x": [
+   210,
+   812
+  ],
+  "sha256": "c00f56ebbe13532981e6f3f77a23089891f755bcbe06dcb16b377dbdf64d0542",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose01_serious.png",
+  "source_sha256": "873f0cd25d4463d7db331c9bcf56ab57b1ee15c8e2f767433eade3c4846fd11f"
+ },
+ "images/characters/ria/ria_office_pose01_blush.png": {
+  "metric": [
+   42,
+   1511
+  ],
+  "x": [
+   210,
+   812
+  ],
+  "sha256": "5a12e731a1a83876c08963f1cca2e2db11a530922db600e95a8ba0e56fb54f33",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose01_blush.png",
+  "source_sha256": "cfc19387a0b10c16bf9c8c666d95690297bb58d65ea464144c886e547a8fc54a"
+ },
+ "images/characters/ria/ria_office_pose01_pout.png": {
+  "metric": [
+   42,
+   1511
+  ],
+  "x": [
+   210,
+   812
+  ],
+  "sha256": "182a23c4c3c6af6942617176b2e99df90fc35316095888697c5dcead10eb37a0",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose01_pout.png",
+  "source_sha256": "b34527965db0160017c30ca55e3215acb57555a9f58ae0a3304ead72bbfa97f9"
+ },
+ "images/characters/ria/ria_office_pose01_sad.png": {
+  "metric": [
+   42,
+   1511
+  ],
+  "x": [
+   210,
+   812
+  ],
+  "sha256": "ca359ab8ed373f461bdd3e4c5a5d3a125fa04212194637ad629d4f5c33f74103",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose01_sad.png",
+  "source_sha256": "2ec64ece1350afb3e02aef5f181387365224ee2ee7ab8470515101f60449424b"
+ },
+ "images/characters/ria/ria_office_pose02_neutral.png": {
+  "metric": [
+   42,
+   1509
+  ],
+  "x": [
+   260,
+   768
+  ],
+  "sha256": "41054a538677eb49dc6c07c5058c60046334a5844f71a6f8a27b6549f8139a61",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose02_neutral.png",
+  "source_sha256": "b0ceb1da11c71c50762a4efa9a55b7ff72c22e6cd3c929305176889e4ecab795"
+ },
+ "images/characters/ria/ria_office_pose02_smile.png": {
+  "metric": [
+   42,
+   1509
+  ],
+  "x": [
+   260,
+   768
+  ],
+  "sha256": "187e1c1e624f236f4d5f15fcf3635d2377791e5d05c3c487739e7b84d82d3969",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose02_smile.png",
+  "source_sha256": "03b9c1d12a3634f5bca12ecf0555e4e26386cc1afacc6c46a0ed225ff2a2bf62"
+ },
+ "images/characters/ria/ria_office_pose02_laugh.png": {
+  "metric": [
+   42,
+   1509
+  ],
+  "x": [
+   260,
+   768
+  ],
+  "sha256": "627749999b9daf812f200772cb9a79d50e492c41cf6c981c7cde19945871e1fb",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose02_laugh.png",
+  "source_sha256": "1dc4d9cb4227fefbb896b3242978a3a12deddac0a1e078179169cb3af97e8573"
+ },
+ "images/characters/ria/ria_office_pose02_surprise.png": {
+  "metric": [
+   42,
+   1509
+  ],
+  "x": [
+   260,
+   768
+  ],
+  "sha256": "b77f8d4021fcf4d2fdee61159cc4849d8c65f192980bffd0585116efbbdb0747",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose02_surprise.png",
+  "source_sha256": "e7069c8a70af5782de43eeaaecc5395ae7f8f37a13f4c60ea3830fd605b553ba"
+ },
+ "images/characters/ria/ria_office_pose02_serious.png": {
+  "metric": [
+   42,
+   1509
+  ],
+  "x": [
+   260,
+   768
+  ],
+  "sha256": "938a4aa3cead368f81e6ef7aecdf9d6b62da90c88ebe420cea2d60705fa793f4",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose02_serious.png",
+  "source_sha256": "7b0522e946ce5c75432e54f2d85d0cc5aa4d3cb5d60197b6b6e422933bf45ef0"
+ },
+ "images/characters/ria/ria_office_pose02_blush.png": {
+  "metric": [
+   42,
+   1509
+  ],
+  "x": [
+   260,
+   768
+  ],
+  "sha256": "693a64dcdeda5b3328c88adc1a04bf15fe7238ba53af01869c9f1d24d7c00197",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose02_blush.png",
+  "source_sha256": "3b3b231f3e7003a1558c9feab8772ca47b848b0fa3357a5b564accbec6428b91"
+ },
+ "images/characters/ria/ria_office_pose02_pout.png": {
+  "metric": [
+   42,
+   1509
+  ],
+  "x": [
+   260,
+   768
+  ],
+  "sha256": "03af950c4693c6acfd0c96dcec4ad33c720de945b2ba60c21f60803cf8be22a9",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose02_pout.png",
+  "source_sha256": "a81f42d6f85af54f1104eb6900eb75668c458e2ab7d86d7c8d09cfdcd61806ce"
+ },
+ "images/characters/ria/ria_office_pose02_sad.png": {
+  "metric": [
+   42,
+   1509
+  ],
+  "x": [
+   260,
+   768
+  ],
+  "sha256": "294e689b911b85d296ab1967420a3a0cb24dd881c921350f49d9daf8fe82bd99",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose02_sad.png",
+  "source_sha256": "dc1367a561b92fa13e5e5f92271746604c749540a5115f73364a7138bc27daa2"
+ },
+ "images/characters/ria/ria_office_pose03_neutral.png": {
+  "metric": [
+   42,
+   1510
+  ],
+  "x": [
+   361,
+   753
+  ],
+  "sha256": "549a5e863856151034364ee870dbf26eda613fc8cea687217d8bc463d98fd396",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose03_neutral.png",
+  "source_sha256": "f4f0422c4d26094c15750cf52d5b9fa7ab8f996b5d186f4900af651a0976abcb"
+ },
+ "images/characters/ria/ria_office_pose03_smile.png": {
+  "metric": [
+   42,
+   1510
+  ],
+  "x": [
+   361,
+   753
+  ],
+  "sha256": "188e3953836bb2dcce4a0d989024bcf64d48f18e7c8a75184dfd4cf604d13a5d",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose03_smile.png",
+  "source_sha256": "3151a8c305773213931dd2d7af50e22fc4ac1a325d75474736073c53bec0e3f4"
+ },
+ "images/characters/ria/ria_office_pose03_laugh.png": {
+  "metric": [
+   42,
+   1510
+  ],
+  "x": [
+   361,
+   753
+  ],
+  "sha256": "e0e5de4db59d0a100c95698127eadaa5d19e4ec71186387873c6d5e92a408962",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose03_laugh.png",
+  "source_sha256": "e3cab660c211401a00fcd6b9fd918c3e740b13fb2e4f6b59892cbe4125b8bd74"
+ },
+ "images/characters/ria/ria_office_pose03_surprise.png": {
+  "metric": [
+   42,
+   1510
+  ],
+  "x": [
+   361,
+   753
+  ],
+  "sha256": "3e078962e699869f1d14ec49844a07384613fd54a1db4edf8f464349472c83e9",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose03_surprise.png",
+  "source_sha256": "21c7e2845eb527eb81b96fff5a2372deb10361d969679eeedaf9a9a8fd9b339b"
+ },
+ "images/characters/ria/ria_office_pose03_serious.png": {
+  "metric": [
+   42,
+   1510
+  ],
+  "x": [
+   361,
+   753
+  ],
+  "sha256": "9c8f1dd3bb36b809df1b8c134d42c183858c836d215e0078d95955663ac01cf5",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose03_serious.png",
+  "source_sha256": "6c0c84ae6a7cf0b78f0ec72cf6d19dd96f7b42817fd15d81413342c934e148a5"
+ },
+ "images/characters/ria/ria_office_pose03_blush.png": {
+  "metric": [
+   42,
+   1510
+  ],
+  "x": [
+   361,
+   753
+  ],
+  "sha256": "5cace6ac5debd59014a6e8f001c2390842dd8d952e83559a79eb0af1015da22c",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose03_blush.png",
+  "source_sha256": "817c91d32690ca3df6887074b1e239c630a2e94fceaa179683fbffea0a662b9f"
+ },
+ "images/characters/ria/ria_office_pose03_pout.png": {
+  "metric": [
+   42,
+   1510
+  ],
+  "x": [
+   361,
+   753
+  ],
+  "sha256": "f90fed7dee71ead0844122840bef199defdfc291c3cd952aefd43fc0adcb868f",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose03_pout.png",
+  "source_sha256": "f60cb152ceeb6ba8a36e971483979b96f8dad1fe341e061dd549d1b0c0fe42cc"
+ },
+ "images/characters/ria/ria_office_pose03_sad.png": {
+  "metric": [
+   42,
+   1510
+  ],
+  "x": [
+   361,
+   753
+  ],
+  "sha256": "e270fb2c351f59c250ab2591fa0c7cd41ebdc05308c1f63f7dad73c5bf4d8e57",
+  "source": "CharacterArt/candidates/heroine-office-master-v002/ria/unified_2048_v5/ria_office_pose03_sad.png",
+  "source_sha256": "1c1e2297aa820a0af4f3aa3fdb5baa5bd34963aa909c1f39ca1acce874f1909b"
+ }
+}
