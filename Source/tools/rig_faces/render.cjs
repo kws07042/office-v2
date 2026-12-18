@@ -12,6 +12,9 @@ const EXPR={ // 게임 표정 이름 -> [눈, 눈썹, 입, 홍조, 시선]. 고�
  pout:['normal','stern','small',.45,-2],
  teary:['down','sad','sad',.5,-3],
 }
+// 인물별 기본 표정(neutral) 덮어쓰기. 없으면 리그의 calm(원화 얼굴)을 쓴다.
+// 리아: 2026-12-18 사용자 선택 시안 E_eye106 (눈 relaxed를 1.06으로, 아래 눈꺼풀 arc .12, 눈썹 gentle, 입 smile 1.15, 홍조 .25)
+const NEUTRAL={ria:{spec:['relaxed','gentle','smile',.25,0,0],over:{arc:.12,left:1.06,right:1.06,smile:1.15}}}
 ;(async()=>{
  const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']})
  const pg=await b.newPage()
@@ -24,7 +27,7 @@ const EXPR={ // 게임 표정 이름 -> [눈, 눈썹, 입, 홍조, 시선]. 고�
  await pg.exposeFunction('save',(name,url)=>fs.writeFileSync(path.join(OUT,name+'.png'),Buffer.from(url.split(',')[1],'base64')))
  fs.mkdirSync(OUT,{recursive:true})
  const poses=poseArg==='all'?[0,1,2,3,4]:poseArg.split(',').map(Number)
- const log=await pg.evaluate(async([EXPR,poses])=>{
+ const log=await pg.evaluate(async([EXPR,poses,nv])=>{
   const C=typeof JihyunRig!=='undefined'?JihyunRig:typeof SeoyunRig!=='undefined'?SeoyunRig:PortraitRig
   const cv=document.getElementById('c'),rig=new C(cv),out=[]
   const calm=moods.calm
@@ -34,7 +37,7 @@ const EXPR={ // 게임 표정 이름 -> [눈, 눈썹, 입, 홍조, 시선]. 고�
    function poses_name(i){return ['casual_pose01','casual_pose02','office_pose01','office_pose02','office_pose03'][i]}
    for(const [name,spec] of Object.entries(EXPR)){
     let f
-    if(spec[0]==='@calm')f={...features(calm),look:0}
+    if(spec[0]==='@calm')f=nv?{...features(nv.spec),...nv.over,look:0}:{...features(calm),look:0}
     else{
      const br=spec[1]==='@gentle'?(brows.gentle?'gentle':'up'):spec[1]
      f=features([spec[0],br,spec[2],spec[3],0,spec[4]])
@@ -54,7 +57,7 @@ const EXPR={ // 게임 표정 이름 -> [눈, 눈썹, 입, 홍조, 시선]. 고�
    }
   }
   return out.length
- },[EXPR,poses])
+ },[EXPR,poses,NEUTRAL[who]||null])
  console.log(who,'frames for',log,'expressions')
  await b.close()
 })()
