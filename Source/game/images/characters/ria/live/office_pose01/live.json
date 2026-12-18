@@ -1,0 +1,134 @@
+{
+ "pose": 2,
+ "offsets": [
+  0,
+  2
+ ],
+ "chin": 592,
+ "meshes": {
+  "body": {
+   "rect": [
+    -660,
+    0,
+    2080,
+    3120
+   ],
+   "grid": [
+    130,
+    195
+   ]
+  },
+  "face": {
+   "rect": [
+    140,
+    200,
+    480,
+    400
+   ],
+   "grid": [
+    30,
+    25
+   ]
+  },
+  "fringe": {
+   "rect": [
+    140,
+    102,
+    480,
+    440
+   ],
+   "grid": [
+    120,
+    110
+   ]
+  }
+ },
+ "sheets": {
+  "blush": "blush",
+  "blush_blink": "blush_blink",
+  "blush_blink1": "blush_blink1",
+  "blush_talk1": "blush_talk1",
+  "blush_talk2": "blush_talk2",
+  "brows_blush": "brows_blush",
+  "brows_blush_blink": "brows_blush",
+  "brows_blush_blink1": "brows_blush",
+  "brows_blush_talk1": "brows_blush",
+  "brows_blush_talk2": "brows_blush",
+  "brows_laugh": "brows_laugh",
+  "brows_laugh_talk1": "brows_laugh",
+  "brows_laugh_talk2": "brows_laugh",
+  "brows_neutral": "brows_neutral",
+  "brows_neutral_blink": "brows_neutral",
+  "brows_neutral_blink1": "brows_neutral",
+  "brows_neutral_talk1": "brows_neutral",
+  "brows_neutral_talk2": "brows_neutral",
+  "brows_pout": "brows_pout",
+  "brows_pout_blink": "brows_pout",
+  "brows_pout_blink1": "brows_pout",
+  "brows_pout_talk1": "brows_pout",
+  "brows_pout_talk2": "brows_pout",
+  "brows_sad": "brows_blush",
+  "brows_sad_blink": "brows_blush",
+  "brows_sad_blink1": "brows_blush",
+  "brows_sad_talk1": "brows_blush",
+  "brows_sad_talk2": "brows_blush",
+  "brows_serious": "brows_pout",
+  "brows_serious_blink": "brows_pout",
+  "brows_serious_blink1": "brows_pout",
+  "brows_serious_talk1": "brows_pout",
+  "brows_serious_talk2": "brows_pout",
+  "brows_smile": "brows_laugh",
+  "brows_smile_blink": "brows_laugh",
+  "brows_smile_blink1": "brows_laugh",
+  "brows_smile_talk1": "brows_laugh",
+  "brows_smile_talk2": "brows_laugh",
+  "brows_surprise": "brows_surprise",
+  "brows_surprise_blink": "brows_surprise",
+  "brows_surprise_blink1": "brows_surprise",
+  "brows_surprise_talk1": "brows_surprise",
+  "brows_surprise_talk2": "brows_surprise",
+  "brows_teary": "brows_blush",
+  "brows_teary_blink": "brows_blush",
+  "brows_teary_blink1": "brows_blush",
+  "brows_teary_talk1": "brows_blush",
+  "brows_teary_talk2": "brows_blush",
+  "laugh": "laugh",
+  "laugh_talk1": "laugh_talk1",
+  "laugh_talk2": "laugh_talk2",
+  "neutral": "neutral",
+  "neutral_blink": "neutral_blink",
+  "neutral_blink1": "neutral_blink1",
+  "neutral_talk1": "neutral_talk1",
+  "neutral_talk2": "neutral_talk2",
+  "pout": "pout",
+  "pout_blink": "pout_blink",
+  "pout_blink1": "pout_blink1",
+  "pout_talk1": "pout_talk1",
+  "pout_talk2": "pout_talk2",
+  "sad": "sad",
+  "sad_blink": "sad_blink",
+  "sad_blink1": "sad_blink1",
+  "sad_talk1": "sad_talk1",
+  "sad_talk2": "sad_talk2",
+  "serious": "serious",
+  "serious_blink": "serious_blink",
+  "serious_blink1": "serious_blink1",
+  "serious_talk1": "serious_talk1",
+  "serious_talk2": "serious_talk2",
+  "smile": "smile",
+  "smile_blink": "smile_blink",
+  "smile_blink1": "smile_blink1",
+  "smile_talk1": "smile_talk1",
+  "smile_talk2": "smile_talk2",
+  "surprise": "surprise",
+  "surprise_blink": "surprise_blink",
+  "surprise_blink1": "surprise_blink1",
+  "surprise_talk1": "surprise_talk1",
+  "surprise_talk2": "surprise",
+  "teary": "teary",
+  "teary_blink": "teary_blink",
+  "teary_blink1": "teary_blink1",
+  "teary_talk1": "teary_talk1",
+  "teary_talk2": "teary_talk2"
+ }
+}

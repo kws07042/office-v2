@@ -72,5 +72,25 @@ testsuite rig_face_checks:
         assert eval not heroine_talking("ria")
         $ renpy.set_physical_size((1920, 1080))
 
+    testcase rig_blink_and_live:
+        # 정지 파츠 입상도 첫 번 뒤로 계속 깜빡여야 한다(예전에는 입상이 다시 만들어질 때마다 일정이 처음으로 돌아갔다).
+        $ renpy.set_physical_size((1920, 1080))
+        run Start("rig_face_preview")
+        advance until eval rig_step == 1 and renpy.get_screen("say") timeout 20.0
+        $ heroine_talk_stop()
+        $ rig_blink_key = "ria_office_%s%s" % (heroine_sprite_path("ria").split("_")[-2], heroine_face("ria"))
+        assert eval rig_ready("ria", "office", heroine_sprite_path("ria").split("_")[-2]) and not live_rig_ready("ria", "office", heroine_sprite_path("ria").split("_")[-2])
+        pause 13.0
+        assert eval _face_blink_count.get(rig_blink_key, 0) >= 2
+        # 실시간 리그가 있는 포즈(리아 업무복 pose01)는 호흡·고개·머리카락이 움직이고 계속 깜빡인다.
+        $ store.location = "화요일 오전 · 사무실"
+        pause 1.0
+        assert eval heroine_sprite_path("ria").split("_")[-2] == "pose01" and live_rig_ready("ria", "office", "pose01") and ("ria", "office_pose01") in _live_rigs
+        $ rig_live_blinks = _live_rigs[("ria", "office_pose01")].blinks
+        pause 12.0
+        assert eval _live_rigs[("ria", "office_pose01")].blinks >= rig_live_blinks + 2
+        assert eval max(abs(x) for x in _live_rigs[("ria", "office_pose01")].hair.x) > 0.1
+        screenshot "rig-live-ria-office-pose01.png"
+
     teardown:
         exit

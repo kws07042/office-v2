@@ -310,6 +310,12 @@ init -4 python:
         who = renpy.store.cream_focus
         path = heroine_sprite_path(who)
         _, outfit, pose, expression = path.split("/")[-1][:-4].split("_")
+        if live_rig_ready(who, outfit, pose):
+            # 실시간 리그가 있으면 호흡·고개·머리카락·깜빡임·입 모양을 매 프레임 움직인다(live_rig.rpy).
+            # 리그 좌표는 몸 입상의 두 배 크기라 맞춤 배율을 절반으로 쓴다.
+            fit_path = rig_body_path(who, outfit, pose) if rig_ready(who, outfit, pose) else path
+            zoom, dy = heroine_sprite_fit(fit_path, who, outfit)
+            return Transform(live_rig_for(who, outfit, pose, expression), zoom=zoom / 2.0, yoffset=dy), None
         if rig_ready(who, outfit, pose):
             # 리깅이 있으면 몸 입상 위에 대사에 맞는 얼굴 파츠를 겹치고, 깜빡임·입 모양을 움직인다.
             body = rig_body_path(who, outfit, pose)
