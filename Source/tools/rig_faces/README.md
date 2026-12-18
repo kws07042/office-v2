@@ -19,11 +19,23 @@ python3 -I verify.py "$WORK/frames/ria" Source/game ria
 
 `RIG_PARTS.json`은 네 명의 `meta.json`을 합쳐서 만듭니다. 출처 커밋과 표정 대응표도 함께 기록합니다.
 
+## 실시간 리그 자산에서 만들기 (`from_live.py`)
+
+이 환경(2026-12-18)의 헤드리스 Chromium에서는 리그가 다시 그린 얼굴 시트가 WebGL 캔버스에 반영되지 않아, `render.cjs`의 프레임이 모든 표정에서 같은 얼굴로 찍혔습니다. 그래서 리아 파츠(2026-12-18)는 실시간 리그 자산(`Source/game/images/characters/<인물>/live/`)에서 합성해 만들었습니다.
+
+```bash
+python3 -I from_live.py Source/game ria "$WORK/frames/ria"
+python3 -I process.py "$WORK/frames/ria" Source/game ria
+python3 -I verify.py "$WORK/frames/ria" Source/game ria
+```
+
+쉬는 자세에서는 정점 셰이더의 변위가 0이므로, 층마다 정적 텍스처나 상태별 시트를 메쉬의 쉬는 자세 사각형에 그대로 그립니다. 입을 벌릴 때 턱이 내려가는 메쉬 변형(2080 기준 약 1.6px, 파츠 해상도에서 1px 미만)은 빠집니다. 그다음 `process.py`가 쓴 `meta.json`의 값을 `RIG_PARTS.json`의 해당 포즈에 넣습니다.
+
 ## 표정 대응
 
 | 게임 표정 | 리그 값 (눈 / 눈썹 / 입 / 홍조) |
 |---|---|
-| neutral | calm(원화 얼굴) |
+| neutral | calm(원화 얼굴). 리아는 E_eye106: relaxed(1.06, arc .12) / gentle / smile 1.15 / 0.25 |
 | smile | soft / gentle(없으면 up) / smile / 0.35 |
 | laugh | happy / gentle / laugh / 0.6 |
 | blush | down / sad / smile / 1 |

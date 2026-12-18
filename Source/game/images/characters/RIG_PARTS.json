@@ -3,7 +3,7 @@
  "status": "게임 연결 시험본. 사용자 시각 승인 전. 기존 정지 입상(SPRITES.json)은 그대로 두고 리깅이 없는 포즈의 대체로 남긴다.",
  "created": "2026-12-17",
  "expressions": {
-  "neutral": "calm",
+  "neutral": "calm (리아는 E_eye106: relaxed 눈 1.06·arc .12 / gentle / smile 1.15 / 홍조 .25, 2026-12-18 사용자 선택)",
   "smile": "soft/gentle/smile 홍조.35",
   "laugh": "happy/gentle/laugh 홍조.6",
   "blush": "down/sad/smile 홍조1",
@@ -154,66 +154,71 @@
    "box": [
     458,
     162,
-    144,
-    177
+    143,
+    132
    ],
    "metrics": [
     49,
     1504
    ],
-   "body_sha256": "6add03c3104986acde1c803a1ab660e8595f752ad74860ddd8de0a31b69b5f15"
+   "lost_px": 0,
+   "body_sha256": "e8dd2a2eb2ab66cd12dd8bce0e163f7a0674e880d571e17b9dda5ac815ff1513"
   },
   "ria_casual_pose02": {
    "box": [
     458,
     162,
-    144,
-    177
+    143,
+    132
    ],
    "metrics": [
     49,
     1505
    ],
-   "body_sha256": "59b8abd3c8e818c5b0060ab405fd475da58034aa268324cc30625ad3037c161c"
+   "lost_px": 0,
+   "body_sha256": "06cdcbdc213580500d01d06416da74006f91ef0f99558364101603b96e0b74b4"
   },
   "ria_office_pose01": {
    "box": [
     460,
     156,
-    143,
-    173
+    142,
+    130
    ],
    "metrics": [
     41,
     1544
    ],
-   "body_sha256": "a1934ac37fa61f62a3c8aef341a49db80fda243901e23794921bddfa979d32f6"
+   "lost_px": 0,
+   "body_sha256": "1a2c8dd5510cb6f802745e43eb39938433be435a7d1864fc9930cd4fa8158cab"
   },
   "ria_office_pose02": {
    "box": [
     460,
     156,
     142,
-    173
+    129
    ],
    "metrics": [
-    41,
+    40,
     1545
    ],
-   "body_sha256": "603504ddb77b8b267318c974e5e4d2edcaa153eb7be56bcb1f9eab27b6c4a114"
+   "lost_px": 0,
+   "body_sha256": "f9cd3ce339cd88d0475fdd5231243e04b9902991700054ae10e0ce1347018f18"
   },
   "ria_office_pose03": {
    "box": [
     458,
     156,
-    145,
-    173
+    144,
+    128
    ],
    "metrics": [
-    41,
+    40,
     1544
    ],
-   "body_sha256": "48f4faf76d75e408630d678e34e5068339400a4d4295f5e9f75cfe1c1af518e7"
+   "lost_px": 0,
+   "body_sha256": "7d6b21c8cf6ba44a91701bb98415554ff4c09c9a1109f2e30062a47879044a22"
   },
   "yujin_casual_pose01": {
    "box": [

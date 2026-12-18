@@ -27,6 +27,9 @@ const EXPR={ // Source/tools/rig_faces/render.cjs와 같은 대응: 게임 표�
  pout:['normal','stern','small',.45,-2],
  teary:['down','sad','sad',.5,-3],
 }
+// 인물별 기본 표정(neutral) 덮어쓰기. 없으면 리그의 calm(원화 얼굴)을 쓴다.
+// 리아: 2026-12-18 사용자 선택 시안 E_eye106 (눈 relaxed를 1.06으로, 아래 눈꺼풀 arc .12, 눈썹 gentle, 입 smile 1.15, 홍조 .25)
+const NEUTRAL={ria:{spec:['relaxed','gentle','smile',.25,0,0],over:{arc:.12,left:1.06,right:1.06,smile:1.15}}}
 ;(async()=>{
  const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']})
  const pg=await b.newPage()
@@ -44,7 +47,7 @@ const EXPR={ // Source/tools/rig_faces/render.cjs와 같은 대응: 게임 표�
  await pg.goto('file://'+harness)
  const poses=poseArg==='all'?[0,1,2,3,4]:poseArg.split(',').map(Number)
  for(const i of poses){
-  const info=await pg.evaluate(async([EXPR,KEYS,who,i])=>{
+  const info=await pg.evaluate(async([EXPR,KEYS,who,i,NEUTRAL])=>{
    // 텍스처를 올릴 때 원본(이미지·캔버스)을 텍스처에 붙여 둔다.
    if(!window.__patched){
     const orig=WebGLRenderingContext.prototype.texImage2D
@@ -57,7 +60,7 @@ const EXPR={ // Source/tools/rig_faces/render.cjs와 같은 대응: 게임 표�
    await setBase(KEYS[i])
    const view=[-660,0,2080,3120]
    const b64=f32=>{let s='';const u=new Uint8Array(f32.buffer);for(let k=0;k<u.length;k+=32768)s+=String.fromCharCode(...u.subarray(k,k+32768));return btoa(s)}
-   const neutral={...features(moods.calm),look:0,tilt:0}
+   const nv=NEUTRAL[who],neutral=nv?{...features(nv.spec),...nv.over,look:0,tilt:0}:{...features(moods.calm),look:0,tilt:0}
    const H=rig.hair.x.length
    const isYujin=who==='yujin',isJihyun=who==='jihyun',isSeoyun=who==='seoyun'
    const touch=isYujin&&typeof contact==='function'&&contact(i)
@@ -207,7 +210,7 @@ const EXPR={ // Source/tools/rig_faces/render.cjs와 같은 대응: 게임 표�
    const meta={who,pose:i,key:KEYS[i],view,hair:H,names,boneRest,layers,states,samples:{train:train.length,hold:hold.length,K,verts:Vt}}
    await saveText('layers.json',JSON.stringify(meta))
    return {key:KEYS[i],layers:layers.length,verts:Vt,K,states:Object.keys(states).length,samples:all.length}
-  },[EXPR,KEYS,who,i])
+  },[EXPR,KEYS,who,i,NEUTRAL])
   console.log(who,JSON.stringify(info))
  }
  fs.unlinkSync(harness)
