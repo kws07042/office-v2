@@ -1,0 +1,284 @@
+{
+ "source": "CharacterRigs/<인물>/ (codex/character-rigs @ c1a5c0b727ffc7c666ff743b00c2dbc01ec7759f) WebGL 리그를 헤드리스 Chromium에서 그려 2080x3120 프레임을 만들고 1040x1560으로 줄인 뒤 몸 입상과 얼굴 차이 파츠로 나눔. 고개 기울기·호흡·흔들림은 0으로 고정.",
+ "status": "게임 연결 시험본. 사용자 시각 승인 전. 기존 정지 입상(SPRITES.json)은 그대로 두고 리깅이 없는 포즈의 대체로 남긴다.",
+ "created": "2026-12-17",
+ "expressions": {
+  "neutral": "calm",
+  "smile": "soft/gentle/smile 홍조.35",
+  "laugh": "happy/gentle/laugh 홍조.6",
+  "blush": "down/sad/smile 홍조1",
+  "sad": "soft/sad/sad",
+  "serious": "normal/stern/plain",
+  "surprise": "wide/up/oh",
+  "pout": "normal/stern/small 홍조.45",
+  "teary": "down/sad/sad 홍조.5"
+ },
+ "suffixes": {
+  "_blink1": "눈 40%",
+  "_blink": "눈 감음",
+  "_talk1": "입 조금",
+  "_talk2": "입 크게"
+ },
+ "poses": {
+  "jihyun_casual_pose01": {
+   "box": [
+    478,
+    130,
+    149,
+    150
+   ],
+   "metrics": [
+    41,
+    1534
+   ],
+   "body_sha256": "168eb7b3310cd326a21d9e9b64106bd43b4e369cce038d51881d8fbf33246fc0"
+  },
+  "jihyun_casual_pose02": {
+   "box": [
+    478,
+    130,
+    150,
+    150
+   ],
+   "metrics": [
+    39,
+    1532
+   ],
+   "body_sha256": "21104bcf3319835678f75fd4d1fcfadacd3ecd97a820f01a7f76a332396d3596"
+  },
+  "jihyun_office_pose01": {
+   "box": [
+    482,
+    126,
+    143,
+    147
+   ],
+   "metrics": [
+    38,
+    1539
+   ],
+   "body_sha256": "29db7f03c8f40d7c6e1aad6afa64a0bac6c44909633cd2cf26f8b5b61d8315d1"
+  },
+  "jihyun_office_pose02": {
+   "box": [
+    482,
+    126,
+    143,
+    157
+   ],
+   "metrics": [
+    39,
+    1538
+   ],
+   "body_sha256": "610b1753ac99906c90a993383ce586bc0be59aec5007d8214e097d09ee80bab0"
+  },
+  "jihyun_office_pose03": {
+   "box": [
+    482,
+    126,
+    143,
+    156
+   ],
+   "metrics": [
+    39,
+    1540
+   ],
+   "body_sha256": "2afbce01b9e8a8d810d8e09ae880e4fb54f6807d6ddb51ec144bf589871a6776"
+  },
+  "seoyun_casual_pose01": {
+   "box": [
+    462,
+    136,
+    141,
+    158
+   ],
+   "metrics": [
+    38,
+    1521
+   ],
+   "body_sha256": "59e288aacb88ff2e28608d3a51b0df3998d925200c1e9e637749d528eafb55c4"
+  },
+  "seoyun_casual_pose02": {
+   "box": [
+    462,
+    136,
+    141,
+    160
+   ],
+   "metrics": [
+    38,
+    1520
+   ],
+   "body_sha256": "9dc50907fae8e3b646151a3081d4bd44ab4ad038408477df940ddb435ea96db0"
+  },
+  "seoyun_office_pose01": {
+   "box": [
+    462,
+    132,
+    141,
+    164
+   ],
+   "metrics": [
+    42,
+    1534
+   ],
+   "body_sha256": "a3216b52cc9fa3b471b5cf55835d3bc17004c30faba25ae3f86413648a89f56c"
+  },
+  "seoyun_office_pose02": {
+   "box": [
+    462,
+    132,
+    141,
+    162
+   ],
+   "metrics": [
+    42,
+    1535
+   ],
+   "body_sha256": "e45d8b32e335481acbc58922d24b953b645f7850446e4dbc415ff04f3c177178"
+  },
+  "seoyun_office_pose03": {
+   "box": [
+    462,
+    132,
+    141,
+    150
+   ],
+   "metrics": [
+    42,
+    1534
+   ],
+   "body_sha256": "57480c43979fcbc7f9dc11065a4102d1be7af5c8b19f50e2db50becd7b29a12a"
+  },
+  "ria_casual_pose01": {
+   "box": [
+    458,
+    162,
+    144,
+    177
+   ],
+   "metrics": [
+    49,
+    1504
+   ],
+   "body_sha256": "6add03c3104986acde1c803a1ab660e8595f752ad74860ddd8de0a31b69b5f15"
+  },
+  "ria_casual_pose02": {
+   "box": [
+    458,
+    162,
+    144,
+    177
+   ],
+   "metrics": [
+    49,
+    1505
+   ],
+   "body_sha256": "59b8abd3c8e818c5b0060ab405fd475da58034aa268324cc30625ad3037c161c"
+  },
+  "ria_office_pose01": {
+   "box": [
+    460,
+    156,
+    143,
+    173
+   ],
+   "metrics": [
+    41,
+    1544
+   ],
+   "body_sha256": "a1934ac37fa61f62a3c8aef341a49db80fda243901e23794921bddfa979d32f6"
+  },
+  "ria_office_pose02": {
+   "box": [
+    460,
+    156,
+    142,
+    173
+   ],
+   "metrics": [
+    41,
+    1545
+   ],
+   "body_sha256": "603504ddb77b8b267318c974e5e4d2edcaa153eb7be56bcb1f9eab27b6c4a114"
+  },
+  "ria_office_pose03": {
+   "box": [
+    458,
+    156,
+    145,
+    173
+   ],
+   "metrics": [
+    41,
+    1544
+   ],
+   "body_sha256": "48f4faf76d75e408630d678e34e5068339400a4d4295f5e9f75cfe1c1af518e7"
+  },
+  "yujin_casual_pose01": {
+   "box": [
+    450,
+    136,
+    156,
+    155
+   ],
+   "metrics": [
+    47,
+    1541
+   ],
+   "body_sha256": "7b8338f37bd18eee287a1c121ca3adb44be31b46850f725fd3cef018260a0cb4"
+  },
+  "yujin_casual_pose02": {
+   "box": [
+    452,
+    136,
+    154,
+    155
+   ],
+   "metrics": [
+    47,
+    1541
+   ],
+   "body_sha256": "68e82089603fc2d88dcbff6844c1483cea9e878c62f3c91eccfe6e0f396f4124"
+  },
+  "yujin_office_pose01": {
+   "box": [
+    454,
+    136,
+    150,
+    154
+   ],
+   "metrics": [
+    45,
+    1535
+   ],
+   "body_sha256": "d16e30fe60179051a8aed7ec8b3e35791a75198fb4029a64795bf8353d58abd1"
+  },
+  "yujin_office_pose02": {
+   "box": [
+    458,
+    136,
+    146,
+    153
+   ],
+   "metrics": [
+    45,
+    1536
+   ],
+   "body_sha256": "ffbfc73f929c8848e57ee7e67b7c0d6c07429ff84235b3c59c3286649ad108e0"
+  },
+  "yujin_office_pose03": {
+   "box": [
+    454,
+    136,
+    150,
+    153
+   ],
+   "metrics": [
+    47,
+    1535
+   ],
+   "body_sha256": "73eff7b1b995fcc488214f82ba4b31b04ffd9e28c72fd43c463cf52391840f1c"
+  }
+ }
+}
