@@ -168,8 +168,14 @@ init -8 python:
         gx_dialogue_frame = gx_soft(GX_IVORY, 0.96, GX_WARM_LINE, 1.5, r=24)
     # 이름표가 없는 지문도 같은 판을 쓴다.
     gx_dialogue_frame_plain = gx_dialogue_frame
-    # 이름표 판: 차콜, 모서리 14px.
+    # 이름표 판: 차콜, 모서리 14px(예전 판. 지금 대화창은 gx_name_plate_for를 쓴다).
     gx_name_plate = gx_soft("#2B2F38", 0.97, None, 1.5, r=14, pad=(10, 6, 10, 16))
+
+    def gx_name_plate_for(who):
+        """히로인은 머리색 판, 도현·그 밖의 인물은 흰 판 + 먹색 테두리."""
+        if silk_is_heroine_speaker(who):
+            return gx_soft(silk_name_tag_color(who), 0.98, None, 1.5, r=12, pad=(10, 6, 10, 16))
+        return gx_soft("#FFFFFF", 0.98, SILK_TAG_INK, 2.5, r=12, pad=(10, 6, 10, 16))
     gx_dialogue_night = gx_soft("#202635", 0.97, "#495064", 1.5, r=24)
 
     # 대화창 아래 한 줄. (표시 이름, 버튼 폭, 선 아이콘)
@@ -199,6 +205,10 @@ init -8 python:
     gx_choice_hover = gx_soft("#283246", 0.99, "#F5B7A3", 2.5, r=20, pad=GX_CHOICE_PAD)
     gx_choice_intimate = gx_soft("#A53858", 0.99, None, 1.5, r=20, pad=GX_CHOICE_PAD)
     gx_choice_intimate_hover = gx_soft("#772745", 1.0, "#FFFFFF", 2.5, r=20, pad=GX_CHOICE_PAD)
+
+    def gx_choice_hover_for(color):
+        """고른 칸을 장면 상대의 머리색으로 채운다."""
+        return gx_soft(color, 0.99, None, 1.5, r=20, pad=GX_CHOICE_PAD)
 
     # ── 빠른 메뉴 아이콘 ─────────────────────────────────────
     # 작은 아이콘 셋은 원본 아래쪽에 잘린 영문 글자가 붙어 있어 원 모양까지만 쓴다.
@@ -390,8 +400,8 @@ init -8 python:
         Transform(_gx_c("gui_id_card"), zoom=1.5, xpos=-34, ypos=18),
         silk("gxidparts", size=GX_ID_CARD_SIZE))
 
-    # 이름표 왼쪽 세로 막대: 말하는 히로인의 시그니처 색(silk_ui.rpy의 SILK_TAG_STRIPE).
-    # 지현 버건디, 유진 올리브, 리아 피치, 서윤 슬레이트블루. 그 밖의 화자는 원본 막대의 분홍.
+    # 히로인 시그니처 색 = 머리색(silk_ui.rpy의 SILK_TAG_STRIPE). 연락처 HUD 막대 등에 쓴다.
+    # 리아 꿀빛 금발, 지현 와인 레드, 유진 애쉬 그레이, 서윤 푸른 흑발. 그 밖의 화자는 원본 막대의 분홍.
     GX_SPEAKER_BAR_DEFAULT = "#D688A5"
 
     def gx_speaker_bar(who):

@@ -240,17 +240,38 @@ init -9 python:
             return cream_speaker_color(who, history=True)
         return SILK["ink"]
 
-    # 대화창 종이 이름표 왼쪽 띠 색: 리아 금갈색, 지현 와인, 유진 은회색(머리색), 서윤 보라, 도현·그 밖의 인물 검정.
-    # 이름표 세로 막대의 히로인 시그니처 색: 지현 버건디, 유진 올리브, 리아 피치, 서윤 슬레이트블루.
+    # 히로인 시그니처 색 = 입상 머리색(대화창 이름표 바탕·넘김 표시·고른 선택지에 쓴다).
+    # 리아 꿀빛 금발, 지현 와인 레드, 유진 짙은 애쉬 그레이(은발 그림자색), 서윤 푸른 흑발.
+    # 도현·그 밖의 인물은 색 없는 흰 이름표 + 먹색 테두리(서윤 흑발과 겹치지 않게).
     SILK_TAG_STRIPE = {
-        "강리아": "#F3A27F", "리아": "#F3A27F",
-        "백지현": "#8C2341", "지현": "#8C2341",
-        "차유진": "#7C8235", "유진": "#7C8235",
-        "한서윤": "#5B6E96", "서윤": "#5B6E96",
+        "강리아": "#D9A75B", "리아": "#D9A75B",
+        "백지현": "#8E2433", "지현": "#8E2433",
+        "차유진": "#7F7A76", "유진": "#7F7A76",
+        "한서윤": "#323A58", "서윤": "#323A58",
     }
+    # 이름표 글자 색: 밝은 금발 위에서는 짙은 갈색, 나머지는 흰색.
+    SILK_TAG_TEXT = {"강리아": "#3F2A0C", "리아": "#3F2A0C"}
+    SILK_HEROINE_NAMES = {"ria": "강리아", "jihyun": "백지현", "yujin": "차유진", "seoyun": "한서윤"}
+    SILK_TAG_INK = "#2B2F38"
 
     def silk_name_tag_color(who):
         return SILK_TAG_STRIPE.get(silk_speaker_key(who), "#1E1A1C")
+
+    def silk_is_heroine_speaker(who):
+        return silk_speaker_key(who) in SILK_TAG_STRIPE
+
+    def silk_name_text_color(who):
+        key = silk_speaker_key(who)
+        if key in SILK_TAG_STRIPE:
+            return SILK_TAG_TEXT.get(key, "#FFFFFF")
+        return SILK_TAG_INK
+
+    def silk_focus_accent():
+        """선택지의 고른 칸 색: 지금 장면 상대(cream_focus)의 머리색과 그 위 글자색. 상대가 없으면 None."""
+        name = SILK_HEROINE_NAMES.get(getattr(renpy.store, "cream_focus", None))
+        if not name:
+            return None
+        return SILK_TAG_STRIPE[name], SILK_TAG_TEXT.get(name, "#FFFFFF")
 
     def silk_name_line_color(who):
         # 어두운 그라데이션 위 이름 밑줄: 히로인 화자 색의 밝은 쪽, 그 밖에는 금색.
