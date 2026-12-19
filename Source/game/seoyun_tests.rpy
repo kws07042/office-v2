@@ -11,10 +11,11 @@ init python:
         if chapter.startswith("C"):
             if chapter.startswith("C08"):
                 return pc_test_target("seoyun")
-            if any(x.startswith("서윤에게") for x in caps):
-                return next(x for x in caps if x.startswith("서윤에게"))
-            if any(x.startswith("서윤과 확인") for x in caps):
-                return next(x for x in caps if x.startswith("서윤과 확인"))
+            # C06 "…서윤에게 다가간다.", C07 "서윤과 단둘이 남아 마무리한다." (#58 문구)
+            if any("서윤에게 다가간다" in x for x in caps):
+                return next(x for x in caps if "서윤에게 다가간다" in x)
+            if any(x.startswith("서윤과 단둘이") for x in caps):
+                return next(x for x in caps if x.startswith("서윤과 단둘이"))
             return caps[0]
         if caps[0].startswith("후일담 읽기"):
             i=seoyun_fixture["epilogue"] if seoyun_fixture["common"] else (1 if c==13 else (2 if c==14 else 0))
