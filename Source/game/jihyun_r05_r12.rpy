@@ -113,6 +113,7 @@ label jihyun_r06:
     if not renpy.is_in_test() or getattr(store, "dopamine_choices_in_test", False):
         "자리로 돌아와 앉자마자 모니터 구석에 사내 메신저 알림이 조용히 떴다."
         call pc_chat("jihyun", [("jihyun", "방금 리아한테 뭐라고 했어."), ("dohyun", "아무것도 모른다고 했습니다."), ("jihyun", "…다행이네. 나 아까 서류 거꾸로 들고 있었거든. 이따 퇴근할 때 따로 나와.")], when="월요일 오전")
+    call office_secret_tryst_r06("jihyun")
     $ location = "월요일 퇴근길 · 지현의 단골 부품 가게"
     "월요일 퇴근길, 지현이 메시지 한 줄로 도현을 불러냈다. ‘부품 사러 가는데, 따라올래? 오 분이면 돼.’"
     dn "오 분만 보자더니 가게 앞에서 걸음이 빨라졌다. 나도 좀 빨리 걸을까."

@@ -45,6 +45,7 @@ init -2 python:
         "bin": '<path d="M12 14h24l-2 28H14z" fill="#CFD6E3"/><rect x="9" y="9" width="30" height="5" rx="2" fill="#AEB7C8"/>'
                '<rect x="19" y="5" width="10" height="5" rx="2" fill="#AEB7C8"/>',
         "wifi": '<path d="M24 37l6-7.2a9.2 9.2 0 00-12 0zM11.2 23.4l3.8 4.4a14 14 0 0118 0l3.8-4.4a20 20 0 00-25.6 0zM4 15l3.8 4.6a26 26 0 0132.4 0L44 15a32 32 0 00-40 0z" fill="#FFFFFF"/>',
+        "secret_heart": '<rect x="7" y="8" width="34" height="32" rx="7" fill="#3B1026"/><path d="M24 35s-11-6.7-11-14.2c0-3.7 2.8-6.3 6.1-6.3 2.1 0 3.9 1.1 4.9 2.7 1-1.6 2.8-2.7 4.9-2.7 3.3 0 6.1 2.6 6.1 6.3C35 28.3 24 35 24 35z" fill="#FF4F8B"/>',
     }
 
     def silk_b_dicon(w, h, name):
@@ -59,6 +60,7 @@ init -2 python:
         new_game = [SetVariable("cream_preview_active", False), SetVariable("cream_preview_mode", None), Start()]
         items = [
             ("doc", "처음부터", new_game, "start_button"),
+            ("secret_heart", "시크릿 밤\n(19+ 직행)", Start("adult_secret_room"), "secret_night_button"),
             ("folder_play", "불러오기", ShowMenu("load"), "continue_button"),
             ("album", "우리의 기록", ShowMenu("progression_hub"), "album_button"),
             ("photo", "회상 갤러리", ShowMenu("gallery"), "gallery_button"),
@@ -142,10 +144,10 @@ screen main_menu():
             add silk("note", size=(330, 225))
             vbox:
                 xpos 27 ypos 24 spacing 3
-                text "오늘 할 일" font "fonts/Jua-Regular.ttf" size 32 color "#4A3A10"
-                text "{s}· 행사장 안내판 고치기{/s}" font "fonts/GowunDodum-Regular.ttf" size 23 color "#4A3A1088"
-                text "· 피칭 자료 3장까지" font "fonts/GowunDodum-Regular.ttf" size 23 color "#4A3A10"
-                text "· 6시 정시 퇴근!!" font "fonts/GowunDodum-Regular.ttf" size 23 color "#4A3A10"
+                text "오늘 밤 메모" font "fonts/Jua-Regular.ttf" size 32 color "#4A3A10"
+                text "{s}· 얌전히 정시 퇴근{/s}" font "fonts/GowunDodum-Regular.ttf" size 23 color "#4A3A1088"
+                text "· 회식 2차 몰래 둘만 빠지기" font "fonts/GowunDodum-Regular.ttf" size 23 color "#4A3A10"
+                text "· 14층 회의실 문 잠그기 ♡" font "fonts/GowunDodum-Regular.ttf" size 23 color "#B3123F"
 
         # 로고: gui/custom/title_logo.png (1054×479, 0.6배)
         add Transform(gx("title_logo"), zoom=0.6):

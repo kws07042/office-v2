@@ -72,11 +72,26 @@ init -3 python:
         path = BG_DIR + name + ".jpg"
         return path if renpy.loadable(path) else None
 
+    def _resolve_cg_file(name):
+        if not name:
+            return None
+        if name.startswith("events/"):
+            for ext in ("", ".webp", ".png", ".jpg"):
+                p = "images/" + name + ext
+                if renpy.loadable(p):
+                    return p
+            return None
+        for ext in (".jpg", ".webp", ".png"):
+            p = CG_DIR + name + ext
+            if renpy.loadable(p):
+                return p
+        return None
+
     def cg(name=None):
         st = renpy.store
         if name:
-            path = CG_DIR + name + ".jpg"
-            if not renpy.loadable(path):
+            path = _resolve_cg_file(name)
+            if not path:
                 st.scene_cg = None
                 return
             st.scene_cg = name
@@ -104,7 +119,7 @@ init -3 python:
         if st.scene_cg_location != st.location:
             st.scene_cg = None
             return None
-        return CG_DIR + st.scene_cg + ".jpg"
+        return _resolve_cg_file(st.scene_cg)
 
     def art_stage_display(st_time, at):
         bg = art_bg_path()

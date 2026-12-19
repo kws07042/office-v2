@@ -5,67 +5,54 @@ label yujin_r01:
     $ progression_enter("yujin_r01")
     $ progression_checkpoint("yujin_r01")
     $ cream_focus = "yujin"
-    $ chapter = "유진 R01 · 보내려던 메시지"
-    $ location = "수요일 오후 · 탕비실"
-    "수요일 오후. 탕비실 싱크대 옆에 누가 두고 간 종이 컵받침이 있었다. 뒷면에 볼펜으로 작은 창문이 그려져 있었다. 창틀에 걸린 빛의 각도까지 정확했다."
-    "도현이 들여다보고 있는데 문이 열렸다. 유진이었다. 유진은 컵받침을 보자마자 뛰다시피 와서 손으로 덮었다."
-    y "그거 제 거예요. 아까 회의하다가 뒤에 좀 그렸어요."
-    d "잘 그리셨는데요. 이 창문, 삼 층 복도 끝 창문이죠? 오후 네 시쯤."
-    "유진의 손이 컵받침 위에서 굳었다."
-    y "...어떻게 아셨어요?"
-    d "그 시간에만 그림자가 저렇게 길게 들어오잖아요. 저도 가끔 서서 봐요."
-    "유진이 손을 천천히 치웠다. 안경 너머의 눈이 처음으로 도현을 똑바로 봤다."
-    y "그걸 보는 사람이 저 말고 또 있는 줄 몰랐어요."
-    d "버리실 거면 저 주세요."
-    y "이건 아직 안 돼요. 그 옆에 보시면 틀린 선도 있어요."
-    "유진은 컵받침을 카디건 주머니에 넣고 물도 안 따르고 나갔다. 문이 닫히기 직전에 작은 목소리가 들렸다."
-    y "...네 시 십 분이 제일 예뻐요. 내일 보세요."
-    dn "내일 복도 지나갈 시간부터 생각했다. 네 시 십 분이면 회의는 끝났겠지."
-    $ location = "다음 날 목요일 오후 네 시 십 분 · 3층 복도 끝 창문"
-    "다음 날 네 시 십 분. 도현이 3층 복도 끝에 갔을 때 유진은 이미 창가에 서 있었다. 도현을 보고 반 걸음 옆으로 비켜섰다. 자리를 내준 것이었다."
-    "창틀에서 바닥까지 길게 빛이 뻗었다. 어제 컵받침에 그려진 각도와 꼭 맞았다."
-    y "...진짜 오셨네요."
-    d "내일 보라고 하셨잖아요."
-    y "네. 말씀드리고 나서 혹시 오실까 봐 저도 좀 일찍 왔어요."
-    "둘은 말없이 빛이 바닥을 건너가는 걸 봤다. 오 분쯤 지나 빛이 벽 쪽으로 꺾이자, 유진이 작게 숨을 내쉬었다."
-    y "지금이요. 빛이 여기서 꺾여요. 이걸 같이 본 사람은 처음이에요."
-    "유진은 카디건 주머니에서 컵받침을 꺼냈다가, 다시 넣었다."
-    y "완성되면 드릴게요. 진짜로요."
-    dn "완성되면 준댔다. 컵받침 하나를 기다리는 일이 이렇게 설렐 줄은 몰랐다."
-    $ location = "목요일 퇴근 후 · 개인 메시지"
-    call phone_deliver("yujin_r01_info", "yujin", "도현 씨 이번 주말에 작은 전시가 열려요\n그게... 같이 가고 싶어서요", contact="yujin")
-    call phone_deliver("yujin_r01_title", "yujin", "제목은 '오후의 온도'예요\n설명 세 줄 썼다가 다 지웠어요 ㅎㅎ 만나서 할게요", contact="yujin")
+    $ chapter = "유진 R01 · 그림대로 해 달라는 신호"
+    $ location = "수요일 늦은 오후 · 아무도 없는 탕비실"
+    "수요일 늦은 오후. 탕비실에 들어섰다가 싱크대 옆에 놓인 도톰한 드로잉지 한 장을 발견했다. 남자가 여자를 창가 벽에 밀어붙이고 턱 끝을 손가락으로 들어 올리는 숨 막히게 야릇한 연필 크로키였다."
+    "남자의 소매 걷은 팔과 시계는 누가 봐도 내 것이었다. 그때 탕비실 문이 벌컥 열리며 유진이 뛰어들어 와 새빨개진 얼굴로 종이를 두 손으로 덮었다."
+    $ closeup("close")
+    $ face("yujin", "blush")
+    y "꺄앗…! 그, 그거 보셨어요?! 방금 흘리고 간 건데…!"
+    d "봤습니다. 삼 층 복도 끝 사각지대 창가 맞죠? 거기서 제가 유진 씨를 저렇게 벽에 가두는 상상을 하신 거예요?"
+    y "으으… 네 시 십 분쯤 거기 아무도 안 오고 노을빛만 들거든요… 그리다 보니까 자꾸 손이 멋대로 야해져서…"
+    "유진이 드로잉지를 가슴팍에 꼭 안은 채 문고리를 잡고 개미만 한 목소리로 속삭였다."
+    y "…내일 네 시 십 분에 거기 가 계실래요? 그림 구도가 실제로도 맞는지… 확인만 해 봐요."
+    $ face("yujin")
+    $ closeup(None)
+    $ location = "다음 날 목요일 오후 네 시 십 분 · 3층 복도 끝 사각지대"
+    "다음 날 네 시 십 분. 인적 없는 3층 복도 끝 기둥 뒤에 유진이 이미 벽에 등을 기댄 채 가슴을 들썩이며 서 있었다."
+    $ closeup("intimate")
+    $ silk_sfx("coat_rustle")
+    "내가 다가가 그림 속 남자처럼 한 손을 유진의 얼굴 옆 벽에 짚고, 다른 손가락으로 유진의 턱 끝을 살짝 들어 올리자 유진의 다리가 사시나무처럼 떨렸다."
+    $ face("yujin", "blush")
+    y "하으읏…! 지, 진짜로 그림이랑 똑같이 하시면… 심장이 터질 것 같아요, 도현 씨…"
+    d "그림에선 그다음 장면에 입술이 닿기 직전이던데요."
+    y "그, 그다음 장면은 회사 밖에서 단둘이 만나서 그릴래요…!"
+    $ face("yujin")
+    $ closeup(None)
+    $ location = "목요일 밤 · 개인 메시지"
+    call phone_deliver("yujin_r01_info", "yujin", "도현 씨… 아까 복도에서 턱 잡히고 나서 아직도 다리에 힘이 안 들어가요 ㅠ\n이번 토요일에 조명 어두운 소규모 전시회 단둘이 가실래요?", contact="yujin")
+    call phone_deliver("yujin_r01_title", "yujin", "제목이 ‘살결의 온도’예요…\n사람 없는 시간대로 알아봤어요 ㅎㅎ", contact="yujin")
     $ phone_context = "yujin_r01_reply"
     $ progression_enter("yujin_r01.choice01")
     $ progression_checkpoint("yujin_r01.choice01")
-    call screen office_phone(replies=[("interest", "좋아요. 유진 씨 추천이면 가야죠."), ("time", "토요일 오후 두 시 어때요?"), ("reason", "왜 이 전시예요?")])
+    call screen office_phone(replies=[("interest", "제목부터 유진 씨답게 아찔하네요. 당장 갑시다."), ("time", "토요일 두 시부터 밤늦게까지 통째로 비워 둘게요."), ("reason", "어두운 전시장에서 저랑 또 뭐 해 보시려고요?")])
     $ remember("yujin_r01_reply", _return)
     $ phone_context = None
     if memory["yujin_r01_reply"] == "interest":
-        call phone_deliver("yujin_r01_reply", "dohyun", "좋아요. 유진 씨가 고른 거면 일단 가야죠\n뭐부터 봐요?", contact="yujin")
-        call phone_deliver("yujin_r01_answer", "yujin", "입구 쪽에 하나 있어요! 자세한 건 안 말할게요. 뭐부터 보시는지 궁금해서요", contact="yujin")
+        call phone_deliver("yujin_r01_reply", "dohyun", "제목부터 아찔하네요. 유진 씨가 고른 거면 무조건 가야죠.", contact="yujin")
+        call phone_deliver("yujin_r01_answer", "yujin", "안쪽에 암실 부스도 있대요…! 거기 들어가면 옆사람 숨소리만 들린대요", contact="yujin")
     elif memory["yujin_r01_reply"] == "time":
-        call phone_deliver("yujin_r01_reply", "dohyun", "토요일 오후 두 시 어때요? 그 뒤는 비워 둘게요", contact="yujin")
-        call phone_deliver("yujin_r01_answer", "yujin", "저 지금 몇 시가 좋으시냐고 쓰고 있었는데 ㅎㅎ\n한 문장 늦었네요", contact="yujin")
+        call phone_deliver("yujin_r01_reply", "dohyun", "토요일 오후 두 시부터 밤까지 일정 다 비워 둘게요. 쉽게 안 보냅니다.", contact="yujin")
+        call phone_deliver("yujin_r01_answer", "yujin", "흐앙… 안 보내 주셔도 돼요. 저도 늦게 들어갈 생각으로 옷 고를게요!", contact="yujin")
     else:
-        call phone_deliver("yujin_r01_reply", "dohyun", "가고 싶어요. 근데 왜 이 전시예요?", contact="yujin")
-        if c06_person == "yujin" and c06_topic == "weekend":
-            call phone_deliver("yujin_r01_answer", "yujin", "지난번에 제목 보고 서로 다른 쪽 골랐잖아요\n같은 그림 앞에서는 얼마나 다를지... 궁금해서요", contact="yujin")
-        else:
-            call phone_deliver("yujin_r01_answer", "yujin", "같은 그림인데 도현 씨는 어디쯤에서 멈추실까요\n그걸 옆에서 보고 싶어서요", contact="yujin")
+        call phone_deliver("yujin_r01_reply", "dohyun", "어두운 전시장으로 부르시는 이유, 짐작해도 됩니까?", contact="yujin")
+        call phone_deliver("yujin_r01_answer", "yujin", "…들켰네요. 밝은 데선 부끄러워서 도현 씨 손도 제대로 못 잡을 것 같아서요 ♡", contact="yujin")
     if memory["yujin_r01_reply"] != "time":
-        call phone_deliver("yujin_r01_time", "yujin", "토요일 두 시, 입구 어때요? 사람 많아지기 전에요!", contact="yujin")
-        call phone_deliver("yujin_r01_time_reply", "dohyun", "좋아요. 두 시에 입구에서 봬요", contact="yujin")
-    call phone_deliver("yujin_r01_close", "yujin", "토요일 두 시에 봬요\n설명 준비해 오시면 안 돼요 ㅎㅎ 같이 보러 가는 거예요", contact="yujin", important=True)
+        call phone_deliver("yujin_r01_time", "yujin", "토요일 두 시, 입구에서 봬요! 오늘 밤엔 도현 씨 생각하면서 잘래요", contact="yujin")
+        call phone_deliver("yujin_r01_time_reply", "dohyun", "좋아요. 토요일 두 시에 봐요.", contact="yujin")
+    call phone_deliver("yujin_r01_close", "yujin", "약속이에요! 아까 복도에서 못 한 그다음 장면… 조금 기대하고 있을게요 ㅎㅎ", contact="yujin", important=True)
     $ remember("yujin_r01_appointment", "토요일 오후 두 시, 작은 전시 공간 입구")
     $ remember("yujin_r01_first_contact")
-    $ location = "목요일 저녁 · 도현의 집"
-    dn "달력에 전시 제목부터 적었다. 이번엔 휴대폰으로 작품 사진부터 찾아보지 않았다."
-    $ location = "같은 목요일 저녁 · 유진의 집 — 유진 시점"
-    "유진은 보낸 문장을 세 번 다시 읽었다. 달력의 토요일 칸에 작은 별을 그리고, 전시 노트 첫 장은 비워 뒀다."
-    yn "설명은 가서 하자. 처음에 뭐가 보였는지는 내가 먼저 말하면 안 되니까."
-    $ location = "같은 목요일 저녁 · 도현의 집"
-    dn "답장을 보낸 뒤에도 초대 문자를 한 번 더 읽었다. 같이 가고 싶다고 썼네."
     $ award_once("yujin_R01", "yujin", 4)
     $ progression_note_ending()
     return
@@ -175,6 +162,7 @@ label yujin_r02:
     y "좋아요. 이번엔 노트 적다가 늦게 인사 안 할게요."
     $ remember("yujin_r02_exhibition_visited")
     dn "어디에서 오래 서 있었는지 묻고도 답을 안 듣네. 나도 일어날 때까지 그 얘긴 꺼내지 않았다."
+    call adult_r02_tension("yujin")
     $ award_once("yujin_R02", "yujin", 7)
     $ progression_note_ending()
     return
@@ -338,6 +326,7 @@ label yujin_r04:
     $ remember("yujin_r04_next_appointment", "다음 토요일 후보, 장소와 시각은 후속 대화에서 확인")
     $ silk_sfx("coat_rustle")
     "카페 앞에서 인사를 나눴다. 돌아서던 유진이 도현의 코트 소매 끝을 살짝 잡았다 놓으며 이름을 한 번 더 부르고, 대답을 듣고 나서야 걸어갔다."
+    call early_passion_r04("yujin")
     $ remember("yujin_r04_complete")
     $ progression_note_ending()
     return

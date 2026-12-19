@@ -103,12 +103,17 @@ screen event_cut(event_id, variant, cursor):
     if page["kind"] == "intro" and cursor == 2 and not event_intro_expression_ready:
         timer 0.65 action Function(event_show_intro_expression, event_id, variant, cursor)
     add Solid("#18131d")
-    add Solid("#2a1b2a55") xysize (1920, 220)
-    add Solid("#0c080c66") xysize (1920, 260) ypos 820
     if page["kind"] == "main" and not event_resolve_cg(event_id, variant, page["asset_id"])["path"]:
-        $ backdrop = event_after_path(event_id, variant) or event_intro_asset(event_id, variant)["path"]
+        $ _shy_asset = event_intro_asset(event_id, variant, True)["path"]
+        $ _base_asset = event_intro_asset(event_id, variant, False)["path"]
+        $ _after_asset = event_after_path(event_id, variant)
+        $ backdrop = (_shy_asset or _base_asset) if page["part_index"] == 1 else ((_after_asset or _shy_asset or _base_asset) if page["part_index"] == 3 else (_base_asset or _shy_asset or _after_asset))
         if backdrop:
-            add Transform(backdrop, xysize=(1920, 1080), blur=42, matrixcolor=BrightnessMatrix(-0.32) * SaturationMatrix(0.7))
+            $ _zoom_lv = (1.07, 1.14, 1.09)[min(2, max(0, page["part_index"] - 1))]
+            add Transform(backdrop, xysize=(1920, 1080), zoom=_zoom_lv, xalign=0.5, yalign=0.28, matrixcolor=BrightnessMatrix(-0.08) * TintMatrix("#ffe6ee")) at (silk_still if renpy.is_in_test() else silk_cg_kenburns)
+            add Solid("#14091278") xysize (1920, 480) ypos 600
+    add Solid("#2a1b2a44") xysize (1920, 180)
+    add Solid("#0c080c66") xysize (1920, 260) ypos 820
     $ full_art = has_art and page["kind"] != "main"
     if full_art:
         # 도입·이후 대화: 그림을 화면 가득, 글은 아래에 반투명 판으로 얹는다.
@@ -128,6 +133,11 @@ screen event_cut(event_id, variant, cursor):
     $ line_i = min(event_line, len(mlines) - 1) if mlines else 0
     $ next_action = SetVariable("event_line", line_i + 1) if mlines and line_i < len(mlines) - 1 else Return("next")
     $ prev_action = SetVariable("event_line", line_i - 1) if mlines and line_i > 0 else (Return("previous") if cursor > 0 else NullAction())
+    if not renpy.is_in_test():
+        button:
+            xysize (1920, 900)
+            background None
+            action next_action
     if page["kind"] == "main":
         use event_main_panel(event_id, variant, page)
     if mlines:
