@@ -7,9 +7,9 @@ testsuite windows_smoke:
         click id "start_button" until not screen "main_menu"
         advance until screen "choice"
         screenshot "windows-c01-choice.png"
-        click "표지를 조금 옮기고, 사람들이 어떻게 움직이는지 볼까요?" until not screen "choice"
+        click "뒤에서 누가 치고 지나가지 않게 리아의 허리를 감싸 안쪽으로 당긴다." until not screen "choice"
         advance until screen "choice"
-        click "응, 놓자. 근데 나 진짜 어색하다?" until not screen "choice"
+        click "바로 이름부터 낮게 불러서 기선을 제압한다." until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C02")
         assert eval speech_informal is True
@@ -20,7 +20,7 @@ testsuite windows_smoke:
         run FileSave("4", confirm=False)
         screenshot "windows-save.png"
         click "돌아가기" until not screen "save"
-        click "현장에서 본 걸 그대로 말한다." until not screen "choice"
+        click "피하지 않고 고개를 돌려 10cm 앞의 지현 눈동자를 똑바로 마주 본다." until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C03")
         assert eval memory["jihyun_intro"] == "evidence"
@@ -92,9 +92,9 @@ testsuite common_romance:
         $ romance_fixture_config["informal"] = informal
         run Start("test_common_pair_entry")
         advance until screen "choice"
-        click expression {"ria": "리아에게 말을 건다.", "jihyun": "지현에게 말을 건다.", "yujin": "유진에게 말을 건다.", "seoyun": "서윤에게 말을 건다."}[person] until not screen "choice"
+        click expression {"ria": "자판기 앞에서 카디건을 벗고 열을 식히는 리아에게 다가간다.", "jihyun": "소파에 기대 구두를 반쯤 벗고 발목을 주무르는 지현에게 다가간다.", "yujin": "창가 소파에서 담요를 무릎에 덮고 몰래 크로키 중인 유진에게 다가간다.", "seoyun": "바 테이블에 기대 립스틱을 고쳐 바르고 있는 서윤에게 다가간다."}[person] until not screen "choice"
         advance until screen "choice"
-        click expression {"today": "오늘 있었던 일을 묻는다.", "weekend": "쉬는 날의 취향을 묻는다.", "place": "퇴근 후 들르는 장소를 묻는다."}[topic] until not screen "choice"
+        click expression {"today": "오늘 하루 쌓인 피로를 풀어 주겠다며 은근한 스킨십으로 거리를 좁힌다.", "weekend": "주말 밤이나 혼자 침대에 있을 때 어떤 모습인지 사적인 취향을 캐묻는다.", "place": "오늘 밤이나 조만간 단둘이 숨어들 은밀한 아지트로 데려가 달라고 한다."}[topic] until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C07")
         assert eval speech_informal == informal
@@ -102,9 +102,9 @@ testsuite common_romance:
         assert eval len([k for k in memory if k.endswith("_personal_moment")]) == 1
         assert eval affinity[person] == 2
         assert eval sum(affinity.values()) == 2
-        click expression {"ria": "리아와 확인한다.", "jihyun": "지현과 확인한다.", "yujin": "유진과 확인한다.", "seoyun": "서윤과 확인한다."}[second] until not screen "choice"
+        click expression {"ria": "리아와 단둘이 남아 마무리한다.", "jihyun": "지현과 단둘이 남아 마무리한다.", "yujin": "유진과 단둘이 남아 마무리한다.", "seoyun": "서윤과 단둘이 남아 마무리한다."}[second] until not screen "choice"
         advance until screen "choice"
-        click expression {"verify": "직접 떨어져서 읽어 본다.", "coordinate": "나눠 보고 결과를 맞춘다.", "try": "작게 바꾼 안을 하나 만든다."}[method] until not screen "choice"
+        click expression {"verify": "뒤에서 한 팔로 책상을 짚고 어깨너머로 함께 화면을 훑어 단번에 끝낸다.", "coordinate": "의자를 딱 붙여 나란히 앉아 반씩 역할을 나눠 초고속으로 처리한다.", "try": "과감하게 군더더기를 덜어 낸 대안을 즉석에서 띄워 바로 퇴근 도장을 찍는다."}[method] until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C08")
         assert eval memory.get("c07_" + second + "_method") == method
@@ -125,52 +125,61 @@ testsuite common_romance:
         $ romance_fixture_config["person"] = person
         run Start("test_common_legacy_entry")
         advance until screen "choice"
-        click expression {"ria": "리아와 확인한다.", "jihyun": "지현과 확인한다.", "yujin": "유진과 확인한다.", "seoyun": "서윤과 확인한다."}[person] until not screen "choice"
+        click expression {"ria": "리아와 단둘이 남아 마무리한다.", "jihyun": "지현과 단둘이 남아 마무리한다.", "yujin": "유진과 단둘이 남아 마무리한다.", "seoyun": "서윤과 단둘이 남아 마무리한다."}[person] until not screen "choice"
         advance until screen "choice"
-        click "직접 떨어져서 읽어 본다." until not screen "choice"
+        click "뒤에서 한 팔로 책상을 짚고 어깨너머로 함께 화면을 훑어 단번에 끝낸다." until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C08")
         assert eval not any(k.endswith("_personal_moment") for k in memory)
         assert eval len(_history_list) > 10
-        assert eval not any(any(marker in h.what for marker in ("일정 안 생각하는 연습", "설명서 똑바로", "다른 제목 골랐", "그 책갈피")) for h in _history_list)
+        assert eval not any(any(marker in h.what for marker in ("박스티 얘기", "집에서 뭐 입냐고", "홈웨어 상상", "비밀 계정 얘기", "와인 한 잔 남았다는")) for h in _history_list)
         assert eval memory.get("c07_" + person + "_afterwork_moment") is True
         assert eval dating is False
 
     testcase complete_common_and_save_restore:
         assert screen "main_menu" timeout 10.0
+        $ _test.timeout = 60.0  # 일정 선택 3회가 추가된 공통 전 구간을 한 번에 진행한다.
         click id "start_button" until not screen "main_menu"
         advance until screen "choice"
-        click "표지를 조금 옮기고, 사람들이 어떻게 움직이는지 볼까요?" until not screen "choice"
+        click "뒤에서 누가 치고 지나가지 않게 리아의 허리를 감싸 안쪽으로 당긴다." until not screen "choice"
         advance until screen "choice"
-        click "응, 놓자. 근데 나 진짜 어색하다?" until not screen "choice"
+        click "바로 이름부터 낮게 불러서 기선을 제압한다." until not screen "choice"
         advance until screen "choice"
-        click "확인할 시간을 하루 달라고 한다." until not screen "choice"
+        click "다음 날까지 시간대별 현장 데이터를 단둘이 다시 맞추자고 제안한다." until not screen "choice"
         advance until screen "choice"
-        click "손님 동선부터 묻는다." until not screen "choice"
+        click "다른 사람에게 안 보이게 스케치북을 덮어 주며 귓가에 낮게 속삭인다." until not screen "choice"
         advance until screen "choice"
-        click "농담을 받아치고 본론으로 간다." until not screen "choice"
+        click "무릎을 피하지 않고 한 발 더 다가가 어른스러운 농담으로 맞받아친다." until not screen "choice"
+        advance until screen "choice"
+        click "강리아와 점심 — 행사 차량 뒷좌석에서 단둘이" until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C05")
         assert eval memory.get("jihyun_followup_delivered") is True
-        click "오늘은 쉬는 쪽이 좋아요." until not screen "choice"
+        click "조용한 집으로 가서 조명 낮춰 놓고 느긋하게 밤을 보낸다고 한다." until not screen "choice"
+        advance until screen "choice"
+        click "강리아의 야근 — 기지개 켜다 들린 니트 밑단" until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C06")
         assert eval memory.get("c05_shared_table") is True
         assert eval all(memory.get("booklet_known_" + k) for k in ("ria", "jihyun", "yujin", "seoyun"))
-        click "리아에게 말을 건다." until not screen "choice"
+        click "자판기 앞에서 카디건을 벗고 열을 식히는 리아에게 다가간다." until not screen "choice"
         advance until screen "choice"
-        click "퇴근 후 들르는 장소를 묻는다." until not screen "choice"
+        click "오늘 밤이나 조만간 단둘이 숨어들 은밀한 아지트로 데려가 달라고 한다." until not screen "choice"
         advance until screen "choice"
-        click "리아와 확인한다." until not screen "choice"
+        click "강리아와 퇴근 — 어두운 골목 빵집 앞 손깍지" until not screen "choice"
         advance until screen "choice"
-        click "나눠 보고 결과를 맞춘다." until not screen "choice"
+        assert eval all(memory.get("x_sched_%d" % n) == "ria" for n in (1, 2, 3))
+        click "리아와 단둘이 남아 마무리한다." until not screen "choice"
+        advance until screen "choice"
+        click "의자를 딱 붙여 나란히 앉아 반씩 역할을 나눠 초고속으로 처리한다." until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C08")
         assert eval affinity["ria"] == 14
         assert eval dating is False
-        assert eval any("창밖 볼 시간 남겨" in h.what for h in _history_list)
+        assert eval any("커플석 바 생각나서" in h.what for h in _history_list)
         screenshot "romance-c08-choice.png"
-        click "기록" until screen "history"
+        run ShowMenu("history")  # C08 PC 선택 화면에는 빠른 메뉴 '기록' 버튼이 없다.
+        assert screen "history" timeout 5.0
         assert eval len(_history_list) > 10
         pause 0.2
         $ history_vp = renpy.get_displayable("history", "history_viewport")
@@ -182,7 +191,7 @@ testsuite common_romance:
         advance until screen "choice"
         assert eval chapter.startswith("W_COORD01")
         assert eval work_style == "coordinate"
-        click "처음 보는 사람 입장에서 묻는다." until not screen "choice"
+        click "처음 보는 손님 시선 기준으로 한 줄만 남기고 속전속결로 끝낸다." until not screen "choice"
         advance until screen "choice"
         assert eval memory.get("work_stage_1") == "W_COORD01"
         assert eval chapter.startswith("리아 R01")
