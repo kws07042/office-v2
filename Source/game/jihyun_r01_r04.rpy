@@ -159,7 +159,9 @@ label jihyun_r02:
     j "말 안 돌리는 거. 일할 때만 그런 줄 알았어."
     d "오늘은 회의도 아닌데 굳이 말을 돌릴 게 있나요."
     j "그래. 그럼 나도 곧장. 오늘 좋았어. 너랑 있어서."
-    "네 시가 되기 전에 서점 입구에서 인사를 나눴다. 돌아서던 지현이 고개를 한 번 더 돌렸다."
+    "네 시가 되기 전에 서점 앞에서 택시를 잡았다. 바래다주겠다며 따라 타자, 지현은 말없이 안쪽으로 자리를 옮겼다."
+    call adult_r02_tension("jihyun")
+    "집 앞에서 택시를 내리던 지현이 고개를 한 번 더 돌렸다."
     j "오늘 마신 차 이름, 나중에 보내. 또 마시고 싶어졌으니까."
     d "차 이름이요? 메뉴판에 있던 건데요."
     j "메뉴판에 있던 건 나도 알아. 네가 고른 거라서 다시 묻는 거야."
@@ -172,7 +174,6 @@ label jihyun_r02:
     jn "쉬자는 말이 내 입에서 다 나오네. 다음엔 설명할 거리부터 찾지 말자."
     $ cream_focus = None
     dn "지현 씨가 세 번 웃었다. 내가 이거 하자고 할 때마다."
-    call adult_r02_tension("jihyun")
     $ award_once("jihyun_R02", "jihyun", 7)
     $ progression_note_ending()
     return
@@ -359,7 +360,6 @@ label jihyun_r04:
     j "응.{w=0.25} 이번엔 안 서두르고 대답했어."
     $ silk_sfx("coat_rustle")
     "카페 문을 나설 때 지현의 손끝이 도현의 코트 소매를 짧게 스쳤다가 떨어졌다. 돌아보니 지현은 귀끝만 붉어진 채 정면을 보고 있었다."
-    call early_passion_r04("jihyun")
     $ remember("jihyun_r04_complete")
     $ remember("jihyun_first_kiss_plan", "R05에서 교제 후 선택 가능, 현재는 발생하지 않음")
     $ progression_note_ending()

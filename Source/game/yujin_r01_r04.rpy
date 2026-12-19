@@ -154,6 +154,7 @@ label yujin_r02:
             d "손은 다음에 잡을까요? 전 아까 하시다 만 말부터 더 듣고 싶어요."
             y "그럼 딱 한 문장만 더요. 오늘은 그림보다 옆에 누가 있었는지가 더 기억날 것 같아요."
             d "그건 저도 그래요. 한 문장 더 들은 보람이 있네요."
+    call adult_r02_tension("yujin")
     "전시실을 나와 입구의 긴 의자에 잠깐 앉았다. 유진은 노트에 오늘 날짜를 적었다."
     y "다 보고 나니까 아까 어디에서 제일 오래 서 있었는지 물어보고 싶어요."
     d "그건 기억하는데요. 다음에 와도 같이 봐 주실 거예요?"
@@ -162,7 +163,6 @@ label yujin_r02:
     y "좋아요. 이번엔 노트 적다가 늦게 인사 안 할게요."
     $ remember("yujin_r02_exhibition_visited")
     dn "어디에서 오래 서 있었는지 묻고도 답을 안 듣네. 나도 일어날 때까지 그 얘긴 꺼내지 않았다."
-    call adult_r02_tension("yujin")
     $ award_once("yujin_R02", "yujin", 7)
     $ progression_note_ending()
     return
@@ -326,7 +326,6 @@ label yujin_r04:
     $ remember("yujin_r04_next_appointment", "다음 토요일 후보, 장소와 시각은 후속 대화에서 확인")
     $ silk_sfx("coat_rustle")
     "카페 앞에서 인사를 나눴다. 돌아서던 유진이 도현의 코트 소매 끝을 살짝 잡았다 놓으며 이름을 한 번 더 부르고, 대답을 듣고 나서야 걸어갔다."
-    call early_passion_r04("yujin")
     $ remember("yujin_r04_complete")
     $ progression_note_ending()
     return
