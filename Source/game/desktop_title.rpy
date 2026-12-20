@@ -148,7 +148,7 @@ screen main_menu_desktop():
                 text "오늘 밤 메모" font "fonts/Jua-Regular.ttf" size 32 color "#4A3A10"
                 text "{s}· 얌전히 정시 퇴근{/s}" font "fonts/GowunDodum-Regular.ttf" size 23 color "#4A3A1088"
                 text "· 회식 2차 몰래 둘만 빠지기" font "fonts/GowunDodum-Regular.ttf" size 23 color "#4A3A10"
-                text "· 14층 회의실 문 잠그기 ♡" font "fonts/GowunDodum-Regular.ttf" size 23 color "#B3123F"
+                text "· 3층 회의실 문 잠그기 ♡" font "fonts/GowunDodum-Regular.ttf" size 23 color "#B3123F"
 
         # 로고: gui/custom/title_logo.png (1054×479, 0.6배)
         add Transform(gx("title_logo"), zoom=0.6):

@@ -48,7 +48,7 @@ label schedule_pick(slot):
             "한서윤의 야근 — 내 책상 모서리에 걸터앉은 스타킹":
                 $ remember("x_sched_2", "seoyun")
     else:
-        $ location = "다음 주 금요일 · 밤아홉 시 로비"
+        $ location = "다음 주 금요일 · 밤 아홉 시 로비"
         "금요일 밤 퇴근길. 선선한 밤바람 속에서 오늘 밤 끝까지 바래다주고 싶은 사람은 누구일까."
         menu:
             "강리아와 퇴근 — 어두운 골목 빵집 앞 손깍지":
@@ -91,7 +91,7 @@ label sched_jihyun_1:
     "블라인드를 내린 소회의실에 커피와 파니니를 들고 들어가자, 지현이 안쪽에서 문을 잠그며 작게 한숨을 돌렸다."
     $ silk_sfx("door_lock")
     j "…십오 분만 아무도 안 들어오게 잠가 둘게. 밖에서는 팀장이 밥 먹는 모습까지 보고 싶어 하진 않을 테니까."
-    "허기졌는지 지현이 한 입 베어 물다가 입술 끝 옆에 하얀 크림 소스를 조그맣게 묻혔다. 도현이 냅킨 대신 엄지손가락을 뻗어 지현의 부드러운 아랫입술 끝을 천천히 닦아 내렸다."
+    "허기졌는지 지현이 한 입 베어 물다가 입술 끝 옆에 하얀 크림 소스를 조그맣게 묻혔다. 내가 냅킨 대신 엄지손가락을 뻗어 지현의 부드러운 아랫입술 끝을 천천히 닦아 내렸다."
     $ closeup("intimate")
     $ face("jihyun", "blush")
     j "…읏!"
@@ -128,7 +128,7 @@ label sched_seoyun_1:
     d "다리 저린 것 치고는 발끝이 점점 위로 올라오시는데요, 선배."
     $ face("seoyun", "smile")
     s "어머, 들켰네? 점심부터 네 표정 흐트러지는 거 보니까 반찬 없어도 밥 한 공기 다 비우겠어~"
-    "도현이 상 아래로 손을 뻗어 그녀의 발목을 가볍게 움켜쥐자, 서윤이 ‘어라?’ 하며 입술을 살짝 깨물었다."
+    "내가 상 아래로 손을 뻗어 그녀의 발목을 가볍게 움켜쥐자, 서윤이 ‘어라?’ 하며 입술을 살짝 깨물었다."
     $ face("seoyun", "blush")
     s "…건방진 연하네, 진짜. 밥 다 먹을 때까지만 잡아 봐."
     $ face("seoyun")
@@ -142,7 +142,7 @@ label sched_ria_2:
     $ closeup("close")
     "밤 열 시, 텅 빈 사무실에서 리아가 두 팔을 높이 들어 기지개를 켜고 있었다. 슬림한 니트 밑단이 딸려 올라가며 매끈하고 하얀 허리선과 잘록한 배꼽 주변 살결이 아슬아슬하게 드러났다."
     r "[ri('으아아~ 허리 끊어지겠… 헉?! 야!! 언제부터 거기 서 있었어!!', '으아아~ 허리야… 헉?! 도현 씨!! 언제부터 보고 계셨어요!!')]"
-    "화들짝 놀라 의자를 뒤로 빼던 리아가 중심을 잃고 기우뚱했다. 도현이 순식간에 다가가 리아의 드러난 맨살 허리를 두 손으로 확 감싸 안아 세웠다."
+    "화들짝 놀라 의자를 뒤로 빼던 리아가 중심을 잃고 기우뚱했다. 내가 순식간에 다가가 리아의 드러난 맨살 허리를 두 손으로 확 감싸 안아 세웠다."
     $ silk_sfx("coat_rustle")
     $ closeup("intimate")
     $ face("ria", "blush")
@@ -165,7 +165,7 @@ label sched_jihyun_2:
     $ closeup("intimate")
     $ face("jihyun", "blush")
     j "…아무도 없는 줄 알고 재킷 벗어 뒀어. 너무 빤히 보지 마."
-    "도현이 자신의 정장 재킷을 벗어 지현의 어깨 위에 툭 덮어 주자, 재킷에 밴 내 체온과 향수에 지현이 깃을 코끝까지 끌어당겼다."
+    "내가 정장 재킷을 벗어 지현의 어깨 위에 툭 덮어 주자, 재킷에 밴 내 체온과 향수에 지현이 깃을 코끝까지 끌어당겼다."
     j "…네 냄새 나네, 이거. 딱 십 분만 덮고 있다가 같이 내려갈게."
     $ face("jihyun")
     $ closeup(None)
@@ -179,7 +179,7 @@ label sched_yujin_2:
     y "아, 도현 씨… 선이 자꾸 떨려서 스무 번이나 지웠어요…"
     $ silk_sfx("coat_rustle")
     $ closeup("intimate")
-    "도현이 말없이 유진의 의자 등 뒤로 바짝 붙어 서더니, 오른팔을 뻗어 펜을 쥔 유진의 가녀린 손을 뒤에서 완전히 감싸 쥐었다."
+    "나는 말없이 유진의 의자 등 뒤로 바짝 붙어 서서, 오른팔을 뻗어 펜을 쥔 유진의 가녀린 손을 뒤에서 완전히 감싸 쥐었다."
     $ face("yujin", "blush")
     y "하으읏…! 도, 도현 씨… 등 뒤에 가슴이 다 닿았어요…"
     d "힘 빼 봐요. 내가 손목 잡아 줄 테니까 한 번에 그어 봅시다."
@@ -216,7 +216,7 @@ label sched_ria_3:
     r "[ri('금요일 밤이라 커플들 다 손잡고 다니네… 괜히 손 시렵게.', '금요일 밤이라 다들 붙어 다니네요… 괜히 손 시렵게요.')]"
     $ silk_sfx("coat_rustle")
     $ closeup("intimate")
-    "도현이 말없이 리아의 찬 손을 잡아 자기 코트 주머니 속으로 깊숙이 집어넣고 그 안에서 손가락 사이사이로 깍지를 꼈다."
+    "내가 말없이 리아의 찬 손을 잡아 내 코트 주머니 속으로 깊숙이 집어넣고 그 안에서 손가락 사이사이로 깍지를 꼈다."
     $ face("ria", "blush")
     r "[ri('…! 야, 주머니 안에서 깍지까지 끼면 어떡해…!', '…! 주머니 안에서 깍지까지 끼시면 어떡해요…!')]"
     d "[ri('손 시렵다며. 역 도착할 때까지만 빌려줄게.', '손 시렵다면서요. 역 앞까지만 녹여 드릴게요.')]"
@@ -246,11 +246,11 @@ label sched_jihyun_3:
 label sched_yujin_3:
     $ cream_focus = "yujin"
     $ closeup("close")
-    "유진이 알려 준 별표 골목길은 금요일 밤이 되자 인적이 끊겨 연인들의 숨은 산책로 같았다. 맞은편에서 취객이 지나가자 도현이 유진의 어깨를 감싸 벽 쪽 안으로 보호하듯 가두었다."
+    "유진이 알려 준 별표 골목길은 금요일 밤이 되자 인적이 끊겨 연인들의 숨은 산책로 같았다. 맞은편에서 취객이 지나가자 내가 유진의 어깨를 감싸 벽 쪽 안으로 보호하듯 가두었다."
     $ silk_sfx("coat_rustle")
     $ closeup("intimate")
     $ face("yujin", "blush")
-    "벽과 도현의 가슴 사이에 갇힌 유진이 올려다보며 입술을 살짝 벌렸다."
+    "벽과 내 가슴 사이에 갇힌 유진이 올려다보며 입술을 살짝 벌렸다."
     y "도현 씨… 취객분 벌써 지나가셨는데… 아직 안 비켜 주시는 거죠…?"
     d "골목이 너무 어두워서요. 오 초만 더 확인하고 비켜 드릴게요."
     y "…일 분 더 확인하셔도… 저 아무 말 안 할게요."
@@ -318,42 +318,63 @@ label sched_night_reply(other, slot):
         return
     $ phone_active_contact = other
     $ phone_context = "sched_night_%d" % slot
+    # 두 번째 답장(tease/warm)은 그날 받은 메시지(slot)에 맞춰 문구가 달라진다.
     if other == "ria":
-        call screen office_phone(replies=[("next", "다음번엔 밤새 안 보내 줄 테니까 각오해."), ("tease", "박스티 차림으로 내 생각 중이라니 위험한데?")])
+        $ _tease = [
+            ("샤워하고 누워서 내 생각 중이라니 위험한데?", ri("샤워하고 누워서 내 생각 중이라니, 지금 당장 보러 가야 되나?", "씻고 누워서 제 생각 중이라니 지금 당장 가야 하나요?")),
+            ("박스티 차림으로 내 생각 중이라니 위험한데?", ri("박스티에 맥주라니, 지금 당장 한 캔 들고 보러 가야 되나?", "박스티에 맥주라니, 지금 당장 한 캔 들고 가야 하나요?")),
+            ("침대에서 내 톡창만 보고 있었다니 위험한데?", ri("침대에서 내 톡창만 열어 봤다니, 지금 당장 보러 가야 되나?", "침대에서 제 톡창만 보셨다니 지금 당장 가야 하나요?")),
+        ][slot - 1]
+        call screen office_phone(replies=[("next", "다음번엔 밤새 안 보내 줄 테니까 각오해."), ("tease", _tease[0])])
         $ remember("x_sched_reply_%d" % slot, _return)
         if _return == "next":
             call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", ri("다음번엔 내가 먼저 채갈 거야. 밤늦게까지 안 보내 줄 테니까 각오해.", "다음엔 제가 먼저 데려갈 거예요. 늦게까지 안 보내 드릴 겁니다."), contact="ria")
             call phone_deliver("x_sched_r_h_%d" % slot, "ria", ri("헉… 그 말 캡처했다?! 무르기 없기야… 심장 뛰어서 못 자겠잖아!!", "헉… 캡처했어요!! 지금 심장 뛰어서 못 자겠잖아요!"), contact="ria", important=True)
         else:
-            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", ri("침대에서 내 생각 중이라니, 지금 당장 보러 가야 되나?", "침대에서 제 생각 중이라니 지금 당장 가야 하나요?"), contact="ria")
+            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", _tease[1], contact="ria")
             call phone_deliver("x_sched_r_h_%d" % slot, "ria", ri("야!! 지금 오면 나 노브… 아니 아무것도 아냐!! 빨리 자기나 해!!", "지, 지금 오시면 큰일 나요!! 얼른 주무세요!!"), contact="ria", important=True)
     elif other == "jihyun":
-        call screen office_phone(replies=[("next", "내일은 팀장님 방 문 잠그고 제가 독차지할게요."), ("warm", "씻고 나와서 제 생각부터 하셨다니 설레는데요.")])
+        $ _warm = [
+            ("씻고 나와서 제 생각부터 하셨다니 설레는데요.", "씻고 나오자마자 제 생각부터 하셨다니, 오늘 밤 잠 다 잤네요.", "…머리 말리다 손이 미끄러진 거니까 너무 기고만장하지 마. …꿈에서 보든가."),
+            ("명령 말고 부탁이라는 말이 더 설레는데요.", "팀장님이 부탁이라고 하시니까, 오늘 밤 잠 다 잤네요.", "…부탁이라고 한 건 잊어. 아니, 잊지는 마. …잘 자."),
+            ("집이 조용하다니, 제가 떠들러 가도 됩니까?", "와인 반 잔에 제 생각부터 하셨다니, 오늘 밤 잠 다 잤네요.", "…와인 기운에 실수한 거니까 너무 기고만장하지 마. …꿈에서 보든가."),
+        ][slot - 1]
+        call screen office_phone(replies=[("next", "다음엔 팀장님 방 문 잠그고 제가 독차지할게요."), ("warm", _warm[0])])
         $ remember("x_sched_reply_%d" % slot, _return)
         if _return == "next":
-            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", "내일은 제가 팀장님 옆자리 독차지하겠습니다. 다른 사람 안 끼게요.", contact="jihyun")
+            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", "다음번엔 제가 팀장님 옆자리 독차지하겠습니다. 다른 사람 안 끼게요.", contact="jihyun")
             call phone_deliver("x_sched_r_h_%d" % slot, "jihyun", "…말만 그러지 말고 진짜 와. 자리 비워 둘 테니까. 잘 자.", contact="jihyun", important=True)
         else:
-            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", "씻고 나오자마자 제 생각부터 하셨다니, 오늘 밤 잠 다 잤네요.", contact="jihyun")
-            call phone_deliver("x_sched_r_h_%d" % slot, "jihyun", "…와인 기운에 실수한 거니까 너무 기고만장하지 마. …꿈에서 보든가.", contact="jihyun", important=True)
+            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", _warm[1], contact="jihyun")
+            call phone_deliver("x_sched_r_h_%d" % slot, "jihyun", _warm[2], contact="jihyun", important=True)
     elif other == "yujin":
-        call screen office_phone(replies=[("next", "다음엔 상상으로 안 그리게 밤새 옆에 있어 줄게요."), ("warm", "침대에서 제 몸 그리고 계신 거 아니죠?")])
+        $ _warm = [
+            ("침대에서 제 손만 그리고 계신 거 아니죠?", "손만 세 장째라니, 설마 다음 장은 손 말고 다른 데 그리시려는 건 아니죠?", "어, 어떻게 아셨어요?! 방금 딱 손목에서 팔뚝으로 넘어가던 참인데… 비밀이에요!!"),
+            ("샤워하고 나와서 제 셔츠 핏 생각하신 거예요?", "침대에 누워서 설마 제 셔츠 벗긴 그림 그리고 계신 건 아니죠?", "어, 어떻게 아셨어요?! 방금 딱 단추 세 개째 풀고 있었는데… 비밀이에요!!"),
+            ("불 끄고 누워서 제 생각 하신 거 아니죠?", "불 끄고 누워서 설마 저 납치할 계획 세우고 계신 건 아니죠?", "어, 어떻게 아셨어요?! 방금 딱 납치 코스 세 번째 골목까지 짰는데… 비밀이에요!!"),
+        ][slot - 1]
+        call screen office_phone(replies=[("next", "다음엔 상상으로 안 그리게 밤새 옆에 있어 줄게요."), ("warm", _warm[0])])
         $ remember("x_sched_reply_%d" % slot, _return)
         if _return == "next":
-            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", "다음번엔 상상 말고 직접 만져 보고 그리게 단둘이 늦게까지 있어요.", contact="yujin")
+            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", "다음번엔 상상 말고 직접 보고 그리게 단둘이 늦게까지 있어요.", contact="yujin")
             call phone_deliver("x_sched_r_h_%d" % slot, "yujin", "흐아앙… 그런 말 밤에 하시면 저 진짜 이불 뒤집어써요… 약속이에요…!", contact="yujin", important=True)
         else:
-            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", "침대에 누워서 설마 제 셔츠 벗긴 그림 그리고 계신 건 아니죠?", contact="yujin")
-            call phone_deliver("x_sched_r_h_%d" % slot, "yujin", "어, 어떻게 아셨어요?! 방금 딱 단추 세 개째 풀고 있었는데… 비밀이에요!!", contact="yujin", important=True)
+            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", _warm[1], contact="yujin")
+            call phone_deliver("x_sched_r_h_%d" % slot, "yujin", _warm[2], contact="yujin", important=True)
     else:
-        call screen office_phone(replies=[("next", "그 비어 있는 옆자리, 다음번엔 제가 채우러 갈게요."), ("tease", "슬립 차림 인증샷 없으면 안 믿을 건데요.")])
+        $ _tease = [
+            ("슬립 차림 인증샷 없으면 안 믿을 건데요.", "슬립 차림이라는 건 직접 제 눈으로 보기 전엔 못 믿겠는데요.", "사진으로 보내 주긴 아깝지~ 직접 벗겨 볼 날까지 참아 봐, 연하남 ♡"),
+            ("괘씸한 연하남한테 벌이라도 주시게요?", "그렇게 괘씸하면 다음 야근 땐 선배가 직접 감시하러 오시든가요.", "어머, 감시만 하고 끝날 것 같아? 다음 야근은 각오해, 연하남 ♡"),
+            ("목욕하고 나온 인증샷 없으면 안 믿을 건데요.", "목욕하고 나왔다는 건 직접 제 눈으로 보기 전엔 못 믿겠는데요.", "사진으로 보내 주긴 아깝지~ 직접 확인할 날까지 참아 봐, 연하남 ♡"),
+        ][slot - 1]
+        call screen office_phone(replies=[("next", "혼자 있는 그 옆자리, 다음번엔 제가 채우러 갈게요."), ("tease", _tease[0])])
         $ remember("x_sched_reply_%d" % slot, _return)
         if _return == "next":
-            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", "그 비어 있는 침대 옆자리, 조만간 제가 직접 채우러 가겠습니다.", contact="seoyun")
+            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", "혼자 있는 그 옆자리, 조만간 제가 직접 채우러 가겠습니다.", contact="seoyun")
             call phone_deliver("x_sched_r_h_%d" % slot, "seoyun", "어머… 말만 들어도 와인이 확 도네. 빈말이면 안 봐준다, 도현아~", contact="seoyun", important=True)
         else:
-            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", "슬립 차림이라는 건 직접 제 눈으로 보기 전엔 못 믿겠는데요.", contact="seoyun")
-            call phone_deliver("x_sched_r_h_%d" % slot, "seoyun", "사진으로 보내 주긴 아깝지~ 직접 벗겨 볼 날까지 참아 봐, 연하남 ♡", contact="seoyun", important=True)
+            call phone_deliver("x_sched_r_d_%d" % slot, "dohyun", _tease[1], contact="seoyun")
+            call phone_deliver("x_sched_r_h_%d" % slot, "seoyun", _tease[2], contact="seoyun", important=True)
     $ bond_moment(other, 1, SCHED_NAMES[other] + "와의 심야 비밀 톡으로 텐션이 달아올랐다")
     $ phone_context = None
     return

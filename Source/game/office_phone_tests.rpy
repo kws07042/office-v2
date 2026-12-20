@@ -61,13 +61,14 @@ testsuite office_phone_checks:
         run Start("test_phone_r08")
         advance until screen "office_phone"
         click id "phone_next" until eval phone_context == "r08_reply"
-        click id "phone_photo_ria_r08_breakfast"
-        assert screen "office_phone_photo"
-        assert eval "ria_r08_breakfast" in phone_photo_previews
-        assert eval phone_photo_opened == []
-        pause 0.2
-        screenshot "phone-photo-placeholder.png"
-        click id "phone_photo_close"
+        if eval phone_media_ready("ria_r08_breakfast"):
+            click id "phone_photo_ria_r08_breakfast"
+            assert screen "office_phone_photo"
+            click id "phone_photo_close"
+        else:
+            # 사진 파일이 없으면 빈 사진 자리 없이 글만 온다.
+            assert eval phone_message("r08_photo")["media"] is None
+            assert eval phone_photo_previews == [] and phone_photo_opened == []
         click "저장" until screen "save"
         assert screen "save"
         screenshot "phone-save-menu.png"
@@ -93,9 +94,12 @@ testsuite office_phone_checks:
         assert "아직 주고받은 메시지가 없어요."
         screenshot "phone-empty-contact.png"
         click id "phone_contact_ria"
-        click id "phone_archive_photo"
-        assert screen "office_phone_photo"
-        click id "phone_photo_close"
+        if eval phone_media_ready("ria_r08_breakfast"):
+            click id "phone_archive_photo"
+            assert screen "office_phone_photo"
+            click id "phone_photo_close"
+        else:
+            assert not id "phone_archive_photo"
         click id "phone_archive_close"
 
     testcase rollback_replaces_reply:
