@@ -328,6 +328,7 @@ label jihyun_r16:
             d "내려가요. 다들 기다려요. 손은... 계단 끝까지만 잡고요."
             j "응. 계단 끝까지. 그다음은 팀장 얼굴로."
             $ remember("x_jihyun_r16_stairs", "down")
+    call prologue_payoff("jihyun")
     $ cream_focus = "jihyun"
     $ location = "일요일 저녁 · 동네 카페"
     "지현이 담당별 확인란이 나뉜 시험 진행표를 가방에 넣었다. 월요일 공유 뒤 실제 시험을 시작할 자료였다."

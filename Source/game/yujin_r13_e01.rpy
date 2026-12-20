@@ -347,6 +347,7 @@ label yujin_r16:
     call r16_pitch_callback("yujin")
     "신호가 바뀌었다. 건너려던 유진이 돌아서서 도현의 손을 잡았다. 회사 앞인데도 놓지 않았다."
     y "이제 숨길 거 하나 줄었으니까... 이것도 안 숨길래요."
+    call prologue_payoff("yujin")
     $ cream_focus = "yujin"
     $ location = "같은 주 일요일 저녁 · 동네 카페"
     "유진은 검토 의견까지 담은 최종 시안을 저장했다. 월요일에 보낼 파일 끝에 제 이름이 붙은 걸 보고 화면을 닫았다."

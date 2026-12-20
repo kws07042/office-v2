@@ -340,6 +340,7 @@ label seoyun_r16:
     "서윤은 대답을 마치자마자 돌아서서 도현에게 걸어왔다. 그리고 정민재가 보는 앞에서 도현의 팔짱을 꼈다."
     s "가자, 도현아. 오늘 저녁은 내가 살게. 시럽 없는 걸로."
     call r16_pitch_callback("seoyun")
+    call prologue_payoff("seoyun")
     $ cream_focus = "seoyun"
     $ location = "일요일 저녁 · 북카페"
     "서윤이 다음 제안서의 담당란을 보여 줬다. 이번 업무에서 범위 설명을 직접 맡기로 한 자료였다."
