@@ -4,7 +4,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "C01 · 첫 출근은 현장으로",
+    "title": "C01 · 커튼 뒤의 첫 출근",
     "source": "Source/game/common.rpy",
     "order": 10
   },
@@ -13,7 +13,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c01",
-    "title": "C01 · 첫 출근은 현장으로 · 선택 01",
+    "title": "C01 · 커튼 뒤의 첫 출근 · 선택 01",
     "source": "Source/game/common.rpy",
     "order": 10.01
   },
@@ -22,7 +22,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c01",
-    "title": "C01 · 첫 출근은 현장으로 · 선택 02",
+    "title": "C01 · 커튼 뒤의 첫 출근 · 선택 02",
     "source": "Source/game/common.rpy",
     "order": 10.02
   },
@@ -31,7 +31,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "C02 · 결론보다 근거",
+    "title": "C02 · 블라인드 친 팀장님의 거리감",
     "source": "Source/game/common.rpy",
     "order": 20
   },
@@ -40,7 +40,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c02",
-    "title": "C02 · 결론보다 근거 · 선택 01",
+    "title": "C02 · 블라인드 친 팀장님의 거리감 · 선택 01",
     "source": "Source/game/common.rpy",
     "order": 20.01
   },
@@ -49,7 +49,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "C03 · 예쁘다는 말 다음",
+    "title": "C03 · 순진한 후배의 비밀 크로키북",
     "source": "Source/game/common.rpy",
     "order": 30
   },
@@ -58,7 +58,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c03",
-    "title": "C03 · 예쁘다는 말 다음 · 선택 01",
+    "title": "C03 · 순진한 후배의 비밀 크로키북 · 선택 01",
     "source": "Source/game/common.rpy",
     "order": 30.01
   },
@@ -67,7 +67,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "C04 · 농담 뒤의 요청",
+    "title": "C04 · 농염한 선배의 퇴근 후 제안",
     "source": "Source/game/common.rpy",
     "order": 40
   },
@@ -76,7 +76,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c04",
-    "title": "C04 · 농담 뒤의 요청 · 선택 01",
+    "title": "C04 · 농염한 선배의 퇴근 후 제안 · 선택 01",
     "source": "Source/game/common.rpy",
     "order": 40.01
   },
@@ -85,7 +85,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "C05 · 메뉴판 밖의 취향",
+    "title": "C05 · 테이블 밑의 환영 회식",
     "source": "Source/game/common.rpy",
     "order": 50
   },
@@ -94,7 +94,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c05",
-    "title": "C05 · 메뉴판 밖의 취향 · 선택 01",
+    "title": "C05 · 테이블 밑의 환영 회식 · 선택 01",
     "source": "Source/game/common.rpy",
     "order": 50.01
   },
@@ -103,7 +103,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "C06 · 이야기 하나, 함께한 순간 하나",
+    "title": "C06 · 퇴근 무렵, 닫힌 문 안의 체온",
     "source": "Source/game/common.rpy",
     "order": 60
   },
@@ -112,7 +112,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c06",
-    "title": "C06 · 이야기 하나, 함께한 순간 하나 · 선택 01",
+    "title": "C06 · 퇴근 무렵, 닫힌 문 안의 체온 · 선택 01",
     "source": "Source/game/common.rpy",
     "order": 60.01
   },
@@ -121,7 +121,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c06",
-    "title": "C06 · 이야기 하나, 함께한 순간 하나 · 선택 02",
+    "title": "C06 · 퇴근 무렵, 닫힌 문 안의 체온 · 선택 02",
     "source": "Source/game/common.rpy",
     "order": 60.02
   },
@@ -130,7 +130,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "C07 · 마지막 확인, 그다음 오 분",
+    "title": "C07 · 퇴근 직전 오 분의 아슬아슬한 선",
     "source": "Source/game/common.rpy",
     "order": 70
   },
@@ -139,7 +139,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c07",
-    "title": "C07 · 마지막 확인, 그다음 오 분 · 선택 01",
+    "title": "C07 · 퇴근 직전 오 분의 아슬아슬한 선 · 선택 01",
     "source": "Source/game/common.rpy",
     "order": 70.01
   },
@@ -148,7 +148,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c07",
-    "title": "C07 · 마지막 확인, 그다음 오 분 · 선택 02",
+    "title": "C07 · 퇴근 직전 오 분의 아슬아슬한 선 · 선택 02",
     "source": "Source/game/common.rpy",
     "order": 70.02
   },
@@ -157,7 +157,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "C08 · 다음 약속의 상대",
+    "title": "C08 · 오늘 밤, 선을 넘을 상대",
     "source": "Source/game/common.rpy",
     "order": 80
   },
@@ -166,7 +166,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c08",
-    "title": "C08 · 다음 약속의 상대 · 선택 01",
+    "title": "C08 · 오늘 밤, 선을 넘을 상대 · 선택 01",
     "source": "Source/game/common.rpy",
     "order": 80.01
   },
@@ -175,7 +175,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c08",
-    "title": "C08 · 다음 약속의 상대 · 선택 02",
+    "title": "C08 · 오늘 밤, 선을 넘을 상대 · 선택 02",
     "source": "Source/game/common.rpy",
     "order": 80.02
   },
@@ -184,7 +184,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "W_COORD01 · 회의 전 세 문장",
+    "title": "W_COORD01 · 눈빛 오가는 삼 분 회의",
     "source": "Source/game/work_minis.rpy",
     "order": 85
   },
@@ -220,7 +220,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "W_TEST01 · 작게 먼저",
+    "title": "W_TEST01 · 퇴근 오 분 전의 쾌속 결재",
     "source": "Source/game/work_minis.rpy",
     "order": 85
   },
@@ -229,7 +229,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "W_VERIFY01 · 표의 작은 빈칸",
+    "title": "W_VERIFY01 · 칼퇴를 위한 삼 분 컷",
     "source": "Source/game/work_minis.rpy",
     "order": 85
   },
@@ -238,7 +238,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "work_coord01",
-    "title": "W_COORD01 · 회의 전 세 문장 · 선택 01",
+    "title": "W_COORD01 · 눈빛 오가는 삼 분 회의 · 선택 01",
     "source": "Source/game/work_minis.rpy",
     "order": 85.01
   },
@@ -247,7 +247,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "work_test01",
-    "title": "W_TEST01 · 작게 먼저 · 선택 01",
+    "title": "W_TEST01 · 퇴근 오 분 전의 쾌속 결재 · 선택 01",
     "source": "Source/game/work_minis.rpy",
     "order": 85.01
   },
@@ -256,7 +256,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "work_verify01",
-    "title": "W_VERIFY01 · 표의 작은 빈칸 · 선택 01",
+    "title": "W_VERIFY01 · 칼퇴를 위한 삼 분 컷 · 선택 01",
     "source": "Source/game/work_minis.rpy",
     "order": 85.01
   },
@@ -265,7 +265,7 @@
     "heroine": "jihyun",
     "kind": "event",
     "parent": null,
-    "title": "지현 R01 · 업무 얘기는 아니야",
+    "title": "지현 R01 · 팀장님 말고 여자로",
     "source": "Source/game/jihyun_r01_r04.rpy",
     "order": 110
   },
@@ -274,7 +274,7 @@
     "heroine": "ria",
     "kind": "event",
     "parent": null,
-    "title": "리아 R01 · 오늘은 동료 둘이",
+    "title": "리아 R01 · 오늘 밤은 여사친 말고",
     "source": "Source/game/ria_r01.rpy",
     "order": 110
   },
@@ -283,7 +283,7 @@
     "heroine": "seoyun",
     "kind": "event",
     "parent": null,
-    "title": "서윤 R01 · 언제 한번 말고 오늘",
+    "title": "서윤 R01 · 언제 한번 말고 오늘 밤",
     "source": "Source/game/seoyun_r01_r04.rpy",
     "order": 110
   },
@@ -292,7 +292,7 @@
     "heroine": "yujin",
     "kind": "event",
     "parent": null,
-    "title": "유진 R01 · 보내려던 메시지",
+    "title": "유진 R01 · 그림대로 해 달라는 신호",
     "source": "Source/game/yujin_r01_r04.rpy",
     "order": 110
   },
@@ -301,7 +301,7 @@
     "heroine": "jihyun",
     "kind": "choice",
     "parent": "jihyun_r01",
-    "title": "지현 R01 · 업무 얘기는 아니야 · 선택 01",
+    "title": "지현 R01 · 팀장님 말고 여자로 · 선택 01",
     "source": "Source/game/jihyun_r01_r04.rpy",
     "order": 110.01
   },
@@ -310,7 +310,7 @@
     "heroine": "ria",
     "kind": "choice",
     "parent": "ria_r01",
-    "title": "리아 R01 · 오늘은 동료 둘이 · 선택 01",
+    "title": "리아 R01 · 오늘 밤은 여사친 말고 · 선택 01",
     "source": "Source/game/ria_r01.rpy",
     "order": 110.01
   },
@@ -319,7 +319,7 @@
     "heroine": "seoyun",
     "kind": "choice",
     "parent": "seoyun_r01",
-    "title": "서윤 R01 · 언제 한번 말고 오늘 · 선택 01",
+    "title": "서윤 R01 · 언제 한번 말고 오늘 밤 · 선택 01",
     "source": "Source/game/seoyun_r01_r04.rpy",
     "order": 110.01
   },
@@ -328,7 +328,7 @@
     "heroine": "yujin",
     "kind": "choice",
     "parent": "yujin_r01",
-    "title": "유진 R01 · 보내려던 메시지 · 선택 01",
+    "title": "유진 R01 · 그림대로 해 달라는 신호 · 선택 01",
     "source": "Source/game/yujin_r01_r04.rpy",
     "order": 110.01
   },
@@ -1165,7 +1165,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "W_COORD02 · 다르게 읽은 단어",
+    "title": "W_COORD02 · 공적인 말투, 사적인 눈빛",
     "source": "Source/game/work_minis.rpy",
     "order": 185
   },
@@ -1174,7 +1174,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "W_TEST02 · 틀린 시험의 쓸모",
+    "title": "W_TEST02 · 엘리베이터 타기 오 분 전",
     "source": "Source/game/work_minis.rpy",
     "order": 185
   },
@@ -1183,7 +1183,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "W_VERIFY02 · 가정에 별표",
+    "title": "W_VERIFY02 · 사내 비밀연애의 포커페이스",
     "source": "Source/game/work_minis.rpy",
     "order": 185
   },
@@ -1192,7 +1192,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "work_coord02",
-    "title": "W_COORD02 · 다르게 읽은 단어 · 선택 01",
+    "title": "W_COORD02 · 공적인 말투, 사적인 눈빛 · 선택 01",
     "source": "Source/game/work_minis.rpy",
     "order": 185.01
   },
@@ -1201,7 +1201,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "work_test02",
-    "title": "W_TEST02 · 틀린 시험의 쓸모 · 선택 01",
+    "title": "W_TEST02 · 엘리베이터 타기 오 분 전 · 선택 01",
     "source": "Source/game/work_minis.rpy",
     "order": 185.01
   },
@@ -1210,7 +1210,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "work_verify02",
-    "title": "W_VERIFY02 · 가정에 별표 · 선택 01",
+    "title": "W_VERIFY02 · 사내 비밀연애의 포커페이스 · 선택 01",
     "source": "Source/game/work_minis.rpy",
     "order": 185.01
   },
@@ -2281,7 +2281,7 @@
     "heroine": "ria",
     "kind": "event",
     "parent": null,
-    "title": "리아 O04 · 오늘은 길 안 잃었어",
+    "title": "리아 O04 · 오늘은 집으로 안 보낼 거야",
     "source": "Source/game/ria_o04.rpy",
     "order": 257
   },

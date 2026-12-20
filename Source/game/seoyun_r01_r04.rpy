@@ -12,10 +12,10 @@ label seoyun_r01:
     $ location = "목요일 퇴근 무렵 · 비어 가는 사무실 내 자리"
     "퇴근 무렵, 코트를 걸친 서윤이 내 파티션에 비스듬히 기대서더니 손가락으로 내 모니터를 톡 눌러 껐다."
     $ closeup("close")
-    s "언제 한번 술 마시자는 인사치레는 우리 사이에 생략하자. …나 오늘 밤 혼자 들어가기 싫은 날인데, 네 시간 좀 빌릴까?"
+    s "언제 한번 술 마시자는 인사치레는 우리 사이에 생략하자. …다음 주 수요일 밤, 네 시간 좀 통째로 빌릴까?"
     d "기다리고 있었습니다. 언제 납치하러 오시나 싶어서요."
     $ face("seoyun", "smile")
-    s "후후, 말 예쁘게 하는 것 봐. 내일모레 수요일 밤 일곱 시, 아예 작정하고 와인바 하나 예약해 둘게."
+    s "후후, 말 예쁘게 하는 것 봐. 그럼 수요일 밤 일곱 시, 아예 작정하고 와인바 하나 예약해 둘게."
     $ face("seoyun")
     $ closeup(None)
     $ location = "다음 주 수요일 오후 · 개인 메시지"
@@ -183,11 +183,11 @@ label seoyun_r02:
     $ remember("seoyun_recommended_book", "느린 모퉁이")
     $ remember("seoyun_r03_appointment", "다음 수요일 저녁 일곱 시, 같은 북카페")
     dn "수요일엔 뭘 가져갈지 정했다. 그래도 제일 기다려지는 건 다시 여기 앉는 일이었다."
+    call adult_r02_tension("seoyun")
     $ location = "같은 날 밤 · 각자의 집, 개인 메시지"
     call phone_deliver("seoyun_r02_m1", "seoyun", "느린 모퉁이 펴 봤어?\n아직이면 펴지 마 ㅋㅋ 수요일에 첫 장부터 같이 얘기하고 싶어졌거든", contact="seoyun")
     call phone_deliver("seoyun_r02_m2", "dohyun", "헉 벌써 세 장 읽었는데요...", contact="seoyun")
     call phone_deliver("seoyun_r02_m3", "seoyun", "세 장이나? 빠르네 ㅋㅋ\n거기까지. 네 번째 장은 내가 제일 좋아해. 같이 넘기자", contact="seoyun")
-    call adult_r02_tension("seoyun")
     $ award_once("seoyun_R02", "seoyun", 7)
     $ progression_note_ending()
     return

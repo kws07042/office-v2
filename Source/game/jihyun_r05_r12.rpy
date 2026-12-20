@@ -85,6 +85,7 @@ label jihyun_r05:
             d "지금은 이렇게 걷는 게 좋아요. 대신 그 질문, 취소는 아니에요."
             j "그럼 저 다리까지. 거기서 한 번 더 물어볼 거야. 더 걸을지."
             $ remember("jihyun_r05_affection", "walk")
+    call early_passion_r04("jihyun")
     dn "강변을 나오면서야 시간이 꽤 지난 걸 알았다. 나도 계속 걷고 싶었다."
     $ location = "토요일 밤 · 각자의 집, 개인 메시지"
     call phone_deliver("jihyun_r05_x1", "jihyun", "집 도착\n오늘 생각보다 많이 걸었네. 종아리 뻐근해\n그래도 재밌었어", contact="jihyun")

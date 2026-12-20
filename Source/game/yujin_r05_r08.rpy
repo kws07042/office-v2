@@ -102,6 +102,7 @@ label yujin_r05:
             "유진이 벤치에서 일어나 도현과 걸음을 맞췄다."
             $ remember("yujin_r05_affection", "walk")
     $ remember("yujin_r05_kiss_proposed")
+    call early_passion_r04("yujin")
     dn "과자 가게가 문 닫기 전에 또 갈 수 있겠다. 다음엔 바삭한 끝 조각부터 내가 집어야지."
     $ award_once("yujin_R05", "yujin", 4)
     $ progression_note_ending()
