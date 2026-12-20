@@ -422,10 +422,16 @@ label ria_r08_phone_conversation:
         call phone_deliver("r08_morning_1", "ria", ri("일어났어? 난 빵 먹는 중~ 아직 이불 속이지?", "일어나셨어요? 저는 빵 먹는 중이에요~ 아직 쉬고 계시죠?"))
         call phone_deliver("r08_morning_2", "dohyun", ri("나도 이제 아침 먹으려고. 어제 차 잘 마셨어.", "저도 이제 아침 먹으려고요. 어제 차 잘 마셨어요."))
         call phone_deliver("r08_morning_3", "ria", ri("응! 아침 먹다가 네 생각 나서 먼저 보냈어~", "네! 아침 먹다가 도현 씨 생각 나서 먼저 연락했어요~"))
-    if memory.get("ria_r07_intimacy") == "shared":
-        call phone_deliver("r08_photo", "ria", ri("아침 사진 이제야 보내네~ 잘 구운 쪽 줬으니까 다음엔 네가 골라 줘!", "아침 사진 이제야 보내네요~ 잘 구운 쪽 드렸으니까 다음엔 도현 씨가 골라 주세요!"), media="ria_r08_breakfast")
+    # 아침 식탁 사진 파일이 아직 없으면 사진 없이 글만 보낸다(배포판에 '사진 준비 중' 자리를 띄우지 않는다).
+    if phone_media_ready("ria_r08_breakfast"):
+        if memory.get("ria_r07_intimacy") == "shared":
+            call phone_deliver("r08_photo", "ria", ri("아침 사진 이제야 보내네~ 잘 구운 쪽 줬으니까 다음엔 네가 골라 줘!", "아침 사진 이제야 보내네요~ 잘 구운 쪽 드렸으니까 다음엔 도현 씨가 골라 주세요!"), media="ria_r08_breakfast")
+        else:
+            call phone_deliver("r08_photo", "ria", ri("오늘의 추천 코스 인증~ 빵은 내가 골랐어!", "오늘의 추천 코스 인증~ 빵은 제가 골랐어요!"), media="ria_r08_breakfast")
+    elif memory.get("ria_r07_intimacy") == "shared":
+        call phone_deliver("r08_photo", "ria", ri("아까 잘 구운 쪽 줬으니까 다음엔 네가 골라 줘! 빵집은 내가 찜해 둘게~", "아까 잘 구운 쪽 드렸으니까 다음엔 도현 씨가 골라 주세요! 빵집은 제가 찜해 둘게요~"))
     else:
-        call phone_deliver("r08_photo", "ria", ri("오늘의 추천 코스 인증~ 빵은 내가 골랐어!", "오늘의 추천 코스 인증~ 빵은 제가 골랐어요!"), media="ria_r08_breakfast")
+        call phone_deliver("r08_photo", "ria", ri("오늘 아침은 동네 빵집 추천 코스~ 빵은 내가 골랐어!", "오늘 아침은 동네 빵집 추천 코스예요~ 빵은 제가 골랐어요!"))
     call phone_deliver("r08_laundry_route", "ria", ri("지도에 그 세탁소 저장했어. 다음엔 길 알면서도 같이 걷자고 할게~", "지도에 그 세탁소 저장했어요. 다음엔 길 알면서도 같이 걷자고 할게요~"))
     call phone_deliver("r08_question", "ria", ri("오늘 뭐 해? 나는 빨래 돌리고 나면 특별한 일 없어.", "오늘 뭐 하세요? 저는 빨래 돌리고 나면 특별한 일 없어요."))
     $ phone_context = "r08_reply"

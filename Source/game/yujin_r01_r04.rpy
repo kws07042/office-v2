@@ -377,7 +377,8 @@ label yujin_early_route(through_r08=False, through_r12=False, full_route=False):
                                     y "네. 저도 보고 싶으면 바로 연락할게요~"
                                     $ remember("yujin_epilogue_bridge")
                                     call yujin_e01
-                    "유진 대본 수록 구간을 마쳤습니다. 최종 그림·배경·음성·영상은 준비 중입니다."
+                    $ chapter = "유진 · 이야기 완료"
+                    "유진과의 이야기를 모두 마쳤습니다. 다른 히로인의 이야기도 이어서 만나 보실 수 있습니다."
                 else:
                     $ ending = "yujin_r12_segment_complete"
                     "유진 R01~R12 확인 구간을 마쳤습니다."
