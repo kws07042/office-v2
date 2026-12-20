@@ -46,6 +46,8 @@ testsuite three_choice_checks:
     testcase every_new_choice_both_speech_styles:
         parameter case = [i for i in range(64) if i not in (28, 29)]
         $ choice_fixture["case"] = case
+        # 리아 R16은 첫 선택지 전에 프롤로그 회수 장면이 있어 기본 15초로는 부족하다.
+        $ _test.timeout = 30.0
         run Start("test_three_choice_entry")
         advance until screen "choice"
         if not eval choice_target_visible():
