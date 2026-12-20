@@ -178,10 +178,20 @@ label seoyun_r06:
 label seoyun_private_evening(slot, outfit):
     $ progression_enter("seoyun_private_evening.choice01." + slot)
     $ progression_checkpoint("seoyun_private_evening.choice01." + slot)
+    # 같은 도입이 R07·R12·R15에서 세 번 반복되지 않도록 슬롯마다 선택지와 첫 대사를 바꾼다.
+    $ seoyun_pe_caption = {"r07": "나도 같이 밤을 보내고 싶다고 답한다 — 친밀한 장면으로 이어짐.", "r12": "오늘은 집에 갈 생각이 없다고 말한다 — 친밀한 장면으로 이어짐."}.get(slot, "장난으로 넘기기 전에 진심으로 붙잡는다 — 친밀한 장면으로 이어짐.")
     menu:
-        "나도 같이 밤을 보내고 싶다고 답한다 — 친밀한 장면으로 이어짐.":
-            d "저도요. 오늘은 더 같이 있고 싶어요."
-            s "응. 이 대답은 장난 없이 들을게. 나도 원하니까."
+        "[seoyun_pe_caption]":
+            if slot == "r07":
+                d "저도요. 오늘은 더 같이 있고 싶어요."
+                s "응. 이 대답은 장난 없이 들을게. 나도 원하니까."
+            elif slot == "r12":
+                d "오늘은 집에 갈 생각 없어요. 아까부터요."
+                s "...그 말 내가 먼저 하려고 했는데. 응, 나도야."
+            else:
+                "웃으며 말을 돌리려는 서윤의 손목을 가만히 잡았다."
+                d "농담으로 넘기지 마세요. 같이 있고 싶어요."
+                s "이번엔 안 넘길게. 나도 진심으로 원해."
             call event_sequence("seoyun_" + slot, outfit)
             if not event_main_reached:
                 "(장면 생략 · 시간이 흐릅니다.)"

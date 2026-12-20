@@ -250,7 +250,9 @@ class Sim:
                     bored_start = idx
                 if E < SKIP:
                     seg_rows = [x for x in rows[bored_start if bored_start is not None else idx: idx + 1] if x["t"] == "say"]
-                    skipping = dict(ch=ch, start=r, lines=[], sec=0.0, before=seg_rows, idx=idx)
+                    # 장 이름은 지루해지기 시작한 줄 기준(끝난 줄 기준이면 다음 장으로 잘못 붙는다).
+                    skipping = dict(ch=short_ch(seg_rows[0].get("chapter")) if seg_rows else ch,
+                                    start=r, lines=[], sec=0.0, before=seg_rows, idx=idx)
                     c["skips"] += 1
                     E = 50.0
                     bored_start = None
@@ -323,7 +325,7 @@ class Sim:
                         if bored_start is not None:
                             seg = [x for x in rows[bored_start:idx] if x["t"] == "say"]
                             if len(seg) >= 8:
-                                self.bored_segments.append(dict(ch=ch, rows=seg))
+                                self.bored_segments.append(dict(ch=short_ch(seg[0].get("chapter")), rows=seg))
                         bored_start = None
             elif pending_choice is not None:
                 pending_choice["after"].append(r)
@@ -420,6 +422,37 @@ BOOST_TEXT = {
     "mini": "직접 손을 쓰는 게 나와서 반가웠다",
     "work": "업무 시간이 오니까 손이 바빠져서 좋았다",
 }
+
+
+def sprite_owner(sprite):
+    return (sprite or "").split("_", 1)[0] or None
+
+
+def stale_sprites(rows):
+    """배경이 같은 한 구간에서 한 번도 말하지 않는 히로인의 입상이 떠 있는 곳.
+
+    앞 장면 사람의 입상이 다음 장면에 남는 문제를 잡는다. (배경 경로, 히로인) 단위로 첫 줄을 돌려준다.
+    """
+    found = []
+    seg, bg = [], object()
+    def flush():
+        speakers = set(HEROINE_FULL.get(x.get("who")) for x in seg)
+        seen = {}
+        for x in seg:
+            owner = sprite_owner(x.get("sprite"))
+            if owner in JOSA_I and owner not in speakers:
+                seen.setdefault(owner, []).append(x)
+        for owner, xs in seen.items():
+            found.append(dict(owner=owner, row=xs[0], count=len(xs)))
+    for r in rows:
+        if r.get("t") != "say":
+            continue
+        if r.get("bg") != bg:
+            flush()
+            seg, bg = [], r.get("bg")
+        seg.append(r)
+    flush()
+    return found
 
 
 def where(r):
@@ -768,6 +801,21 @@ def build_report(sims, menus, unused_keys, commit):
         works = [x for x in sim.works if x.get("step") == "offer"]
         w("- %s(%s 루트): 본편에서 미니게임 제안 %d번, 업무 시간 %d번." % (sim.p["title"], HEROINES.get(sim.route, "-"), len(offers), len(works)))
     w("- 본편 미니게임은 루트마다 사진 1번(그나마 특정 선택지를 골랐을 때만)과 지현 루트 카드 1번뿐이다. 나머지 3종은 타이틀 메뉴에서만 할 수 있다.")
+    w("")
+    # 화면 점검
+    w("## 화면 점검: 말하지 않는 사람의 입상")
+    w("")
+    stale_all = []
+    for sim in sims:
+        for f in stale_sprites(sim.rows):
+            stale_all.append((sim, f))
+    if not stale_all:
+        w("- 없음. 배경이 바뀐 뒤 그 장면에서 말하지 않는 히로인의 입상이 떠 있는 곳을 찾지 못했다.")
+    else:
+        w("- %d곳. 그 장면에서 한 번도 말하지 않는 히로인의 입상이 떠 있다(앞 장면 입상이 남았을 수 있음)." % len(stale_all))
+        for sim, f in stale_all[:15]:
+            r = f["row"]
+            w("  - %s %s: %s 입상 %d줄 · '%s'" % (short_ch(r.get("chapter")), where(r), HEROINES.get(f["owner"], f["owner"]), f["count"], clip(r.get("text"), 30)))
     w("")
     w("## 측정 방법과 한계")
     w("")

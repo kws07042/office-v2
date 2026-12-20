@@ -136,8 +136,9 @@ init python:
             pt_write("label", name=name)
 
     def _pt_interact():
+        # "fast" 넘김은 대사를 아예 띄우지 않아 화자·표정 콜백이 돌지 않는다. 한 번씩 띄우는 "slow" 넘김을 쓴다.
         if _pt.active:
-            renpy.config.skipping = "fast"
+            renpy.config.skipping = "slow"
             renpy.store._skipping = True
 
     # ---------- 고르기 ----------
@@ -368,6 +369,8 @@ init python:
         ex.is_skipping = _pt_is_skipping
         renpy.store.menu = pt_menu
         config.skip_delay = 0
+        _pt.orig_skip_unseen = _preferences.skip_unseen
+        _preferences.skip_unseen = True
         for lst, fn in ((config.history_callbacks, _pt_history), (config.label_callbacks, _pt_label),
                         (config.start_interact_callbacks, _pt_interact)):
             if fn not in lst:
@@ -394,6 +397,7 @@ init python:
         ex.is_skipping = _pt.orig["is_skipping"]
         renpy.store.menu = _pt.orig["menu"]
         config.skip_delay = _pt.orig["skip_delay"]
+        _preferences.skip_unseen = _pt.orig_skip_unseen
         config.say_arguments_callback = None
         renpy.config.skipping = None
 

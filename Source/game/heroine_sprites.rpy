@@ -243,6 +243,8 @@ init -4 python:
         who = st.cream_focus
         if who not in HEROINES or st.dialogue_cg_mode or st.event_cut_active:
             return False
+        if not cream_focus_current():
+            return False
         if art_cg_path():
             return False
         if any(word in _hs_place() for word in HIDDEN_PLACE_WORDS):

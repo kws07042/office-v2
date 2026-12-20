@@ -609,9 +609,52 @@ label work_shift(stage, seed=None):
     $ location = _ws_prev_loc
     return
 
+init python:
+    # 2차 업무 시간 반응. 1차와 같은 줄이 다시 나오지 않도록 따로 둔다.
+    # 리아 줄은 (반말, 존댓말) 쌍이다.
+    WS_REACT2_OVERTIME = {
+        "ria": ("또 둘이 남았네? 이쯤 되면 야근도 약속 같다~ 엘리베이터까지 같이 가.",
+                "또 둘이 남았네요? 이쯤 되면 야근도 약속 같아요~ 엘리베이터까지 같이 가요."),
+        "jihyun": "두 번째야. 습관 되면 안 돼. …오늘은 내가 택시 잡아 줄게.",
+        "yujin": "또 남으셨네요… 이번엔 제가 따뜻한 차 타 올게요. 잠깐만요.",
+        "seoyun": "야근 동지 2회차~ 이번엔 네가 커피 사. 그게 공평하지?",
+    }
+    WS_REACT2 = {
+        ("ria", "good"): ("이번 동선 검수도 깔끔했어! 이제 현장 나갈 때 너 없으면 불안할 것 같아.",
+                          "이번 동선 검수도 깔끔했어요! 이제 현장 나갈 때 도현 씨 없으면 불안할 것 같아요."),
+        ("ria", "ok"): ("두 번째라 그런가, 지난번보다 빨랐어. 다음엔 한 번에 맞히기다?",
+                        "두 번째라 그런지 지난번보다 빨랐어요. 다음엔 한 번에 맞히기예요?"),
+        ("ria", "quick"): ("또 대충 넘겼지? 이번엔 진짜 서운하다. 내일 점심 네가 사.",
+                           "또 대충 넘기셨죠? 이번엔 진짜 서운해요. 내일 점심 사 주세요."),
+        ("ria", "left"): ("이번에도 읽음만 떴어. …바빴던 거 알지만, 나 기다렸단 말이야.",
+                          "이번에도 읽음만 떴어요. …바쁘셨던 거 알지만, 저 기다렸단 말이에요."),
+        ("jihyun", "good"): "조건 네 개짜리를 한 번에 맞췄네. …솔직히 내가 짠 것보다 낫다.",
+        ("jihyun", "ok"): "지난번보다 덜 고쳤어. 늘고 있는 건 알아. 말은 안 할 거지만.",
+        ("jihyun", "quick"): "이번에도 조건이 안 맞아. 두 번째부터는 실수가 아니라 습관이야.",
+        ("jihyun", "left"): "이번 일정표도 내가 채웠어. 다음엔 못 한다고 먼저 말해. 그게 낫다.",
+        ("yujin", "good"): "이번 건 틀린 곳이 더 많았는데… 하나도 안 놓치셨어요. 저 좀 감동했어요.",
+        ("yujin", "ok"): "꼼꼼하게 봐 주셔서 고마워요. 헤매시는 거 보고 저만 어려운 게 아니구나 했어요.",
+        ("yujin", "quick"): "아, 그… 이번에도 한 군데가 그대로 나갈 뻔했어요. 제가 다시 볼게요.",
+        ("yujin", "left"): "괜찮아요, 제가 봤어요! …그래도 다음엔 도현 씨 눈으로 한 번 봐 주세요.",
+        ("seoyun", "good"): "이번 카피는 더 짧은데 더 세다. 너 이제 내 경쟁자야, 알지?",
+        ("seoyun", "ok"): "돌아오긴 했는데 결국 맞췄네. 지난번보다 덜 돌려보냈어, 나.",
+        ("seoyun", "quick"): "또 글자 수만 맞췄지? 두 번은 못 봐준다~ 다음엔 진짜 같이 줄여.",
+        ("seoyun", "left"): "내 카피 또 내가 줄였어. 이번엔 저녁에 디저트까지야.",
+    }
+    def ws_react_line(who, key):
+        line = WS_REACT2_OVERTIME[who] if key == "overtime" else WS_REACT2[(who, key)]
+        return ri(*line) if isinstance(line, tuple) else line
+
 label work_shift_reaction:
     $ _who = active_route if active_route in ("ria", "jihyun", "yujin", "seoyun") else "jihyun"
     $ _st = dict((t["who"], t["status"]) for t in ws["tasks"])[_who]
+    if ws["stage"] >= 2 and (_who, _st) in WS_REACT2:
+        if ws["overtime"]:
+            $ _line = ws_react_line(_who, "overtime")
+            call work_shift_react_say
+        $ _line = ws_react_line(_who, _st)
+        call work_shift_react_say
+        return
     if ws["overtime"]:
         if _who == "ria":
             r "[ri('너 아직 안 갔어? …나도 정리하다 늦었어. 같이 내려가자.', '아직 안 가셨어요? …저도 정리하다 늦었어요. 같이 내려가요.')]"
@@ -657,6 +700,17 @@ label work_shift_reaction:
             s "글자 수는 맞췄네. 근데 맛이 없어, 도현 씨. 다음엔 나랑 같이 줄이자."
         else:
             s "내 카피는 결국 내가 줄였어~ 대신 오늘 저녁은 도현 씨가 사는 걸로."
+    return
+
+label work_shift_react_say:
+    if _who == "ria":
+        r "[_line!q]"
+    elif _who == "jihyun":
+        j "[_line!q]"
+    elif _who == "yujin":
+        y "[_line!q]"
+    else:
+        s "[_line!q]"
     return
 
 # 메인 화면 '미니게임'에서 연습하기(기록·호감도는 남지 않는다).
