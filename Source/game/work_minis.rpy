@@ -24,6 +24,7 @@ label work_mini_first:
     if work_style is None or memory.get("work_stage_1"):
         $ progression_note_ending()
         return
+    call work_shift(1)
     if work_style == "verify":
         call work_verify01
     elif work_style == "coordinate":
@@ -43,6 +44,7 @@ label work_mini_second:
     if work_style is None or memory.get("work_stage_2"):
         $ progression_note_ending()
         return
+    call work_shift(2)
     if work_style == "verify":
         call work_verify02
     elif work_style == "coordinate":
