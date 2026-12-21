@@ -13,11 +13,23 @@ init python:
     def choice_first_caption():
         return renpy.substitute(renpy.get_screen("choice").scope["items"][0].caption)
 
+    def choice_phone_reply_id():
+        return "phone_reply_" + renpy.get_screen("office_phone").scope["replies"][0][0]
+
     def choice_added_dialogue_was_read():
         for line in choice_case["new_dialogue"]:
             matched = re.fullmatch(r'\s*(?:d|r|j|y|s|msgd|msgr) (".*")', line)
             if matched:
                 expected = renpy.substitute(ast.literal_eval(matched.group(1)))
+                return any(h.what == expected for h in renpy.store._history_list)
+            # 대사 없이 메시지로만 이어지는 선택지: 메시지가 폰 기록이나 대화 기록에 남았는지 본다.
+            matched = re.fullmatch(r'\s*call (?:phone_deliver|ria_r12_contact_line)(\(.*\))', line)
+            if matched:
+                call = ast.parse("f" + matched.group(1), mode="eval").body
+                mid = ast.literal_eval(call.args[0])
+                if any(row["id"] == mid for rows in renpy.store.phone_threads.values() for row in rows):
+                    return True
+                expected = renpy.python.py_eval(ast.unparse(call.args[2]))
                 return any(h.what == expected for h in renpy.store._history_list)
         return False
 
@@ -52,24 +64,104 @@ testsuite three_choice_checks:
         advance until screen "choice"
         if not eval choice_target_visible():
             click expression choice_first_caption() until not screen "choice"
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
         if not eval choice_target_visible():
             click expression choice_first_caption() until not screen "choice"
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
         if not eval choice_target_visible():
             click expression choice_first_caption() until not screen "choice"
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
                 advance until screen "choice"
         if not eval choice_target_visible():
             click expression choice_first_caption() until not screen "choice"
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
+            advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+            if screen "office_phone":
+                click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                if screen "office_phone":
+                    click id (choice_phone_reply_id())
             advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
             if screen "event_cut":
                 click id "cut_skip" until not screen "event_cut"
@@ -80,6 +172,26 @@ testsuite three_choice_checks:
             pause 0.1
             screenshot ("three-choice-" + str(case) + ".png")
         click expression choice_case["new_option"][1:-2] until not screen "choice"
+        advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+        if screen "office_phone":
+            click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+            if screen "office_phone":
+                click id (choice_phone_reply_id())
+        advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+        if screen "office_phone":
+            click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+            if screen "office_phone":
+                click id (choice_phone_reply_id())
+        advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+        if screen "office_phone":
+            click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+            if screen "office_phone":
+                click id (choice_phone_reply_id())
+        advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+        if screen "office_phone":
+            click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+            if screen "office_phone":
+                click id (choice_phone_reply_id())
         advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
         assert eval memory.get("choice_third_" + choice_case["key"]) is True
         if not eval memory.get("choice_test_returned"):
@@ -88,6 +200,26 @@ testsuite three_choice_checks:
                 advance until screen "choice"
             if not eval memory.get("choice_test_returned"):
                 click expression choice_first_caption() until not screen "choice"
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
                 advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
@@ -95,6 +227,26 @@ testsuite three_choice_checks:
                 advance until screen "choice"
             if not eval memory.get("choice_test_returned"):
                 click expression choice_first_caption() until not screen "choice"
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
                 advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
@@ -102,6 +254,26 @@ testsuite three_choice_checks:
                 advance until screen "choice"
             if not eval memory.get("choice_test_returned"):
                 click expression choice_first_caption() until not screen "choice"
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
                 advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
@@ -109,6 +281,26 @@ testsuite three_choice_checks:
                 advance until screen "choice"
             if not eval memory.get("choice_test_returned"):
                 click expression choice_first_caption() until not screen "choice"
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
                 advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
@@ -116,6 +308,26 @@ testsuite three_choice_checks:
                 advance until screen "choice"
             if not eval memory.get("choice_test_returned"):
                 click expression choice_first_caption() until not screen "choice"
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
                 advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
@@ -123,6 +335,26 @@ testsuite three_choice_checks:
                 advance until screen "choice"
             if not eval memory.get("choice_test_returned"):
                 click expression choice_first_caption() until not screen "choice"
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
                 advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
@@ -130,6 +362,26 @@ testsuite three_choice_checks:
                 advance until screen "choice"
             if not eval memory.get("choice_test_returned"):
                 click expression choice_first_caption() until not screen "choice"
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
                 advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
         if not eval memory.get("choice_test_returned"):
             if screen "event_cut":
@@ -137,6 +389,26 @@ testsuite three_choice_checks:
                 advance until screen "choice"
             if not eval memory.get("choice_test_returned"):
                 click expression choice_first_caption() until not screen "choice"
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
+                advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None or renpy.get_screen("office_phone") is not None
+                if screen "office_phone":
+                    click id "phone_next" until eval not renpy.get_screen("office_phone") or bool(renpy.get_screen("office_phone").scope.get("replies"))
+                    if screen "office_phone":
+                        click id (choice_phone_reply_id())
                 advance until eval renpy.get_screen("choice") is not None or renpy.get_screen("event_cut") is not None
         assert eval memory.get("choice_test_returned") is True
         assert eval choice_added_dialogue_was_read()
