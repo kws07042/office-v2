@@ -36,6 +36,7 @@ init python:
     build.classify("tools/**", None)
     build.classify("review-output/**", None)
     build.classify("testing/**", None)
+    build.classify("playtest-output/**", None)
     build.classify("opening-traces/**", None)
     build.classify("tests/**", None)
     build.classify("log.txt", None)

@@ -11,6 +11,7 @@ Source/**/*.pyc
 Source/game/**/*.rpyc
 Source/.renpy-agent/
 Source/testing/
+Source/playtest-output/
 Source/tests/
 .env
 .env.*

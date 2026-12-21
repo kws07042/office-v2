@@ -1,4 +1,8 @@
 default cream_focus = None
+# 입상을 세운 장소. 장소가 바뀌면 그 히로인이 다시 말하거나 cream_focus를 새로 정할 때까지 입상을 내린다.
+# (앞 장면 사람의 입상이 다음 장면 지문에 남아 있던 문제)
+default cream_focus_place = None
+default cream_focus_last = None
 default cream_preview_active = False
 default cream_preview_mode = None
 default cream_preview_reply = None
@@ -48,10 +52,28 @@ init -10 python:
         name = (who or "").split(" · ", 1)[0]
         return palette.get(name, ("#fff8f2", "#864940"))[1 if history else 0]
 
+    def cream_place_key(loc):
+        # "수요일 오전 · 사무실"처럼 시간 · 장소로 쓴다. 같은 곳에서 시간만 바뀌면 입상을 유지한다.
+        return (loc or "").split("·")[-1].strip() if loc else loc
+    def cream_focus_watch():
+        # 대본에서 $ cream_focus = "..."로 사람을 바꾸면, 그때의 장소를 입상 장소로 삼는다.
+        st = renpy.store
+        if st.cream_focus != st.cream_focus_last:
+            st.cream_focus_last = st.cream_focus
+            st.cream_focus_place = cream_place_key(st.location)
+
+    config.start_interact_callbacks.insert(0, cream_focus_watch)
+
+    def cream_focus_current():
+        st = renpy.store
+        place = st.cream_focus_place
+        return place is None or place == cream_place_key(st.location)
+
     def cream_note_speaker(person, event, **kwargs):
         heroine_speaking_callback(person, event)
         if event == "begin" and person not in ("dohyun", "narrator"):
             renpy.store.cream_focus = person
+            renpy.store.cream_focus_place = cream_place_key(renpy.store.location)
             if person in HEROINES:
                 heroine_note_line(person)
 

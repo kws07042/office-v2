@@ -3050,7 +3050,7 @@ testsuite seoyun_checks:
                 if eval renpy.get_screen("choice") is not None:
                     click expression seoyun_test_caption()
         assert eval memory.get("seoyun_test_complete") and seoyun_test_done()
-        assert eval memory["seoyun_r01_appointment"] == "수요일 저녁 일곱 시, 회사 앞 카페"
+        assert eval memory["seoyun_r01_appointment"] == "수요일 밤 일곱 시, 뒷골목 벨벳 와인바"
         assert eval memory["seoyun_promise"] == ["photo","sound","rest"][case%3]
         assert eval bool(memory.get("seoyun_booklet_introduced")) == bool(case%2)
         assert eval not any(k.startswith("ria_r") or k.startswith("yujin_r") or k.startswith("jihyun_r") for k in memory)

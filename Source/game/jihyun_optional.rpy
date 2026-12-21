@@ -28,7 +28,7 @@ label jihyun_o01:
     $ location = "같은 토요일 늦은 오후 · 강변 가게 앞"
     $ amb("rain_awning")
     "들르려던 작은 가게는 문이 닫혀 있었다. 빗방울이 떨어지자 지현은 휴대폰을 꺼내려다 손을 멈췄다."
-    dn "계획이 틀어졌다. 지현 씨가 화부터 낼 줄 알았는데."
+    dn "계획이 틀어졌다. 지현이 화부터 낼 줄 알았는데."
     j "하마터면 세 군데 더 찾을 뻔했네. 넌 지금 뭐 하고 싶어?"
     $ progression_enter("jihyun_o01.choice01")
     $ progression_checkpoint("jihyun_o01.choice01")
@@ -112,7 +112,7 @@ label jihyun_o02:
             j "그럼 오늘까지만 특별 공개. 다음엔 좀 닫힐 수도 있어."
             $ remember("jihyun_o02_detail", "차 마시며 본 창틀의 빛")
     $ remember("jihyun_o02_status", "completed")
-    dn "특별 공개라는 말, 농담이 아니네. 아직 덜 만든 걸 누구한테 보여 준 적이 없다더니."
+    dn "특별 공개라는 말은 농담이 아니었다. 덜 만든 걸 남한테 보여 주는 건 처음이라고 했으니까."
     $ award_once("jihyun_O02", "jihyun", 2)
     $ progression_note_ending()
     return
@@ -146,7 +146,7 @@ label jihyun_o03:
     $ chapter = "지현 O03 · 부탁의 연습"
     $ location = "일요일 오후 · 동네 공원 입구"
     "각자 집에서 오전을 보낸 뒤 공원에서 만났다. 지현은 벤치를 보자 나를 불렀다."
-    dn "부탁하는 연습하자던 사람이 벤치 하나 고르는 데도 내 눈치를 본다."
+    dn "부탁이 서툰 사람이라 벤치 하나 고르는 데도 내 눈치를 본다."
     j "저기 그늘에 잠깐 앉을까? 너 오늘 몇 시쯤 들어가야 돼?"
     $ progression_enter("jihyun_o03.choice01")
     $ progression_checkpoint("jihyun_o03.choice01")

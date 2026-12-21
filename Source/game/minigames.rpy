@@ -927,10 +927,25 @@ screen minigame_hub():
                             text info[0] font silk_title_font(info[0]) size 39 color "#3B0B22" hover_color "#FFFDFB"
                             text "함께: " + info[1] style "mg_small" hover_color "#F3E7EA"
                             text ("최고 기록 %s" % best if best is not None else "아직 기록 없음") style "mg_small" hover_color "#F3E7EA"
-            null
+            button:
+                id "hub_work_shift"
+                xysize (576, 294) padding (30, 27)
+                background gx_row_frame
+                hover_background silk_surface("hover")
+                action Start("work_shift_free")
+                at mg_card_hover
+                hbox:
+                    spacing 24
+                    add Transform(Crop((320, 180, 640, 360), "images/bg/bg_office.jpg"), xysize=(144, 144))
+                    vbox:
+                        spacing 9
+                        text "업무 시간" font silk_title_font("업무 시간") size 39 color "#3B0B22" hover_color "#FFFDFB"
+                        text "함께: 네 동료" style "mg_small" hover_color "#F3E7EA"
+                        text "연습 · 기록과 호감도는 남지 않음" style "mg_small" hover_color "#F3E7EA"
         hbox:
             xpos 60 ypos 840 spacing 24
             textbutton ("이야기 중 미니게임 제안: " + ("켜짐" if persistent.minigames_on else "꺼짐")) id "hub_toggle" style "mg_button" action ToggleField(persistent, "minigames_on")
+            textbutton ("이야기 중 업무 시간: " + ("켜짐" if persistent.work_shift_on else "꺼짐")) id "hub_work_toggle" style "mg_button" action ToggleField(persistent, "work_shift_on")
             text "기록집 사진 %d장" % len(persistent.album or []) style "mg_small" yalign 0.5
         textbutton "돌아가기" id "hub_back" style "mg_button" xpos 60 ypos 960 action Return()
 
