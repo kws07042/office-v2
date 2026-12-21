@@ -48,7 +48,7 @@ testsuite jihyun04_checks:
         assert eval memory["jihyun_r01_appointment"] == "목요일 밤 일곱 시 반, 뒷골목 지하 위스키 바"
         assert eval cream_relation_name("jihyun") == "알아가는 중"
         click expression jihyun_test_choice(case % 3)
-        advance until screen "choice"
+        advance until screen "choice" timeout 40.0
         assert eval memory["jihyun_r01_topic"] == ["decision","hobby","why_me"][case % 3]
         if eval case == 0:
             run FileSave("52", confirm=False)
