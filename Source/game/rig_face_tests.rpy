@@ -24,7 +24,8 @@ label rig_face_preview:
     $ rig_step = 5
     $ cream_focus = "ria"
     $ location = "리아의 집 · 일요일 저녁"
-    r "집옷은 아직 리깅이 없어서 예전 입상이야."
+    $ wear("ria", "special")
+    r "데이트 옷은 아직 리깅이 없어서 예전 입상이야."
     $ rig_step = 6
     d "도현이 말하는 동안에는 리아 입이 멈춰야 한다."
     $ rig_step = 7
@@ -78,9 +79,9 @@ testsuite rig_face_checks:
         pause 0.3
         screenshot "rig-4-seoyun-talk.png"
         advance until eval rig_step == 5 and renpy.get_screen("say") timeout 10.0
-        assert eval heroine_sprite_path("ria").split("_")[1] == "home" and not rig_ready("ria", "home", "pose01") and heroine_sprite_visible()
+        assert eval heroine_sprite_path("ria").split("_")[1] == "special" and not rig_ready("ria", "special", "pose01") and heroine_sprite_visible()
         pause 0.5
-        screenshot "rig-5-ria-home-still.png"
+        screenshot "rig-5-ria-special-still.png"
         advance until eval rig_step == 6 and renpy.get_screen("say") timeout 10.0
         assert eval not heroine_talking("ria")
         $ renpy.set_physical_size((1920, 1080))
