@@ -7,7 +7,7 @@ testsuite windows_smoke:
         click id "start_button" until not screen "main_menu"
         advance until screen "choice"
         screenshot "windows-c01-choice.png"
-        click "뒤에서 누가 치고 지나가지 않게 리아의 허리를 감싸 안쪽으로 당긴다." until not screen "choice"
+        click "커튼이 밀려들자 리아 머리 위로 팔을 뻗어 커튼 봉을 붙잡는다." until not screen "choice"
         advance until screen "choice"
         click "바로 이름부터 낮게 불러서 기선을 제압한다." until not screen "choice"
         advance until screen "choice"
@@ -141,7 +141,7 @@ testsuite common_romance:
         $ _test.timeout = 60.0  # 일정 선택 3회가 추가된 공통 전 구간을 한 번에 진행한다.
         click id "start_button" until not screen "main_menu"
         advance until screen "choice"
-        click "뒤에서 누가 치고 지나가지 않게 리아의 허리를 감싸 안쪽으로 당긴다." until not screen "choice"
+        click "커튼이 밀려들자 리아 머리 위로 팔을 뻗어 커튼 봉을 붙잡는다." until not screen "choice"
         advance until screen "choice"
         click "바로 이름부터 낮게 불러서 기선을 제압한다." until not screen "choice"
         advance until screen "choice"

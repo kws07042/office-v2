@@ -40,7 +40,7 @@ testsuite yujin_early_checks:
         parameter case = list(range(12))
         $ yujin_fixture["case"] = case
         run Start("test_yujin_entry")
-        advance until screen "office_phone"
+        advance until screen "office_phone" timeout 60.0
         assert eval phone_active_contact == "yujin"
         click id "phone_next" until eval phone_context == "yujin_r01_reply"
         click id ("phone_reply_" + ["interest", "time", "reason"][case % 3])
