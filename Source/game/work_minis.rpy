@@ -101,12 +101,13 @@ label work_mini_coda(stage):
             elif active_route == "jihyun":
                 call pc_chat("jihyun", [("jihyun", "팀원들 먼저 내려보내. 1분 뒤에 다음 엘리베이터 타."), ("dohyun", "네, 팀장님. 단둘이 타시게요?"), ("jihyun", "…말 시키지 말고 빨리 와.")], when="퇴근 직전")
             elif active_route == "yujin":
-                call pc_chat("yujin", [("yujin", "도현 씨… 저 먼저 안 내려갔어요. 다음 엘리베이터 단둘이 타요…"), ("dohyun", "지금 바로 갈게.")], when="퇴근 직전")
+                call pc_chat("yujin", [("yujin", "도현 씨… 저 먼저 안 내려갔어요. 다음 엘리베이터 단둘이 타요…"), ("dohyun", "지금 바로 갈게요.")], when="퇴근 직전")
             else:
                 call pc_chat("seoyun", [("seoyun", "이번 엘리베이터 만원이네~ 우리 다음 거 타자 ♡"), ("dohyun", "세 자리나 비었는데요?"), ("seoyun", "단둘이 아니면 안 타. 빨리 와~")], when="퇴근 직전")
         $ location = "같은 날 업무를 마친 뒤 · 엘리베이터 안"
         $ silk_sfx("elevator_open")
-        "문 닫힘 버튼이 눌리고 3층에서 1층까지 내려가는 짧은 십여 초 동안, 거울 벽면에 그녀의 등을 밀어붙이고 거칠게 입술을 포갰다."
+        $ wp_name = SCHED_NAMES.get(active_route or "", "그녀")
+        "문 닫힘 버튼이 눌리고 3층에서 1층까지 내려가는 짧은 십여 초 동안, 거울 벽면에 [wp_name]의 등을 밀어붙이고 거칠게 입술을 포갰다."
         $ silk_sfx("coat_rustle")
         $ closeup("intimate")
         if active_route == "ria":
@@ -126,7 +127,7 @@ label work_mini_coda(stage):
         elif active_route == "yujin":
             $ face("yujin", "blush")
             y "으응… 하아… 도현 씨 손… 스커트 허리선까지 올라왔어요…"
-            d "유진 씨가 먼저 내 넥타이 잡아당겼잖아요."
+            d "유진 씨가 먼저 제 넥타이 잡아당겼잖아요."
             $ silk_sfx("elevator_arrive")
             y "참을 수가 없었단 말이에요… 앗, 1층에 리아 씨 서 있어요! 옷매무새 빨리요…!"
             $ face("yujin")
@@ -193,7 +194,7 @@ label work_coord01:
             r "[ri('역시! 오늘 유독 일 처리가 섹시한데~?', '역시! 오늘 유독 일 처리가 빠르신데요~?')]"
         "전달 순서를 1·2·3번으로 쪼개 각자 자리에 앉기도 전에 끝낸다.":
             $ remember("work_coord01_choice", "relay")
-            d "제목은 서윤 씨, 크기는 유진 씨, 위치는 리아 씨 안으로 배분 끝. 이제 가방 챙기시죠."
+            d "제목은 서윤 선배, 크기는 유진 씨, 위치는 [ri('리아', '리아 씨')] 안으로 배분 끝. 이제 가방 챙기시죠."
             s "후후, 퇴근하고 누구 만나길래 이렇게 서두르실까~"
         "두 버전을 모두 후보로 묶어 두고 오늘 야근 자체를 없애 버린다.":
             $ remember("work_coord01_choice", "keep")
@@ -238,7 +239,8 @@ label work_verify02:
     $ chapter = "W_VERIFY02 · 사내 비밀연애의 포커페이스"
     $ location = "평일 오후 · 회의 공간"
     "어젯밤 침대와 메시지에서 그렇게 달콤하게 엉켜 놓고, 회의실에서는 아무 일 없었던 동료인 척 마주 앉아 있는 스릴이 짜릿하다."
-    "테이블 밑으로 그녀의 발끝이 내 구두를 툭 건드렸지만, 나는 태연하게 자료를 넘겼다."
+    $ wp_name = SCHED_NAMES.get(active_route or "", "그녀")
+    "테이블 밑으로 [wp_name]의 발끝이 내 구두를 툭 건드렸지만, 나는 태연하게 자료를 넘겼다."
     $ progression_enter("work_verify02.choice01")
     $ progression_checkpoint("work_verify02.choice01")
     menu:
@@ -251,7 +253,7 @@ label work_verify02:
         "불필요한 추가 보고를 쳐내어 둘만의 퇴근 시간을 확보한다.":
             $ remember("work_verify02_choice", "say")
             d "중복 보고는 빼고 핵심 한 장으로 끝내시죠. 정시 퇴근 가능합니다."
-    "회의 테이블 건너편에서 그녀와 눈이 마주쳤다. 남들은 모를 아주 작은 미소가 입가에 번졌다."
+    "회의 테이블 건너편에서 [wp_name]의 눈이 내 쪽에 머물렀다. 남들은 모를 아주 작은 미소가 그 입가에 번졌다."
     $ remember("work_verify02_complete")
     $ progression_note_ending()
     return
@@ -264,7 +266,8 @@ label work_coord02:
         return
     $ chapter = "W_COORD02 · 공적인 말투, 사적인 눈빛"
     $ location = "평일 오후 · 사무실 라운지"
-    "남들 앞이라 일부러 더 딱딱한 존댓말로 업무를 주고받는데, 서류를 건네는 그녀의 손가락이 내 손바닥을 은밀하게 긁고 지나갔다."
+    $ wp_name = SCHED_NAMES.get(active_route or "", "그녀")
+    "남들 앞이라 일부러 더 딱딱한 존댓말로 업무를 주고받는데, 서류를 건네는 [wp_name]의 손가락이 내 손바닥을 은밀하게 긁고 지나갔다."
     $ progression_enter("work_coord02.choice01")
     $ progression_checkpoint("work_coord02.choice01")
     menu:
@@ -277,7 +280,7 @@ label work_coord02:
         "수정 범위를 오늘 안으로 깔끔하게 닫아 야근을 원천 차단한다.":
             $ remember("work_coord02_choice", "scope")
             d "추가 수정은 여기서 닫죠. 그래야 다들 저녁 있는 삶을 사니까요."
-    "아무도 못 본 사이 그녀가 컵 뒤에 입술을 가리며 발칙하게 윙크를 날렸다."
+    "아무도 못 본 사이 [wp_name]의 입술이 컵 뒤로 숨었고, 발칙한 윙크 하나가 내 쪽으로 날아왔다."
     $ remember("work_coord02_complete")
     $ progression_note_ending()
     return
