@@ -114,8 +114,9 @@ testsuite rig_face_checks:
         $ renpy.set_physical_size((1920, 1080))
         run Start("live_rig_gallery")
         pause 1.0
-        assert eval sorted(LIVE_RIG_FILES) == sorted((k.split("_", 1)[0], k.split("_", 1)[1]) for k in RIG_PARTS)
-        assert eval len(LIVE_RIG_FILES) == 20
+        # 옷만 바꾼 의상(LIVE_RIG_BASE)은 다른 포즈의 리그를 빌려 쓰므로 이 개수에 넣지 않는다.
+        assert eval sorted(k for k in LIVE_RIG_FILES if k not in LIVE_RIG_BASE) == sorted((k.split("_", 1)[0], k.split("_", 1)[1]) for k in RIG_PARTS)
+        assert eval len([k for k in LIVE_RIG_FILES if k not in LIVE_RIG_BASE]) == 20
         $ store.rig_gallery_rig = live_rig_for("ria", "casual", "pose01", "smile"); renpy.restart_interaction()
         pause 0.3
         $ store.rig_gallery_rig = live_rig_for("ria", "casual", "pose02", "smile"); renpy.restart_interaction()

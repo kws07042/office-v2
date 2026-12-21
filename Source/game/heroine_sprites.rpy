@@ -43,6 +43,11 @@ init -4 python:
             who, outfit, pose = key.split("_")
             if rig_ready(who, outfit, pose):
                 found.setdefault((who, outfit, pose), set()).update(rig_expressions(who, outfit, pose))
+        # 옷만 바꾼 실시간 리그 의상(정지 입상·파츠 없이 live 폴더만 있는 것)도 쓸 수 있는 의상으로 센다.
+        for (who, key) in LIVE_RIG_BASE:
+            outfit, pose = key.split("_", 1)
+            if outfit in ("office", "casual", "special", "underwear") and live_rig_ready(who, outfit, pose):
+                found.setdefault((who, outfit, pose), set()).update(live_rig_expressions(who, outfit, pose))
         return found
     SPRITE_SET = _hs_scan_sprites()
 
@@ -289,7 +294,7 @@ init -4 python:
         if renpy.loadable(path):
             return True
         _, outfit, pose, _ = path.split("/")[-1][:-4].split("_")
-        return rig_ready(who, outfit, pose)
+        return rig_ready(who, outfit, pose) or live_rig_ready(who, outfit, pose)
 
     def heroine_note_line(who):
         # 말풍선이 열리기 직전에 불린다. 이번 대사 내용으로 자동 표정을 정한다.
@@ -359,7 +364,9 @@ init -4 python:
         if live_rig_ready(who, outfit, pose):
             # 실시간 리그가 있으면 호흡·고개·머리카락·깜빡임·입 모양을 매 프레임 움직인다(live_rig.rpy).
             # 리그 좌표는 몸 입상의 두 배 크기라 맞춤 배율을 절반으로 쓴다.
-            fit_path = rig_body_path(who, outfit, pose) if rig_ready(who, outfit, pose) else path
+            # 옷만 바꾼 의상은 빌려 쓰는 포즈의 몸 크기로 맞춘다.
+            fit_outfit, fit_pose = live_rig_base(who, outfit, pose)
+            fit_path = rig_body_path(who, fit_outfit, fit_pose) if rig_ready(who, fit_outfit, fit_pose) else path
             zoom, dy = heroine_sprite_fit(fit_path, who, outfit)
             return Transform(live_rig_for(who, outfit, pose, expression), zoom=zoom / 2.0, yoffset=dy), None
         if rig_ready(who, outfit, pose):
