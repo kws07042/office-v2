@@ -1,0 +1,404 @@
+{
+ "ria_special": {
+  "rig": "Source/game/images/characters/ria/live/office_pose03",
+  "sprite": "CharacterArt/candidates/sprites-rigface-v006/rig_1040x1560/ria_special_pose01_neutral.png",
+  "part": "<부위 지도 npy>/ria_special.npy",
+  "fit": [
+   [
+    1.007632738886021,
+    -0.003516270371029207,
+    -4.644159714214584
+   ],
+   [
+    0.003516270371029207,
+    1.007632738886021,
+    8.127046854102867
+   ]
+  ],
+  "out": "CharacterArt/candidates/outfit-rigs-v001/ria/special_pose01"
+ },
+ "jihyun_home": {
+  "rig": "Source/game/images/characters/jihyun/live/office_pose01",
+  "sprite": "CharacterArt/candidates/sprites-rigface-v006/rig_1040x1560/jihyun_home_pose01_neutral.png",
+  "part": "<부위 지도 npy>/jihyun_home.npy",
+  "fit": [
+   [
+    0.9952145363067441,
+    -0.0037207832811339187,
+    0.4038836655832065
+   ],
+   [
+    0.0037207832811339187,
+    0.9952145363067441,
+    8.834010623585874
+   ]
+  ],
+  "out": "CharacterArt/candidates/outfit-rigs-v001/jihyun/home_pose01",
+  "drop": [
+   "tex_3.png"
+  ],
+  "reach": 26
+ },
+ "jihyun_special": {
+  "rig": "Source/game/images/characters/jihyun/live/casual_pose01",
+  "sprite": "CharacterArt/candidates/sprites-rigface-v006/rig_1040x1560/jihyun_special_pose01_neutral.png",
+  "part": "<부위 지도 npy>/jihyun_special.npy",
+  "fit": [
+   [
+    0.9922636130627932,
+    -0.0028852105112797633,
+    1.5833454032868286
+   ],
+   [
+    0.0028852105112797633,
+    0.9922636130627932,
+    4.442243760468047
+   ]
+  ],
+  "out": "CharacterArt/candidates/outfit-rigs-v001/jihyun/special_pose01"
+ },
+ "yujin_home": {
+  "rig": "Source/game/images/characters/yujin/live/office_pose01",
+  "sprite": "CharacterArt/candidates/sprites-rigface-v006/rig_1040x1560/yujin_home_pose01_neutral.png",
+  "part": "<부위 지도 npy>/yujin_home.npy",
+  "fit": [
+   [
+    0.9840099637022306,
+    0.006016603435967374,
+    8.692655895935053
+   ],
+   [
+    -0.006016603435967374,
+    0.9840099637022306,
+    6.193733715129745
+   ]
+  ],
+  "out": "CharacterArt/candidates/outfit-rigs-v001/yujin/home_pose01",
+  "free": true
+ },
+ "yujin_special": {
+  "rig": "Source/game/images/characters/yujin/live/office_pose02",
+  "sprite": "CharacterArt/candidates/sprites-rigface-v006/rig_1040x1560/yujin_special_pose01_neutral.png",
+  "part": "<부위 지도 npy>/yujin_special.npy",
+  "fit": [
+   [
+    0.9857439000081424,
+    0.006987588781076703,
+    6.867226072113454
+   ],
+   [
+    -0.006987588781076703,
+    0.9857439000081424,
+    6.758073363688298
+   ]
+  ],
+  "out": "CharacterArt/candidates/outfit-rigs-v001/yujin/special_pose01",
+  "free": true,
+  "hand": [
+   [
+    330,
+    180
+   ],
+   [
+    418,
+    184
+   ],
+   [
+    423,
+    182
+   ],
+   [
+    434,
+    182
+   ],
+   [
+    436,
+    180
+   ],
+   [
+    455,
+    180
+   ],
+   [
+    466,
+    185
+   ],
+   [
+    466,
+    191
+   ],
+   [
+    464,
+    193
+   ],
+   [
+    467,
+    195
+   ],
+   [
+    467,
+    200
+   ],
+   [
+    463,
+    208
+   ],
+   [
+    458,
+    218
+   ],
+   [
+    455,
+    226
+   ],
+   [
+    452,
+    233
+   ],
+   [
+    447,
+    243
+   ],
+   [
+    441,
+    251
+   ],
+   [
+    434,
+    259
+   ],
+   [
+    428,
+    261
+   ],
+   [
+    422,
+    267
+   ],
+   [
+    419,
+    272
+   ],
+   [
+    419,
+    277
+   ],
+   [
+    426,
+    284
+   ],
+   [
+    430,
+    292
+   ],
+   [
+    330,
+    292
+   ]
+  ],
+  "hole": [
+   [
+    444,
+    191
+   ],
+   [
+    450,
+    191
+   ],
+   [
+    458,
+    193
+   ],
+   [
+    462,
+    194
+   ],
+   [
+    456,
+    196
+   ],
+   [
+    451,
+    202
+   ],
+   [
+    449,
+    207
+   ],
+   [
+    448,
+    198
+   ]
+  ],
+  "behind": [
+   [
+    435,
+    170
+   ],
+   [
+    434,
+    200
+   ],
+   [
+    433,
+    230
+   ],
+   [
+    434,
+    262
+   ],
+   [
+    472,
+    262
+   ],
+   [
+    472,
+    170
+   ]
+  ]
+ },
+ "seoyun_home": {
+  "rig": "Source/game/images/characters/seoyun/live/office_pose01",
+  "sprite": "CharacterArt/candidates/sprites-rigface-v006/rig_1040x1560/seoyun_home_pose01_neutral.png",
+  "part": "<부위 지도 npy>/seoyun_home.npy",
+  "fit": [
+   [
+    0.9918088965024675,
+    -0.023045123875612403,
+    9.193126775723304
+   ],
+   [
+    0.023045123875612403,
+    0.9918088965024675,
+    -3.388793863652421
+   ]
+  ],
+  "out": "CharacterArt/candidates/outfit-rigs-v001/seoyun/home_pose01"
+ },
+ "seoyun_special": {
+  "rig": "Source/game/images/characters/seoyun/live/office_pose01",
+  "sprite": "CharacterArt/candidates/sprites-rigface-v006/rig_1040x1560/seoyun_special_pose01_neutral.png",
+  "part": "<부위 지도 npy>/seoyun_special.npy",
+  "fit": [
+   [
+    1.0055672122823145,
+    -0.03455031015579429,
+    -1.453826235132943
+   ],
+   [
+    0.03455031015579429,
+    1.0055672122823145,
+    -11.718839504270719
+   ]
+  ],
+  "out": "CharacterArt/candidates/outfit-rigs-v001/seoyun/special_pose01",
+  "front": [
+   [
+    [
+     456,
+     58
+    ],
+    [
+     454,
+     70
+    ],
+    [
+     460,
+     86
+    ],
+    [
+     470,
+     94
+    ],
+    [
+     482,
+     97
+    ],
+    [
+     497,
+     95
+    ],
+    [
+     508,
+     90
+    ],
+    [
+     514,
+     83
+    ],
+    [
+     520,
+     78
+    ],
+    [
+     530,
+     77
+    ],
+    [
+     535,
+     82
+    ],
+    [
+     541,
+     92
+    ],
+    [
+     545,
+     99
+    ],
+    [
+     556,
+     100
+    ],
+    [
+     568,
+     99
+    ],
+    [
+     578,
+     96
+    ],
+    [
+     586,
+     90
+    ],
+    [
+     590,
+     80
+    ],
+    [
+     592,
+     64
+    ],
+    [
+     585,
+     60
+    ],
+    [
+     560,
+     56
+    ],
+    [
+     540,
+     60
+    ],
+    [
+     520,
+     60
+    ],
+    [
+     512,
+     57
+    ],
+    [
+     495,
+     53
+    ],
+    [
+     470,
+     55
+    ]
+   ]
+  ]
+ }
+}
