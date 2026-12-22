@@ -1,7 +1,7 @@
 """입상의 선과 외곽선을 리깅 그림(live/*/tex_0.png) 수준으로 또렷하게 맞춘다. CPU만 쓰고 다시 그리지 않는다.
 
 선: 언샤프 후 둘레 3x3의 최소~최대 안으로 묶어서 흰 테(헤일로)와 색 변화가 생기지 않는다.
-외곽선: 투명도 경계를 0.5를 중심으로 좁힌다. 가장자리 색은 안쪽 선 색을 이어 써서 검은 테두리가 남는다.
+외곽선: 투명도 경계를 0.5를 중심으로 좁힌다. 가장자리 색은 안쪽 색을 이어 쓰되, 더 어두운 픽셀(검은 테두리)은 제 색을 지켜 선이 끊기지 않는다.
 세기는 장마다 목표 수치에 닿을 때까지만 올린다.
 사용: python match_rig_sharpness.py <입력 1040x1560 폴더> <출력 폴더>
 """
@@ -30,7 +30,8 @@ def bleed(rgb, a):
     for s in (.7, 1.2, 2.5):
         q = cv2.GaussianBlur(w, (0, 0), s); f = cv2.GaussianBlur(c, (0, 0), s) / np.maximum(q, 1e-4)[..., None]
         n = (w == 0) & (q > .02); c[n] = f[n]; w[n] = 1
-    return np.where((a > 200)[..., None], rgb, np.where((w > 0)[..., None], c, rgb))
+    keep = (a > 200) | (w == 0) | ((a > 16) & (rgb.mean(-1) <= c.mean(-1)))      # 더 어두운 가장자리는 검은 테두리이므로 제 색을 지킨다
+    return np.where(keep[..., None], rgb, c)
 
 
 def sharpen(rgb, k):
