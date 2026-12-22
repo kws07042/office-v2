@@ -30,7 +30,7 @@ label seoyun_r01:
     call phone_deliver("seoyun_r01_confirm", "seoyun", "질문은 받아 줄게\n대신 누나도 하나는 물을 거야", contact="seoyun")
     $ remember("seoyun_r01_appointment", "수요일 밤 일곱 시, 뒷골목 벨벳 와인바")
     $ location = "같은 수요일 밤 일곱 시 · 어두운 벨벳 와인바 구석 소파"
-    "촛불 하나가 일렁이는 구석 소파. 서윤은 회사에서 보던 하늘색 블라우스 그대로, 맞은편 대신 내 옆자리에 앉았다. 촛불 하나로 같은 사람이 이렇게 달라 보일 줄은 몰랐다."
+    "촛불 하나가 일렁이는 구석 소파. 서윤은 회사에서 보던 연보라 블라우스 그대로, 맞은편 대신 내 옆자리에 앉았다. 촛불 하나로 같은 사람이 이렇게 달라 보일 줄은 몰랐다."
     $ closeup("close")
     s "왔네. 일단 한 모금 마시고 시작하자. 오늘은 퇴근 시간 없어~"
     $ progression_enter("seoyun_r01.choice01")
