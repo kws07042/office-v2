@@ -1,0 +1,731 @@
+{
+ "id": "office-v2-sprite-upscale",
+ "revision": 0,
+ "last_node_id": 13,
+ "last_link_id": 19,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadImage",
+   "pos": [
+    -680,
+    60
+   ],
+   "size": [
+    320,
+    480
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      3
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      4,
+      8
+     ],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "up_ria_office_pose01_everyday.png",
+    "image"
+   ],
+   "title": "① 투명 입상"
+  },
+  {
+   "id": 2,
+   "type": "HeroineUpscalePrep",
+   "pos": [
+    20,
+    60
+   ],
+   "size": [
+    320,
+    110
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 1
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "rgb",
+     "type": "IMAGE",
+     "links": [
+      11,
+      13,
+      17
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "alpha",
+     "type": "MASK",
+     "links": [
+      14,
+      18
+     ],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "HeroineUpscalePrep"
+   },
+   "widgets_values": [
+    832,
+    0.9
+   ],
+   "title": "② 원래 크기로 되돌리기"
+  },
+  {
+   "id": 10,
+   "type": "HeroineOnWhite",
+   "pos": [
+    -320,
+    60
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 3
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      6,
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "HeroineOnWhite"
+   },
+   "widgets_values": [],
+   "title": "누끼 1 · 흰 바탕"
+  },
+  {
+   "id": 13,
+   "type": "LoadBackgroundRemovalModel",
+   "pos": [
+    -320,
+    170
+   ],
+   "size": [
+    300,
+    80
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "bg_model",
+     "type": "BACKGROUND_REMOVAL",
+     "links": [
+      5
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadBackgroundRemovalModel"
+   },
+   "widgets_values": [
+    "toonout_anime.safetensors"
+   ],
+   "title": "누끼 모델"
+  },
+  {
+   "id": 11,
+   "type": "RemoveBackground",
+   "pos": [
+    -320,
+    300
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "bg_removal_model",
+     "type": "BACKGROUND_REMOVAL",
+     "link": 5
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": [
+      9
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RemoveBackground"
+   },
+   "widgets_values": [],
+   "title": "누끼 2 · 배경 찾기"
+  },
+  {
+   "id": 12,
+   "type": "HeroineMatteFix",
+   "pos": [
+    -320,
+    410
+   ],
+   "size": [
+    300,
+    190
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "on_white",
+     "type": "IMAGE",
+     "link": 7
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 8
+    },
+    {
+     "name": "matte",
+     "type": "MASK",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": [
+      2
+     ],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "HeroineMatteFix"
+   },
+   "widgets_values": [
+    12,
+    "",
+    "",
+    ""
+   ],
+   "title": "누끼 3 · 갇힌 배경 지우기"
+  },
+  {
+   "id": 3,
+   "type": "UpscaleModelLoader",
+   "pos": [
+    20,
+    260
+   ],
+   "size": [
+    320,
+    80
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "UPSCALE_MODEL",
+     "type": "UPSCALE_MODEL",
+     "links": [
+      10
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UpscaleModelLoader"
+   },
+   "widgets_values": [
+    "RealESRGAN_x4plus_anime_6B.pth"
+   ],
+   "title": "애니 전용 업스케일러"
+  },
+  {
+   "id": 4,
+   "type": "ImageUpscaleWithModel",
+   "pos": [
+    20,
+    400
+   ],
+   "size": [
+    320,
+    80
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "upscale_model",
+     "type": "UPSCALE_MODEL",
+     "link": 10
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 11
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      12,
+      16
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageUpscaleWithModel"
+   },
+   "widgets_values": [],
+   "title": "③ 4배로 선 되살리기"
+  },
+  {
+   "id": 5,
+   "type": "HeroineUpscaleFinish",
+   "pos": [
+    380,
+    60
+   ],
+   "size": [
+    320,
+    230
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "upscaled",
+     "type": "IMAGE",
+     "link": 12
+    },
+    {
+     "name": "rgb",
+     "type": "IMAGE",
+     "link": 13
+    },
+    {
+     "name": "alpha",
+     "type": "MASK",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "rgba",
+     "type": "IMAGE",
+     "links": [
+      15
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "HeroineUpscaleFinish"
+   },
+   "widgets_values": [
+    1024,
+    1536,
+    0.75,
+    0.3,
+    0.45
+   ],
+   "title": "④ 게임 입상 1024×1536"
+  },
+  {
+   "id": 7,
+   "type": "SaveImage",
+   "pos": [
+    740,
+    60
+   ],
+   "size": [
+    320,
+    480
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "sprite_upscale/game"
+   ],
+   "title": "저장 · 게임 입상 1024×1536"
+  },
+  {
+   "id": 6,
+   "type": "HeroineUpscaleFinish",
+   "pos": [
+    380,
+    330
+   ],
+   "size": [
+    320,
+    230
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "upscaled",
+     "type": "IMAGE",
+     "link": 16
+    },
+    {
+     "name": "rgb",
+     "type": "IMAGE",
+     "link": 17
+    },
+    {
+     "name": "alpha",
+     "type": "MASK",
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "name": "rgba",
+     "type": "IMAGE",
+     "links": [
+      19
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "HeroineUpscaleFinish"
+   },
+   "widgets_values": [
+    1040,
+    1560,
+    0.75,
+    0.3,
+    0.45
+   ],
+   "title": "④ 리깅 캔버스 1040×1560"
+  },
+  {
+   "id": 8,
+   "type": "SaveImage",
+   "pos": [
+    1080,
+    60
+   ],
+   "size": [
+    320,
+    480
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "sprite_upscale/rig"
+   ],
+   "title": "저장 · 리깅 캔버스 1040×1560"
+  },
+  {
+   "id": 9,
+   "type": "Note",
+   "pos": [
+    -680,
+    640
+   ],
+   "size": [
+    680,
+    420
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "■ 입상 선명하게 맞추기 (다시 그리지 않음)\n\n1) ① 칸에 투명 PNG 입상을 고른다.\n2) 「Queue」(실행).\n3) 결과: output/sprite_upscale/ 폴더\n   · game_… = 1024×1536 (게임 입상 크기)\n   · rig_… = 1040×1560 (리깅 캔버스 크기)\n\n눈썹·눈매·안경테 위치는 바뀌지 않는다. 선 번짐과 알갱이만 없앤다.\n\n■ 조절\n· native_width: 늘리기 전 원래 폭. 832×1248을 늘린 그림이면 832. 처음부터 1024로 그린 그림이면 0.\n· edge_smooth: 외곽선 계단 펴기. 가는 머리카락이 끊기면 낮추기(0.5).\n· fill_regions: 옷의 흰 광택이 뚫려 있으면 그 자리를 x0,y0,x1,y1 로 적는다. 머리카락 틈은 넣지 않는다.\n· clear_regions: 남은 흰 배경 조각을 지울 자리. keep_regions: 흰 장식처럼 지키고 싶은 자리.\n· choke: 어두운 배경에서 외곽에 테가 보이면 올리기.\n· sharpen: 선 옆에 흰 테가 보이면 낮추기.\n· 여러 장을 한꺼번에 하려면 Source/tools/comfyui/upscale_sprites.py를 쓴다."
+   ],
+   "title": "사용법",
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   12,
+   0,
+   2,
+   0,
+   "IMAGE"
+  ],
+  [
+   2,
+   12,
+   1,
+   2,
+   1,
+   "MASK"
+  ],
+  [
+   3,
+   1,
+   0,
+   10,
+   0,
+   "IMAGE"
+  ],
+  [
+   4,
+   1,
+   1,
+   10,
+   1,
+   "MASK"
+  ],
+  [
+   5,
+   13,
+   0,
+   11,
+   0,
+   "BACKGROUND_REMOVAL"
+  ],
+  [
+   6,
+   10,
+   0,
+   11,
+   1,
+   "IMAGE"
+  ],
+  [
+   7,
+   10,
+   0,
+   12,
+   0,
+   "IMAGE"
+  ],
+  [
+   8,
+   1,
+   1,
+   12,
+   1,
+   "MASK"
+  ],
+  [
+   9,
+   11,
+   0,
+   12,
+   2,
+   "MASK"
+  ],
+  [
+   10,
+   3,
+   0,
+   4,
+   0,
+   "UPSCALE_MODEL"
+  ],
+  [
+   11,
+   2,
+   0,
+   4,
+   1,
+   "IMAGE"
+  ],
+  [
+   12,
+   4,
+   0,
+   5,
+   0,
+   "IMAGE"
+  ],
+  [
+   13,
+   2,
+   0,
+   5,
+   1,
+   "IMAGE"
+  ],
+  [
+   14,
+   2,
+   1,
+   5,
+   2,
+   "MASK"
+  ],
+  [
+   15,
+   5,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   16,
+   4,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ],
+  [
+   17,
+   2,
+   0,
+   6,
+   1,
+   "IMAGE"
+  ],
+  [
+   18,
+   2,
+   1,
+   6,
+   2,
+   "MASK"
+  ],
+  [
+   19,
+   6,
+   0,
+   8,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.6,
+   "offset": [
+    40,
+    60
+   ]
+  }
+ },
+ "version": 0.4
+}

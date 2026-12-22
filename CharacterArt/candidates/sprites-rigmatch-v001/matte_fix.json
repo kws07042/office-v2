@@ -1,0 +1,11 @@
+{
+  "seoyun_home_pose01_neutral.png": {"fill": "480,605,530,718"},
+  "seoyun_special_pose01_neutral.png": {"fill": "428,700,520,1330"},
+  "ria_home_pose01_neutral.png": {"keep": "635,740,672,815", "clear": "349,313,358,320;372,300,389,307"},
+  "ria_office_pose01_everyday.png": {"clear": "349,306,358,314;372,294,389,302"},
+  "ria_special_pose01_neutral.png": {"clear": "472,307,483,331"},
+  "jihyun_winter_pose01_everyday.png": {"clear": "702,705,716,718"},
+  "jihyun_home_pose01_neutral.png": {"clear": "702,705,716,718"},
+  "jihyun_office_pose01_everyday.png": {"clear": "416,281,430,291"},
+  "jihyun_special_pose01_neutral.png": {"clear": "416,281,430,291;396,324,425,380"}
+}
