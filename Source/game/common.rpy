@@ -651,15 +651,15 @@ label c08:
             call phone_deliver("c08_invite_d", "dohyun", ri("저번 골목에서 오 분만 보고 헤어진 거 계속 아른거려. 이번엔 밤늦게까지 나랑 단둘이 있자.", "저번 골목에서 짧게 헤어진 거 계속 생각나요. 이번엔 밤늦게까지 단둘이 봐요."), contact="ria")
         else:
             call phone_deliver("c08_invite_d", "dohyun", ri("리아야. 회사 사람들 없이 퇴근하고 나랑 단둘이 술 한잔할래?", "리아 씨, 퇴근하고 단둘이 늦게까지 볼래요?"), contact="ria")
-        call phone_deliver("c08_invite_r", "ria", ri("헉… 심장 떨어질 뻔했잖아!! 좋아, 날짜는 내가 찜할게. 그날 예쁘게 입고 나갈 테니까 긴장해~", "헉… 갑자기 그렇게 훅 들어오기예요?! 좋아요, 예쁘게 입고 나갈 테니까 기대하세요~"), contact="ria")
+        call phone_deliver("c08_invite_r", "ria", ri("헉… 심장 떨어질 뻔했잖아!! 좋아, 날짜는 내가 찜할게. 그날 화장 제대로 고치고 나갈 테니까 긴장해~", "헉… 갑자기 그렇게 훅 들어오기예요?! 좋아요, 날짜는 제가 찜할게요. 기대하세요~"), contact="ria")
     elif active_route == "jihyun":
         call phone_deliver("c08_invite_d", "dohyun", "팀장님 말고 지현 씨로 뵙고 싶습니다.\n이번엔 시계 안 보고 늦게까지요.", contact="jihyun")
-        call phone_deliver("c08_invite_r", "jihyun", "…방금 퇴근길에 그 메시지 보고 걸음 멈췄어.\n좋아. 시간 보내 줘. 그날은 회사 휴대폰 꺼 둘게.", contact="jihyun")
+        call phone_deliver("c08_invite_r", "jihyun", "…방금 퇴근길에 그 메시지 보고 걸음 멈췄어.\n대답은 메시지로 말고, 직접 할게.", contact="jihyun")
     elif active_route == "yujin":
-        call phone_deliver("c08_invite_d", "dohyun", "유진 씨, 이제 몰래 그리지 말고 밤에 단둘이 만나서 실컷 봐요.", contact="yujin")
-        call phone_deliver("c08_invite_r", "yujin", "으앗… 지금 얼굴 너무 뜨거워요…\n네! 저 이미 입고 나갈 옷 고르고 있어요. 꼭 봐요…!", contact="yujin")
+        call phone_deliver("c08_invite_d", "dohyun", "유진 씨, 이제 몰래 그리지 말고 제 앞에서 그려요.\n둘이서만 따로 만나서요.", contact="yujin")
+        call phone_deliver("c08_invite_r", "yujin", "으앗… 지금 얼굴 너무 뜨거워요…\n네…! 근데 어디 갈지는 제가 고르고 싶어요. 조금만 기다려 주세요.", contact="yujin")
     elif active_route == "seoyun":
         call phone_deliver("c08_invite_d", "dohyun", "선배가 예고편만 보여 주고 아껴 둔 본편, 이제 단둘이 보러 가도 됩니까?", contact="seoyun")
-        call phone_deliver("c08_invite_r", "seoyun", "어머, 드디어 참을성이 바닥났구나? ㅋㅋ\n좋아, 누나가 오늘부터 향수 새로 뿌리고 기다릴게~", contact="seoyun")
+        call phone_deliver("c08_invite_r", "seoyun", "어머, 그 대사 누나가 써먹으려던 건데 ㅋㅋ\n좋지~ 언제 한번 날 잡자", contact="seoyun")
     $ progression_note_ending()
     return
