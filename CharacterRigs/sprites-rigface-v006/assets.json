@@ -1,0 +1,111 @@
+[
+  {
+    "actor": "백지현",
+    "who": "jihyun",
+    "key": "underwear_pose01",
+    "source": "jihyun_office_pose01_everyday.png",
+    "sha256": "71991372fa1c3bf22c87896ae24f92258349396b131e4e47393c0345c56cc6ec",
+    "states": 43,
+    "layerCount": 3,
+    "quantizationErrorMax": 0.013,
+    "parts": 28,
+    "morphVertices": 780
+  },
+  {
+    "actor": "백지현",
+    "who": "jihyun",
+    "key": "underwear_pose02",
+    "source": "jihyun_winter_pose01_everyday.png",
+    "sha256": "d1c8355e38d10e81c1824750fee2bdeaf1928ba597c2526713634590a4fc4f42",
+    "states": 43,
+    "layerCount": 3,
+    "quantizationErrorMax": 0.013,
+    "parts": 28,
+    "morphVertices": 643
+  },
+  {
+    "actor": "강리아",
+    "who": "ria",
+    "key": "underwear_pose01",
+    "source": "ria_casual_pose01_everyday.png",
+    "sha256": "4cefea3717bd1e4b58059df0559c1af5241fe90e2a023edbadb7560d07ab43ba",
+    "states": 43,
+    "layerCount": 4,
+    "quantizationErrorMax": 0.026,
+    "parts": 32,
+    "morphVertices": 600,
+    "originalSha256": "190fad76926ec26fc95e4a74508c9dc8fb42918fde2523d10105b4c536b45255"
+  },
+  {
+    "actor": "강리아",
+    "who": "ria",
+    "key": "underwear_pose02",
+    "source": "ria_office_pose01_everyday.png",
+    "sha256": "c9fed0b7a40068e34a90ea98762120cdf88573914e8449c9ba349767872ce6ed",
+    "states": 43,
+    "layerCount": 4,
+    "quantizationErrorMax": 0.026,
+    "parts": 32,
+    "morphVertices": 587,
+    "originalSha256": "3be1499f842cfd3d0f811f6c3e25fbf8bf5a0cfcfd3dea32bab61f70ffd82c20",
+    "wardrobeReference": "ria_casual_pose01_everyday.png"
+  },
+  {
+    "actor": "한서윤",
+    "who": "seoyun",
+    "key": "underwear_pose01",
+    "source": "seoyun_office_pose01_everyday.png",
+    "sha256": "4bf6ceb0df0a41536f5992b5ec8831e3f3faa3cad889e3de31d8d04f27a6e12d",
+    "states": 43,
+    "layerCount": 3,
+    "quantizationErrorMax": 0.012,
+    "parts": 30,
+    "morphVertices": 669
+  },
+  {
+    "actor": "한서윤",
+    "who": "seoyun",
+    "key": "underwear_pose02",
+    "source": "seoyun_special_pose01_everyday.png",
+    "sha256": "4fb91a7061d37db540bb93cf50619c911905af6f4ab6f8dd3d255a5717936768",
+    "states": 43,
+    "layerCount": 3,
+    "quantizationErrorMax": 0.012,
+    "parts": 30,
+    "morphVertices": 570,
+    "originalSha256": "7180efba83237702f283ec03931d893377409797e890e3bb09e651480388c3f6",
+    "wardrobeReference": "seoyun_office_pose01_everyday.png"
+  },
+  {
+    "actor": "차유진",
+    "who": "yujin",
+    "key": "underwear_pose01",
+    "source": "yujin_office_pose01_everyday.png",
+    "sha256": "7a0d35b86e7aa8f529ffd4e70ccf0049d3b161254f4bf56d1b4177a2e849aef5",
+    "states": 43,
+    "layerCount": 6,
+    "quantizationErrorMax": 0.013,
+    "parts": 41,
+    "glasses": {
+      "max": 7,
+      "deltaOver2": 26
+    },
+    "morphVertices": 880
+  },
+  {
+    "actor": "차유진",
+    "who": "yujin",
+    "key": "underwear_pose02",
+    "source": "yujin_winter_pose01_everyday.png",
+    "sha256": "9c577dd42209dc78ca082e53910c79e71d7bd82f3dbc1760aa2ee2cf4dbf2670",
+    "states": 43,
+    "layerCount": 5,
+    "quantizationErrorMax": 0.012,
+    "parts": 40,
+    "glasses": {
+      "max": 2,
+      "deltaOver2": 0
+    },
+    "morphVertices": 675
+  }
+]
