@@ -67,7 +67,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "C04 · 농염한 선배의 퇴근 후 제안",
+    "title": "C04 · 여유로운 선배의 퇴근 후 제안",
     "source": "Source/game/common.rpy",
     "order": 40
   },
@@ -76,7 +76,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c04",
-    "title": "C04 · 농염한 선배의 퇴근 후 제안 · 선택 01",
+    "title": "C04 · 여유로운 선배의 퇴근 후 제안 · 선택 01",
     "source": "Source/game/common.rpy",
     "order": 40.01
   },
@@ -85,7 +85,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "C05 · 테이블 밑의 환영 회식",
+    "title": "C05 · 다다미 룸의 환영 회식",
     "source": "Source/game/common.rpy",
     "order": 50
   },
@@ -94,7 +94,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c05",
-    "title": "C05 · 테이블 밑의 환영 회식 · 선택 01",
+    "title": "C05 · 다다미 룸의 환영 회식 · 선택 01",
     "source": "Source/game/common.rpy",
     "order": 50.01
   },
@@ -103,7 +103,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "C06 · 퇴근 무렵, 닫힌 문 안의 체온",
+    "title": "C06 · 퇴근 무렵, 불 낮춘 라운지",
     "source": "Source/game/common.rpy",
     "order": 60
   },
@@ -112,7 +112,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c06",
-    "title": "C06 · 퇴근 무렵, 닫힌 문 안의 체온 · 선택 01",
+    "title": "C06 · 퇴근 무렵, 불 낮춘 라운지 · 선택 01",
     "source": "Source/game/common.rpy",
     "order": 60.01
   },
@@ -121,7 +121,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c06",
-    "title": "C06 · 퇴근 무렵, 닫힌 문 안의 체온 · 선택 02",
+    "title": "C06 · 퇴근 무렵, 불 낮춘 라운지 · 선택 02",
     "source": "Source/game/common.rpy",
     "order": 60.02
   },
@@ -157,7 +157,7 @@
     "heroine": "common",
     "kind": "event",
     "parent": null,
-    "title": "C08 · 오늘 밤, 선을 넘을 상대",
+    "title": "C08 · 먼저 신호를 보낼 사람",
     "source": "Source/game/common.rpy",
     "order": 80
   },
@@ -166,7 +166,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c08",
-    "title": "C08 · 오늘 밤, 선을 넘을 상대 · 선택 01",
+    "title": "C08 · 먼저 신호를 보낼 사람 · 선택 01",
     "source": "Source/game/common.rpy",
     "order": 80.01
   },
@@ -175,7 +175,7 @@
     "heroine": "common",
     "kind": "choice",
     "parent": "c08",
-    "title": "C08 · 오늘 밤, 선을 넘을 상대 · 선택 02",
+    "title": "C08 · 먼저 신호를 보낼 사람 · 선택 02",
     "source": "Source/game/common.rpy",
     "order": 80.02
   },

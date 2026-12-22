@@ -8,6 +8,11 @@
 #
 # 자산: images/characters/<인물>/live/<의상>_<포즈>/live.json 과 mesh_*.bin, basis_*.png, tex_*.png, sheets/
 # 실시간 리그가 없는 포즈는 heroine_face_parts.rpy의 정지 파츠 방식으로 그린다. LIVE_RIG_ON = False면 모두 끈다.
+#
+# 옷 바꿔 입히기: 몸 층의 격자는 캔버스(1040x1560) 전체를 덮으므로, 같은 포즈에서 옷만 다시 그린 몸 그림을
+# 끼우면 움직임·얼굴 시트·앞머리를 그대로 쓸 수 있다. 이런 의상 폴더의 live.json에는 리그 대신
+#     {"base": "office_pose01", "replace": ["tex_0.png"]}
+# 처럼 빌려 쓸 포즈와 이 폴더에서 바꿔 끼울 그림 이름만 적는다. 나머지 파일은 base 폴더에서 읽는다.
 
 init -6 python:
     LIVE_RIG_MAX_FEATURES = 48
@@ -64,8 +69,44 @@ init -5 python:
 
     LIVE_RIG_FILES = _lr_scan()
 
+    def _lr_base_scan():
+        # 옷만 바꾼 의상 폴더가 어느 포즈의 리그를 빌려 쓰는지 모은다. 빌려 쓸 포즈가 없으면 그 폴더는 쓰지 않는다.
+        bases = {}
+        for (who, key), path in list(LIVE_RIG_FILES.items()):
+            try:
+                with renpy.file(path) as f:
+                    meta = _lr_json.load(f)
+            except Exception:
+                meta = {}
+            base = meta.get("base")
+            if base is None:
+                continue
+            if base == key or (who, base) not in LIVE_RIG_FILES:
+                LIVE_RIG_FILES.pop((who, key), None)
+                continue
+            bases[(who, key)] = base
+        # 빌려 쓰는 포즈도 옷만 바꾼 폴더면 리그가 없으니 쓰지 않는다.
+        for (who, key), base in list(bases.items()):
+            if (who, base) in bases:
+                bases.pop((who, key))
+                LIVE_RIG_FILES.pop((who, key), None)
+        return bases
+
+    LIVE_RIG_BASE = _lr_base_scan()
+
     def live_rig_ready(who, outfit, pose):
         return LIVE_RIG_ON and (who, outfit + "_" + pose) in LIVE_RIG_FILES
+
+    def live_rig_base(who, outfit, pose):
+        """옷만 바꾼 의상이면 빌려 쓰는 (의상, 포즈)를, 아니면 그대로 돌려준다."""
+        base = LIVE_RIG_BASE.get((who, outfit + "_" + pose))
+        return tuple(base.split("_", 1)) if base else (outfit, pose)
+
+    def live_rig_expressions(who, outfit, pose):
+        outfit, pose = live_rig_base(who, outfit, pose)
+        with renpy.file("images/characters/%s/live/%s_%s/live.json" % (who, outfit, pose)) as f:
+            states = _lr_json.load(f)["states"]
+        return {name for name in states if "_" not in name}
 
     class _LiveHair(object):
         """rig.js의 Hair: 머리카락 관절을 스프링으로 따라가게 한다. 인물마다 관절 수와 계수가 조금씩 다르다."""
@@ -205,6 +246,14 @@ init -5 python:
             self.base = "images/characters/%s/live/%s/" % (who, key)
             with renpy.file(self.base + "live.json") as f:
                 self.meta = _lr_json.load(f)
+            # 옷만 바꾼 의상: 리그는 base 포즈에서 읽고, replace에 적힌 그림만 이 폴더 것으로 바꾼다.
+            self.replace = {}
+            if "base" in self.meta:
+                own = self.base
+                self.replace = {name: own + name for name in self.meta.get("replace", ())}
+                self.base = "images/characters/%s/live/%s/" % (who, self.meta["base"])
+                with renpy.file(self.base + "live.json") as f:
+                    self.meta = _lr_json.load(f)
             self.view = self.meta["view"]
             self.states = self.meta["states"]
             self.sheets = self.meta["sheets"]
@@ -221,7 +270,7 @@ init -5 python:
         def _image(self, path):
             d = self.images.get(path)
             if d is None:
-                d = self.images[path] = renpy.display.im.unoptimized_texture(Image(self.base + path))
+                d = self.images[path] = renpy.display.im.unoptimized_texture(Image(self.replace.get(path, self.base + path)))
             return d
 
         def _build(self, rec):

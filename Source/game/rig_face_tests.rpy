@@ -24,7 +24,8 @@ label rig_face_preview:
     $ rig_step = 5
     $ cream_focus = "ria"
     $ location = "리아의 집 · 일요일 저녁"
-    r "집옷은 아직 리깅이 없어서 예전 입상이야."
+    $ wear("ria", "special")
+    r "데이트 옷은 아직 리깅이 없어서 예전 입상이야."
     $ rig_step = 6
     d "도현이 말하는 동안에는 리아 입이 멈춰야 한다."
     $ rig_step = 7
@@ -78,9 +79,9 @@ testsuite rig_face_checks:
         pause 0.3
         screenshot "rig-4-seoyun-talk.png"
         advance until eval rig_step == 5 and renpy.get_screen("say") timeout 10.0
-        assert eval heroine_sprite_path("ria").split("_")[1] == "home" and not rig_ready("ria", "home", "pose01") and heroine_sprite_visible()
+        assert eval heroine_sprite_path("ria").split("_")[1] == "special" and not rig_ready("ria", "special", "pose01") and heroine_sprite_visible()
         pause 0.5
-        screenshot "rig-5-ria-home-still.png"
+        screenshot "rig-5-ria-special-still.png"
         advance until eval rig_step == 6 and renpy.get_screen("say") timeout 10.0
         assert eval not heroine_talking("ria")
         $ renpy.set_physical_size((1920, 1080))
@@ -113,8 +114,9 @@ testsuite rig_face_checks:
         $ renpy.set_physical_size((1920, 1080))
         run Start("live_rig_gallery")
         pause 1.0
-        assert eval sorted(LIVE_RIG_FILES) == sorted((k.split("_", 1)[0], k.split("_", 1)[1]) for k in RIG_PARTS)
-        assert eval len(LIVE_RIG_FILES) == 20
+        # 옷만 바꾼 의상(LIVE_RIG_BASE)은 다른 포즈의 리그를 빌려 쓰므로 이 개수에 넣지 않는다.
+        assert eval sorted(k for k in LIVE_RIG_FILES if k not in LIVE_RIG_BASE) == sorted((k.split("_", 1)[0], k.split("_", 1)[1]) for k in RIG_PARTS)
+        assert eval len([k for k in LIVE_RIG_FILES if k not in LIVE_RIG_BASE]) == 20
         $ store.rig_gallery_rig = live_rig_for("ria", "casual", "pose01", "smile"); renpy.restart_interaction()
         pause 0.3
         $ store.rig_gallery_rig = live_rig_for("ria", "casual", "pose02", "smile"); renpy.restart_interaction()

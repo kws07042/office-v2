@@ -1,6 +1,10 @@
 default date_outfit = set()
 # 히로인 입상: 말하는 히로인을 무대 가운데에 세운다.
 # 의상은 장소 문구(location)로, 포즈는 장면마다 하나로, 표정은 대사 내용으로 고른다.
+# 의상은 리깅하는 것만 쓴다: 업무복(office)·사복(casual)·특별복(special)·속옷(underwear).
+# 장소 규칙이 맞지 않는 장면(성인 장면 등)은 맥락으로 직접 정한다:
+#                                  $ wear("ria", "underwear")   (같은 장면이 이어지는 동안 유지)
+#                                  $ wear("ria")                (장소 규칙으로 되돌림)
 # 대본에서 표정을 직접 정하려면:  $ face("ria", "sad")   (다음 장소가 바뀔 때까지 유지)
 #                                  $ face("ria")          (자동으로 되돌림)
 
@@ -11,6 +15,8 @@ default stage_closeup = None
 default stage_closeup_location = None
 # 히로인마다 마지막으로 보여 준 의상과 그때의 장소. 같은 장면 안에서 옷이 갑자기 바뀌지 않게 한다.
 default heroine_outfit_memory = {}
+# 대본에서 직접 정한 의상과 그때의 장소(wear). 장소 규칙보다 먼저 쓴다.
+default heroine_outfit_wear = {}
 
 init -4 python:
     import re as _hs_re
@@ -23,13 +29,13 @@ init -4 python:
         "yujin": ("유진의 집",),
         "seoyun": ("서윤의 집",),
     }
-    # 서윤은 작업실에서 지낸다. 아침에만 생활복, 그 밖에는 외출복으로 둔다.
+    # 서윤은 작업실에서 지낸다. 작업실에서는 사복으로 둔다.
     HEROINE_HOME_MORNING = {"seoyun": ("서윤의 작업실",)}
     # 게임 폴더의 입상 파일을 보고 (인물, 의상, 포즈)별로 있는 표정을 모은다.
     def _hs_scan_sprites():
         found = {}
         for path in renpy.list_files():
-            m = _hs_re.match(r"images/characters/(ria|jihyun|yujin|seoyun)/(?:ria|jihyun|yujin|seoyun)_(office|casual|home|winter|special)_(pose\d\d)_([a-z]+)\.png$", path)
+            m = _hs_re.match(r"images/characters/(ria|jihyun|yujin|seoyun)/(?:ria|jihyun|yujin|seoyun)_(office|casual|special|underwear)_(pose\d\d)_([a-z]+)\.png$", path)
             if m:
                 found.setdefault((m.group(1), m.group(2), m.group(3)), set()).add(m.group(4))
         # 리깅 파츠가 있는 포즈는 모든 표정을 얼굴 파츠로 바꿀 수 있다.
@@ -37,6 +43,11 @@ init -4 python:
             who, outfit, pose = key.split("_")
             if rig_ready(who, outfit, pose):
                 found.setdefault((who, outfit, pose), set()).update(rig_expressions(who, outfit, pose))
+        # 옷만 바꾼 실시간 리그 의상(정지 입상·파츠 없이 live 폴더만 있는 것)도 쓸 수 있는 의상으로 센다.
+        for (who, key) in LIVE_RIG_BASE:
+            outfit, pose = key.split("_", 1)
+            if outfit in ("office", "casual", "special", "underwear") and live_rig_ready(who, outfit, pose):
+                found.setdefault((who, outfit, pose), set()).update(live_rig_expressions(who, outfit, pose))
         return found
     SPRITE_SET = _hs_scan_sprites()
 
@@ -55,7 +66,10 @@ init -4 python:
     RIA_LEGACY_FACE = {"smile": "smile", "shy": "blush", "serious": "serious"}
 
     WEEKEND_WORDS = ("토요일", "일요일", "휴일", "쉬는 날", "주말")
-    WINTER_WORDS = ("12월", "1월", "2월", "크리스마스", "겨울")
+    # 예전 생활복·겨울옷은 리깅하지 않는다. 집에서는 사복, 겨울 퇴근길·행사장은 업무복으로 보여 준다.
+    OUTFIT_ALIAS = {"home": "casual", "winter": "office"}
+    # 그림이 아직 없는 의상은 가까운 의상으로 대신한다(속옷·특별복 리깅 전에는 사복).
+    OUTFIT_FALLBACK = {"underwear": ("casual", "office"), "special": ("casual", "office"), "casual": ("office",)}
     WORKPLACE_WORDS = ("회사", "사무실", "회의", "탕비실", "GY브랜딩", "클라이언트사", "작업 공간", "공용",
         "협업", "옥상", "비상계단", "복도", "엘리베이터", "현장", "행사장", "출장", "피칭", "검토", "출근",
         "퇴근", "회식", "리허설", "야근", "안내 공간", "숙소", "점심")
@@ -96,6 +110,33 @@ init -4 python:
     def heroine_has_outfit(who, outfit):
         return any(w == who and o == outfit for (w, o, p) in SPRITE_SET)
 
+    def heroine_available_outfit(who, outfit):
+        outfit = OUTFIT_ALIAS.get(outfit, outfit)
+        for name in (outfit,) + OUTFIT_FALLBACK.get(outfit, ()):
+            if heroine_has_outfit(who, name):
+                return name
+        return outfit
+
+    def wear(who, outfit=None):
+        """장면 맥락으로 의상을 정한다. 같은 장면이 이어지는 동안 장소 규칙·데이트 옷보다 먼저 쓴다."""
+        st = renpy.store
+        table = dict(st.heroine_outfit_wear)
+        if outfit:
+            table[who] = (OUTFIT_ALIAS.get(outfit, outfit), _hs_place(), getattr(st, "chapter", ""))
+        else:
+            table.pop(who, None)
+        st.heroine_outfit_wear = table
+        memory = dict(st.heroine_outfit_memory)
+        memory.pop(who, None)
+        st.heroine_outfit_memory = memory
+
+    def heroine_worn(who, place):
+        # 장(chapter)이 바뀌면 끝난다. 같은 장 안에서는 장소가 같거나 장면이 이어질 때만 쓴다.
+        worn = getattr(renpy.store, "heroine_outfit_wear", {}).get(who)
+        if worn and worn[2] == getattr(renpy.store, "chapter", "") and (worn[1] == place or heroine_scene_continues(place)):
+            return worn[0]
+        return None
+
     def date_outfit_on(who):
         """R12 데이트: 그날을 위해 고른 옷(special) 입상을 보여 준다. 다음 날 아침이 되면 저절로 꺼진다."""
         renpy.store.date_outfit = set(renpy.store.date_outfit) | {who}
@@ -112,6 +153,12 @@ init -4 python:
 
     def heroine_outfit(who, place=None):
         place = _hs_place() if place is None else place
+        return heroine_available_outfit(who, heroine_wanted_outfit(who, place))
+
+    def heroine_wanted_outfit(who, place):
+        worn = heroine_worn(who, place)
+        if worn:
+            return worn
         # R12 데이트 옷이 켜져 있으면 장면이 이어져도 데이트 옷을 먼저 쓴다.
         if who in renpy.store.date_outfit and "아침" not in place and "다음 날" not in place and heroine_has_outfit(who, "special"):
             return "special"
@@ -129,18 +176,12 @@ init -4 python:
         return place
 
     def heroine_outfit_rule(who, place):
-        # "유진의 집 앞"처럼 집 밖이면 생활복으로 보지 않는다.
+        # 히로인의 집 안은 사복. "유진의 집 앞"처럼 집 밖이면 집으로 보지 않는다.
         if any(word in place and (word + " 앞") not in place for word in HEROINE_HOME.get(who, ())):
-            return "home"
+            return "casual"
         own_studio = any(word in place for word in HEROINE_HOME_MORNING.get(who, ()))
-        if own_studio and "아침" in place:
-            return "home"
         at_work = any(word in place for word in WORKPLACE_WORDS)
         indoor_work = any(word in place for word in INDOOR_WORK_WORDS) or "회사 회의실" in place
-        if any(word in place for word in WINTER_WORDS):
-            if indoor_work:
-                return "office"
-            return "casual" if own_studio else "winter"
         if any(word in place for word in WEEKEND_WORDS):
             return "office" if indoor_work or any(word in place for word in ("맡은 행사장", "현장")) else "casual"
         if own_studio:
@@ -253,7 +294,7 @@ init -4 python:
         if renpy.loadable(path):
             return True
         _, outfit, pose, _ = path.split("/")[-1][:-4].split("_")
-        return rig_ready(who, outfit, pose)
+        return rig_ready(who, outfit, pose) or live_rig_ready(who, outfit, pose)
 
     def heroine_note_line(who):
         # 말풍선이 열리기 직전에 불린다. 이번 대사 내용으로 자동 표정을 정한다.
@@ -264,6 +305,14 @@ init -4 python:
         memory = dict(renpy.store.heroine_outfit_memory)
         memory[who] = (heroine_outfit(who, place), place, heroine_scene_anchor(who, place))
         renpy.store.heroine_outfit_memory = memory
+        # 직접 정한 의상은 장면이 이어지는 동안 장소 문구를 따라가고, 장면이 바뀌면 끝난다.
+        table = dict(renpy.store.heroine_outfit_wear)
+        if who in table:
+            if heroine_worn(who, place):
+                table[who] = (table[who][0], place, table[who][2])
+            else:
+                table.pop(who)
+            renpy.store.heroine_outfit_wear = table
 
     # 무대에 놓는 크기: 전신을 자르지 않고 그려 다리는 대화창 뒤·아래로 이어지게 한다.
     # 184장 중 손이 가장 낮은 그림(리아 생활복 pose02)의 손끝이 569px이라, 92%로 줄이고 ypos 2에 두면
@@ -296,7 +345,7 @@ init -4 python:
     SPRITE_BASE_HEIGHT = 960 * SPRITE_ZOOM * LAYOUT_SCALE          # 기준 키(화면 px): 지금까지 평균 크기
     SPRITE_FEET_Y = SPRITE_YPOS + (27 + 960) * SPRITE_ZOOM * LAYOUT_SCALE
     HEROINE_HEIGHT = {"seoyun": 1.0, "jihyun": 0.985, "ria": 0.97, "yujin": 0.955}
-    OUTFIT_SHOE = {"home": 0.985}
+    OUTFIT_SHOE = {}
 
     def heroine_sprite_fit(path, who, outfit):
         box = SPRITE_METRICS.get(path)
@@ -315,7 +364,9 @@ init -4 python:
         if live_rig_ready(who, outfit, pose):
             # 실시간 리그가 있으면 호흡·고개·머리카락·깜빡임·입 모양을 매 프레임 움직인다(live_rig.rpy).
             # 리그 좌표는 몸 입상의 두 배 크기라 맞춤 배율을 절반으로 쓴다.
-            fit_path = rig_body_path(who, outfit, pose) if rig_ready(who, outfit, pose) else path
+            # 옷만 바꾼 의상은 빌려 쓰는 포즈의 몸 크기로 맞춘다.
+            fit_outfit, fit_pose = live_rig_base(who, outfit, pose)
+            fit_path = rig_body_path(who, fit_outfit, fit_pose) if rig_ready(who, fit_outfit, fit_pose) else path
             zoom, dy = heroine_sprite_fit(fit_path, who, outfit)
             return Transform(live_rig_for(who, outfit, pose, expression), zoom=zoom / 2.0, yoffset=dy), None
         if rig_ready(who, outfit, pose):

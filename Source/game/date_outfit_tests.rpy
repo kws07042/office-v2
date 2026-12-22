@@ -14,12 +14,39 @@ testsuite date_outfit_checks:
         $ SPRITE_SET[("ria", "special", "pose01")] = {"neutral"}
         assert eval heroine_outfit("ria", "토요일 저녁 일곱 시 · 역 앞") == "special"
         assert eval heroine_outfit("ria", "토요일 밤 · 리아의 집") == "special"
-        assert eval heroine_outfit("ria", "다음 날 일요일 아침 · 리아의 집") == "home"
+        assert eval heroine_outfit("ria", "다음 날 일요일 아침 · 리아의 집") == "casual"
         assert eval heroine_outfit("jihyun", "토요일 저녁 일곱 시 · 역 앞") != "special"
         $ date_outfit_off("ria")
-        assert eval heroine_outfit("ria", "토요일 밤 · 리아의 집") == "home"
+        assert eval heroine_outfit("ria", "토요일 밤 · 리아의 집") == "casual"
         $ SPRITE_SET.clear()
         $ SPRITE_SET.update(_saved)
+
+    testcase wear_overrides_place_rule:
+        # 대본에서 직접 정한 의상(wear)은 같은 장 안에서 장면이 이어지는 동안만 장소 규칙보다 먼저 쓴다.
+        $ heroine_outfit_wear = {}
+        $ heroine_outfit_memory = {}
+        $ date_outfit = set()
+        $ chapter = "시험 · 의상"
+        $ location = "토요일 밤 · 리아의 집"
+        assert eval heroine_outfit("ria") == "casual"
+        $ wear("ria", "office")
+        assert eval heroine_outfit("ria") == "office"
+        $ location = "같은 밤 · 리아의 방"
+        assert eval heroine_outfit("ria") == "office"
+        $ wear("ria", "underwear")
+        assert eval heroine_outfit("ria") == ("underwear" if heroine_has_outfit("ria", "underwear") else "casual")
+        $ wear("ria", "home")
+        assert eval heroine_outfit("ria") == "casual"
+        $ chapter = "시험 · 다음 장"
+        assert eval heroine_outfit("ria", "토요일 오후 · 역 앞") == "casual"
+        assert eval heroine_outfit("ria", "다음 날 월요일 오전 · 사무실") == "office"
+        $ wear("ria")
+        assert eval "ria" not in heroine_outfit_wear
+        # 예전 생활복·겨울옷 장소는 사복·업무복으로 보인다.
+        assert eval heroine_outfit("yujin", "12월 24일 오후 · 유진의 집") == "casual"
+        assert eval heroine_outfit("seoyun", "1월, 평일 저녁 · 퇴근길") == "office"
+        assert eval heroine_outfit("ria", "12월 24일 밤 · 철수 중인 팝업 행사장") == "office"
+        assert eval not any(o in ("home", "winter") for (w, o, p) in SPRITE_SET)
 
     teardown:
         exit

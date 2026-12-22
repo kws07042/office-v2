@@ -7,7 +7,7 @@ testsuite windows_smoke:
         click id "start_button" until not screen "main_menu"
         advance until screen "choice"
         screenshot "windows-c01-choice.png"
-        click "뒤에서 누가 치고 지나가지 않게 리아의 허리를 감싸 안쪽으로 당긴다." until not screen "choice"
+        click "커튼이 밀려들자 리아 머리 위로 팔을 뻗어 커튼 봉을 붙잡는다." until not screen "choice"
         advance until screen "choice"
         click "바로 이름부터 낮게 불러서 기선을 제압한다." until not screen "choice"
         advance until screen "choice"
@@ -92,9 +92,9 @@ testsuite common_romance:
         $ romance_fixture_config["informal"] = informal
         run Start("test_common_pair_entry")
         advance until screen "choice"
-        click expression {"ria": "자판기 앞에서 카디건을 벗고 열을 식히는 리아에게 다가간다.", "jihyun": "소파에 기대 구두를 반쯤 벗고 발목을 주무르는 지현에게 다가간다.", "yujin": "창가 소파에서 담요를 무릎에 덮고 몰래 크로키 중인 유진에게 다가간다.", "seoyun": "바 테이블에 기대 립스틱을 고쳐 바르고 있는 서윤에게 다가간다."}[person] until not screen "choice"
+        click expression {"ria": "자판기 앞에서 블라우스 소매를 걷어 올리고 열을 식히는 리아에게 다가간다.", "jihyun": "소파에 기대 구두를 반쯤 벗고 발목을 주무르는 지현에게 다가간다.", "yujin": "창가 소파에서 담요를 무릎에 덮고 몰래 크로키 중인 유진에게 다가간다.", "seoyun": "바 테이블에 기대 립스틱을 고쳐 바르고 있는 서윤에게 다가간다."}[person] until not screen "choice"
         advance until screen "choice"
-        click expression {"today": "오늘 하루 쌓인 피로를 풀어 주겠다며 은근한 스킨십으로 거리를 좁힌다.", "weekend": "주말 밤이나 혼자 침대에 있을 때 어떤 모습인지 사적인 취향을 캐묻는다.", "place": "오늘 밤이나 조만간 단둘이 숨어들 은밀한 아지트로 데려가 달라고 한다."}[topic] until not screen "choice"
+        click expression {"today": "오늘 하루 고생했다며 작은 것부터 챙겨 준다.", "weekend": "주말에 집에서는 어떤 모습인지 슬쩍 물어본다.", "place": "혼자만 아는 단골 가게에 다음엔 데려가 달라고 한다."}[topic] until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C07")
         assert eval speech_informal == informal
@@ -104,7 +104,7 @@ testsuite common_romance:
         assert eval sum(affinity.values()) == 2
         click expression {"ria": "리아와 단둘이 남아 마무리한다.", "jihyun": "지현과 단둘이 남아 마무리한다.", "yujin": "유진과 단둘이 남아 마무리한다.", "seoyun": "서윤과 단둘이 남아 마무리한다."}[second] until not screen "choice"
         advance until screen "choice"
-        click expression {"verify": "뒤에서 한 팔로 책상을 짚고 어깨너머로 함께 화면을 훑어 단번에 끝낸다.", "coordinate": "의자를 딱 붙여 나란히 앉아 반씩 역할을 나눠 초고속으로 처리한다.", "try": "과감하게 군더더기를 덜어 낸 대안을 즉석에서 띄워 바로 퇴근 도장을 찍는다."}[method] until not screen "choice"
+        click expression {"verify": "뒤에 서서 어깨너머로 함께 화면을 훑어 단번에 끝낸다.", "coordinate": "의자를 딱 붙여 나란히 앉아 반씩 역할을 나눠 초고속으로 처리한다.", "try": "과감하게 군더더기를 덜어 낸 대안을 즉석에서 띄워 바로 퇴근 도장을 찍는다."}[method] until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C08")
         assert eval memory.get("c07_" + second + "_method") == method
@@ -127,7 +127,7 @@ testsuite common_romance:
         advance until screen "choice"
         click expression {"ria": "리아와 단둘이 남아 마무리한다.", "jihyun": "지현과 단둘이 남아 마무리한다.", "yujin": "유진과 단둘이 남아 마무리한다.", "seoyun": "서윤과 단둘이 남아 마무리한다."}[person] until not screen "choice"
         advance until screen "choice"
-        click "뒤에서 한 팔로 책상을 짚고 어깨너머로 함께 화면을 훑어 단번에 끝낸다." until not screen "choice"
+        click "뒤에 서서 어깨너머로 함께 화면을 훑어 단번에 끝낸다." until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C08")
         assert eval not any(k.endswith("_personal_moment") for k in memory)
@@ -141,7 +141,7 @@ testsuite common_romance:
         $ _test.timeout = 60.0  # 일정 선택 3회가 추가된 공통 전 구간을 한 번에 진행한다.
         click id "start_button" until not screen "main_menu"
         advance until screen "choice"
-        click "뒤에서 누가 치고 지나가지 않게 리아의 허리를 감싸 안쪽으로 당긴다." until not screen "choice"
+        click "커튼이 밀려들자 리아 머리 위로 팔을 뻗어 커튼 봉을 붙잡는다." until not screen "choice"
         advance until screen "choice"
         click "바로 이름부터 낮게 불러서 기선을 제압한다." until not screen "choice"
         advance until screen "choice"
@@ -149,24 +149,24 @@ testsuite common_romance:
         advance until screen "choice"
         click "다른 사람에게 안 보이게 스케치북을 덮어 주며 귓가에 낮게 속삭인다." until not screen "choice"
         advance until screen "choice"
-        click "무릎을 피하지 않고 한 발 더 다가가 어른스러운 농담으로 맞받아친다." until not screen "choice"
+        click "한 발 더 다가가 농담을 농담으로 맞받아친다." until not screen "choice"
         advance until screen "choice"
         click "강리아와 점심 — 행사 차량 뒷좌석에서 단둘이" until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C05")
         assert eval memory.get("jihyun_followup_delivered") is True
-        click "조용한 집으로 가서 조명 낮춰 놓고 느긋하게 밤을 보낸다고 한다." until not screen "choice"
+        click "조용한 집으로 가서 느긋하게 쉰다고 한다." until not screen "choice"
         advance until screen "choice"
-        click "강리아의 야근 — 기지개 켜다 들린 니트 밑단" until not screen "choice"
+        click "강리아의 야근 — 기지개 켜다 기우뚱한 의자" until not screen "choice"
         advance until screen "choice"
         assert eval chapter.startswith("C06")
         assert eval memory.get("c05_shared_table") is True
         assert eval all(memory.get("booklet_known_" + k) for k in ("ria", "jihyun", "yujin", "seoyun"))
-        click "자판기 앞에서 카디건을 벗고 열을 식히는 리아에게 다가간다." until not screen "choice"
+        click "자판기 앞에서 블라우스 소매를 걷어 올리고 열을 식히는 리아에게 다가간다." until not screen "choice"
         advance until screen "choice"
-        click "오늘 밤이나 조만간 단둘이 숨어들 은밀한 아지트로 데려가 달라고 한다." until not screen "choice"
+        click "혼자만 아는 단골 가게에 다음엔 데려가 달라고 한다." until not screen "choice"
         advance until screen "choice"
-        click "강리아와 퇴근 — 어두운 골목 빵집 앞 손깍지" until not screen "choice"
+        click "강리아와 퇴근 — 어두운 골목 빵집 앞 시린 손" until not screen "choice"
         advance until screen "choice"
         assert eval all(memory.get("x_sched_%d" % n) == "ria" for n in (1, 2, 3))
         click "리아와 단둘이 남아 마무리한다." until not screen "choice"

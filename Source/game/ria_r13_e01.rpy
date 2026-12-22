@@ -312,7 +312,7 @@ label ria_r15:
     $ remember("ria_r15_future_agreed")
     "리아는 그림이 인쇄된 종이 젓가락 포장지를 챙겼다."
     $ location = "일요일 밤 · 리아의 집"
-    "산책을 마치고 리아의 집에 들렀다. 생활복으로 갈아입은 리아가 포장지를 탁자에 놓고 내가 앉은 소파로 다가왔다."
+    "산책을 마치고 리아의 집에 들렀다. 리아가 포장지를 탁자에 놓고 내가 앉은 소파로 다가왔다."
     r "[ri('오늘 밤은 같이 있고 싶어. 네가 괜찮으면.', '오늘 밤은 같이 있고 싶어요. 괜찮으시면요.')]"
     $ progression_enter("ria_r15.choice02")
     $ progression_checkpoint("ria_r15.choice02")
