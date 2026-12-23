@@ -111,6 +111,25 @@ class BustSpring{
 
 
 function bindNew(m,x,y,fringe=0,overlay=false){
+ const v=bindBody(m,x,y,fringe,overlay)
+ if(overlay)return v
+ const c=jihyunContact(m.i===0?'lock':'chin',x+660,y)
+ const free=1-c.grip
+ if(m.i===0){
+  v.root+=(c.follow-v.root)*c.hair
+  v.rx+=(v.dx-v.rx)*c.hair
+  v.ry+=(v.dy-v.ry)*c.hair
+  v.jaw*=free
+ }else{
+  v.root=c.root;v.rx=c.root?c.rx/c.root:0;v.ry=c.root?c.ry/c.root:0
+  v.jaw=c.jaw
+ }
+ v.temple*=free;v.lock*=free;v.tips*=free;v.ribs*=free
+ v.upper=v.upper*free+c.grip
+ if(v.bust)v.bust=v.bust.map(t=>t*free)
+ return v
+}
+function bindBody(m,x,y,fringe=0,overlay=false){
  const X=(x+660)/2,Yp=y/2,[cx,cy]=m.pivot,dx=X-cx,dy=Yp-cy,D=Math.abs(dx),sgn=dx<0?-1:1,j=m.i
  const area=([u,v,w,h],r=1.55)=>smooth(r,.9,Math.hypot((X-u)/w,(Yp-v)/h))
  const hold=Math.max(0,...m.pins.map(q=>area(q,j===4?2.03:j===5||j===0?1.88:1.55)))
@@ -140,13 +159,6 @@ function bindNew(m,x,y,fringe=0,overlay=false){
   rx+=forearm*(-99-rx);ry+=forearm*(17-ry)
   wx=(X-465)*2;wy=(Yp-185)*2
   hand=grip*smooth(461,420,X)
- }else if(j===1){
-  // Transport the hand by the displacement of its contact point. Allow
-  // just a fraction of the skull angle through to the fingers and wrist.
-  grip=smooth(456,315,Yp)*smooth(407,466,X)*smooth(609,569,X)*(1-smooth(337,410,Yp)*smooth(475,535,X))
-  const contact=grip*smooth(238,311,Yp)
-  rx+=contact*(-9-rx)*.86;ry+=contact*(6-ry)*.86
-  root=Math.max(root,grip)
  }else if(j===7){
   wx=(X-553)*2;wy=(Yp-510)*2
   hand=area([595,517,48,26],2.15)*.44

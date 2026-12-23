@@ -116,6 +116,21 @@ class BustSpring{
 
 
 function bindNew(m,x,y,fringe=0,overlay=false){
+ const v=bindBody(m,x,y,fringe,overlay)
+ if(overlay)return v
+ const c=seoyunContact(m.i===4?'ear':'shoulder',x+660,y)
+ const free=1-c.grip
+ const retain=free*(1-c.strand),skull=c.strand*c.head,wrist=1-retain-skull
+ const root=retain*v.root+skull+wrist*c.follow
+ v.rx=root?(v.rx*v.root*retain+v.dx*skull+c.rx*wrist)/root:0
+ v.ry=root?(v.ry*v.root*retain+v.dy*skull+c.ry*wrist)/root:0
+ v.root=root;v.jaw*=free
+ v.temple*=free;v.lock*=free;v.tips*=free;v.ribs*=free
+ v.upper=v.upper*free+c.grip
+ if(v.bust)v.bust=v.bust.map(t=>t*free)
+ return v
+}
+function bindBody(m,x,y,fringe=0,overlay=false){
  const X=(x+660)/2,Yp=y/2,[cx,cy]=m.pivot,dx=X-cx,dy=Yp-cy,D=Math.abs(dx),sgn=dx<0?-1:1,j=m.i
  const area=([u,v,w,h],r=1.55)=>smooth(r,.9,Math.hypot((X-u)/w,(Yp-v)/h))
  const hold=Math.max(0,...m.pins.map(q=>area(q,j===4?2.03:j===5||j===0?1.88:1.55)))
