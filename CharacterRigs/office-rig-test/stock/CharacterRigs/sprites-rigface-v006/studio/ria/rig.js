@@ -134,7 +134,28 @@ class BustSpring{
 
 
 
+function riaHold(j,x,y){
+ // Quarter-scale landmarks relative to the 1400-wide portrait crop.
+ const u=(x+320)/4,t=y/4
+ if(j===3){
+  const palm=smooth(119,111,u)*smooth(136,147,t)*smooth(216,184,t)
+  const fore=smooth(22,12,Math.abs(u-85-.32*(t-206)))*smooth(159,190,t)*smooth(301,284,t)
+  return Math.max(palm,fore)
+ }
+ // Arm on the hair side of the bent arm.
+ const axis=t<261?234+.61*(t-190):278-.80*(t-261)
+ return smooth(168,190,t)*smooth(325,306,t)*smooth(33,19,Math.abs(u-axis))
+}
 function bindNew(m,x,y,fringe=0,overlay=false){
+ const v=bindBody(m,x,y,fringe,overlay)
+ if(!overlay){
+  const free=1-riaHold(m.i,x,y)
+  v.root*=free;v.temple*=free;v.lock*=free;v.tips*=free;v.ribs*=free
+  if(v.bust)v.bust=v.bust.map(z=>z*free)
+ }
+ return v
+}
+function bindBody(m,x,y,fringe=0,overlay=false){
  const X=(x+660)/2,Yp=y/2,[cx,cy]=m.pivot,dx=X-cx,dy=Yp-cy,D=Math.abs(dx),sgn=dx<0?-1:1,j=m.i
  const area=([u,v,w,h],r=1.55)=>smooth(r,.9,Math.hypot((X-u)/w,(Yp-v)/h))
  const hold=Math.max(0,...m.pins.map(q=>area(q,j===4?2.03:j===5||j===0?1.88:1.55)))

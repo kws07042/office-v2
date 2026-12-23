@@ -218,12 +218,57 @@ function bindNew(m,x,y,fringe=0,overlay=false){
  // Keep strands on the outside of the cheeks. Taper before pinned hands and sleeves.
  const cheekEdge=smooth(58,91,D)
  const follow=overlay?1:root
- return {bust:overlay?null:bustWeights(j,X,Yp,hold),x,y,rx:rx*2,ry:ry*2,dx:dx*2,dy:dy*2,root:follow,upper:overlay?1:upper,ribs:overlay?0:ribs,jaw:overlay?0:jaw,wx,wy,hand,
+ return {sleeve:!overlay&&j===6?sleeveWeights(x,y):null,bust:overlay?null:bustWeights(j,X,Yp,hold),x,y,rx:rx*2,ry:ry*2,dx:dx*2,dy:dy*2,root:follow,upper:overlay?1:upper,ribs:overlay?0:ribs,jaw:overlay?0:jaw,wx,wy,hand,
   k,side:sgn,temple:overlay?0:temple*.47*free*cheekEdge,lock:overlay?0:rail*.68*free*(.48+.52*cheekEdge),tips:overlay?0:tip*.73*free,lower:j>=6?smooth(-54,21,dy):smooth(72,j<2?347:285,dy),
   fringe,bl,br,arc:smooth(-126,-52,dy),grip,hold}
 }
-function deform(p,h){
+function sleeveWeights(x,y){
+ if(y<282||y>1020||x>328)return null
+ // Forearm crosses in front of the upper arm. Follow the inner ink seam
+ // down to the elbow, letting both rotations meet inside the joint.
+ const edge=272-.43*(y-377)
+ const fingers=smooth(293,266,x)*smooth(286,348,y)
+ const palm=smooth(edge+48,edge+8,x)
+ const front=smooth(158,48,x+.19*(y-660))
+ const cross=smooth(588,688,y)
+ const lower=palm+(front-palm)*cross
+ // Fade before the armpit so the torso stays independent of the elbow.
+ const shoulder=smooth(198,115,x+.25*(y-780))*smooth(557,665,y)*smooth(1014,922,y)
+ const mask=Math.max(fingers*palm*(1-cross),lower*smooth(486,562,y)*smooth(1020,930,y),shoulder)
+ if(!mask)return null
+ const hand=smooth(610,470,y-.4*(x-132))
+ return {mask,hand,fore:(1-hand)*lower,upper:(1-hand)*(1-lower)}
+}
+function sleevePose(p,c,s){
+ const sx=213,sy=680,ex=-1,ey=808,wx=132,wy=522,hx=269,hy=370
+ const tx=hx+(hx-400)*c-(hy-500)*s+(p.neck||0),ty=hy+(hx-400)*s+(hy-500)*c+p.nod
+ const a=((p.wrist||0)-.15*p.tilt)*rad
+ const x=tx+Math.cos(a)*(wx-hx)-Math.sin(a)*(wy-hy)
+ const y=ty+Math.sin(a)*(wx-hx)+Math.cos(a)*(wy-hy)
+ const u=x-sx,v=y-sy,d=Math.max(1,Math.hypot(u,v))
+ const upper=(sx-ex)**2+(sy-ey)**2,lower=(wx-ex)**2+(wy-ey)**2
+ const along=(d*d+upper-lower)/(2*d)
+ const side=Math.sqrt(Math.max(0,upper-along*along))
+ const bx=sx+(along*u+side*v)/d,by=sy+(along*v-side*u)/d
+ function bone(x0,y0,x1,y1,angle){
+  const c=Math.cos(angle),s=Math.sin(angle)
+  return [c,s,x1-c*x0+s*y0+p.sway,y1-s*x0-c*y0-7*p.breath]
+ }
+ return [bone(hx,hy,tx,ty,a),
+  bone(wx,wy,x,y,Math.atan2(by-y,bx-x)-Math.atan2(ey-wy,ex-wx)),
+  bone(sx,sy,sx,sy,Math.atan2(by-sy,bx-sx)-Math.atan2(ey-sy,ex-sx))]
+}
+function applySleeve(v,bones,out,j){
+ const {x,y,sleeve:{mask,hand,fore,upper}}=v
+ const [a,b,c]=bones
+ const xx=hand*(a[0]*x-a[1]*y+a[2])+fore*(b[0]*x-b[1]*y+b[2])+upper*(c[0]*x-c[1]*y+c[2])
+ const yy=hand*(a[1]*x+a[0]*y+a[3])+fore*(b[1]*x+b[0]*y+b[3])+upper*(c[1]*x+c[0]*y+c[3])
+ out[j]+=(xx-out[j])*mask
+ out[j+1]+=(yy-out[j+1])*mask
+}
+function deform(p,h,active){
  const s=Math.sin(p.tilt*rad),c=Math.cos(p.tilt*rad)-1,S=Math.sin((p.wrist||0)*rad),C=Math.cos((p.wrist||0)*rad)-1
+ const bones=active?sleevePose(p,c,s):null
  return (v,out,j=0)=>{
   const {x,y,dx,dy,root,upper,ribs,jaw,k,side,temple,lock,tips,lower,fringe,bl,br,arc,wx,wy,hand}=v
   let q=0
@@ -240,6 +285,7 @@ function deform(p,h){
    const [l,r]=v.bust,b=p.bustXY
    out[j]+=l*b[0]+r*b[2];out[j+1]+=l*b[1]+r*b[3]
   }
+  if(v.sleeve)applySleeve(v,bones,out,j)
   return out
  }
 }
@@ -321,7 +367,7 @@ class PortraitRig{
   p={...rest,...p}
   p.bustXY=this.bust.step(dt,p,this.morphSettings||bustDefaults,this.map.i)
   driveHair(this.hair,dt,{...p,gripping:this.map.i===6},wind,'yujin')
-  const gl=this.gl,g=this.pen,fn=this.fn=deform(p,this.hair.x)
+  const gl=this.gl,g=this.pen,fn=this.fn=deform(p,this.hair.x,this.map.i===6)
   g.setTransform(2,0,0,2,-280,-400);g.clearRect(140,200,480,400)
   this.drawFace(g,p,this.i)
   const ink=this.veil.getContext('2d')

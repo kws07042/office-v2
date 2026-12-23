@@ -119,6 +119,20 @@ function bindNew(m,x,y,fringe=0,overlay=false){
  const v=bindBody(m,x,y,fringe,overlay)
  if(overlay)return v
  const c=seoyunContact(m.i===4?'ear':'shoulder',x+660,y)
+ // Shape the back lock in model space. Fade before the cheek and
+ // below the shoulder so neither follows the contour correction.
+ if(m.i===5&&x<268&&y>224&&y<624){
+  const edge=smooth(268,188,x)
+  const knots=[[320,0],[340,0],[355,2],[370,7],[385,14],[400,21],[415,25],[430,28],[445,27],[460,26],[475,24],[490,21],[505,15],[520,7],[535,-4],[550,-5],[565,-4],[580,-2],[595,0]]
+  for(let k=1;k<knots.length;k++){
+   const [a,u]=knots[k-1],[b,t]=knots[k]
+   if(y>=a&&y<b){v.x+=edge*(u+(t-u)*(y-a)/(b-a));break}
+  }
+  const w=smooth(267,209,x)*smooth(224,306,y)*smooth(624,548,y)
+  v.root+=(smooth(588,278,y)-v.root)*w
+  v.rx+=(v.dx+v.x-x-v.rx)*w
+  v.ry+=(v.dy-v.ry)*w
+ }
  const free=1-c.grip
  const retain=free*(1-c.strand),skull=c.strand*c.head,wrist=1-retain-skull
  const root=retain*v.root+skull+wrist*c.follow
