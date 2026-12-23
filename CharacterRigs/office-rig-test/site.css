@@ -1,0 +1,17 @@
+:root{font:14px/1.5 "Malgun Gothic",system-ui,sans-serif;background:#f7f6fc;color:#272841}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:1500px;margin:auto;padding:12px clamp(8px,2vw,24px)}
+header,.selection,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:8px}
+h1{font-size:clamp(19px,2vw,24px);margin:0;letter-spacing:-.05em}
+header p{margin:0;color:#676781}
+button,select{background:#fff;color:inherit;border:1px solid #ddd9ee;border-radius:9px;padding:6px 12px;font:inherit}
+button{cursor:pointer}
+button[aria-pressed=true]{background:#59539b;color:#fff;border-color:#59539b}
+button:focus-visible,select:focus-visible{outline:2px solid #a3597d;outline-offset:2px}
+.selection{margin:8px 0}
+label{display:flex;align-items:center;gap:7px;color:#494663}
+.stage{overflow:hidden;border:1px solid #dedbea;border-radius:14px;background:#fafaff}
+iframe{display:block;width:100%;height:max(640px,calc(100dvh - 145px));border:0}
+@media(max-width:600px){button,select{padding:6px 9px}iframe{height:820px}}

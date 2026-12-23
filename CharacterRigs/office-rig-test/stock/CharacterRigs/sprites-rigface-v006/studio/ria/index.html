@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>강리아 · 원화 기반 속옷 · 표정 스튜디오</title>
+<style>
+:root{font:14px "Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#272841;--wine:#59539b;--line:#e2e2f0;--paper:#fafaff;--muted:#676781}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}body{display:grid;grid-template-columns:1fr clamp(355px,27vw,435px);height:100dvh;background:var(--paper)}
+button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{background:none;border:none;padding:0}
+button{transition:background .15s,color .15s;white-space:nowrap}button:focus-visible,select:focus-visible{outline:3px solid #fd9376}
+svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+main{overflow:hidden;position:relative;isolation:isolate;background:#fbede8}
+main:before{content:"";position:absolute;inset:-5px;background:var(--sky) center/cover;filter:blur(2px);z-index:-2}
+main:after{content:"";position:absolute;inset:0;background:linear-gradient(#34162f40,transparent 23% 73%,#2a132657);z-index:-1}
+main.clear:before{background:repeating-conic-gradient(#e3dade 0 25%,#f8f4f6 0 50%) 0/28px 28px;filter:none}main.clear:after{display:none}
+main canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}main canvas:active{cursor:grabbing}
+.tools,.transport,.cluster,header,.row,.tabs,.box,.range,footer{display:flex;align-items:center;gap:10px}
+.tools,.transport{position:absolute;left:24px;right:24px;justify-content:space-between;color:white;pointer-events:none}
+.tools>* ,.transport>*{pointer-events:auto}
+.tools{top:24px}.cluster,.transport{background:#281421b5;backdrop-filter:blur(18px);border:1px solid #ffffff36;border-radius:14px;box-shadow:0 4px 22px #41152914}
+.cluster{padding:4px;gap:2px}
+.cluster button,.icon{border-radius:10px;padding:9px 12px;font-weight:600;font-size:13px}.cluster button:hover,.transport button:hover{background:#ffffff28}
+.cluster button.sel,.transport button.sel{background:#eeeefe;color:#37346b}.cluster svg+span{margin-left:6px}
+.transport{bottom:23px;padding:8px 12px;gap:14px}
+.transport button{padding:8px;border-radius:8px}.transport span{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.transport #play{border-radius:100%;background:#f1f1ff;color:#3a3771;padding:9px}
+.transport #play svg{fill:currentColor;stroke-width:1}
+#time{flex:1;min-width:40px;accent-color:#ffccbd}
+#auto{font-weight:bold;font-size:12px}
+aside{height:100dvh;overflow:auto;padding:26px 24px 18px;display:flex;flex-direction:column;scrollbar-width:thin}
+header,.row,footer{justify-content:space-between}
+header{padding-bottom:22px}h1{font-size:21px;letter-spacing:-1px}
+h1 svg{height:31px;width:31px;margin-right:9px;color:var(--wine);stroke-width:1.4}
+h1 span{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:-.4px;margin-left:9px}
+.icon{padding:8px;color:var(--muted)}.icon:hover,aside button:hover{background:#efeffb;color:var(--wine)}
+h2{font-size:14px;letter-spacing:-.4px;margin-bottom:13px}
+.tabs{border-bottom:1px solid var(--line);gap:20px;margin:19px 0}
+.tabs button{padding:13px 2px;border-bottom:2px solid transparent;flex:1;color:var(--muted);font-weight:600}
+.tabs button.sel{color:var(--wine);border-color:currentColor}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}
+.grid button{border-radius:12px;font-size:12px;position:relative}
+.grid canvas{display:block;width:100%;border-radius:11px;background:linear-gradient(145deg,#e6e6fa,#ede0e6);margin-bottom:6px}
+.grid .sel{color:var(--wine);font-weight:bold}
+.grid .sel canvas{outline:2px solid var(--wine);outline-offset:1px}
+#poses{grid-template-columns:repeat(2,minmax(0,1fr))}
+#poses canvas{background:#f3e7e4}
+hr{width:100%;border:0;border-top:1px solid var(--line);margin:22px 0 18px}
+.box{flex-wrap:wrap;margin-bottom:18px;gap:6px}
+.box button,.soft{padding:8px 11px;font-size:13px;border:1px solid #eadcde;background:white;border-radius:9px}
+.box button.sel,.soft.sel{background:#e8e7f9;color:var(--wine);border-color:#978dcc;font-weight:bold}
+.range{height:38px;gap:8px;font-size:13px}
+.range span{width:74px}.range output{width:35px;text-align:right;font-size:12px;color:var(--wine);font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--wine);flex:1;min-width:20px;height:5px;margin:0}
+p{line-height:1.7;color:var(--muted);font-size:12px;word-break:keep-all;margin:10px 0}
+footer{margin-top:auto;padding-top:24px}
+footer button{border-radius:11px;padding:12px 8px;font-weight:bold;font-size:13px;background:#ecebf7;color:var(--wine);flex:1}
+footer button:last-child,footer button:last-child:hover{background:var(--wine);color:white;flex:1.45}
+footer svg{margin-right:6px;width:17px}
+[hidden]{display:none!important}#error{position:absolute;top:40%;left:10%;background:white;color:#433686;padding:22px;border-radius:8px}
+@media(max-width:790px){
+body{display:block;height:auto}main{height:56dvh;min-height:320px;position:sticky;top:0;z-index:2}aside{height:auto;padding:18px}header{padding-bottom:14px}.tools,.transport{left:10px;right:10px}.tools{top:12px}.transport{bottom:10px;gap:7px;padding:5px 7px}.cluster button{padding:7px 9px;font-size:12px}.cluster span,.transport #stamp{display:none}.tabs{margin:10px 0 15px}
+}
+#rigTabs{display:flex;padding:4px;gap:3px;background:#ececf9;border-radius:12px;margin-bottom:12px}
+#rigTabs button{flex:1;padding:9px 0;color:#55527a;font-weight:bold;border-radius:9px}
+#rigTabs button.sel{background:white;color:var(--wine);box-shadow:0 1px 4px #6318321e}
+#bones .range{height:32px;font-size:12px}
+#bones .range span{width:89px;letter-spacing:-.35px}
+#bones h2{margin:12px 0 6px;font-size:13px}
+#bones .row h2{margin:0}
+#bones .row{margin:10px 0 6px}
+#bones .box{margin:10px 0 0}
+#bones .box button{font-size:12px;padding:7px 10px}
+#bones .row button{color:var(--wine);font-size:12px;padding:3px 5px}
+#bones .toolsRig{margin-top:14px;padding-top:5px;border-top:1px solid var(--line)}
+#bones [data-key].hot{background:#e6e5ff;border-radius:6px}
+#pinName{position:absolute;pointer-events:none;background:#331629df;color:white;padding:6px 11px;font-size:12px;border-radius:8px;transform:translate(-50%,-145%);white-space:nowrap}
+#bones .box .sel{border-color:#9589d8}
+#guide{touch-action:none}
+@media(max-width:475px){#zoom button{padding:7px 6px;font-size:11px}.tools{left:6px;right:6px}.tools .cluster{gap:0}.tools .cluster:last-child button{padding:6px}.tools svg{width:16px}}
+#poses{grid-template-columns:repeat(2,minmax(0,1fr))!important}#poses canvas{max-height:116px;object-fit:cover}#bustPanel{margin:12px 0 18px;padding:7px 13px 10px;border:1px solid #89789536;border-radius:14px;background:#9984a709;flex-shrink:0}
+#bustPanel .range{height:34px;font-size:13px}
+#bustPanel .range span{width:76px;font-weight:600;letter-spacing:-.5px}
+#bustPanel output{width:39px;font-weight:600}
+#bustPanel summary{cursor:pointer;color:var(--wine);font-size:12px;padding:3px 0}
+#bustPanel .row{font-size:11px;margin:6px 0 2px;justify-content:space-between;color:var(--muted)}
+#bustReset{padding:5px 9px;font-size:12px}
+</style>
+<main id="stage">
+<canvas id="actor"></canvas><canvas id="guide" aria-label="드래그로 고개와 몸의 움직임 조절"></canvas>
+<div class="tools"><div class="cluster" id="zoom"><button>얼굴</button><button class="sel">상반신</button><button>전신</button><button>포니테일</button></div>
+<div class="cluster"><button id="bg" title="배경 켜기 / 끄기" aria-label="배경 전환" data-icon="bg"></button><button id="pins" data-icon="rig"><span>리그</span></button><button id="full" title="전체 화면" aria-label="전체 화면" data-icon="expand"></button></div></div>
+<div class="transport"><button id="play" aria-label="재생 또는 일시 정지"></button><span id="stamp"></span><input id="time" aria-label="연기 재생 위치" min="0" max="18" step=".01" type="range"><button id="auto" class="sel">자동 연기</button><button id="speak" data-icon="voice" title="말하기" aria-label="말하기"></button></div>
+<span hidden id="pinName"></span><div hidden id="error"></div>
+</main>
+<aside>
+<header><h1><svg viewBox="0 0 32 32"><path d="M16 30C16 18 14 16 2 16 14 16 16 12 16 2 16 12 18 16 30 16 18 16 16 18 16 30Z" fill="currentColor"/><path d="M25 2v8m-4-4h8M6 23v6m-3-3h6"/></svg>강리아<span>표정 스튜디오</span></h1><button class="icon" id="reset" data-icon="reset" title="초기화" aria-label="초기화"></button></header>
+<section><h2>속옷 · 포즈</h2><div id="poses" class="grid"></div></section><nav class="tabs" id="tabs"><button class="sel">표정</button><button>파츠 조합</button><button>리깅</button><button id="hairShortcut">머리카락</button></nav>
+<section id="bustPanel">
+<div id="bustMain"></div>
+<details><summary>탄성 · 감쇠 조절</summary>
+<div id="bustDetails"></div>
+<div class="row"><span>0%에서 추가 움직임이 꺼집니다.</span><button class="soft" id="bustReset">기본값</button></div>
+</details></section>
+
+<section id="express"><div id="feelings" class="grid"></div><hr><h2>자연스러운 움직임</h2><div class="box" id="motion"></div><div id="intensity"></div></section>
+<section id="pieces" hidden></section>
+<section id="bones" hidden>
+<div id="rigTabs"></div>
+<div id="baseRig"><div id="controls"></div></div>
+<div id="eyeRig" hidden>
+<div class="row"><h2>시선과 홍채</h2><button id="clearEyes">눈 초기화</button></div>
+<div id="gazeControls"></div>
+<div class="box" id="whichEye"></div>
+<div id="eyeControlsL"></div><div id="eyeControlsR" hidden></div>
+</div>
+<div id="hairRig" hidden>
+<div class="row"><h2>앞머리</h2><button id="clearHair">머리 초기화</button></div>
+<div id="bangControls"></div>
+<div class="box" id="whichHair"></div>
+<div id="hairControlsL"></div><div id="hairControlsR" hidden></div>
+<h2>움직임</h2><div id="physics"></div>
+</div>
+<div class="toolsRig"><div class="box"><button id="mesh">메시 표시</button><button id="zero">정지 자세</button></div><p id="hint"></p><div class="box"><button id="save">설정 저장</button><button id="load">설정 불러오기</button></div><input hidden type="file" id="file" accept=".json"></div></section>
+<footer><button id="blink" data-icon="eye">눈 깜빡임</button><button id="png" data-icon="save">투명 PNG 저장</button></footer>
+</aside>
+<script src="textures.js"></script>
+
+<script src="face.js"></script>
+<script src="../../../../../hair-motion.js"></script><script src="../../../../../coverage.js"></script>
+<script src="rig.js"></script>
+<script src="studio.js"></script>
+<script>document.getElementById("hairShortcut").onclick=()=>{tab(2);modeTab(2)};</script>
+</html>

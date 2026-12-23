@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>표정 스튜디오</title><link rel="stylesheet" href="live.css"><script defer src="hair-motion.js"></script><script defer src="coverage.js"></script><script defer src="live.js"></script></head>
+<body>
+<main id="stage">
+ <canvas id="actor" aria-label="실시간 캐릭터"></canvas>
+ <div class="tools">
+  <div class="cluster" aria-label="화면 확대" id="zoom"><button data-view="head">얼굴</button><button data-view="torso" aria-pressed="true">상반신</button><button data-view="body">전신</button><button data-view="hair" id="hair-view">긴 머리</button></div>
+  <div class="cluster"><button id="background">배경</button><button id="rig-tab">리그</button><button id="full">전체 화면</button></div>
+ </div>
+ <div class="transport">
+  <button type="button" id="play" aria-label="재생 또는 일시 정지" title="재생 또는 일시 정지">Ⅱ</button>
+  <span id="stamp">0:00 / 0:18</span>
+  <input id="time" aria-label="재생 위치" min="0" max="18" step=".01" type="range" value="0">
+  <label><input id="auto" type="checkbox"> 자동 연기</label><label><input id="talk" type="checkbox"> 말하기</label>
+ </div>
+ <p id="status" role="status">리그 불러오는 중…</p>
+</main>
+<aside>
+ <header><h1><span id="name"></span><small>표정 스튜디오</small></h1><button id="reset" title="초기화" aria-label="초기화">↻</button></header>
+ <h2 id="outfit-name"></h2>
+ <nav class="tabs" aria-label="편집 탭"><button data-panel="express" aria-pressed="true">표정</button><button data-panel="parts" aria-pressed="false">파츠 조합</button><button data-panel="rig" aria-pressed="false">리깅</button></nav>
+ <section id="express"><div class="expressions" aria-label="표정 선택" id="expressions"></div></section>
+ <section id="parts" hidden>
+  <div id="face-controls" class="parts"></div>
+  <div class="parts">
+   <label>입 벌림<input id="mouth-open" type="range" min="0" max="1" step=".01"></label>
+   <label>시선 좌우<input id="gaze" type="range" min="-6" max="6" step=".1"></label>
+   <div id="lip-controls"></div>
+  </div>
+ </section>
+ <section id="rig" hidden>
+  <div class="subtabs" aria-label="리깅 부위"><button data-rig="basic" aria-pressed="true">기본</button><button data-rig="eyes">눈</button><button data-rig="hair">머리카락</button></div>
+  <div id="basic">
+   <div id="pose-controls"></div>
+   <label class="range">고개 기울기<input id="tilt" type="range" min="-9" max="10" step=".25" value="0"><output id="degrees">0°</output></label>
+   <label class="range">움직임 강도<input id="power" type="range" min="0" max="1.5" step=".05" value="1"><output id="intensity">100%</output></label>
+  </div>
+  <div id="eyes" hidden>
+   <div class="subtabs" aria-label="눈 세부 조절"><button data-eye="both" aria-pressed="true">공통</button><button data-eye="L">왼쪽</button><button data-eye="R">오른쪽</button></div>
+   <div id="eye-both"></div><div id="eye-L" hidden></div><div id="eye-R" hidden></div>
+   <button class="quiet" id="eye-reset">눈 조절 초기화</button>
+  </div>
+  <div id="hair" hidden>
+   <div class="subtabs" aria-label="머리카락 좌우"><button data-side="L" aria-pressed="true">왼쪽</button><button data-side="R">오른쪽</button></div>
+   <div id="bang-controls"></div><div id="hair-L"></div><div id="hair-R" hidden></div>
+   <details><summary>머리카락 움직임</summary><div id="hair-physics"></div></details>
+   <button class="quiet" id="hair-reset">머리카락 초기화</button>
+  </div>
+  <button class="quiet" id="hold">정지 자세</button>
+ </section>
+ <hr>
+ <h2>자연스러운 움직임</h2>
+ <div class="switches">
+  <label><input id="gazing" type="checkbox" checked> 시선</label>
+  <label><input id="gesture" type="checkbox" checked> 고개</label>
+  <label><input id="breath" type="checkbox" checked> 호흡</label>
+  <label><input id="flow" type="checkbox" checked> 머리카락</label>
+  <label><input id="blink" type="checkbox" checked> 눈 깜빡임</label>
+ </div>
+ <footer><button id="blink-now">눈 깜빡임</button><button id="save-png">투명 PNG 저장</button></footer>
+</aside></body></html>
