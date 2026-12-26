@@ -557,6 +557,7 @@ screen preferences():
         hbox:
             ypos 4
             use pu_heading("설정")
+        textbutton "캐릭터 움직임  ›" id "motion_settings" style "pu_mini_seg_button" background pu_glass(22, .96) text_size 24 xalign 1.0 ypos 10 padding (32, 14) action ShowMenu("rig_preferences")
         hbox:
             ypos 112 spacing 22
             vbox:
@@ -740,3 +741,59 @@ screen notify(message):
             if not main_menu and getattr(store, "chapter", ""):
                 text store.chapter style "pu_text" size 16 color PU["mute"] yalign 0.5
     timer 3.25 action Hide("notify")
+
+init -2 python:
+    _preview_rigs = {}
+    def _rig_preview(who):
+        # Don't change the expression or spring state of the current scene.
+        key = "office_pose02" if who == "yujin" else "office_pose01"
+        if who not in _preview_rigs:
+            _preview_rigs[who] = LiveRig(who, key)
+        return _preview_rigs[who]
+
+screen rig_preferences():
+    tag menu
+    default person = "seoyun"
+    use pu_backdrop
+    use pu_side("preferences")
+    fixed:
+        xpos 420 ypos 56 xysize (1444, 968)
+        use pu_heading("캐릭터 움직임")
+        textbutton "일반 설정으로" id "motion_back" style "pu_mini_seg_button" background pu_glass(22, .96) text_size 24 padding (32, 14) xalign 1.0 ypos 12 action ShowMenu("preferences")
+        hbox:
+            ypos 112 spacing 22
+            frame:
+                xysize (711, 856)
+                background pu_glass(28, .96)
+                padding (24, 24)
+                fixed:
+                    viewport:
+                        ypos 90 xysize (663, 718)
+                        draggable False
+                        mousewheel False
+                        fixed:
+                            xysize (663, 718)
+                            add Transform(_rig_preview(person), zoom=.74, mesh=True) xpos -438 ypos -35
+                    hbox:
+                        xalign .5 spacing 12
+                        for who, name in (("seoyun","한서윤"), ("jihyun","백지현"), ("ria","강리아"), ("yujin","차유진")):
+                            textbutton name style "pu_mini_seg_button" id ("preview_" + who) text_size 23 text_selected_color "#FFFFFF" text_selected_hover_color "#FFFFFF" background (pu_flat(PU["ink"],1.,16) if person == who else pu_flat(PU["soft"],1.,16)) selected (person == who) action SetScreenVariable("person", who)
+            vbox:
+                xsize 711 spacing 22
+                use pu_group("움직임 강도"):
+                    for field, title, note, limit in (("rig_motion", "고개와 몸짓", "고개 기울기와 상체 움직임", 150), ("rig_breath", "호흡", "숨을 쉴 때의 움직임", 150), ("rig_hair", "머리카락", "앞머리와 머리끝의 흔들림", 150), ("rig_bust", "바스트 모핑", "옷과 자세에 따른 추가 움직임", 200)):
+                        use pu_row(title, note, field == "rig_motion"):
+                            use pu_slider(FieldValue(persistent, field, range=limit, step=1), str(int(getattr(persistent, field))) + "%")
+                frame:
+                    xfill True padding (28, 25)
+                    background pu_glass(28, .93)
+                    vbox:
+                        spacing 17
+                        text "설정은 네 캐릭터의 모든 의상에 적용됩니다." style "pu_text" size 22 bold True
+                        text "100%가 기본값입니다. 0%로 낮추면 해당 움직임이 꺼집니다. 눈 깜빡임과 대사에 따른 입 모양은 유지됩니다." style "pu_text" size 20 color PU["mute"] line_spacing 7
+                        hbox:
+                            spacing 18
+                            textbutton "모두 끄기" id "motion_off" background pu_flat(PU["soft"],1.,14) style "pu_mini_seg_button" action [SetField(persistent, f, 0) for f in ("rig_motion", "rig_breath", "rig_hair", "rig_bust")]
+                            textbutton "기본값 복원" id "motion_reset" background pu_flat(PU["y"],1.,14) style "pu_mini_seg_button" action [SetField(persistent, f, 100) for f in ("rig_motion", "rig_breath", "rig_hair", "rig_bust")]
+
+

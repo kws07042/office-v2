@@ -69,7 +69,10 @@ screen cream_stage():
             fixed:
                 xysize (1920, 1080)
                 at ((silk_stage_intimate if _closeup == "intimate" else (silk_stage_close if _closeup == "close" else silk_stage_normal)) if (silk_motion_on() and not renpy.is_in_test()) else silk_still)
-                add "heroine stage sprite" xalign 0.5 ypos SPRITE_YPOS at (silk_bust_idle if silk_motion_on() else silk_still)
+                # Live meshes supply their own breathing. Keep the old idle for static sprites.
+                $ _rig_name = heroine_sprite_path(cream_focus).split("/")[-1].split("_")
+                $ _is_live = live_rig_ready(cream_focus, _rig_name[1], _rig_name[2])
+                add "heroine stage sprite" xalign 0.5 ypos SPRITE_YPOS at (silk_bust_idle if silk_motion_on() and not _is_live else silk_still)
         elif cream_ria_visible():
             add "ria ui bust" xalign 0.5 ypos 42 at (silk_bust_idle if silk_motion_on() else silk_still)
         elif cream_yujin_visible():

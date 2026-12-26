@@ -14,19 +14,36 @@
 #     {"base": "office_pose01", "replace": ["tex_0.png"]}
 # 처럼 빌려 쓸 포즈와 이 폴더에서 바꿔 끼울 그림 이름만 적는다. 나머지 파일은 base 폴더에서 읽는다.
 
+default persistent.rig_motion = 100
+default persistent.rig_breath = 100
+default persistent.rig_hair = 100
+default persistent.rig_bust = 100
+
 init -6 python:
     LIVE_RIG_MAX_FEATURES = 48
 
     def _live_register_shader(count):
         groups = (count + 3) // 4
         variables = ["uniform sampler2D tex1;", "uniform float u_live_step;",
-                     "attribute vec2 a_live_index;", "attribute vec4 a_position;"]
+                     "uniform vec4 u_live_gesture;", "uniform float u_live_pony;", "attribute vec2 a_live_index;", "attribute vec4 a_position;"]
         variables += ["uniform vec4 u_live_p%d;" % g for g in range(groups)]
         body = ["vec2 live_d = vec2(0.0);"]
         for k in range(count):
             body.append("live_d += live_decode(texture2DLod(tex1, a_live_index + vec2(%d.0 * u_live_step, 0.0), 0.0).rgb) * u_live_p%d.%s;"
                         % (k, k // 4, "xyzw"[k % 4]))
         body.append("gl_Position.xy += live_d / 2047.0;")
+        # Move the glasses and nearby fingers together. Feather down the forearm.
+        # The expression sheet has separate small offsets for brows and gaze.
+        body.append("""
+            vec2 live_xy = a_position.xy * 0.5;
+            float live_grip = (1.0 - smoothstep(452.0, 505.0, live_xy.x)) * (1.0 - smoothstep(224.0, 315.0, live_xy.y));
+            float live_brow = smoothstep(118.0, 148.0, live_xy.y) * (1.0 - smoothstep(150.0, 175.0, live_xy.y));
+            float live_eye = smoothstep(152.0, 170.0, live_xy.y) * (1.0 - smoothstep(182.0, 202.0, live_xy.y));
+            gl_Position.y += u_live_gesture.x + u_live_gesture.y * live_grip + u_live_gesture.z * live_brow;
+            gl_Position.x += u_live_gesture.w * live_eye;
+            float tail = smoothstep(607.0, 669.0, live_xy.x) * smoothstep(106.0, 245.0,live_xy.y);
+            gl_Position.x += tail * (1.0 - smoothstep(276.0, 402.0, live_xy.y)) * u_live_pony;
+        """)
         renpy.register_shader("afterwork.live_rig%d" % count, variables="\n".join(variables), vertex_functions="""
             vec2 live_decode(vec3 c) {
                 // 한 칸(RGB 24비트)에 x 12비트와 y 12비트를 담았다. 2048이 0이다.
@@ -108,6 +125,18 @@ init -5 python:
             states = _lr_json.load(f)["states"]
         return {name for name in states if "_" not in name}
 
+    # Tempo, tilt, sway, nod, hair stiffness and damping.
+    _LR_STYLE = {
+        "seoyun": (.82, .94, .87, .85, .83, .78),
+        "jihyun": (.92, .64, .60, .73, 1.1, .90),
+        "ria": (1.13, 1.17, 1.19, 1.09, 1.04, .67),
+        "yujin": (.95, .80, .72, .84, 1.18, .84),
+    }
+
+    def _motion_level(name):
+        value = getattr(persistent, "rig_" + name, None)
+        return .01 * _lr_clamp(100 if value is None else value, 0, 200 if name == "bust" else 150)
+
     class _LiveHair(object):
         """rig.js의 Hair: 머리카락 관절을 스프링으로 따라가게 한다. 인물마다 관절 수와 계수가 조금씩 다르다."""
         W = (16, 14, 17, 12, 8.3, 6.4, 11, 7.9, 6, 10.2, 10.8, 10.6, 9.1, 11.8)
@@ -118,6 +147,8 @@ init -5 python:
             self.x = [0.0] * count
             self.v = [0.0] * count
             self.g = [0.0] * count
+            self.last_tilt = None
+            self.inertia = 0.0
 
         def step(self, dt, tilt, nod, wind, hair=0.0, spring=1.0, damping=0.78):
             n = int(_lr_math.ceil(dt * 120))
@@ -129,6 +160,12 @@ init -5 python:
             damp = _lr_clamp(damping, .52, 1.2)
             a, t, f, bias = tilt, hair, wind, nod * .08
             ria = who == "ria"
+            # Filter turn velocity, with different phase delays from root to tip.
+            old = self.last_tilt
+            self.last_tilt = tilt
+            velocity = 0. if old is None else _lr_clamp((tilt-old)/dt, -12., 12.)
+            self.inertia += (velocity-self.inertia)*(1.-_lr_math.exp(-dt*10.))
+            drag = self.inertia
             for _ in range(n):
                 if ria:
                     front = a * .42 + t * .16
@@ -160,6 +197,14 @@ init -5 python:
                     for k in range(3):
                         follow = x[k] - v[k] * .028
                         g[11 + k] = _lr_clamp(follow * 1.18 + f * (.38 + .09 * k) - bias * .36, -11, 11)
+                for k in range(3):
+                    g[k] -= drag * (.17, .09, .21)[k]
+                for k in (3, 6):
+                    g[k] -= .31 * drag
+                    g[k+1] -= (.62 if ria else .35) * drag + .018 * v[k]
+                    g[k+2] -= (.76 if ria else .42) * drag + .026 * v[k+1]
+                    if ria:
+                        g[k+2] += .28 * (x[k+1]-x[k])
                 for k in range(count):
                     speed = (w[k] if k < 14 else (7.4 if k % 2 else 9.2)) * stiff
                     v[k] += ((g[k] - x[k]) * speed * speed - 2 * damp * speed * v[k]) * d
@@ -236,7 +281,7 @@ init -5 python:
         f += [b - rest[k] for k, b in enumerate(bones)]
         return f
 
-    # v006 only. Percent values are independent of LIVE_RIG_POWER.
+    # Strength is read from settings every frame. Clothing gains are per pose.
     LIVE_BUST_STRENGTH = 100
     LIVE_BUST_ELASTICITY = 100
     LIVE_BUST_DECAY = 72
@@ -252,7 +297,7 @@ init -5 python:
             self.v = [0.0] * 4
 
         def step(self, dt, p):
-            gain = _lr_clamp(LIVE_BUST_STRENGTH, 0, 200) * .01 * self.gain
+            gain = _lr_clamp(LIVE_BUST_STRENGTH * _motion_level("bust"), 0, 200) * .01 * self.gain
             if not gain:
                 self.reset()
                 return [0.0] * 4
@@ -402,32 +447,60 @@ init -5 python:
 
         def _params(self, t, voice, state):
             # studio.js의 performancePose(자동 연기)와 같은 식
-            a = LIVE_RIG_POWER
-            f = t * _lr_math.pi / 9
+            tempo, angle, sway, nod, _, _ = _LR_STYLE[self.who]
+            a = LIVE_RIG_POWER * _motion_level("motion")
+            f = t * tempo * _lr_math.pi / 9
+            breath = LIVE_RIG_POWER * _motion_level("breath")
+            gesture = .5 + .5 * _lr_math.cos(.37*f)
+            if self.who == "ria":
+                nod *= 1. + .25 * gesture
+            if self.key in ("office_pose01", "casual_pose01") and self.who in ("jihyun", "seoyun"):
+                angle *= .82
             p = {
-                "breath": a * (.78 * _lr_math.sin(4 * f - .6) + .19 * _lr_math.sin(8 * f) + .13 * _lr_math.sin(5 * f)),
-                "tilt": a * (1.72 * _lr_math.sin(2 * f) + .66 * _lr_math.sin(5 * f)),
-                "nod": a * (2.2 * _lr_math.sin(4 * f) + 1.3 * _lr_math.cos(7 * f)) + voice * 2,
-                "sway": a * 8 * _lr_math.sin(2 * f - .6),
+                "breath": breath * (.78 * _lr_math.sin(4 * f - .6) + .19 * _lr_math.sin(8 * f) + .13 * _lr_math.sin(5 * f)),
+                "tilt": a * angle * (1.72 * _lr_math.sin(2 * f) + .66 * _lr_math.sin(5 * f)),
+                "nod": a * nod * (2.2 * _lr_math.sin(4 * f) + 1.3 * _lr_math.cos(7 * f)) + voice * 2 * _motion_level("motion"),
+                "sway": a * sway * 8 * _lr_math.sin(2 * f - .6),
                 "open": self.states[state]["open"],
                 "neck": 0.0, "wrist": 0.0,
             }
             if self.who == "yujin":
                 p["neck"] = a * 1.6 * _lr_math.sin(2 * f - .38)
                 p["wrist"] = a * (.38 if self.meta["pose"] in _YUJIN_ARMS else .23) * _lr_math.sin(4 * f - .84)
-            wind = a * (4.6 * _lr_math.sin(t * _lr_math.pi / 3) + 2.3 * _lr_math.sin(t * 5 * _lr_math.pi / 9))
+            wind = LIVE_RIG_POWER * (4.6 * _lr_math.sin(t * _lr_math.pi / 3) + 2.3 * _lr_math.sin(t * 5 * _lr_math.pi / 9))
             return p, wind
+
+        def _gesture(self, t, layer):
+            zero = (0., 0., 0., 0.)
+            if LIVE_RIG_FORCE is not None:
+                return zero
+            level = _motion_level("motion")
+            if self.who == "jihyun" and layer["sheet"] == "sheet":
+                return (0., 0., -.94 * level * _lr_math.sin(t*1.15), 1.12 * level * _lr_math.sin(t*.74))
+            if self.who == "yujin" and self.key in ("casual_pose02", "office_pose02", "underwear_pose01"):
+                u = (t + 10.) % 13.
+                lift = -3.6 * level * _lr_smooth(0., .48, u) * (1. - _lr_smooth(.62, 1.21, u))
+                if layer["sheet"] == "optics":
+                    return (lift, 0., 0., 0.)
+                if layer["image"] in ("tex_0.png", "tex_5.png", "tex_6.png"):
+                    return (0., lift, 0., 0.)
+            return zero
 
         def render(self, width, height, st, at):
             t = _lr_time.time() - LIVE_RIG_T0
             dt = 0.0 if self.last is None else _lr_clamp(t - self.last, 0.0, 0.1)
-            if self._v006_bust and self.last is not None and not 0 <= t - self.last <= .13:
-                self._v006_bust.reset()
+            if self.last is not None and not 0 <= t - self.last <= .13:
+                self.hair = _LiveHair(self.who, self.meta["hair"])
+                if self._v006_bust:
+                    self._v006_bust.reset()
+                dt = 0.
             self.last = t
             state, voice = self._face_state(t)
             p, wind = self._params(t, voice, state)
-            self.hair.step(dt, p["tilt"], p["nod"], wind)
-            h = self.hair.x
+            spring, damping = _LR_STYLE[self.who][-2:]
+            self.hair.step(dt, p["tilt"], p["nod"], wind, spring=spring, damping=damping)
+            gain = _motion_level("hair")
+            h = [gain * value for value in self.hair.x]
             if LIVE_RIG_FORCE is not None:
                 # 검사용 고정 자세: 브라우저 리그의 기준 프레임과 같은 값으로 그린다.
                 state = self.expression
@@ -455,6 +528,11 @@ init -5 python:
                     cr.blit(renpy.display.im.render_for_texture(layer["basis"], width, height, st, at), (0, 0))
                     cr.add_shader(layer["shader"])
                     cr.add_uniform("u_live_step", layer["step"])
+                    cr.add_uniform("u_live_gesture", self._gesture(t, layer))
+                    pony = 0.
+                    if self.who == "ria" and layer["image"] == "tex_0.png":
+                        pony = _lr_clamp(.38*h[8] + .24*h[17], -7., 7.)
+                    cr.add_uniform("u_live_pony", pony)
                     values = [phi[k] * scale for k, scale in zip(layer["features"], layer["scales"])]
                     values += [0.0] * (-len(values) % 4)
                     for g in range(len(values) // 4):
