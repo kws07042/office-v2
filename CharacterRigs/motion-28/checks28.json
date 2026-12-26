@@ -1,0 +1,1430 @@
+[
+  {
+    "prefix": "jihyun_casual_pose01",
+    "normal": {
+      "count": 1565,
+      "total": 32579,
+      "left": 464,
+      "top": 320,
+      "right": 632,
+      "bottom": 461
+    },
+    "high": {
+      "count": 3068,
+      "total": 86248,
+      "left": 463,
+      "top": 317,
+      "right": 633,
+      "bottom": 465
+    },
+    "hair": {
+      "count": 22431,
+      "total": 2377060,
+      "left": 311,
+      "top": 126,
+      "right": 771,
+      "bottom": 750
+    },
+    "breath": {
+      "count": 77983,
+      "total": 5747949,
+      "left": 274,
+      "top": 38,
+      "right": 771,
+      "bottom": 850
+    },
+    "motion": {
+      "count": 65938,
+      "total": 3793610,
+      "left": 273,
+      "top": 38,
+      "right": 770,
+      "bottom": 869
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "jihyun_casual_pose02",
+    "normal": {
+      "count": 1581,
+      "total": 36230,
+      "left": 464,
+      "top": 317,
+      "right": 630,
+      "bottom": 467
+    },
+    "high": {
+      "count": 3007,
+      "total": 91666,
+      "left": 463,
+      "top": 317,
+      "right": 632,
+      "bottom": 467
+    },
+    "hair": {
+      "count": 26741,
+      "total": 3329563,
+      "left": 311,
+      "top": 126,
+      "right": 768,
+      "bottom": 757
+    },
+    "breath": {
+      "count": 68503,
+      "total": 5091624,
+      "left": 316,
+      "top": 37,
+      "right": 768,
+      "bottom": 844
+    },
+    "motion": {
+      "count": 60165,
+      "total": 3680590,
+      "left": 316,
+      "top": 37,
+      "right": 767,
+      "bottom": 864
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "jihyun_office_pose01",
+    "normal": {
+      "count": 1644,
+      "total": 45197,
+      "left": 473,
+      "top": 313,
+      "right": 627,
+      "bottom": 433
+    },
+    "high": {
+      "count": 2957,
+      "total": 106492,
+      "left": 472,
+      "top": 311,
+      "right": 629,
+      "bottom": 444
+    },
+    "hair": {
+      "count": 23318,
+      "total": 2707344,
+      "left": 296,
+      "top": 125,
+      "right": 768,
+      "bottom": 762
+    },
+    "breath": {
+      "count": 61719,
+      "total": 4360985,
+      "left": 300,
+      "top": 36,
+      "right": 768,
+      "bottom": 869
+    },
+    "motion": {
+      "count": 46891,
+      "total": 2786458,
+      "left": 300,
+      "top": 36,
+      "right": 768,
+      "bottom": 873
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "jihyun_office_pose02",
+    "normal": {
+      "count": 341,
+      "total": 6565,
+      "left": 488,
+      "top": 294,
+      "right": 661,
+      "bottom": 372
+    },
+    "high": {
+      "count": 750,
+      "total": 19389,
+      "left": 485,
+      "top": 294,
+      "right": 662,
+      "bottom": 373
+    },
+    "hair": {
+      "count": 28673,
+      "total": 3423560,
+      "left": 331,
+      "top": 126,
+      "right": 770,
+      "bottom": 759
+    },
+    "breath": {
+      "count": 62300,
+      "total": 4014065,
+      "left": 335,
+      "top": 37,
+      "right": 770,
+      "bottom": 865
+    },
+    "motion": {
+      "count": 44762,
+      "total": 2736971,
+      "left": 339,
+      "top": 37,
+      "right": 770,
+      "bottom": 863
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "jihyun_office_pose03",
+    "normal": {
+      "count": 1119,
+      "total": 27243,
+      "left": 454,
+      "top": 320,
+      "right": 620,
+      "bottom": 409
+    },
+    "high": {
+      "count": 2368,
+      "total": 71534,
+      "left": 447,
+      "top": 318,
+      "right": 634,
+      "bottom": 409
+    },
+    "hair": {
+      "count": 36433,
+      "total": 3991470,
+      "left": 326,
+      "top": 125,
+      "right": 773,
+      "bottom": 764
+    },
+    "breath": {
+      "count": 68412,
+      "total": 4642528,
+      "left": 330,
+      "top": 37,
+      "right": 773,
+      "bottom": 865
+    },
+    "motion": {
+      "count": 46447,
+      "total": 2772436,
+      "left": 332,
+      "top": 37,
+      "right": 772,
+      "bottom": 863
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "jihyun_underwear_pose01",
+    "normal": {
+      "count": 5548,
+      "total": 301796,
+      "left": 465,
+      "top": 359,
+      "right": 643,
+      "bottom": 496
+    },
+    "high": {
+      "count": 7580,
+      "total": 510976,
+      "left": 464,
+      "top": 358,
+      "right": 644,
+      "bottom": 497
+    },
+    "hair": {
+      "count": 18157,
+      "total": 1509657,
+      "left": 316,
+      "top": 100,
+      "right": 790,
+      "bottom": 771
+    },
+    "breath": {
+      "count": 61487,
+      "total": 5466974,
+      "left": 319,
+      "top": 41,
+      "right": 795,
+      "bottom": 927
+    },
+    "motion": {
+      "count": 53749,
+      "total": 3745158,
+      "left": 318,
+      "top": 41,
+      "right": 795,
+      "bottom": 946
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "jihyun_underwear_pose02",
+    "normal": {
+      "count": 4320,
+      "total": 237286,
+      "left": 499,
+      "top": 343,
+      "right": 644,
+      "bottom": 495
+    },
+    "high": {
+      "count": 6075,
+      "total": 418491,
+      "left": 498,
+      "top": 338,
+      "right": 646,
+      "bottom": 496
+    },
+    "hair": {
+      "count": 22670,
+      "total": 1900064,
+      "left": 308,
+      "top": 122,
+      "right": 781,
+      "bottom": 809
+    },
+    "breath": {
+      "count": 65910,
+      "total": 5611822,
+      "left": 311,
+      "top": 40,
+      "right": 781,
+      "bottom": 932
+    },
+    "motion": {
+      "count": 54587,
+      "total": 3708675,
+      "left": 310,
+      "top": 40,
+      "right": 781,
+      "bottom": 943
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "ria_casual_pose01",
+    "normal": {
+      "count": 4918,
+      "total": 148586,
+      "left": 414,
+      "top": 366,
+      "right": 622,
+      "bottom": 499
+    },
+    "high": {
+      "count": 7346,
+      "total": 305912,
+      "left": 412,
+      "top": 363,
+      "right": 628,
+      "bottom": 505
+    },
+    "hair": {
+      "count": 28442,
+      "total": 3825335,
+      "left": 415,
+      "top": 125,
+      "right": 771,
+      "bottom": 632
+    },
+    "breath": {
+      "count": 75730,
+      "total": 5762938,
+      "left": 228,
+      "top": 48,
+      "right": 816,
+      "bottom": 855
+    },
+    "motion": {
+      "count": 105372,
+      "total": 12223370,
+      "left": 225,
+      "top": 47,
+      "right": 816,
+      "bottom": 852
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "ria_casual_pose02",
+    "normal": {
+      "count": 4445,
+      "total": 132301,
+      "left": 418,
+      "top": 369,
+      "right": 612,
+      "bottom": 506
+    },
+    "high": {
+      "count": 6905,
+      "total": 279058,
+      "left": 410,
+      "top": 368,
+      "right": 612,
+      "bottom": 510
+    },
+    "hair": {
+      "count": 31837,
+      "total": 4317086,
+      "left": 416,
+      "top": 125,
+      "right": 771,
+      "bottom": 620
+    },
+    "breath": {
+      "count": 68394,
+      "total": 4793275,
+      "left": 345,
+      "top": 48,
+      "right": 771,
+      "bottom": 854
+    },
+    "motion": {
+      "count": 98132,
+      "total": 11070100,
+      "left": 344,
+      "top": 47,
+      "right": 771,
+      "bottom": 860
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "ria_office_pose01",
+    "normal": {
+      "count": 3800,
+      "total": 129831,
+      "left": 401,
+      "top": 372,
+      "right": 606,
+      "bottom": 493
+    },
+    "high": {
+      "count": 5957,
+      "total": 279480,
+      "left": 398,
+      "top": 369,
+      "right": 611,
+      "bottom": 508
+    },
+    "hair": {
+      "count": 29751,
+      "total": 3970900,
+      "left": 413,
+      "top": 126,
+      "right": 773,
+      "bottom": 624
+    },
+    "breath": {
+      "count": 70911,
+      "total": 5762350,
+      "left": 222,
+      "top": 40,
+      "right": 816,
+      "bottom": 852
+    },
+    "motion": {
+      "count": 94248,
+      "total": 12608347,
+      "left": 220,
+      "top": 39,
+      "right": 817,
+      "bottom": 858
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "ria_office_pose02",
+    "normal": {
+      "count": 4511,
+      "total": 167120,
+      "left": 413,
+      "top": 364,
+      "right": 620,
+      "bottom": 489
+    },
+    "high": {
+      "count": 6740,
+      "total": 347220,
+      "left": 413,
+      "top": 361,
+      "right": 620,
+      "bottom": 491
+    },
+    "hair": {
+      "count": 32506,
+      "total": 3888347,
+      "left": 319,
+      "top": 126,
+      "right": 796,
+      "bottom": 605
+    },
+    "breath": {
+      "count": 73989,
+      "total": 6133048,
+      "left": 261,
+      "top": 40,
+      "right": 796,
+      "bottom": 833
+    },
+    "motion": {
+      "count": 97660,
+      "total": 13269925,
+      "left": 259,
+      "top": 38,
+      "right": 796,
+      "bottom": 860
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "ria_office_pose03",
+    "normal": {
+      "count": 3949,
+      "total": 130746,
+      "left": 416,
+      "top": 368,
+      "right": 609,
+      "bottom": 491
+    },
+    "high": {
+      "count": 6075,
+      "total": 280187,
+      "left": 413,
+      "top": 366,
+      "right": 619,
+      "bottom": 500
+    },
+    "hair": {
+      "count": 31854,
+      "total": 4404211,
+      "left": 410,
+      "top": 120,
+      "right": 772,
+      "bottom": 607
+    },
+    "breath": {
+      "count": 66021,
+      "total": 4965813,
+      "left": 371,
+      "top": 40,
+      "right": 772,
+      "bottom": 858
+    },
+    "motion": {
+      "count": 90226,
+      "total": 11390880,
+      "left": 369,
+      "top": 38,
+      "right": 772,
+      "bottom": 865
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "ria_underwear_pose01",
+    "normal": {
+      "count": 4641,
+      "total": 202675,
+      "left": 428,
+      "top": 389,
+      "right": 616,
+      "bottom": 520
+    },
+    "high": {
+      "count": 6369,
+      "total": 370133,
+      "left": 426,
+      "top": 386,
+      "right": 618,
+      "bottom": 520
+    },
+    "hair": {
+      "count": 22008,
+      "total": 2012314,
+      "left": 417,
+      "top": 131,
+      "right": 769,
+      "bottom": 628
+    },
+    "breath": {
+      "count": 63402,
+      "total": 5547260,
+      "left": 277,
+      "top": 52,
+      "right": 769,
+      "bottom": 927
+    },
+    "motion": {
+      "count": 86459,
+      "total": 11823015,
+      "left": 274,
+      "top": 51,
+      "right": 769,
+      "bottom": 962
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "ria_underwear_pose02",
+    "normal": {
+      "count": 4529,
+      "total": 188146,
+      "left": 421,
+      "top": 393,
+      "right": 614,
+      "bottom": 511
+    },
+    "high": {
+      "count": 6037,
+      "total": 345908,
+      "left": 421,
+      "top": 390,
+      "right": 616,
+      "bottom": 515
+    },
+    "hair": {
+      "count": 29915,
+      "total": 2911097,
+      "left": 319,
+      "top": 124,
+      "right": 771,
+      "bottom": 662
+    },
+    "breath": {
+      "count": 67437,
+      "total": 5610923,
+      "left": 317,
+      "top": 46,
+      "right": 771,
+      "bottom": 951
+    },
+    "motion": {
+      "count": 92434,
+      "total": 11766331,
+      "left": 314,
+      "top": 45,
+      "right": 771,
+      "bottom": 964
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "seoyun_casual_pose01",
+    "normal": {
+      "count": 1994,
+      "total": 66383,
+      "left": 436,
+      "top": 339,
+      "right": 570,
+      "bottom": 487
+    },
+    "high": {
+      "count": 3650,
+      "total": 147348,
+      "left": 434,
+      "top": 336,
+      "right": 571,
+      "bottom": 489
+    },
+    "hair": {
+      "count": 33029,
+      "total": 3354962,
+      "left": 270,
+      "top": 115,
+      "right": 784,
+      "bottom": 662
+    },
+    "breath": {
+      "count": 80145,
+      "total": 5500409,
+      "left": 274,
+      "top": 36,
+      "right": 784,
+      "bottom": 852
+    },
+    "motion": {
+      "count": 83738,
+      "total": 4320044,
+      "left": 274,
+      "top": 36,
+      "right": 784,
+      "bottom": 870
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "seoyun_casual_pose02",
+    "normal": {
+      "count": 2199,
+      "total": 70529,
+      "left": 448,
+      "top": 356,
+      "right": 605,
+      "bottom": 474
+    },
+    "high": {
+      "count": 4462,
+      "total": 163514,
+      "left": 436,
+      "top": 353,
+      "right": 605,
+      "bottom": 475
+    },
+    "hair": {
+      "count": 33460,
+      "total": 3326988,
+      "left": 270,
+      "top": 117,
+      "right": 784,
+      "bottom": 661
+    },
+    "breath": {
+      "count": 78571,
+      "total": 5602462,
+      "left": 274,
+      "top": 36,
+      "right": 784,
+      "bottom": 861
+    },
+    "motion": {
+      "count": 72155,
+      "total": 3987575,
+      "left": 274,
+      "top": 36,
+      "right": 784,
+      "bottom": 868
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "seoyun_office_pose01",
+    "normal": {
+      "count": 1961,
+      "total": 68079,
+      "left": 421,
+      "top": 327,
+      "right": 570,
+      "bottom": 444
+    },
+    "high": {
+      "count": 2908,
+      "total": 142637,
+      "left": 420,
+      "top": 326,
+      "right": 571,
+      "bottom": 444
+    },
+    "hair": {
+      "count": 28567,
+      "total": 2318633,
+      "left": 262,
+      "top": 119,
+      "right": 788,
+      "bottom": 662
+    },
+    "breath": {
+      "count": 75431,
+      "total": 5854138,
+      "left": 265,
+      "top": 40,
+      "right": 788,
+      "bottom": 866
+    },
+    "motion": {
+      "count": 56302,
+      "total": 3531172,
+      "left": 265,
+      "top": 40,
+      "right": 788,
+      "bottom": 887
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "seoyun_office_pose02",
+    "normal": {
+      "count": 3001,
+      "total": 93177,
+      "left": 417,
+      "top": 327,
+      "right": 621,
+      "bottom": 448
+    },
+    "high": {
+      "count": 4488,
+      "total": 194626,
+      "left": 415,
+      "top": 326,
+      "right": 628,
+      "bottom": 453
+    },
+    "hair": {
+      "count": 28542,
+      "total": 2308394,
+      "left": 262,
+      "top": 121,
+      "right": 788,
+      "bottom": 662
+    },
+    "breath": {
+      "count": 75792,
+      "total": 5667813,
+      "left": 265,
+      "top": 40,
+      "right": 788,
+      "bottom": 866
+    },
+    "motion": {
+      "count": 55607,
+      "total": 3631342,
+      "left": 266,
+      "top": 40,
+      "right": 788,
+      "bottom": 891
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "seoyun_office_pose03",
+    "normal": {
+      "count": 1973,
+      "total": 60422,
+      "left": 478,
+      "top": 347,
+      "right": 622,
+      "bottom": 452
+    },
+    "high": {
+      "count": 3056,
+      "total": 129226,
+      "left": 473,
+      "top": 339,
+      "right": 627,
+      "bottom": 457
+    },
+    "hair": {
+      "count": 18681,
+      "total": 1441901,
+      "left": 262,
+      "top": 121,
+      "right": 775,
+      "bottom": 657
+    },
+    "breath": {
+      "count": 80870,
+      "total": 6229091,
+      "left": 265,
+      "top": 40,
+      "right": 784,
+      "bottom": 866
+    },
+    "motion": {
+      "count": 60933,
+      "total": 3885341,
+      "left": 266,
+      "top": 40,
+      "right": 784,
+      "bottom": 887
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "seoyun_underwear_pose01",
+    "normal": {
+      "count": 4482,
+      "total": 212043,
+      "left": 417,
+      "top": 362,
+      "right": 597,
+      "bottom": 502
+    },
+    "high": {
+      "count": 6408,
+      "total": 383446,
+      "left": 415,
+      "top": 360,
+      "right": 598,
+      "bottom": 502
+    },
+    "hair": {
+      "count": 22022,
+      "total": 1551990,
+      "left": 271,
+      "top": 122,
+      "right": 790,
+      "bottom": 706
+    },
+    "breath": {
+      "count": 76932,
+      "total": 6265482,
+      "left": 271,
+      "top": 41,
+      "right": 790,
+      "bottom": 946
+    },
+    "motion": {
+      "count": 63630,
+      "total": 4348673,
+      "left": 270,
+      "top": 40,
+      "right": 790,
+      "bottom": 936
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "seoyun_underwear_pose02",
+    "normal": {
+      "count": 3875,
+      "total": 168292,
+      "left": 452,
+      "top": 377,
+      "right": 629,
+      "bottom": 504
+    },
+    "high": {
+      "count": 5498,
+      "total": 309638,
+      "left": 450,
+      "top": 376,
+      "right": 630,
+      "bottom": 504
+    },
+    "hair": {
+      "count": 22847,
+      "total": 1936927,
+      "left": 237,
+      "top": 119,
+      "right": 796,
+      "bottom": 724
+    },
+    "breath": {
+      "count": 74655,
+      "total": 6462904,
+      "left": 239,
+      "top": 30,
+      "right": 796,
+      "bottom": 928
+    },
+    "motion": {
+      "count": 61106,
+      "total": 4026292,
+      "left": 239,
+      "top": 30,
+      "right": 796,
+      "bottom": 923
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "yujin_casual_pose01",
+    "normal": {
+      "count": 2623,
+      "total": 75905,
+      "left": 448,
+      "top": 366,
+      "right": 601,
+      "bottom": 477
+    },
+    "high": {
+      "count": 4197,
+      "total": 164340,
+      "left": 447,
+      "top": 364,
+      "right": 602,
+      "bottom": 483
+    },
+    "hair": {
+      "count": 9824,
+      "total": 1201577,
+      "left": 412,
+      "top": 117,
+      "right": 642,
+      "bottom": 278
+    },
+    "breath": {
+      "count": 72157,
+      "total": 5274865,
+      "left": 316,
+      "top": 45,
+      "right": 742,
+      "bottom": 864
+    },
+    "motion": {
+      "count": 76472,
+      "total": 6187799,
+      "left": 315,
+      "top": 45,
+      "right": 743,
+      "bottom": 860
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "yujin_casual_pose02",
+    "normal": {
+      "count": 3171,
+      "total": 89265,
+      "left": 449,
+      "top": 360,
+      "right": 613,
+      "bottom": 475
+    },
+    "high": {
+      "count": 5306,
+      "total": 197450,
+      "left": 447,
+      "top": 352,
+      "right": 618,
+      "bottom": 481
+    },
+    "hair": {
+      "count": 8328,
+      "total": 1036003,
+      "left": 421,
+      "top": 117,
+      "right": 642,
+      "bottom": 278
+    },
+    "breath": {
+      "count": 76483,
+      "total": 5379646,
+      "left": 278,
+      "top": 45,
+      "right": 742,
+      "bottom": 863
+    },
+    "motion": {
+      "count": 80523,
+      "total": 6788090,
+      "left": 278,
+      "top": 45,
+      "right": 743,
+      "bottom": 862
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "yujin_office_pose01",
+    "normal": {
+      "count": 2436,
+      "total": 79654,
+      "left": 441,
+      "top": 355,
+      "right": 631,
+      "bottom": 477
+    },
+    "high": {
+      "count": 3886,
+      "total": 170546,
+      "left": 440,
+      "top": 350,
+      "right": 633,
+      "bottom": 478
+    },
+    "hair": {
+      "count": 9464,
+      "total": 1093339,
+      "left": 421,
+      "top": 123,
+      "right": 643,
+      "bottom": 283
+    },
+    "breath": {
+      "count": 68213,
+      "total": 5288378,
+      "left": 328,
+      "top": 43,
+      "right": 743,
+      "bottom": 856
+    },
+    "motion": {
+      "count": 68400,
+      "total": 6394324,
+      "left": 327,
+      "top": 43,
+      "right": 744,
+      "bottom": 853
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "yujin_office_pose02",
+    "normal": {
+      "count": 2618,
+      "total": 85666,
+      "left": 436,
+      "top": 355,
+      "right": 614,
+      "bottom": 477
+    },
+    "high": {
+      "count": 4165,
+      "total": 182481,
+      "left": 436,
+      "top": 354,
+      "right": 618,
+      "bottom": 478
+    },
+    "hair": {
+      "count": 8332,
+      "total": 975129,
+      "left": 426,
+      "top": 123,
+      "right": 643,
+      "bottom": 283
+    },
+    "breath": {
+      "count": 76199,
+      "total": 5760073,
+      "left": 277,
+      "top": 43,
+      "right": 743,
+      "bottom": 857
+    },
+    "motion": {
+      "count": 76635,
+      "total": 7353236,
+      "left": 277,
+      "top": 43,
+      "right": 744,
+      "bottom": 851
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "yujin_office_pose03",
+    "normal": {
+      "count": 2521,
+      "total": 77464,
+      "left": 429,
+      "top": 356,
+      "right": 612,
+      "bottom": 493
+    },
+    "high": {
+      "count": 4178,
+      "total": 170660,
+      "left": 428,
+      "top": 355,
+      "right": 629,
+      "bottom": 494
+    },
+    "hair": {
+      "count": 9184,
+      "total": 1047509,
+      "left": 425,
+      "top": 120,
+      "right": 644,
+      "bottom": 282
+    },
+    "breath": {
+      "count": 67309,
+      "total": 4608012,
+      "left": 371,
+      "top": 45,
+      "right": 673,
+      "bottom": 866
+    },
+    "motion": {
+      "count": 74182,
+      "total": 6134151,
+      "left": 370,
+      "top": 45,
+      "right": 673,
+      "bottom": 854
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "yujin_underwear_pose01",
+    "normal": {
+      "count": 5705,
+      "total": 332037,
+      "left": 427,
+      "top": 364,
+      "right": 634,
+      "bottom": 510
+    },
+    "high": {
+      "count": 7431,
+      "total": 572772,
+      "left": 427,
+      "top": 357,
+      "right": 636,
+      "bottom": 514
+    },
+    "hair": {
+      "count": 5964,
+      "total": 490277,
+      "left": 341,
+      "top": 112,
+      "right": 676,
+      "bottom": 347
+    },
+    "breath": {
+      "count": 61453,
+      "total": 6601311,
+      "left": 310,
+      "top": 36,
+      "right": 764,
+      "bottom": 948
+    },
+    "motion": {
+      "count": 58056,
+      "total": 6107315,
+      "left": 309,
+      "top": 36,
+      "right": 764,
+      "bottom": 956
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  },
+  {
+    "prefix": "yujin_underwear_pose02",
+    "normal": {
+      "count": 3427,
+      "total": 175401,
+      "left": 430,
+      "top": 358,
+      "right": 620,
+      "bottom": 484
+    },
+    "high": {
+      "count": 4695,
+      "total": 319285,
+      "left": 429,
+      "top": 351,
+      "right": 624,
+      "bottom": 487
+    },
+    "hair": {
+      "count": 7053,
+      "total": 710390,
+      "left": 398,
+      "top": 106,
+      "right": 658,
+      "bottom": 347
+    },
+    "breath": {
+      "count": 56734,
+      "total": 6093451,
+      "left": 379,
+      "top": 43,
+      "right": 668,
+      "bottom": 939
+    },
+    "motion": {
+      "count": 53298,
+      "total": 5549522,
+      "left": 379,
+      "top": 42,
+      "right": 668,
+      "bottom": 946
+    },
+    "neutral": {
+      "count": 0,
+      "total": 0,
+      "left": 1040,
+      "top": 1560,
+      "right": 0,
+      "bottom": 0
+    }
+  }
+]
