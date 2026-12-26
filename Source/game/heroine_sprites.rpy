@@ -271,7 +271,30 @@ init -4 python:
             return mode
         return "normal"
 
+    # Limit the live outfit to the lines immediately after a completed event.
+    # Keep the regular wardrobe, pose history, and replay screens untouched.
+    def begin_after_rig(who, slot, variant):
+        st = renpy.store
+        pose = {"r07": "pose01", "r12": "pose02"}.get(slot)
+        key = who + "_" + slot + ":" + variant
+        if (pose and st.event_main_reached and st.dialogue_cg_mode
+                and st.event_presentations.get(key, {}).get("status") == "completed"
+                and live_rig_ready(who, "underwear", pose)):
+            st.after_rig = (who, pose, st.location, st.chapter)
+            st.dialogue_cg_mode = False
+
+    def end_after_rig():
+        st = renpy.store
+        if st.after_rig:
+            st.dialogue_cg_mode = st.dialogue_cg_location == st.location
+            st.after_rig = None
+
     def heroine_sprite_path(who, place=None):
+        active = renpy.store.after_rig
+        if (active and active[0] == who and active[2] == (_hs_place() if place is None else place)
+                and active[3] == renpy.store.chapter and live_rig_ready(who, "underwear", active[1])):
+            expression = heroine_resolve_face(heroine_face(who), "underwear", active[1], who)
+            return "images/characters/%s/%s_underwear_%s_%s.png" % (who, who, active[1], expression)
         outfit = heroine_outfit(who, place)
         wanted = heroine_face(who)
         locked = renpy.store.heroine_face_lock.get(who) == wanted
@@ -379,3 +402,5 @@ init -4 python:
         return Transform(path, zoom=zoom, yoffset=dy), None
 
 image heroine stage sprite = DynamicDisplayable(heroine_sprite_display)
+
+default after_rig = None

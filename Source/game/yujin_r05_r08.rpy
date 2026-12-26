@@ -296,9 +296,11 @@ label yujin_r07:
             call event_sequence("yujin_r07", "casual")
             if not event_main_reached:
                 "(장면 생략 · 시간이 흐릅니다.)"
+            $ begin_after_rig("yujin", "r07", "casual")
             $ remember("yujin_r07_pace", "shared")
             y "내일 아침엔 제가 커튼 열어도 돼요? 빛 보여 드리고 싶어서요."
             d "네. 전 그때도 옆에서 같이 볼게요."
+            $ end_after_rig()
         "오늘은 집에 간다.":
             d "오늘은 집에 가서 쉴게요. 또 만나고 싶은 건 그대로예요."
             y "네. 그럼 내일 제가 연락해도 되죠? 오늘 보여 드린 그림 얘기 좀 더 하고 싶어요."

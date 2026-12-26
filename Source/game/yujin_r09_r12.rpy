@@ -459,9 +459,11 @@ label yujin_r12:
             call event_sequence("yujin_r12", "special")
             if not event_main_reached:
                 "(장면 생략 · 시간이 흐릅니다.)"
+            $ begin_after_rig("yujin", "r12", "special")
             $ remember("yujin_r12_intimacy", "shared")
             y "어제는 말 다 쓰고 나서도 보내기를 못 눌렀거든요. 오늘은 그냥 옆에 있네요."
             d "나도. 지금은 답장 고를 시간도 필요 없네."
+            $ end_after_rig()
         "오늘은 집에 간다.":
             $ location = "같은 목요일 밤 · 정류장"
             d "오늘은 집에서 쉴게. 다음엔 막차 시간 안 보고 올게."

@@ -338,6 +338,7 @@ label jihyun_private_evening(slot, outfit):
             call event_sequence("jihyun_" + slot, outfit)
             if not event_main_reached:
                 "(장면 생략 · 시간이 흐릅니다.)"
+            $ begin_after_rig("jihyun", slot, outfit)
             $ remember("jihyun_" + slot + "_pace", "shared")
             if slot == "r07":
                 j "다음엔 회의 끝나고 꽁해 있지 말고, 그냥 보고 싶다고 하고 부를게."
@@ -349,6 +350,7 @@ label jihyun_private_evening(slot, outfit):
             else:
                 j "아까 같이 있고 싶다고 했을 때, 대답 정말 기다렸어."
                 d "저도 돌아갈 생각 안 하고 있었어요. 말로는 조금 늦게 했네요."
+            $ end_after_rig()
         "오늘은 집에 간다.":
             d "오늘은 집에 가서 쉴래요. 또 보고 싶은 건 그대로예요."
             j "알겠어. 문 앞까지 같이 가. 다음 약속도 거기서 정하고."

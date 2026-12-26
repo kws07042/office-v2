@@ -115,8 +115,10 @@ testsuite rig_face_checks:
         run Start("live_rig_gallery")
         pause 1.0
         # 옷만 바꾼 의상(LIVE_RIG_BASE)은 다른 포즈의 리그를 빌려 쓰므로 이 개수에 넣지 않는다.
-        assert eval sorted(k for k in LIVE_RIG_FILES if k not in LIVE_RIG_BASE) == sorted((k.split("_", 1)[0], k.split("_", 1)[1]) for k in RIG_PARTS)
-        assert eval len([k for k in LIVE_RIG_FILES if k not in LIVE_RIG_BASE]) == 20
+        $ store.expected_base = {tuple(k.split("_", 1)) for k in RIG_PARTS}
+        $ store.expected_v006 = {(w, "underwear_" + p) for w in HEROINES for p in ("pose01", "pose02")}
+        assert eval len(expected_base) == 20 and len(expected_v006) == 8
+        assert eval set(LIVE_RIG_FILES) - set(LIVE_RIG_BASE) == expected_base | expected_v006
         $ store.rig_gallery_rig = live_rig_for("ria", "casual", "pose01", "smile"); renpy.restart_interaction()
         pause 0.3
         $ store.rig_gallery_rig = live_rig_for("ria", "casual", "pose02", "smile"); renpy.restart_interaction()
@@ -157,8 +159,92 @@ testsuite rig_face_checks:
         pause 0.3
         $ store.rig_gallery_rig = live_rig_for("seoyun", "office", "pose03", "smile"); renpy.restart_interaction()
         pause 0.3
-        assert eval len(_live_rigs) == 20
+        assert eval expected_base.issubset(_live_rigs)
         screenshot "rig-live-gallery-last.png"
+
+    testcase after_event_outfits:
+        run Start("live_rig_gallery")
+        pause 0.4
+        $ store.location = "토요일 저녁 · 집"; store.cream_focus = "seoyun"; store.cream_focus_place = None; store.event_main_reached = True
+        $ dialogue_cg_begin(); event_finish("seoyun_r07", "casual", "skipped_presentation"); begin_after_rig("seoyun", "r07", "casual")
+        assert eval after_rig is None and dialogue_cg_mode
+        $ event_finish("seoyun_r07", "casual", "completed"); begin_after_rig("seoyun", "r07", "casual")
+        assert eval heroine_sprite_visible() and "_underwear_pose01_" in heroine_sprite_path("seoyun")
+        $ store.rig_gallery_rig = heroine_sprite_display(0., 0.)[0].child; renpy.restart_interaction()
+        pause 0.5
+        assert eval rig_gallery_rig._v006_bust is not None and rig_gallery_rig._v006_bust.last_input is not None
+        $ end_after_rig()
+        assert eval after_rig is None and dialogue_cg_mode and "_underwear_" not in heroine_sprite_path("seoyun")
+        $ store.location = "토요일 저녁 · 집"; store.cream_focus = "seoyun"; store.cream_focus_place = None; store.event_main_reached = True
+        $ dialogue_cg_begin(); event_finish("seoyun_r12", "special", "skipped_presentation"); begin_after_rig("seoyun", "r12", "special")
+        assert eval after_rig is None and dialogue_cg_mode
+        $ event_finish("seoyun_r12", "special", "completed"); begin_after_rig("seoyun", "r12", "special")
+        assert eval heroine_sprite_visible() and "_underwear_pose02_" in heroine_sprite_path("seoyun")
+        $ store.rig_gallery_rig = heroine_sprite_display(0., 0.)[0].child; renpy.restart_interaction()
+        pause 0.5
+        assert eval rig_gallery_rig._v006_bust is not None and rig_gallery_rig._v006_bust.last_input is not None
+        $ end_after_rig()
+        assert eval after_rig is None and dialogue_cg_mode and "_underwear_" not in heroine_sprite_path("seoyun")
+        $ store.location = "토요일 저녁 · 집"; store.cream_focus = "jihyun"; store.cream_focus_place = None; store.event_main_reached = True
+        $ dialogue_cg_begin(); event_finish("jihyun_r07", "casual", "skipped_presentation"); begin_after_rig("jihyun", "r07", "casual")
+        assert eval after_rig is None and dialogue_cg_mode
+        $ event_finish("jihyun_r07", "casual", "completed"); begin_after_rig("jihyun", "r07", "casual")
+        assert eval heroine_sprite_visible() and "_underwear_pose01_" in heroine_sprite_path("jihyun")
+        $ store.rig_gallery_rig = heroine_sprite_display(0., 0.)[0].child; renpy.restart_interaction()
+        pause 0.5
+        assert eval rig_gallery_rig._v006_bust is not None and rig_gallery_rig._v006_bust.last_input is not None
+        $ end_after_rig()
+        assert eval after_rig is None and dialogue_cg_mode and "_underwear_" not in heroine_sprite_path("jihyun")
+        $ store.location = "토요일 저녁 · 집"; store.cream_focus = "jihyun"; store.cream_focus_place = None; store.event_main_reached = True
+        $ dialogue_cg_begin(); event_finish("jihyun_r12", "special", "skipped_presentation"); begin_after_rig("jihyun", "r12", "special")
+        assert eval after_rig is None and dialogue_cg_mode
+        $ event_finish("jihyun_r12", "special", "completed"); begin_after_rig("jihyun", "r12", "special")
+        assert eval heroine_sprite_visible() and "_underwear_pose02_" in heroine_sprite_path("jihyun")
+        $ store.rig_gallery_rig = heroine_sprite_display(0., 0.)[0].child; renpy.restart_interaction()
+        pause 0.5
+        assert eval rig_gallery_rig._v006_bust is not None and rig_gallery_rig._v006_bust.last_input is not None
+        $ end_after_rig()
+        assert eval after_rig is None and dialogue_cg_mode and "_underwear_" not in heroine_sprite_path("jihyun")
+        $ store.location = "토요일 저녁 · 집"; store.cream_focus = "ria"; store.cream_focus_place = None; store.event_main_reached = True
+        $ dialogue_cg_begin(); event_finish("ria_r07", "casual", "skipped_presentation"); begin_after_rig("ria", "r07", "casual")
+        assert eval after_rig is None and dialogue_cg_mode
+        $ event_finish("ria_r07", "casual", "completed"); begin_after_rig("ria", "r07", "casual")
+        assert eval heroine_sprite_visible() and "_underwear_pose01_" in heroine_sprite_path("ria")
+        $ store.rig_gallery_rig = heroine_sprite_display(0., 0.)[0].child; renpy.restart_interaction()
+        pause 0.5
+        assert eval rig_gallery_rig._v006_bust is not None and rig_gallery_rig._v006_bust.last_input is not None
+        $ end_after_rig()
+        assert eval after_rig is None and dialogue_cg_mode and "_underwear_" not in heroine_sprite_path("ria")
+        $ store.location = "토요일 저녁 · 집"; store.cream_focus = "ria"; store.cream_focus_place = None; store.event_main_reached = True
+        $ dialogue_cg_begin(); event_finish("ria_r12", "special", "skipped_presentation"); begin_after_rig("ria", "r12", "special")
+        assert eval after_rig is None and dialogue_cg_mode
+        $ event_finish("ria_r12", "special", "completed"); begin_after_rig("ria", "r12", "special")
+        assert eval heroine_sprite_visible() and "_underwear_pose02_" in heroine_sprite_path("ria")
+        $ store.rig_gallery_rig = heroine_sprite_display(0., 0.)[0].child; renpy.restart_interaction()
+        pause 0.5
+        assert eval rig_gallery_rig._v006_bust is not None and rig_gallery_rig._v006_bust.last_input is not None
+        $ end_after_rig()
+        assert eval after_rig is None and dialogue_cg_mode and "_underwear_" not in heroine_sprite_path("ria")
+        $ store.location = "토요일 저녁 · 집"; store.cream_focus = "yujin"; store.cream_focus_place = None; store.event_main_reached = True
+        $ dialogue_cg_begin(); event_finish("yujin_r07", "casual", "skipped_presentation"); begin_after_rig("yujin", "r07", "casual")
+        assert eval after_rig is None and dialogue_cg_mode
+        $ event_finish("yujin_r07", "casual", "completed"); begin_after_rig("yujin", "r07", "casual")
+        assert eval heroine_sprite_visible() and "_underwear_pose01_" in heroine_sprite_path("yujin")
+        $ store.rig_gallery_rig = heroine_sprite_display(0., 0.)[0].child; renpy.restart_interaction()
+        pause 0.5
+        assert eval rig_gallery_rig._v006_bust is not None and rig_gallery_rig._v006_bust.last_input is not None
+        $ end_after_rig()
+        assert eval after_rig is None and dialogue_cg_mode and "_underwear_" not in heroine_sprite_path("yujin")
+        $ store.location = "토요일 저녁 · 집"; store.cream_focus = "yujin"; store.cream_focus_place = None; store.event_main_reached = True
+        $ dialogue_cg_begin(); event_finish("yujin_r12", "special", "skipped_presentation"); begin_after_rig("yujin", "r12", "special")
+        assert eval after_rig is None and dialogue_cg_mode
+        $ event_finish("yujin_r12", "special", "completed"); begin_after_rig("yujin", "r12", "special")
+        assert eval heroine_sprite_visible() and "_underwear_pose02_" in heroine_sprite_path("yujin")
+        $ store.rig_gallery_rig = heroine_sprite_display(0., 0.)[0].child; renpy.restart_interaction()
+        pause 0.5
+        assert eval rig_gallery_rig._v006_bust is not None and rig_gallery_rig._v006_bust.last_input is not None
+        $ end_after_rig()
+        assert eval after_rig is None and dialogue_cg_mode and "_underwear_" not in heroine_sprite_path("yujin")
 
     teardown:
         exit

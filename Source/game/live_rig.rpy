@@ -236,6 +236,58 @@ init -5 python:
         f += [b - rest[k] for k, b in enumerate(bones)]
         return f
 
+    # v006 only. Percent values are independent of LIVE_RIG_POWER.
+    LIVE_BUST_STRENGTH = 100
+    LIVE_BUST_ELASTICITY = 100
+    LIVE_BUST_DECAY = 72
+
+    class _V006BustSpring:
+        def __init__(self, gain):
+            self.gain = gain
+            self.reset()
+
+        def reset(self):
+            self.last_input = None
+            self.x = [0.0] * 4
+            self.v = [0.0] * 4
+
+        def step(self, dt, p):
+            gain = _lr_clamp(LIVE_BUST_STRENGTH, 0, 200) * .01 * self.gain
+            if not gain:
+                self.reset()
+                return [0.0] * 4
+            target = [p["sway"], p["breath"], p["nod"], p["tilt"]]
+            if self.last_input is None or dt > .13:
+                self.reset()
+                self.last_input = target
+            count = int(_lr_math.ceil(dt * 120))
+            if count > 0:
+                ds = dt / count
+                delta = [(b - a) / count for a, b in zip(self.last_input, target)]
+                rate = _lr_math.sqrt(_lr_clamp(LIVE_BUST_ELASTICITY, 55, 150) / 100.0)
+                damp = _lr_clamp(LIVE_BUST_DECAY, 50, 110) * .01
+                for j in range(1, count + 1):
+                    breath = self.last_input[1] + j * delta[1]
+                    tilt = self.last_input[3] + j * delta[3]
+                    for k in range(4):
+                        sign = -1 if k < 2 else 1
+                        if k % 2:
+                            freq = 13.6
+                            aim = -4.45 * breath + sign * .153 * tilt
+                            lag = 5.4 * delta[1] - .20 * delta[2]
+                        else:
+                            freq = 11.9
+                            aim = .90 * sign * breath + .18 * tilt
+                            lag = -.46 * delta[0] - .16 * delta[3]
+                        w = freq * rate * (1 + sign * .023)
+                        x = self.x[k] + lag
+                        self.v[k] += (w * w * (aim - x) - 2 * w * damp * self.v[k]) * ds
+                        self.x[k] = x + ds * self.v[k]
+                self.last_input = target
+            return [limit * _lr_math.tanh(gain * x / limit) for x, limit in zip(self.x, (8, 11, 8, 11))]
+
+
+
     class LiveRig(renpy.Displayable):
         """한 히로인·한 포즈의 실시간 리그. 상태(머리카락·깜빡임 일정)를 가지므로 포즈마다 한 개만 만들어 재사용한다."""
 
@@ -265,7 +317,14 @@ init -5 python:
             self.blink_at = -10.0
             self.blinks = 0  # 검사용: 깜빡인 횟수
             self.images = {}
-            self.layers = [self._build(rec) for rec in self.meta["layers"]]
+            # The normal layer stays available for engines without v006 support.
+            layers = list(self.meta["layers"])
+            motion = self.meta.get("v006_bust")
+            self._v006_bust = None
+            if motion:
+                layers[0] = dict(layers[0], **motion["coefficients"])
+                self._v006_bust = _V006BustSpring(motion["gain"])
+            self.layers = [self._build(rec) for rec in layers]
 
         def _image(self, path):
             d = self.images.get(path)
@@ -362,6 +421,8 @@ init -5 python:
         def render(self, width, height, st, at):
             t = _lr_time.time() - LIVE_RIG_T0
             dt = 0.0 if self.last is None else _lr_clamp(t - self.last, 0.0, 0.1)
+            if self._v006_bust and self.last is not None and not 0 <= t - self.last <= .13:
+                self._v006_bust.reset()
             self.last = t
             state, voice = self._face_state(t)
             p, wind = self._params(t, voice, state)
@@ -374,6 +435,12 @@ init -5 python:
                 p.update(LIVE_RIG_FORCE.get("p", {}))
                 h = LIVE_RIG_FORCE.get("h", h)
             phi = live_features(self.meta, p, h)
+            if self._v006_bust:
+                if LIVE_RIG_FORCE is not None:
+                    self._v006_bust.reset()
+                    phi.extend([0.0] * 4)
+                else:
+                    phi.extend(self._v006_bust.step(dt, p))
             rv = renpy.Render(self.view[2], self.view[3])
             for layer in self.layers:
                 if layer["sheet"]:

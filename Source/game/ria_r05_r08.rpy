@@ -334,9 +334,11 @@ label ria_r07:
             call event_sequence("ria_r07", "casual")
             if not event_main_reached:
                 "(장면 생략 · 시간이 흐릅니다.)"
+            $ begin_after_rig("ria", "r07", "casual")
             r "[ri('비 그쳤다. 아까부터 안 들리더라.', '비 그쳤네요. 아까부터 안 들리더라고요.')]"
             d "[ri('난 시계도 안 봤네.', '저는 시계도 안 봤네요.')]"
             r "[ri('오늘은 안 봐도 돼. 아침 메뉴만 같이 정하고.', '오늘은 안 보셔도 돼요. 아침 메뉴만 같이 정하고요.')]"
+            $ end_after_rig()
             $ remember("ria_r07_intimacy", "shared")
             $ remember("ria_r07_stayed")
         "차만 마시고 돌아간다.":

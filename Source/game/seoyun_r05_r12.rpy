@@ -195,6 +195,7 @@ label seoyun_private_evening(slot, outfit):
             call event_sequence("seoyun_" + slot, outfit)
             if not event_main_reached:
                 "(장면 생략 · 시간이 흐릅니다.)"
+            $ begin_after_rig("seoyun", slot, outfit)
             $ remember("seoyun_" + slot + "_pace", "shared")
             if slot == "r07":
                 s "아까 내가 너 붙잡으러 갔을 때 있잖아. 그때 벌써 손 잡고 싶었어."
@@ -206,6 +207,7 @@ label seoyun_private_evening(slot, outfit):
             else:
                 s "오늘은 더 같이 있고 싶다고 내 입으로 말하니까 좋네. 다음 약속도 나 혼자 기다리진 않을게."
                 d "네. 다음 약속은 제가 먼저 잡을게요. 오늘은 여기 좀 더 있을래요."
+            $ end_after_rig()
         "오늘은 집에 간다.":
             d "오늘은 집에서 쉬고 싶어요. 다음에도 보고 싶다는 마음은 같아요."
             s "응. 집에 가서 푹 쉬어. 다음엔 내가 보고 싶다고 연락할게~"
