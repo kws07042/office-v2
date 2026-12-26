@@ -45,6 +45,36 @@ class Hair{
   }
  }
 }
+// Low-pass the alpha contour along its tangent before animated resampling.
+function fringeCoverage(img){
+ const cv=document.createElement('canvas'),w=cv.width=img.width,h=cv.height=img.height
+ const ctx=cv.getContext('2d')
+ ctx.drawImage(img,0,0)
+ const rgba=ctx.getImageData(0,0,w,h),a=rgba.data,p=a.slice(),r=w*4
+ for(let y=3;y<h-3;y++)for(let x=3;x<w-3;x++){
+  const i=(y*w+x)*4+3
+  const dx=2*(p[i+4]-p[i-4])+p[i+r+4]+p[i-r+4]-p[i+r-4]-p[i-r-4]
+  const dy=2*(p[i+r]-p[i-r])+p[i+r+4]+p[i+r-4]-p[i-r+4]-p[i-r-4]
+  const m=Math.max(Math.abs(dx),Math.abs(dy))
+  if(m<100)continue
+  const u=Math.abs(dx)>Math.abs(dy)?r:4,v=u===r?4:r
+  const slope=(dx*dy>0?-1:1)*Math.min(Math.abs(dx),Math.abs(dy))/m
+  let total=0,col=[0,0,0]
+  for(let k=-2;k<=2;k++){
+   const off=Math.round(k*slope),j=i+k*u+off*v
+   for(let n=-1;n<=1;n++){
+    const z=j+n*v,weight=[1,3,5,3,1][k+2]*(n===0?.78:.11)*p[z]
+    total+=weight
+    for(let c=0;c<3;c++)col[c]+=p[z-3+c]*weight
+   }
+  }
+  if(total>0){
+   if(!p[i])for(let c=0;c<3;c++)a[i-3+c]=col[c]/total
+   a[i]=.18*p[i]+.82*total/13
+  }
+ }
+ ctx.putImageData(rgba,0,0);return cv
+}
 function fringeWeight(x,y){return smooth(215,343,y)*smooth(264,300,x)}
 // Body points are in the 2080 x 3120 stage. Face and fringe grids are mapped from their own authoring space.
 function register(m,x,y){if(m.d==='yujin')y+=25
@@ -156,8 +186,20 @@ function bindNew(m,x,y,fringe=0,overlay=false){
   wx=(X-553)*2;wy=(Yp-510)*2
   hand=area([595,517,48,26],2.15)*.44
  }
+ // Keep the head rigid through the jaw. For pose 1 the rotation centre
+ // sits near the contact, so the fingers can stay fixed as the cheek rotates.
+ const nearHand=j===4?smooth(500,474,X):0
+ const skull=smooth(96,5,dy)
+ if(j===4||j===5){
+  root=Math.max(skull,nearHand*smooth(130,38,dy))*smooth(252,125,D)
+  if(j===5&&!overlay)rx*=1-.55*smooth(70,158,dx)*smooth(-47,24,dy); if(j===5)root*=1-smooth(-9,49,dy)*smooth(7,38,dx); if(j===4){
+   rx+=36;ry+=9
+   const elbow=nearHand*smooth(35,132,dy)
+   rx*=1-elbow;ry*=1-elbow; const anchor=smooth(215-55*smooth(468,408,X),232,Yp-.72*(X-470))*smooth(516,490,X);root*=1-anchor; if(overlay)root=1
+  }
+ }
  if(!overlay){
-  const release=(1-grip)*smooth(1,50,dy)
+  const release=(1-grip)*(1-nearHand)*smooth(8,86,dy)
   ry*=1-.83*release
   rx*=1-.33*release
  }
@@ -167,7 +209,7 @@ function bindNew(m,x,y,fringe=0,overlay=false){
 
  let ribs=smooth(16,103,dy)*smooth(585,432,Yp)*smooth(176,95,D)*(1-Math.max(hold,grip))
  let tip=Math.max(0,...m.hair.map(q=>area(q,1.41)))*smooth(92,184,D)
- const free=(1-hold)*(1-grip)*(j===4&&dx<0?smooth(-5,118,dy)*.59+.41:1), temple=smooth(71,106,D)*smooth(-166,-67,dy)*smooth(119,0,dy)
+ const free=(1-smooth(21,-5,dy)*smooth(113,87,D))*(1-nearHand*smooth(91,48,dy))*(1-hold)*(1-grip)*(j===4&&dx<0?smooth(-5,118,dy)*.59+.41:1), temple=smooth(71,106,D)*smooth(-166,-67,dy)*smooth(119,0,dy)
  let rail=0
  if(j===2||j===3){let z=dx<0?-73:54;rail=smooth(31,10,Math.abs(dx-z))*smooth(-78,-20,dy)*smooth(120,72,dy)}
  if(j===4||j===5)rail=smooth(34,10,Math.abs(dx+88))*smooth(-54,6,dy)*smooth(207,93,dy)
@@ -225,8 +267,8 @@ uniform vec2 size;
 void main(){
  vec2 a=dFdx(uv), b=dFdy(uv);
  float t=max(length(a*size),length(b*size));
- if(t<1.12){gl_FragColor=texture2D(img,uv);return;}
- a*=.25; b*=.25;
+ if(t<.79){gl_FragColor=texture2D(img,uv);return;}
+ a*=.32; b*=.32;
  gl_FragColor=.25*(texture2D(img,uv+a+b)+texture2D(img,uv-a+b)+texture2D(img,uv+a-b)+texture2D(img,uv-a-b));
 }`:'precision highp float; varying vec2 uv;uniform sampler2D img;void main(){gl_FragColor=texture2D(img,uv);}')
   gl.linkProgram(program);gl.useProgram(program)
@@ -271,7 +313,7 @@ void main(){
   const [x,y]=offsets[i]
   this.layers=[this.mesh(-660,0,2080,3120,160,240,imgs[0])]
   this.faceLayer=this.mesh(...[230,220,360,280],48,40,this.sheet,'face')
-  this.layers.push(this.faceLayer,this.mesh(...[230,120,320,280],90,78,imgs[1],'fringe'))
+  this.layers.push(this.faceLayer,this.mesh(...[230,120,320,280],90,78,fringeCoverage(imgs[1]),'fringe'))
   
  }
 

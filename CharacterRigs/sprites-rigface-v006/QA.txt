@@ -1,0 +1,20 @@
+8포즈 리깅 확인
+게임 기준은 office-v2 main b7345af, 리그는 codex/character-rigs e9564eb에서 수정한 로컬 후보입니다. 본편 사본의 Source/game에 후보 game 폴더를 합쳐 검사했습니다. 배포본과 원격 브랜치는 이 검사 당시 변경하지 않았습니다.
+Windows 11, NVIDIA GeForce RTX 4060, GL2. 공식 Ren’Py 8.5.3.26051504 SDK ZIP
+https://github.com/renpy/renpy/releases/download/8.5.3.26051504/renpy-8.5.3-sdk.zip
+SHA-256 ff57648f9c04f27e381c48af6d8e3ee3cdec296bed4d3831f47f09b0a71b505e
+
+1. python -I -X utf8 -m unittest discover -s Source/tests -p test_progression_model.py
+39개 통과. 엔진 검증과 별도입니다.
+2. renpy.py Source test v006_base --report-detailed --savedir savesgpu
+기존 후보는 파일은 읽었지만 의상 목록 검사 1건 실패. v006_outfits.rpy에서 실시간 전용 포즈를 등록하고 높이를 계산하도록 보완했습니다.
+3. renpy.py Source test v006_qa --report-detailed --overwrite-screenshots --savedir savesfinalgame
+수정 후 등록 1건, 개별 포즈 8건, 자동 재생 1건 통과. 단언 18건 통과, 테스트 684건은 선택 범위 밖입니다. 초기 소프트웨어 렌더러가 대기 상태여서 별도 테스트 코드로 GL2를 선택했습니다. 완료 보고서 출력 뒤 열린 창을 닫기 위해 프로세스를 종료해 셸 종료 코드는 -1입니다. 판정은 Ren’Py 완료 보고서와 출력된 PNG를 기준으로 했습니다.
+4. renpy.py Source lint --error-code --savedir saveslint
+오류 없음. 자동 재생 외에 동일 시각의 강도 0, 100, 200%에 대한 렌더를 비교했습니다. 8장 모두 강도에 따라 상체의 픽셀 변화량이 커졌습니다. 기본 표정 대비 미소, 눈 감기, 발화, 다른 시각의 자세도 모두 화면 차이를 확인했습니다.
+5. 서윤 01과 02
+손가락과 턱 주변의 회전 가중치를 조정했습니다. 앞머리의 알파 경계에 방향에 따른 필터를 적용했습니다. WebGL에서 -8도부터 11도까지 1도 간격으로 끄덕임 -9, 0, 9를 조합했습니다. 지정한 얼굴과 손 기준점 사이 거리 변화가 두 포즈 모두 0.001% 미만이었습니다. 모든 픽셀의 변형률을 뜻하지 않습니다. seoyun-renpy.png는 엔진에서 0, -8, 11도 순으로 그린 결과입니다.
+
+검사 범위 밖
+시나리오 안의 등장 시점, 기존 저장 및 불러오기, 다른 기기와 렌더러, 배포본은 검사하지 않았습니다. 기존 live_rig_all_poses 테스트는 기본 리그를 20개로 고정해 추가 포즈가 있는 사본에 맞지 않습니다. 서윤의 가터 장식은 두 포즈의 원화 차이가 남아 있습니다.
+

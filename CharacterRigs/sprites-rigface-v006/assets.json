@@ -58,7 +58,7 @@
     "sha256": "4bf6ceb0df0a41536f5992b5ec8831e3f3faa3cad889e3de31d8d04f27a6e12d",
     "states": 43,
     "layerCount": 3,
-    "quantizationErrorMax": 0.012,
+    "quantizationErrorMax": 0.006,
     "parts": 30,
     "morphVertices": 669
   },
@@ -70,7 +70,7 @@
     "sha256": "4fb91a7061d37db540bb93cf50619c911905af6f4ab6f8dd3d255a5717936768",
     "states": 43,
     "layerCount": 3,
-    "quantizationErrorMax": 0.012,
+    "quantizationErrorMax": 0.006,
     "parts": 30,
     "morphVertices": 570,
     "originalSha256": "7180efba83237702f283ec03931d893377409797e890e3bb09e651480388c3f6",
