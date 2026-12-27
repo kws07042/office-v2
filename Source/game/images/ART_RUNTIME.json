@@ -217,9 +217,10 @@
    "sha256": "ae4c152bf7f44269b5e0fc399cae5996bd384a4b94b156e538edcac5d4c8b70a"
   },
   "images/cg/ria_r07.jpg": {
-   "from": "cg-chatgpt-v001/ria_r07_scene_v002.png",
-   "source_sha256": "2b92703459d2984cb6bb1480edd6645d63832df2a71a18f70a02a42d796e3e2f",
-   "sha256": "9e4d694a17523c0d1dd4fa0621b9ac76c4cdfda09e24be06a3f0cb5dc8056e8c"
+   "from": "Ria_Casual_v3/CG/ria_r07.png",
+   "source_sha256": "77e8ec3245f3efea74cd88b0f69bed0f02c473a981baf2fd704c12a7e25510ce",
+   "sha256": "cbdf4fad2b1c7a01ccdfe37ced4785224a748dab9033b70481690324aacad25c",
+   "note": "강리아 사복 v3 · Anima Base v1.0 + ria_v3 · 2048×1152 JPEG 4:4:4"
   },
   "images/cg/ria_r08.jpg": {
    "from": "cg-chatgpt-v001/ria_r08_scene_v001.png",
@@ -227,9 +228,10 @@
    "sha256": "e97881ec73e9d97a5ec794feb7dbe9366534458588860fa2f9a3bf508e9e67c8"
   },
   "images/cg/ria_r10.jpg": {
-   "from": "cg-chatgpt-v001/ria_r10_scene_v001.png",
-   "source_sha256": "bd3d3ddb7b21c0e875a1391580e915d6db8a510711ee8fa5740f9bd5a9726e06",
-   "sha256": "e25402dc590ccddf876adb20892f2bf85a3e95cd6d7c63624144e911aded7c92"
+   "from": "Ria_Casual_v3/CG/ria_r10.png",
+   "source_sha256": "acf3db095d99b470a87a22d13d44280c923c40de118416a49e74ec724ade5067",
+   "sha256": "ff74409ed464e7c974914110ac913d50faf086fbe7a61260059d1913103ecc30",
+   "note": "강리아 사복 v3 · Anima Base v1.0 + ria_v3 · 2048×1152 JPEG 4:4:4"
   },
   "images/cg/ria_r11.jpg": {
    "from": "cg-chatgpt-v001/ria_r11_scene_v001.png",
@@ -237,9 +239,10 @@
    "sha256": "4c56124ae286883a8edfff1680f129af903b8856a7562ea57bdfea2e2d2d2e50"
   },
   "images/cg/ria_r15.jpg": {
-   "from": "cg-chatgpt-v001/ria_r15_scene_v001.png",
-   "source_sha256": "1c8202228f9afd6dd01c8da1fb7cb1a7f61f365e9f1133b8c8e53debead385b3",
-   "sha256": "5f9772e978c7319aacc7110557a9d91270a51d446f12608774782f42a94082d9"
+   "from": "Ria_Casual_v3/CG/ria_r15.png",
+   "source_sha256": "370b1e6e496da6d84b1743e265121f410a61ea0f8fc926f2f28f0b2d46e4405b",
+   "sha256": "53c81f40075c5ebfa8c435c062b695e72b4a0891a316a641b3919b7cefbb809d",
+   "note": "강리아 사복 v3 · Anima Base v1.0 + ria_v3 · 2048×1152 JPEG 4:4:4"
   },
   "images/cg/ria_r16.jpg": {
    "from": "cg-chatgpt-v001/ria_r16_scene_v001.png",
