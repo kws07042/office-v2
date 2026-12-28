@@ -1,0 +1,898 @@
+{
+  "size": [
+    3840,
+    2160
+  ],
+  "format": "PNG",
+  "count": 148,
+  "files": [
+    {
+      "id": "yujin_sd_r02",
+      "path": "cg/yujin_sd_r02.png",
+      "slot": "images/cg/yujin_sd_r02.jpg",
+      "sha256": "15fe5eb5cd1231668bbd11e8a8a322b74c35cc5396ac19315ce5dd9357de0d5c"
+    },
+    {
+      "id": "yujin_sd_r05",
+      "path": "cg/yujin_sd_r05.png",
+      "slot": "images/cg/yujin_sd_r05.jpg",
+      "sha256": "9d0f30e193e359d591b8aaf26592a9ebe5e0ec20a403b46adae36edf42d724cb"
+    },
+    {
+      "id": "yujin_sd_r07",
+      "path": "cg/yujin_sd_r07.png",
+      "slot": "images/cg/yujin_sd_r07.jpg",
+      "sha256": "cd1a6f2d526359bd992c28195857f9cbfa968d28fac9fe3843166a7d9d4948fd"
+    },
+    {
+      "id": "yujin_r02",
+      "path": "cg/yujin_r02.png",
+      "slot": "images/cg/yujin_r02.jpg",
+      "sha256": "54b81f993cc7e17e895f45a5a3fabd6b0e2647aa0e47554af308c65a4ecada4a"
+    },
+    {
+      "id": "yujin_r04",
+      "path": "cg/yujin_r04.png",
+      "slot": "images/cg/yujin_r04.jpg",
+      "sha256": "6f0318b0809e547ab009948a52701b6d798066f836ed8f4990aad7d31cb51037"
+    },
+    {
+      "id": "yujin_r07",
+      "path": "cg/yujin_r07.png",
+      "slot": "images/cg/yujin_r07.jpg",
+      "sha256": "875266b4ded20b5cadd92423ed9c5b55f1ed0549a9696257828f1f6721ff5215"
+    },
+    {
+      "id": "yujin_r08",
+      "path": "cg/yujin_r08.png",
+      "slot": "images/cg/yujin_r08.jpg",
+      "sha256": "02de82bf899615359e20f964b76967ecf96ede4c9c0f5c303a193185be524982"
+    },
+    {
+      "id": "yujin_r10",
+      "path": "cg/yujin_r10.png",
+      "slot": "images/cg/yujin_r10.jpg",
+      "sha256": "6567b75408e440691273353e194d7ca00a723a252c77fbbc1e91e0d0232e9966"
+    },
+    {
+      "id": "yujin_o02",
+      "path": "cg/yujin_o02.png",
+      "slot": "images/cg/yujin_o02.jpg",
+      "sha256": "4c77a3cab072daf5aab9816d7e04cd9f531d45eae8fc5d70afa69ed6ff2f62ee"
+    },
+    {
+      "id": "yujin_r11",
+      "path": "cg/yujin_r11.png",
+      "slot": "images/cg/yujin_r11.jpg",
+      "sha256": "4e95f1d3ad7ebdb0208b8dace9c13e79b4b918c504ac0c362c963546d8dcf493"
+    },
+    {
+      "id": "yujin_r16",
+      "path": "cg/yujin_r16.png",
+      "slot": "images/cg/yujin_r16.jpg",
+      "sha256": "a5db3e3a78fedca5863240165a28f57730cbbdefee5924c737e65bb9357129a1"
+    },
+    {
+      "id": "yujin_e01",
+      "path": "cg/yujin_e01.png",
+      "slot": "images/cg/yujin_e01.jpg",
+      "sha256": "3ed62fb9c1ea66f6d17c62414d3aecc8c5a67726dd84bd40dd2513f21e292f8e"
+    },
+    {
+      "id": "yujin_sp1",
+      "path": "cg/yujin_sp1.png",
+      "slot": "images/cg/yujin_sp1.jpg",
+      "sha256": "2a21f95ff96105ba8dfda96b1825fab9879a97091c0a2125f0def821197e77ed"
+    },
+    {
+      "id": "yujin_sp2",
+      "path": "cg/yujin_sp2.png",
+      "slot": "images/cg/yujin_sp2.jpg",
+      "sha256": "c386c2860b8feb82a191bb428d754776a75ebc7f5705c32190f4b64d1026149b"
+    },
+    {
+      "id": "yujin_x01",
+      "path": "cg/yujin_x01.png",
+      "slot": "images/cg/yujin_x01.jpg",
+      "sha256": "c41871083d9a3774515fd57e534a2e70cb5ed35864ce5ae9a331e2acac413ce4"
+    },
+    {
+      "id": "yujin_x01b",
+      "path": "cg/yujin_x01b.png",
+      "slot": "images/cg/yujin_x01b.jpg",
+      "sha256": "15864e6722b03bf2d92fce319d4657dc1de6667a6de912ebb6e1c0f75ec8d2e4"
+    },
+    {
+      "id": "yujin_x02",
+      "path": "cg/yujin_x02.png",
+      "slot": "images/cg/yujin_x02.jpg",
+      "sha256": "c922cd4938d524163939c26f652549d62988d784091f4d094afac800f1632d5e"
+    },
+    {
+      "id": "yujin_r07_casual_intro",
+      "path": "events/yujin/r07_casual_intro.png",
+      "slot": "images/events/yujin/r07_casual_intro.webp",
+      "sha256": "e9512471eae64c24add5e4799c34b1055897ac988669dee0b7076a63a4445ef9"
+    },
+    {
+      "id": "yujin_r07_casual_intro_shy",
+      "path": "events/yujin/r07_casual_intro_shy.png",
+      "slot": "images/events/yujin/r07_casual_intro_shy.webp",
+      "sha256": "38fababd8914a7ac4cf9c188250d08aa593b11ef94db75d0999bd2dd185562d7"
+    },
+    {
+      "id": "yujin_r07_casual_after",
+      "path": "events/yujin/r07_casual_after.png",
+      "slot": "images/events/yujin/r07_casual_after.webp",
+      "sha256": "6f48517a8da2cd99366ccdbad1b4b901801534c495c8720e67174034bb4f19ac"
+    },
+    {
+      "id": "yujin_r12_special_intro",
+      "path": "events/yujin/r12_special_intro.png",
+      "slot": "images/events/yujin/r12_special_intro.webp",
+      "sha256": "fd54c5ed56289ac8fc938d8613f30b93463673d6b5c882e0ade3084615e2104e"
+    },
+    {
+      "id": "yujin_r12_special_intro_shy",
+      "path": "events/yujin/r12_special_intro_shy.png",
+      "slot": "images/events/yujin/r12_special_intro_shy.webp",
+      "sha256": "9e71add20e6d6c25fe503555a17f2d5fdf4b22304f8d51a3aed39ff3f2528c5b"
+    },
+    {
+      "id": "yujin_r12_special_after",
+      "path": "events/yujin/r12_special_after.png",
+      "slot": "images/events/yujin/r12_special_after.webp",
+      "sha256": "c8a2a0242f6755570936abc582732a30b97437c195c69a069eb366859ebcf318"
+    },
+    {
+      "id": "yujin_r15_home_intro",
+      "path": "events/yujin/r15_home_intro.png",
+      "slot": "images/events/yujin/r15_home_intro.webp",
+      "sha256": "069fa5d62aa6a0604f8a443d2f2b58117b58980f007e83b7eb5665d3ddbf4520"
+    },
+    {
+      "id": "yujin_r15_home_intro_shy",
+      "path": "events/yujin/r15_home_intro_shy.png",
+      "slot": "images/events/yujin/r15_home_intro_shy.webp",
+      "sha256": "0667a9b6cd0c5955f101dc62a5d94d7f9ac5b86bc247158d12023c68057836e0"
+    },
+    {
+      "id": "yujin_r15_home_after",
+      "path": "events/yujin/r15_home_after.png",
+      "slot": "images/events/yujin/r15_home_after.webp",
+      "sha256": "91be4603f9dd0cb86f5144f4bba525d8b697b5566609f579aad33e76e2455745"
+    },
+    {
+      "id": "yujin_r15_cosplay_bunny_intro",
+      "path": "events/yujin/r15_cosplay_bunny_intro.png",
+      "slot": "images/events/yujin/r15_cosplay_bunny_intro.webp",
+      "sha256": "71a3ff9671f6d07de4ed2eee21aee7d05b0ec5d5f387b79a4aec69589cb9718b"
+    },
+    {
+      "id": "yujin_r15_cosplay_bunny_intro_shy",
+      "path": "events/yujin/r15_cosplay_bunny_intro_shy.png",
+      "slot": "images/events/yujin/r15_cosplay_bunny_intro_shy.webp",
+      "sha256": "edfdf096d070d9a750f73b53d4183a6109f422b88a59587866a1aab704f3bc2b"
+    },
+    {
+      "id": "yujin_r15_cosplay_bunny_after",
+      "path": "events/yujin/r15_cosplay_bunny_after.png",
+      "slot": "images/events/yujin/r15_cosplay_bunny_after.webp",
+      "sha256": "9e3614d08809cc7ed8f80b077c1c081a7efde20b567b83a20bd2d748f0856801"
+    },
+    {
+      "id": "yujin_r15_cosplay_nurse_intro",
+      "path": "events/yujin/r15_cosplay_nurse_intro.png",
+      "slot": "images/events/yujin/r15_cosplay_nurse_intro.webp",
+      "sha256": "31eed9f73d37467b405751e0e236a4eb9d6ed3f550ba6febafe3263405a92eb6"
+    },
+    {
+      "id": "yujin_r15_cosplay_nurse_intro_shy",
+      "path": "events/yujin/r15_cosplay_nurse_intro_shy.png",
+      "slot": "images/events/yujin/r15_cosplay_nurse_intro_shy.webp",
+      "sha256": "87ef0e5ff670a2d7ec3fe92a6987a7dc2151243891550ce20cdcb231bf532bdb"
+    },
+    {
+      "id": "yujin_r15_cosplay_nurse_after",
+      "path": "events/yujin/r15_cosplay_nurse_after.png",
+      "slot": "images/events/yujin/r15_cosplay_nurse_after.webp",
+      "sha256": "4e4719f80f0750f5c214ed4dc59afc44dc9995a0ffcdd6c16914bfd03238bdc4"
+    },
+    {
+      "id": "yujin_r15_cosplay_maid_intro",
+      "path": "events/yujin/r15_cosplay_maid_intro.png",
+      "slot": "images/events/yujin/r15_cosplay_maid_intro.webp",
+      "sha256": "3002a0a03e2449f971f328485352b28572215d4178241cc6cac550390177a1c3"
+    },
+    {
+      "id": "yujin_r15_cosplay_maid_intro_shy",
+      "path": "events/yujin/r15_cosplay_maid_intro_shy.png",
+      "slot": "images/events/yujin/r15_cosplay_maid_intro_shy.webp",
+      "sha256": "e8ede2f248673862bd5dd84656a5a84c3fb26c106ba508266a6eb416dbefa5ba"
+    },
+    {
+      "id": "yujin_r15_cosplay_maid_after",
+      "path": "events/yujin/r15_cosplay_maid_after.png",
+      "slot": "images/events/yujin/r15_cosplay_maid_after.webp",
+      "sha256": "a270e6f5713dc8f145cca9df40cd1406978c2e0d63bbd4984378beaecfed1edf"
+    },
+    {
+      "id": "seoyun_sd_c04",
+      "path": "cg/seoyun_sd_c04.png",
+      "slot": "images/cg/seoyun_sd_c04.jpg",
+      "sha256": "4b4c968b03e58fb69aa2b165a03e5d334c1b8cddfb93fdf1a37f73f8052f1ecc"
+    },
+    {
+      "id": "seoyun_sd_r02",
+      "path": "cg/seoyun_sd_r02.png",
+      "slot": "images/cg/seoyun_sd_r02.jpg",
+      "sha256": "8296fe488ef5cf0aa59fb5803fb45af48eb693a6ac20811408d6494e823f71ec"
+    },
+    {
+      "id": "seoyun_sd_r09",
+      "path": "cg/seoyun_sd_r09.png",
+      "slot": "images/cg/seoyun_sd_r09.jpg",
+      "sha256": "6924026b0694666ab7587350d57e7c5a9b4c257ad1b2af1256bb4041eb4256d6"
+    },
+    {
+      "id": "seoyun_r02",
+      "path": "cg/seoyun_r02.png",
+      "slot": "images/cg/seoyun_r02.jpg",
+      "sha256": "ad7603685de9759b5d0aad71ecde92ecdaae094126e5da117a37b5a68a3c0190"
+    },
+    {
+      "id": "seoyun_r04",
+      "path": "cg/seoyun_r04.png",
+      "slot": "images/cg/seoyun_r04.jpg",
+      "sha256": "5970afeffb2d5688cb2540e36a58c602a5cbe173b297b5209e4b75e204fcc616"
+    },
+    {
+      "id": "seoyun_r05",
+      "path": "cg/seoyun_r05.png",
+      "slot": "images/cg/seoyun_r05.jpg",
+      "sha256": "54b5e4fc49762ecd0f499381be5082b9de124947f651e0813d1d68ac51b1e8fa"
+    },
+    {
+      "id": "seoyun_r08",
+      "path": "cg/seoyun_r08.png",
+      "slot": "images/cg/seoyun_r08.jpg",
+      "sha256": "d5ed713d4c20139e04e3040685b5daa401f4ed884e0ce4ee6c3af9085790299e"
+    },
+    {
+      "id": "seoyun_r10",
+      "path": "cg/seoyun_r10.png",
+      "slot": "images/cg/seoyun_r10.jpg",
+      "sha256": "72b0bb820b67e625ec5a5e8131f3ee5286a0d2cffe1f5fe3dfa5804a9cbb2568"
+    },
+    {
+      "id": "seoyun_r11",
+      "path": "cg/seoyun_r11.png",
+      "slot": "images/cg/seoyun_r11.jpg",
+      "sha256": "2759aeb7a0dce613dd30583b2854e8ce3ef1167684d381cd415abb41410abee8"
+    },
+    {
+      "id": "seoyun_r13",
+      "path": "cg/seoyun_r13.png",
+      "slot": "images/cg/seoyun_r13.jpg",
+      "sha256": "59481c1277e436ce675a9aac89ab00c21c86c600ff156b204dc6dde7b85d9b88"
+    },
+    {
+      "id": "seoyun_r16",
+      "path": "cg/seoyun_r16.png",
+      "slot": "images/cg/seoyun_r16.jpg",
+      "sha256": "bcd2a7d1dd7e163a3641b21070ffde53a9092d86bde37d25de050c8b7e91fc89"
+    },
+    {
+      "id": "seoyun_e01",
+      "path": "cg/seoyun_e01.png",
+      "slot": "images/cg/seoyun_e01.jpg",
+      "sha256": "3812d71379560b8635631e991df473cfe5045c9f28ae8483e6188bb11f808ffc"
+    },
+    {
+      "id": "seoyun_sp1",
+      "path": "cg/seoyun_sp1.png",
+      "slot": "images/cg/seoyun_sp1.jpg",
+      "sha256": "e235fa807d9770ee1517a56386c018395a22e75eb06ce57b53b9237021f6346e"
+    },
+    {
+      "id": "seoyun_sp2",
+      "path": "cg/seoyun_sp2.png",
+      "slot": "images/cg/seoyun_sp2.jpg",
+      "sha256": "4ef203e55a41ceed7f83bda08f4bcb260c6139107c41ae2d56688aaaf25ba1d5"
+    },
+    {
+      "id": "seoyun_x01",
+      "path": "cg/seoyun_x01.png",
+      "slot": "images/cg/seoyun_x01.jpg",
+      "sha256": "7baff5d05676112f1ef572412b9f168153cf27a4fd7d37694dd179f588b3755e"
+    },
+    {
+      "id": "seoyun_x01b",
+      "path": "cg/seoyun_x01b.png",
+      "slot": "images/cg/seoyun_x01b.jpg",
+      "sha256": "be11c6278c9d781eb897af8f5483e8d1d18cfba942919dae87b6dc6d80235be4"
+    },
+    {
+      "id": "seoyun_x02",
+      "path": "cg/seoyun_x02.png",
+      "slot": "images/cg/seoyun_x02.jpg",
+      "sha256": "c3fd5bdc970e46af2a8e739e3aba9c04a41bf94b2ffe944a6438901cd63894c8"
+    },
+    {
+      "id": "seoyun_r07_casual_intro",
+      "path": "events/seoyun/r07_casual_intro.png",
+      "slot": "images/events/seoyun/r07_casual_intro.webp",
+      "sha256": "fbe0817b82004332c4e50892d436a2346dfa8cb469380e44472095325b59d942"
+    },
+    {
+      "id": "seoyun_r07_casual_intro_shy",
+      "path": "events/seoyun/r07_casual_intro_shy.png",
+      "slot": "images/events/seoyun/r07_casual_intro_shy.webp",
+      "sha256": "9b6e4b73b1369c3bfcc9606869309fb54c285fa6242c3121dea559cfe58af276"
+    },
+    {
+      "id": "seoyun_r07_casual_after",
+      "path": "events/seoyun/r07_casual_after.png",
+      "slot": "images/events/seoyun/r07_casual_after.webp",
+      "sha256": "1cec96b6926661826a2b1e56ad4f05bd385c93bb12e33cb0bd911fd6982cf5a8"
+    },
+    {
+      "id": "seoyun_r12_special_intro",
+      "path": "events/seoyun/r12_special_intro.png",
+      "slot": "images/events/seoyun/r12_special_intro.webp",
+      "sha256": "291ac63f2dc8cef49aaa28b3b17d5328729ce44f1cf71afff1499a1d98444dce"
+    },
+    {
+      "id": "seoyun_r12_special_intro_shy",
+      "path": "events/seoyun/r12_special_intro_shy.png",
+      "slot": "images/events/seoyun/r12_special_intro_shy.webp",
+      "sha256": "bf2be130a5e31441d3598f5180cbdb4b1e360ec860449537668dc9c23fec16ea"
+    },
+    {
+      "id": "seoyun_r12_special_after",
+      "path": "events/seoyun/r12_special_after.png",
+      "slot": "images/events/seoyun/r12_special_after.webp",
+      "sha256": "2fb0ac08036f88bf5183e90e255056a51afde9e39317541333f440ff3362c401"
+    },
+    {
+      "id": "seoyun_r15_home_intro",
+      "path": "events/seoyun/r15_home_intro.png",
+      "slot": "images/events/seoyun/r15_home_intro.webp",
+      "sha256": "dd426dd7d08329fc2992a52a5486dde9272011524878d0a7c8ce762a8ada4f75"
+    },
+    {
+      "id": "seoyun_r15_home_intro_shy",
+      "path": "events/seoyun/r15_home_intro_shy.png",
+      "slot": "images/events/seoyun/r15_home_intro_shy.webp",
+      "sha256": "e11b30d1bcb2d7689510fa88bc95d92d70426a43f9cfe44498b8dea505364912"
+    },
+    {
+      "id": "seoyun_r15_home_after",
+      "path": "events/seoyun/r15_home_after.png",
+      "slot": "images/events/seoyun/r15_home_after.webp",
+      "sha256": "8549bc655aa71591d4ba3ad5a43d9a7b8fa2eeba5ad5cc29fff24e94848a7f03"
+    },
+    {
+      "id": "seoyun_r15_cosplay_bunny_intro",
+      "path": "events/seoyun/r15_cosplay_bunny_intro.png",
+      "slot": "images/events/seoyun/r15_cosplay_bunny_intro.webp",
+      "sha256": "ba46bd6469b8db0b27f7b589f3633dbbc6153dd9bcf68a46bbfb76e2d971450b"
+    },
+    {
+      "id": "seoyun_r15_cosplay_bunny_intro_shy",
+      "path": "events/seoyun/r15_cosplay_bunny_intro_shy.png",
+      "slot": "images/events/seoyun/r15_cosplay_bunny_intro_shy.webp",
+      "sha256": "cbfdcf2c903a9bee7de63691fb113ae91b1e1f77f557deb6a76b1256d2ec16af"
+    },
+    {
+      "id": "seoyun_r15_cosplay_bunny_after",
+      "path": "events/seoyun/r15_cosplay_bunny_after.png",
+      "slot": "images/events/seoyun/r15_cosplay_bunny_after.webp",
+      "sha256": "4a53b501898b220983a9f667aeb008eb3a88c693350d6cc45bd2ea118bfb0866"
+    },
+    {
+      "id": "seoyun_r15_cosplay_nurse_intro",
+      "path": "events/seoyun/r15_cosplay_nurse_intro.png",
+      "slot": "images/events/seoyun/r15_cosplay_nurse_intro.webp",
+      "sha256": "c3cffc1a91e6c8e07649de7abe792fee34faa2b6192f77ca47375dd8066d19bf"
+    },
+    {
+      "id": "seoyun_r15_cosplay_nurse_intro_shy",
+      "path": "events/seoyun/r15_cosplay_nurse_intro_shy.png",
+      "slot": "images/events/seoyun/r15_cosplay_nurse_intro_shy.webp",
+      "sha256": "8974c367997bcc8e6772fe1a39804928fa89190ea472072e8e00a283820de929"
+    },
+    {
+      "id": "seoyun_r15_cosplay_nurse_after",
+      "path": "events/seoyun/r15_cosplay_nurse_after.png",
+      "slot": "images/events/seoyun/r15_cosplay_nurse_after.webp",
+      "sha256": "249c30530c84ad409decbc3b66d621cfa95d2a6809a01a2638341d9bc489dd5c"
+    },
+    {
+      "id": "seoyun_r15_cosplay_police_intro",
+      "path": "events/seoyun/r15_cosplay_police_intro.png",
+      "slot": "images/events/seoyun/r15_cosplay_police_intro.webp",
+      "sha256": "04dc6aa81e031278a3c4d11940a02527981ac2e3a456c0243bfc7b132b2931c6"
+    },
+    {
+      "id": "seoyun_r15_cosplay_police_intro_shy",
+      "path": "events/seoyun/r15_cosplay_police_intro_shy.png",
+      "slot": "images/events/seoyun/r15_cosplay_police_intro_shy.webp",
+      "sha256": "18acbb637451d98ddc48db4e375072af13892cc4753d2dc8c0c5d51db6a5a41b"
+    },
+    {
+      "id": "seoyun_r15_cosplay_police_after",
+      "path": "events/seoyun/r15_cosplay_police_after.png",
+      "slot": "images/events/seoyun/r15_cosplay_police_after.webp",
+      "sha256": "e1091791ddc750e9f42c3e3f79e05f43f3f66e95894d39522b32821f7e44c937"
+    },
+    {
+      "id": "jihyun_sd_r06",
+      "path": "cg/jihyun_sd_r06.png",
+      "slot": "images/cg/jihyun_sd_r06.jpg",
+      "sha256": "cdedd369e7ab9d4825cac9ec88b6a31a1bc37d0b7fee4762ba45e459466a4ca6"
+    },
+    {
+      "id": "jihyun_sd_r12",
+      "path": "cg/jihyun_sd_r12.png",
+      "slot": "images/cg/jihyun_sd_r12.jpg",
+      "sha256": "a05dce294515e48337bddd58d231b5190bb820c0ffc2d0c7186244fe1158d71e"
+    },
+    {
+      "id": "jihyun_r04",
+      "path": "cg/jihyun_r04.png",
+      "slot": "images/cg/jihyun_r04.jpg",
+      "sha256": "81ea394d820490816ca7cdd69004cdba34bcca7f714a61b371e21a1fd06903f6"
+    },
+    {
+      "id": "jihyun_r05",
+      "path": "cg/jihyun_r05.png",
+      "slot": "images/cg/jihyun_r05.jpg",
+      "sha256": "4ec9308602eaccee38f7ecd3ae0b86d6130a69e89a67e3a18f35e19637b9f620"
+    },
+    {
+      "id": "jihyun_r08",
+      "path": "cg/jihyun_r08.png",
+      "slot": "images/cg/jihyun_r08.jpg",
+      "sha256": "7274de7e9c7ce40f5f0c7635d6102970b403f2b2bfa3c3ed87f466e53c55b89c"
+    },
+    {
+      "id": "jihyun_r10",
+      "path": "cg/jihyun_r10.png",
+      "slot": "images/cg/jihyun_r10.jpg",
+      "sha256": "fda27630d46bab11351ce29ea5e11b533883579174ae5b1e4b4c1c8939c3b251"
+    },
+    {
+      "id": "jihyun_r11",
+      "path": "cg/jihyun_r11.png",
+      "slot": "images/cg/jihyun_r11.jpg",
+      "sha256": "5d5c050c270626a2ead2f29aa6dd3bd2639bb3d949601114c91a63ae845d04c3"
+    },
+    {
+      "id": "jihyun_r14",
+      "path": "cg/jihyun_r14.png",
+      "slot": "images/cg/jihyun_r14.jpg",
+      "sha256": "99d0abd5a04cb136a5f98e62ea26bd517eca3ecfba3fcde3a5c4053139feef2f"
+    },
+    {
+      "id": "jihyun_r16",
+      "path": "cg/jihyun_r16.png",
+      "slot": "images/cg/jihyun_r16.jpg",
+      "sha256": "b7e0fa89dcdb2bfacb3b5872433ad03a9698b51e6fa797a54b126cdab7b49eab"
+    },
+    {
+      "id": "jihyun_r16b",
+      "path": "cg/jihyun_r16b.png",
+      "slot": "images/cg/jihyun_r16b.jpg",
+      "sha256": "dae3c597d8923d35fc9d8eb85ad686b920b165000c142d5c41131f91f599c307"
+    },
+    {
+      "id": "jihyun_e01",
+      "path": "cg/jihyun_e01.png",
+      "slot": "images/cg/jihyun_e01.jpg",
+      "sha256": "614de91bc966576278078de1ba094fb6210fa6388ea8473e271f68ad5bdbbeb7"
+    },
+    {
+      "id": "jihyun_sp1",
+      "path": "cg/jihyun_sp1.png",
+      "slot": "images/cg/jihyun_sp1.jpg",
+      "sha256": "336ca41c3f866e80cbb1192f9121ab15679ce1ff72a9bbc2a0d18d47f0bc434a"
+    },
+    {
+      "id": "jihyun_sp2",
+      "path": "cg/jihyun_sp2.png",
+      "slot": "images/cg/jihyun_sp2.jpg",
+      "sha256": "e212c1a715aa5983a3da7820a3413168b0da2db9b9e08e0c0066f6a340b1bc2b"
+    },
+    {
+      "id": "jihyun_x01",
+      "path": "cg/jihyun_x01.png",
+      "slot": "images/cg/jihyun_x01.jpg",
+      "sha256": "17f084a871fc6f7c60cf65a8f5f376e8d54a7bc442d056c9924ad2b3062404d6"
+    },
+    {
+      "id": "jihyun_x01b",
+      "path": "cg/jihyun_x01b.png",
+      "slot": "images/cg/jihyun_x01b.jpg",
+      "sha256": "5a3dad1170193aaa62d38cba7fcffca9b3c09c0c231ecc23a339351f3045489c"
+    },
+    {
+      "id": "jihyun_x02",
+      "path": "cg/jihyun_x02.png",
+      "slot": "images/cg/jihyun_x02.jpg",
+      "sha256": "df1b93d56dd2190701fa2402f6748c52417a22aadf76393f95cb7eac89aec590"
+    },
+    {
+      "id": "jihyun_r07_casual_intro",
+      "path": "events/jihyun/r07_casual_intro.png",
+      "slot": "images/events/jihyun/r07_casual_intro.webp",
+      "sha256": "ca73b12c6b7ca82bdd748be1888adab94a7477dae084cba2463d26c1cd43e2c7"
+    },
+    {
+      "id": "jihyun_r07_casual_intro_shy",
+      "path": "events/jihyun/r07_casual_intro_shy.png",
+      "slot": "images/events/jihyun/r07_casual_intro_shy.webp",
+      "sha256": "ea4a8ccaaa1ee923b9cd8162e83c66ab9c6efb1c1b513b4de4d9b9cb6e31787f"
+    },
+    {
+      "id": "jihyun_r07_casual_after",
+      "path": "events/jihyun/r07_casual_after.png",
+      "slot": "images/events/jihyun/r07_casual_after.webp",
+      "sha256": "9798040786051a196543ad47a4381c2acc36cd0af9d5fad89b606cc8da42c107"
+    },
+    {
+      "id": "jihyun_r12_special_intro",
+      "path": "events/jihyun/r12_special_intro.png",
+      "slot": "images/events/jihyun/r12_special_intro.webp",
+      "sha256": "22a30a32c8afd47187a616412ffa6e0ae01ec4938d649557907f0caec96eb65c"
+    },
+    {
+      "id": "jihyun_r12_special_intro_shy",
+      "path": "events/jihyun/r12_special_intro_shy.png",
+      "slot": "images/events/jihyun/r12_special_intro_shy.webp",
+      "sha256": "f61654fa11ad892bf7f80292eedd0f67e5193d374278075896cbc6e88a37e1fe"
+    },
+    {
+      "id": "jihyun_r12_special_after",
+      "path": "events/jihyun/r12_special_after.png",
+      "slot": "images/events/jihyun/r12_special_after.webp",
+      "sha256": "b3fc07518c50a9e41e5a4b2903b88c486f612fde39646ffcffc4f94b0bd0b69c"
+    },
+    {
+      "id": "jihyun_r15_home_intro",
+      "path": "events/jihyun/r15_home_intro.png",
+      "slot": "images/events/jihyun/r15_home_intro.webp",
+      "sha256": "2759aa783b68b65505f00a2129bf2e1a15535f1727e5a5af34c9e4999187be38"
+    },
+    {
+      "id": "jihyun_r15_home_intro_shy",
+      "path": "events/jihyun/r15_home_intro_shy.png",
+      "slot": "images/events/jihyun/r15_home_intro_shy.webp",
+      "sha256": "fdb808352f41a675e1fd76a3d673f150076a7688381b1d4b4c1f983efb04cbc1"
+    },
+    {
+      "id": "jihyun_r15_home_after",
+      "path": "events/jihyun/r15_home_after.png",
+      "slot": "images/events/jihyun/r15_home_after.webp",
+      "sha256": "1eda596062d5c5436627cf33cad15498eda05fdead2f53dbdf12fc1dce15ddd3"
+    },
+    {
+      "id": "jihyun_r15_cosplay_bunny_intro",
+      "path": "events/jihyun/r15_cosplay_bunny_intro.png",
+      "slot": "images/events/jihyun/r15_cosplay_bunny_intro.webp",
+      "sha256": "6b4faabe5bb30e13a2ee5e6f99726ee4b8607583a148b79321303e7333a40ab8"
+    },
+    {
+      "id": "jihyun_r15_cosplay_bunny_intro_shy",
+      "path": "events/jihyun/r15_cosplay_bunny_intro_shy.png",
+      "slot": "images/events/jihyun/r15_cosplay_bunny_intro_shy.webp",
+      "sha256": "396b2cb1497cb2802ac28cbddb54fe8798033c27de03e58eb7a4ec818b078cb8"
+    },
+    {
+      "id": "jihyun_r15_cosplay_bunny_after",
+      "path": "events/jihyun/r15_cosplay_bunny_after.png",
+      "slot": "images/events/jihyun/r15_cosplay_bunny_after.webp",
+      "sha256": "b9a6842d27d00c8af054518dfb2443aa08c19a20c0d7c5e1cebeb770c2ec7a79"
+    },
+    {
+      "id": "jihyun_r15_cosplay_nurse_intro",
+      "path": "events/jihyun/r15_cosplay_nurse_intro.png",
+      "slot": "images/events/jihyun/r15_cosplay_nurse_intro.webp",
+      "sha256": "5256f1507a02b5bdfbb265800d759f0566d9d2061fe14dc34f1404bdfda472a8"
+    },
+    {
+      "id": "jihyun_r15_cosplay_nurse_intro_shy",
+      "path": "events/jihyun/r15_cosplay_nurse_intro_shy.png",
+      "slot": "images/events/jihyun/r15_cosplay_nurse_intro_shy.webp",
+      "sha256": "369d51a09ea4c58222fd5ae3cd7d5f238c1a81c1508a602f0301a37e6eb0c7ba"
+    },
+    {
+      "id": "jihyun_r15_cosplay_nurse_after",
+      "path": "events/jihyun/r15_cosplay_nurse_after.png",
+      "slot": "images/events/jihyun/r15_cosplay_nurse_after.webp",
+      "sha256": "280f44a84224908b650bad33de6002aad876bccc791407e73f74552790207c3f"
+    },
+    {
+      "id": "jihyun_r15_cosplay_qipao_intro",
+      "path": "events/jihyun/r15_cosplay_qipao_intro.png",
+      "slot": "images/events/jihyun/r15_cosplay_qipao_intro.webp",
+      "sha256": "1a275b7a8d2b27720368a789a484722d7f1179d5c70a4241ed109ff3ea90cdec"
+    },
+    {
+      "id": "jihyun_r15_cosplay_qipao_intro_shy",
+      "path": "events/jihyun/r15_cosplay_qipao_intro_shy.png",
+      "slot": "images/events/jihyun/r15_cosplay_qipao_intro_shy.webp",
+      "sha256": "6a7e130c539a773c61a917bb7292bd033fccef773b12a716489c80d1ef70d27f"
+    },
+    {
+      "id": "jihyun_r15_cosplay_qipao_after",
+      "path": "events/jihyun/r15_cosplay_qipao_after.png",
+      "slot": "images/events/jihyun/r15_cosplay_qipao_after.webp",
+      "sha256": "5945d335b5b59b7cf9f9f19775469ff09c15a0c665e425c2255eb4ae5fdcc4ac"
+    },
+    {
+      "id": "ria_sd_c01",
+      "path": "cg/ria_sd_c01.png",
+      "slot": "images/cg/ria_sd_c01.jpg",
+      "sha256": "c5e794e0910df962622d799e1542ef5cb3db40a6b3b94b1050740217f8a274da"
+    },
+    {
+      "id": "ria_sd_r02",
+      "path": "cg/ria_sd_r02.png",
+      "slot": "images/cg/ria_sd_r02.jpg",
+      "sha256": "6dce32e913e2d42e568117b16ce0b60d2f8eac47ca09accdd9c00f88e56d7a19"
+    },
+    {
+      "id": "ria_sd_r06",
+      "path": "cg/ria_sd_r06.png",
+      "slot": "images/cg/ria_sd_r06.jpg",
+      "sha256": "9f3f25196c72f4df0349ff1ac58ebfe3b9516b7e90976adc96729a1bec25e63b"
+    },
+    {
+      "id": "ria_sd_r09",
+      "path": "cg/ria_sd_r09.png",
+      "slot": "images/cg/ria_sd_r09.jpg",
+      "sha256": "4015b72600993fdad85af719dd2b918a94f48dcdf22b65cedc9693a02b387896"
+    },
+    {
+      "id": "ria_r02",
+      "path": "cg/ria_r02.png",
+      "slot": "images/cg/ria_r02.jpg",
+      "sha256": "bea06e8550562deccc3f998b70ea0b1108a76a57216297897bc0ad5ae97da679"
+    },
+    {
+      "id": "ria_r04",
+      "path": "cg/ria_r04.png",
+      "slot": "images/cg/ria_r04.jpg",
+      "sha256": "dc8c2e22a3c81ac0ee3cbe6638dd5f1d3fbb9e1dc4a38780a0935c1fb8b57750"
+    },
+    {
+      "id": "ria_r07",
+      "path": "cg/ria_r07.png",
+      "slot": "images/cg/ria_r07.jpg",
+      "sha256": "775147feeba81eb3b4f3c4c97c01c0229ea551922d8ffc096a000030726c7003"
+    },
+    {
+      "id": "ria_r08",
+      "path": "cg/ria_r08.png",
+      "slot": "images/cg/ria_r08.jpg",
+      "sha256": "542350902909e3bf11c15694815d0abfc3a89e2fd259400304767424b90e6d5b"
+    },
+    {
+      "id": "ria_r10",
+      "path": "cg/ria_r10.png",
+      "slot": "images/cg/ria_r10.jpg",
+      "sha256": "316aedd61fb7ddac4ce1902daca7b867d429f2c8a2d47bf057f1720fba7f4120"
+    },
+    {
+      "id": "ria_r11",
+      "path": "cg/ria_r11.png",
+      "slot": "images/cg/ria_r11.jpg",
+      "sha256": "ef4fc419670195085f81c871c09fc8807dc284138fa6dc3cc286cf6736777351"
+    },
+    {
+      "id": "ria_r15",
+      "path": "cg/ria_r15.png",
+      "slot": "images/cg/ria_r15.jpg",
+      "sha256": "037584db7f7ef05852b095ded8ba0bfb1b68de984caf48f7d3ba40b2fad4e910"
+    },
+    {
+      "id": "ria_r16",
+      "path": "cg/ria_r16.png",
+      "slot": "images/cg/ria_r16.jpg",
+      "sha256": "e9a08ba9ee64f9163a64b09e20c4cc3e79dfc275a68e54e9e680324a89b6f340"
+    },
+    {
+      "id": "ria_e01",
+      "path": "cg/ria_e01.png",
+      "slot": "images/cg/ria_e01.jpg",
+      "sha256": "d09ee8359bfd7af631e7c7db66f8cfefd8785e2bb64458b0bea2d95cb746b3c0"
+    },
+    {
+      "id": "ria_o04",
+      "path": "cg/ria_o04.png",
+      "slot": "images/cg/ria_o04.jpg",
+      "sha256": "587cc7cf942f7ce080fa86c44e3b3f85e5a6df2b109927e913d89944ba2a602a"
+    },
+    {
+      "id": "ria_sp1",
+      "path": "cg/ria_sp1.png",
+      "slot": "images/cg/ria_sp1.jpg",
+      "sha256": "d806a9c355fc4aa25806bd07d665a7e36875dbe46539182095efd55cbafc910a"
+    },
+    {
+      "id": "ria_sp2",
+      "path": "cg/ria_sp2.png",
+      "slot": "images/cg/ria_sp2.jpg",
+      "sha256": "01609c01bc3fb69a583f894e738da1bd53ecb3ef55578fa6ac2ea5668bb0ff26"
+    },
+    {
+      "id": "ria_x01",
+      "path": "cg/ria_x01.png",
+      "slot": "images/cg/ria_x01.jpg",
+      "sha256": "72378576abfb6ec57cf7328a675fd784c74a49a15261ff7214a185280d095b01"
+    },
+    {
+      "id": "ria_x01b",
+      "path": "cg/ria_x01b.png",
+      "slot": "images/cg/ria_x01b.jpg",
+      "sha256": "b458affd45ddbd396fc3bbe03decf3341cb99c259a5a80424be4099d1ec41d34"
+    },
+    {
+      "id": "ria_x02",
+      "path": "cg/ria_x02.png",
+      "slot": "images/cg/ria_x02.jpg",
+      "sha256": "17bd7ba4adc8e82bfddf7e995dc44da508e7b96da5cc587017d56715ee2f8943"
+    },
+    {
+      "id": "ria_r07_casual_intro",
+      "path": "events/ria/r07_casual_intro.png",
+      "slot": "images/events/ria/r07_casual_intro.webp",
+      "sha256": "7127fb96c6bc719a2e9fc14607ea60083193e27a56679c3ea6f9d0baa325781e"
+    },
+    {
+      "id": "ria_r07_casual_intro_shy",
+      "path": "events/ria/r07_casual_intro_shy.png",
+      "slot": "images/events/ria/r07_casual_intro_shy.webp",
+      "sha256": "30fba288523246ef229e3551c038db3ae543c0472597ab425c3ad9063ee20fc7"
+    },
+    {
+      "id": "ria_r07_casual_after",
+      "path": "events/ria/r07_casual_after.png",
+      "slot": "images/events/ria/r07_casual_after.webp",
+      "sha256": "247158abea013197baf6e12c8522cec995bb612b4520521e5e5f03e9f24a4a0d"
+    },
+    {
+      "id": "ria_r12_special_intro",
+      "path": "events/ria/r12_special_intro.png",
+      "slot": "images/events/ria/r12_special_intro.webp",
+      "sha256": "54e06c83ffa973c0e264c42ed7ac7dbda2e31a230dceb66650bef063974f8e16"
+    },
+    {
+      "id": "ria_r12_special_intro_shy",
+      "path": "events/ria/r12_special_intro_shy.png",
+      "slot": "images/events/ria/r12_special_intro_shy.webp",
+      "sha256": "6623972e5a95fc83557ef82591690ca8ef11c9754b2a9cd8c03f66b2a55bba44"
+    },
+    {
+      "id": "ria_r12_special_after",
+      "path": "events/ria/r12_special_after.png",
+      "slot": "images/events/ria/r12_special_after.webp",
+      "sha256": "1cc55089063f3732a2f03a04bda2d84a7e46b88fbf2b17ee83aa50981bbf2070"
+    },
+    {
+      "id": "ria_r15_home_intro",
+      "path": "events/ria/r15_home_intro.png",
+      "slot": "images/events/ria/r15_home_intro.webp",
+      "sha256": "7965f7f483c4fae74a5b7ed8f283f6e043115478259b0d97f1d2480d4e7dbd52"
+    },
+    {
+      "id": "ria_r15_home_intro_shy",
+      "path": "events/ria/r15_home_intro_shy.png",
+      "slot": "images/events/ria/r15_home_intro_shy.webp",
+      "sha256": "1d306431d33fd7e8d8187933260fb6cb135fdb67319ec60cf0607de4c5bec527"
+    },
+    {
+      "id": "ria_r15_home_after",
+      "path": "events/ria/r15_home_after.png",
+      "slot": "images/events/ria/r15_home_after.webp",
+      "sha256": "f8487a2f3aa57411cdf19e0d5c537991ac0e3e45ef892e593f36b8272f6df0d8"
+    },
+    {
+      "id": "ria_r15_cosplay_bunny_intro",
+      "path": "events/ria/r15_cosplay_bunny_intro.png",
+      "slot": "images/events/ria/r15_cosplay_bunny_intro.webp",
+      "sha256": "182923b9581fb0a1c704afc148aceb751d00c008f4f0c71ee69ee16af692572b"
+    },
+    {
+      "id": "ria_r15_cosplay_bunny_intro_shy",
+      "path": "events/ria/r15_cosplay_bunny_intro_shy.png",
+      "slot": "images/events/ria/r15_cosplay_bunny_intro_shy.webp",
+      "sha256": "4890fc0056258bd73c93dde48aa41737479a4bf43790f527fc3d2c4ae55a0a80"
+    },
+    {
+      "id": "ria_r15_cosplay_bunny_after",
+      "path": "events/ria/r15_cosplay_bunny_after.png",
+      "slot": "images/events/ria/r15_cosplay_bunny_after.webp",
+      "sha256": "139a5cc4b18df82d6203e0fbd9be2953c26cf3c9c9ffea5fe4443f478aae4048"
+    },
+    {
+      "id": "ria_r15_cosplay_nurse_intro",
+      "path": "events/ria/r15_cosplay_nurse_intro.png",
+      "slot": "images/events/ria/r15_cosplay_nurse_intro.webp",
+      "sha256": "2331400020bc8739e11c7c359759d07ef5691193d51cd3e41e5b0330674f1193"
+    },
+    {
+      "id": "ria_r15_cosplay_nurse_intro_shy",
+      "path": "events/ria/r15_cosplay_nurse_intro_shy.png",
+      "slot": "images/events/ria/r15_cosplay_nurse_intro_shy.webp",
+      "sha256": "e7b6d12d38ccb94855022e6a12aa8405cdd55eb706f6baee72f3b19d7fedeb83"
+    },
+    {
+      "id": "ria_r15_cosplay_nurse_after",
+      "path": "events/ria/r15_cosplay_nurse_after.png",
+      "slot": "images/events/ria/r15_cosplay_nurse_after.webp",
+      "sha256": "534b466e1b088751e217aab7a2e8d482ba9bfa65f67a513ea7e0125cb926c176"
+    },
+    {
+      "id": "ria_r15_cosplay_cheer_intro",
+      "path": "events/ria/r15_cosplay_cheer_intro.png",
+      "slot": "images/events/ria/r15_cosplay_cheer_intro.webp",
+      "sha256": "5b792a551a644e3faa1d8a30f062ddf2cb2c2ba90045dce85570dd653006e508"
+    },
+    {
+      "id": "ria_r15_cosplay_cheer_intro_shy",
+      "path": "events/ria/r15_cosplay_cheer_intro_shy.png",
+      "slot": "images/events/ria/r15_cosplay_cheer_intro_shy.webp",
+      "sha256": "6022fcc13bd58fe1b6a0f560a5ae8bbc33437ebf4138d5f8484c795034b067f0"
+    },
+    {
+      "id": "ria_r15_cosplay_cheer_after",
+      "path": "events/ria/r15_cosplay_cheer_after.png",
+      "slot": "images/events/ria/r15_cosplay_cheer_after.webp",
+      "sha256": "2fd273423725e1fb4412ce68b5796d376afaa9e5a3d49b9eba12ca11972eb710"
+    },
+    {
+      "id": "title_keyvisual",
+      "path": "cg/title_keyvisual.png",
+      "slot": "images/cg/title_keyvisual.jpg",
+      "sha256": "5abb5d8fb428062cefc3c9a1a8809f28579582d5f0e0a3d633c7bcb650c681b8"
+    },
+    {
+      "id": "prologue_hands",
+      "path": "cg/prologue_hands.png",
+      "slot": "images/cg/prologue_hands.jpg",
+      "sha256": "418d8786eea1048801bc14cbedd51845fc76db6cd84245c68e28c3496427ba17"
+    },
+    {
+      "id": "common_c05",
+      "path": "cg/common_c05.png",
+      "slot": "images/cg/common_c05.jpg",
+      "sha256": "00eaad9fb4bcfa832c8d2c0b295e1a6ee6aaadfab0f8edfa9dd5afa92182f765"
+    },
+    {
+      "id": "common_sd_c05",
+      "path": "cg/common_sd_c05.png",
+      "slot": "images/cg/common_sd_c05.jpg",
+      "sha256": "8da3d4c969f696c34de32dd477106ebd56e173bfbfaa61506a76088f77ad9f7d"
+    },
+    {
+      "id": "common_colleague_ending",
+      "path": "cg/common_colleague_ending.png",
+      "slot": "images/cg/common_colleague_ending.jpg",
+      "sha256": "deb9e50ff976d723f5fbc07d17ac0be2c956be986f3a156f8b5ee24328483e20"
+    },
+    {
+      "id": "spring_rooftop",
+      "path": "cg/spring_rooftop.png",
+      "slot": "images/cg/spring_rooftop.jpg",
+      "sha256": "5e1080a7257a4874114137b66eb855f80ff08ffece4d98fa4b0fb6780c2302a8"
+    },
+    {
+      "id": "spring_pitch",
+      "path": "cg/spring_pitch.png",
+      "slot": "images/cg/spring_pitch.jpg",
+      "sha256": "a19434f7a30af3ae318230ad5ea4f9847cdc2d5b39289951da8868acff921ff2"
+    }
+  ]
+}
