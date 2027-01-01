@@ -512,7 +512,7 @@ screen quick_menu():
                 use gx_read_bar(read_more)
         else:
             frame:
-                xpos 1060 ypos 140
+                xpos (1536 if event_cut_active else 1060) ypos (245 if event_cut_active else 140)
                 padding (14, 3, 14, 3)
                 background silk("flat", "#2A2F3AAA", 26)
                 hbox:
@@ -522,7 +522,7 @@ screen quick_menu():
                     use silk_quick_item("저장", "save", ShowMenu("save"), size=40)
                     use silk_quick_item("불러오기", "load", ShowMenu("load"), size=40)
                     use silk_quick_item("설정", "prefs", ShowMenu("preferences"), size=40)
-            use silk_quick_tip(1660, 206)
+            use silk_quick_tip(1880 if event_cut_active else 1660, 311 if event_cut_active else 206)
 
 screen cream_preview_controls():
     hbox:

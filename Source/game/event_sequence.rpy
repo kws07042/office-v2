@@ -42,10 +42,19 @@ init python:
         scene = event_main_text.get(key)
         if not scene:
             return
+        previous_cut = renpy.store.event_cut_active
         for part in scene["main"]:
+            picture = event_cg_plan.get("text_scene_art", {}).get(key, {}).get(str(part["cg"]))
+            show_picture = picture and renpy.loadable(picture)
+            if show_picture:
+                renpy.store.event_cut_active = True
+                renpy.show_screen("event_text_art", picture=picture)
             for kind, value in part["lines"]:
                 who = {"heroine": heroine, "dohyun": renpy.store.d}.get(kind)
                 renpy.say(who, event_line_text(value).replace("[", "[["))
+            if show_picture:
+                renpy.hide_screen("event_text_art")
+                renpy.store.event_cut_active = previous_cut
 
     def event_line_text(value):
         # JSON 목록은 Ren'Py의 list(되돌리기용)와 다른 형이라 문자열 여부로 가른다.
@@ -55,6 +64,12 @@ init python:
         key = event_id + ":" + variant
         previous = event_presentations.get(key, {})
         renpy.store.event_presentations = dict(event_presentations, **{key: dict(previous, status=status)})
+
+screen event_text_art(picture):
+    # Keep both the standard say window and the compact replay window clear.
+    zorder -1
+    add Solid("#18131d")
+    add picture xcenter 960 ycenter 324 xysize (1088, 612) fit "contain"
 
 label event_sequence(event_id, variant):
     $ dialogue_cg_begin()
@@ -103,7 +118,15 @@ screen event_cut(event_id, variant, cursor):
     if page["kind"] == "intro" and cursor == 2 and not event_intro_expression_ready:
         timer 0.65 action Function(event_show_intro_expression, event_id, variant, cursor)
     add Solid("#18131d")
-    if page["kind"] == "main" and not event_resolve_cg(event_id, variant, page["asset_id"])["path"]:
+    $ main_art = page["kind"] == "main" and bool(event_resolve_cg(event_id, variant, page["asset_id"])["path"])
+    if main_art:
+        $ room_owner = event_id.split("_")[0]
+        $ room_name = "seoyun_studio" if room_owner == "seoyun" else room_owner + "_home"
+        $ room_path = "images/bg/bg_" + room_name + ".jpg"
+        if renpy.loadable(room_path):
+            add room_path xysize (1920, 1080)
+            add Solid("#130e1bb8")
+    elif page["kind"] == "main":
         $ _shy_asset = event_intro_asset(event_id, variant, True)["path"]
         $ _base_asset = event_intro_asset(event_id, variant, False)["path"]
         $ _after_asset = event_after_path(event_id, variant)
@@ -125,6 +148,12 @@ screen event_cut(event_id, variant, cursor):
                 spacing 21
                 text (event["title"] + "  ·  " + part_name + " " + str(page["part_index"]) + " / " + str(page["part_count"])) size 30 color "#f0dccd" substitute False
                 text outfit_name size 27 color "#e4cfc9" yalign 0.5
+    elif main_art:
+        vbox:
+            xpos 48 ypos 120 xsize 340 spacing 20
+            text event["title"] size 40 color "#f0dccd"
+            text part_name size 32 color "#e6cdb9"
+            text outfit_name size 30 color "#e4cfc9"
     else:
         text (event["title"] + "  ·  " + part_name + " " + str(page["part_index"]) + " / " + str(page["part_count"])):
             xpos 90 ypos 120 size 45 color "#e6cdb9"

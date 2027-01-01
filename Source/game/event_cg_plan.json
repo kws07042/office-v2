@@ -9,7 +9,7 @@
     "cosplay"
   ],
   "target_display_changes_per_event": 5,
-  "runtime_status": "four_heroine_event_slots_connected_all_final_images_pending",
+  "runtime_status": "partial_main_art",
   "sets": [
     {
       "heroine": "ria",
@@ -22,12 +22,12 @@
         {
           "id": "ria_R07_casual_base01",
           "planned_path": "images/event_cg/ria/r07_casual_base01.png",
-          "status": "not_supplied"
+          "status": "supplied"
         },
         {
           "id": "ria_R07_casual_base02",
           "planned_path": "images/event_cg/ria/r07_casual_base02.png",
-          "status": "not_supplied"
+          "status": "supplied"
         },
         {
           "id": "ria_R07_casual_base03",
@@ -81,7 +81,7 @@
         {
           "id": "ria_R12_special_base03",
           "planned_path": "images/event_cg/ria/r12_special_base03.png",
-          "status": "not_supplied"
+          "status": "supplied"
         }
       ],
       "expression_variants": [],
@@ -125,7 +125,7 @@
         {
           "id": "ria_R15_home_base02",
           "planned_path": "images/event_cg/ria/r15_home_base02.png",
-          "status": "not_supplied"
+          "status": "supplied"
         },
         {
           "id": "ria_R15_home_base03",
@@ -169,7 +169,11 @@
         {
           "id": "ria_R15_cosplay_base01",
           "planned_path": "images/event_cg/ria/r15_cosplay_base01.png",
-          "status": "not_supplied"
+          "status": "costume_specific",
+          "costume_paths": {
+            "nurse": "images/event_cg/ria/r15_cosplay_nurse_base01.png",
+            "cheer": "images/event_cg/ria/r15_cosplay_cheer_base01.png"
+          }
         },
         {
           "id": "ria_R15_cosplay_base02",
@@ -179,7 +183,12 @@
         {
           "id": "ria_R15_cosplay_base03",
           "planned_path": "images/event_cg/ria/r15_cosplay_base03.png",
-          "status": "not_supplied"
+          "status": "costume_specific",
+          "costume_paths": {
+            "bunny": "images/event_cg/ria/r15_cosplay_bunny_base03.png",
+            "nurse": "images/event_cg/ria/r15_cosplay_nurse_base03.png",
+            "cheer": "images/event_cg/ria/r15_cosplay_cheer_base03.png"
+          }
         }
       ],
       "expression_variants": [],
@@ -218,17 +227,17 @@
         {
           "id": "jihyun_R07_casual_base01",
           "planned_path": "images/event_cg/jihyun/r07_casual_base01.png",
-          "status": "not_supplied"
+          "status": "supplied"
         },
         {
           "id": "jihyun_R07_casual_base02",
           "planned_path": "images/event_cg/jihyun/r07_casual_base02.png",
-          "status": "not_supplied"
+          "status": "supplied"
         },
         {
           "id": "jihyun_R07_casual_base03",
           "planned_path": "images/event_cg/jihyun/r07_casual_base03.png",
-          "status": "not_supplied"
+          "status": "supplied"
         }
       ],
       "expression_variants": [],
@@ -277,7 +286,7 @@
         {
           "id": "jihyun_R12_special_base03",
           "planned_path": "images/event_cg/jihyun/r12_special_base03.png",
-          "status": "not_supplied"
+          "status": "supplied"
         }
       ],
       "expression_variants": [],
@@ -365,7 +374,11 @@
         {
           "id": "jihyun_R15_cosplay_base01",
           "planned_path": "images/event_cg/jihyun/r15_cosplay_base01.png",
-          "status": "not_supplied"
+          "status": "costume_specific",
+          "costume_paths": {
+            "nurse": "images/event_cg/jihyun/r15_cosplay_nurse_base01.png",
+            "qipao": "images/event_cg/jihyun/r15_cosplay_qipao_base01.png"
+          }
         },
         {
           "id": "jihyun_R15_cosplay_base02",
@@ -375,7 +388,11 @@
         {
           "id": "jihyun_R15_cosplay_base03",
           "planned_path": "images/event_cg/jihyun/r15_cosplay_base03.png",
-          "status": "not_supplied"
+          "status": "costume_specific",
+          "costume_paths": {
+            "bunny": "images/event_cg/jihyun/r15_cosplay_bunny_base03.png",
+            "nurse": "images/event_cg/jihyun/r15_cosplay_nurse_base03.png"
+          }
         }
       ],
       "expression_variants": [],
@@ -414,7 +431,7 @@
         {
           "id": "yujin_R07_casual_base01",
           "planned_path": "images/event_cg/yujin/r07_casual_base01.png",
-          "status": "not_supplied"
+          "status": "supplied"
         },
         {
           "id": "yujin_R07_casual_base02",
@@ -424,7 +441,7 @@
         {
           "id": "yujin_R07_casual_base03",
           "planned_path": "images/event_cg/yujin/r07_casual_base03.png",
-          "status": "not_supplied"
+          "status": "supplied"
         }
       ],
       "expression_variants": [],
@@ -463,17 +480,17 @@
         {
           "id": "yujin_R12_special_base01",
           "planned_path": "images/event_cg/yujin/r12_special_base01.png",
-          "status": "not_supplied"
+          "status": "supplied"
         },
         {
           "id": "yujin_R12_special_base02",
           "planned_path": "images/event_cg/yujin/r12_special_base02.png",
-          "status": "not_supplied"
+          "status": "supplied"
         },
         {
           "id": "yujin_R12_special_base03",
           "planned_path": "images/event_cg/yujin/r12_special_base03.png",
-          "status": "not_supplied"
+          "status": "supplied"
         }
       ],
       "expression_variants": [],
@@ -517,12 +534,12 @@
         {
           "id": "yujin_R15_home_base02",
           "planned_path": "images/event_cg/yujin/r15_home_base02.png",
-          "status": "not_supplied"
+          "status": "supplied"
         },
         {
           "id": "yujin_R15_home_base03",
           "planned_path": "images/event_cg/yujin/r15_home_base03.png",
-          "status": "not_supplied"
+          "status": "supplied"
         }
       ],
       "expression_variants": [],
@@ -561,17 +578,28 @@
         {
           "id": "yujin_R15_cosplay_base01",
           "planned_path": "images/event_cg/yujin/r15_cosplay_base01.png",
-          "status": "not_supplied"
+          "status": "costume_specific",
+          "costume_paths": {
+            "nurse": "images/event_cg/yujin/r15_cosplay_nurse_base01.png",
+            "maid": "images/event_cg/yujin/r15_cosplay_maid_base01.png"
+          }
         },
         {
           "id": "yujin_R15_cosplay_base02",
           "planned_path": "images/event_cg/yujin/r15_cosplay_base02.png",
-          "status": "not_supplied"
+          "status": "costume_specific",
+          "costume_paths": {
+            "nurse": "images/event_cg/yujin/r15_cosplay_nurse_base02.png"
+          }
         },
         {
           "id": "yujin_R15_cosplay_base03",
           "planned_path": "images/event_cg/yujin/r15_cosplay_base03.png",
-          "status": "not_supplied"
+          "status": "costume_specific",
+          "costume_paths": {
+            "bunny": "images/event_cg/yujin/r15_cosplay_bunny_base03.png",
+            "maid": "images/event_cg/yujin/r15_cosplay_maid_base03.png"
+          }
         }
       ],
       "expression_variants": [],
@@ -620,7 +648,7 @@
         {
           "id": "seoyun_R07_casual_base03",
           "planned_path": "images/event_cg/seoyun/r07_casual_base03.png",
-          "status": "not_supplied"
+          "status": "supplied"
         }
       ],
       "expression_variants": [],
@@ -659,7 +687,7 @@
         {
           "id": "seoyun_R12_special_base01",
           "planned_path": "images/event_cg/seoyun/r12_special_base01.png",
-          "status": "not_supplied"
+          "status": "supplied"
         },
         {
           "id": "seoyun_R12_special_base02",
@@ -669,7 +697,7 @@
         {
           "id": "seoyun_R12_special_base03",
           "planned_path": "images/event_cg/seoyun/r12_special_base03.png",
-          "status": "not_supplied"
+          "status": "supplied"
         }
       ],
       "expression_variants": [],
@@ -757,17 +785,29 @@
         {
           "id": "seoyun_R15_cosplay_base01",
           "planned_path": "images/event_cg/seoyun/r15_cosplay_base01.png",
-          "status": "not_supplied"
+          "status": "costume_specific",
+          "costume_paths": {
+            "nurse": "images/event_cg/seoyun/r15_cosplay_nurse_base01.png",
+            "police": "images/event_cg/seoyun/r15_cosplay_police_base01.png"
+          }
         },
         {
           "id": "seoyun_R15_cosplay_base02",
           "planned_path": "images/event_cg/seoyun/r15_cosplay_base02.png",
-          "status": "not_supplied"
+          "status": "costume_specific",
+          "costume_paths": {
+            "nurse": "images/event_cg/seoyun/r15_cosplay_nurse_base02.png"
+          }
         },
         {
           "id": "seoyun_R15_cosplay_base03",
           "planned_path": "images/event_cg/seoyun/r15_cosplay_base03.png",
-          "status": "not_supplied"
+          "status": "costume_specific",
+          "costume_paths": {
+            "bunny": "images/event_cg/seoyun/r15_cosplay_bunny_base03.png",
+            "nurse": "images/event_cg/seoyun/r15_cosplay_nurse_base03.png",
+            "police": "images/event_cg/seoyun/r15_cosplay_police_base03.png"
+          }
         }
       ],
       "expression_variants": [],
@@ -795,5 +835,11 @@
         "seoyun_R15_cosplay_base03"
       ]
     }
-  ]
+  ],
+  "text_scene_art": {
+    "ria_o04:motel": {
+      "1": "images/event_cg/ria/o04_motel_base01.png",
+      "3": "images/event_cg/ria/o04_motel_base03.png"
+    }
+  }
 }

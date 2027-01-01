@@ -2086,7 +2086,9 @@ testsuite ria16_flow:
                 assert eval "ria_r15_outfit" not in memory
             if eval route in ("ria", "cosplay", "no_epilogue"):
                 assert eval len(event_presentations) == 3
-                assert eval all(v["visited_slots"] == list(range(1, 8)) and not set(v["loaded_images"]) & {4, 5, 6} and v["main_frames_seen"] == [1, 2, 3] and v["base_slots_seen"] == [1, 2, 3] and not [a for a in v["loaded_asset_ids"] if "_intro" not in a] and v["status"] == "completed" for v in event_presentations.values())
+                assert eval all(v["visited_slots"] == list(range(1, 8)) and v["main_frames_seen"] == [1, 2, 3] and v["base_slots_seen"] == [1, 2, 3] and v["status"] == "completed" for v in event_presentations.values())
+                assert eval all(set(v["loaded_images"]) & {4, 5, 6} == {i+4 for i, a in enumerate(event_cg_sets[k]["base_cg"]) if event_resolve_cg(*k.split(":"), a["id"])["path"]} for k,v in event_presentations.items())
+                assert eval all({a for a in v["loaded_asset_ids"] if "_intro" not in a} == {a["id"] for a in event_cg_sets[k]["base_cg"] if event_resolve_cg(*k.split(":"), a["id"])["path"]} for k,v in event_presentations.items())
                 assert eval memory["ria_r15_outfit"] == ("cosplay" if route == "cosplay" else "home")
                 assert eval "ria_r15:" + memory["ria_r15_outfit"] in event_presentations
             if eval route == "cosplay":

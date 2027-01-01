@@ -90,9 +90,10 @@ screen event_main_panel(event_id, variant, page):
     $ resolved = event_resolve_cg(event_id, variant, page["asset_id"])
     $ cg_caption = "CG " + str(resolved["base_index"]) + " / 3"
     if resolved["path"]:
-        add resolved["path"] xpos 90 ypos 261 xysize (1740, 608) fit "contain"
+        # Keep the entire 16:9 frame above the dialogue panel at y=645.
+        add resolved["path"] xcenter 960 ycenter 324 xysize (1088, 612) fit "contain"
         frame:
-            xpos 90 ypos 261 padding (23, 15) background Solid("#211a29e8")
+            xpos 48 ypos 455 padding (23, 15) background Solid("#211a29e8")
             text cg_caption size 33
     else:
         # 본장면 그림이 아직 없으면: 같은 장면의 전후 그림을 흐리게 깔고(event_cut), 작은 표시만 남긴다.
