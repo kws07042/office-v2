@@ -26,6 +26,36 @@ label test_event_text_motel:
             pass
     return
 
+init python:
+    def test_main_event_paths():
+        paths = []
+        for key, scene in event_main_text.items():
+            eid, variant, *options = key.split(":")
+            slot = eid.split("_")[0] + "_r15_costume"
+            old = memory.get(slot)
+            present = slot in memory
+            try:
+                if options:
+                    memory[slot] = options[0]
+                for part in scene["main"]:
+                    if variant == "motel":
+                        path = event_cg_plan["text_scene_art"][key][str(part["cg"])]
+                    else:
+                        asset = event_cg_sets[eid + ":" + variant]["base_cg"][part["cg"] - 1]
+                        path = event_resolve_cg(eid, variant, asset["id"])["path"]
+                        expected = asset["costume_paths"][options[0]] if options else asset["planned_path"]
+                        if path != expected:
+                            raise AssertionError((key, part["cg"], path, expected))
+                    paths.append(path)
+            finally:
+                if options:
+                    if present:
+                        memory[slot] = old
+                    else:
+                        memory.pop(slot, None)
+        return paths
+
+
 testsuite event_text_checks:
     before testcase:
         if not screen "main_menu":
@@ -37,6 +67,11 @@ testsuite event_text_checks:
         assert eval all(not isinstance(v, str) and len(v) == 2 for s in event_main_text.values() if s["id"].startswith("ria") for cg in s["main"] for k, v in cg["lines"] if k != "narration")
         assert eval all(isinstance(v, str) for s in event_main_text.values() if not s["id"].startswith("ria") for cg in s["main"] for k, v in cg["lines"])
         assert eval not any("[" in event_line_text(v) or "{" in event_line_text(v) for s in event_main_text.values() for cg in s["main"] for k, v in cg["lines"])
+
+    testcase complete_main_art:
+        $ actual_event_paths = test_main_event_paths()
+        assert eval len(actual_event_paths) == len(set(actual_event_paths)) == 75
+        assert eval all(p and renpy.loadable(p) for p in actual_event_paths)
 
     testcase main_lines_step:
         parameter case = ["ria_cheer", "seoyun_r07"]

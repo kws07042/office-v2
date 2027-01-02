@@ -68,7 +68,7 @@ testsuite five_asset_checks:
         assert eval "layout_time_transition" not in memory
         assert eval event_presentations[layout_event+":"+layout_variant]["visited_slots"] == list(range(1,8))
         assert eval event_presentations[layout_event+":"+layout_variant]["main_frames_seen"] == [1,2,3]
-        $ expected_slots = {"ria_r07:casual": {4, 5}, "ria_r12:special": {6}, "ria_r15:home": {5}, "ria_r15:cosplay": set()}[layout_event+":"+layout_variant]
+        $ expected_slots = set() if layout_variant == "cosplay" else {4, 5, 6}
         $ recorded = event_presentations[layout_event+":"+layout_variant]
         assert eval set(recorded["loaded_images"]) & {4, 5, 6} == expected_slots
         assert eval {a for a in recorded["loaded_asset_ids"] if "_intro" not in a} == {event_cg_sets[layout_event+":"+layout_variant]["base_cg"][slot-4]["id"] for slot in expected_slots}
